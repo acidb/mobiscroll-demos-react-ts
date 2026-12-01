@@ -13,3 +13,48 @@
   width: 24px;
   height: 24px;
 }
+
+.mds-booking-summary-header {
+  font-weight: 600;
+  text-align: center;
+}
+
+.mds-booking-summary {
+  text-align: center;
+}
+
+.mds-booking-summary-value {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mds-booking-summary-bar {
+  height: 4px;
+  margin: 4px 0 6px 0;
+  border-radius: 2px;
+  background: rgba(128, 128, 128, 0.2);
+  overflow: hidden;
+}
+
+.mds-booking-summary-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.mds-booking-summary-high {
+  background: #34a853;
+}
+
+.mds-booking-summary-medium {
+  background: #f9a825;
+}
+
+.mds-booking-summary-low {
+  background: #e53935;
+}
+
+.mds-booking-summary-detail {
+  opacity: 0.7;
+  line-height: 1.5;
+}

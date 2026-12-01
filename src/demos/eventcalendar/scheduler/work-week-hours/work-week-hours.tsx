@@ -50,14 +50,14 @@ const App: FC = () => {
   );
 
   const handleEventCreateFailed = useCallback((event: MbscEventCreateFailedEvent) => {
-    if (event.invalid.type === 'lunch') {
+    if (event.invalid && event.invalid.type === 'lunch') {
       setToastText("Can't create this task on lunch break.");
       setToastOpen(true);
     }
   }, []);
 
   const handleEventUpdateFailed = useCallback((event: MbscEventUpdateFailedEvent) => {
-    if (event.invalid.type === 'lunch') {
+    if (event.invalid && event.invalid.type === 'lunch') {
       setToastText("Can't schedule this task on lunch break.");
       setToastOpen(true);
     }
