@@ -73,7 +73,10 @@ const App: FC = () => {
               setEvents(resp);
               setLoading(false);
             })
-            .catch(handleError);
+            .catch((error) => {
+              setLoading(false);
+              handleError(error);
+            });
         }
       }, 200);
     },
@@ -97,7 +100,10 @@ const App: FC = () => {
             setLoading(false);
             setEvents((oldEvents) => [...oldEvents, ...events]);
           })
-          .catch(handleError);
+          .catch((error) => {
+            setLoading(false);
+            handleError(error);
+          });
       } else {
         setCalendarIds((calIds) => calIds.filter((item) => item !== calendarId));
         setEvents((oldEvents) => oldEvents.filter((item) => item.outlookCalendarId !== calendarId));
@@ -171,7 +177,10 @@ const App: FC = () => {
           setEvents(events);
           setLoading(false);
         })
-        .catch(handleError);
+        .catch((error) => {
+          setLoading(false);
+          handleError(error);
+        });
     };
 
     const onSignedOut = () => {

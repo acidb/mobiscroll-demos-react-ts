@@ -52,7 +52,10 @@ const App: FC = () => {
         setLoading(false);
         setEvents(resp);
       })
-      .catch(handleError);
+      .catch((error) => {
+        setLoading(false);
+        handleError(error);
+      });
   }, [firstDay, lastDay, handleError]);
 
   const changeView = (event: ChangeEvent<HTMLInputElement>) => {

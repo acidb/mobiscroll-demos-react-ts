@@ -105,7 +105,10 @@ const App: FC = () => {
             });
             setEvents((oldEvents) => [...oldEvents, ...events]);
           })
-          .catch(onError);
+          .catch((error) => {
+            setLoading(false);
+            onError(error);
+          });
       } else {
         setResources((resources) => resources.filter((item) => item.id !== calendarId));
         setCalendarIds((calIds) => calIds.filter((item) => item !== calendarId));
@@ -169,7 +172,10 @@ const App: FC = () => {
               setEvents(resp);
               setLoading(false);
             })
-            .catch(onError);
+            .catch((error) => {
+              setLoading(false);
+              onError(error);
+            });
         }
       }, 200);
     },
@@ -311,7 +317,10 @@ const App: FC = () => {
           setEvents(events);
           setLoading(false);
         })
-        .catch(onError);
+        .catch((error) => {
+          setLoading(false);
+          onError(error);
+        });
     };
 
     const onSignedOut = () => {

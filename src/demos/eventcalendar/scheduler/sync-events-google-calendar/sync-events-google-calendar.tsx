@@ -95,7 +95,10 @@ const App: FC = () => {
           setLoading(false);
           setEvents(events);
         })
-        .catch(onError);
+        .catch((error) => {
+          setLoading(false);
+          onError(error);
+        });
     },
     [calendarData, calendarIds, onError],
   );
@@ -142,7 +145,10 @@ const App: FC = () => {
               setLoading(false);
               setEvents(events);
             })
-            .catch(onError);
+            .catch((error) => {
+              setLoading(false);
+              onError(error);
+            });
         }
       }, 200);
     },
@@ -254,7 +260,10 @@ const App: FC = () => {
           setEvents(events);
           setLoading(false);
         })
-        .catch(onError);
+        .catch((error) => {
+          setLoading(false);
+          onError(error);
+        });
     };
 
     const onSignedOut = () => {

@@ -189,33 +189,27 @@ const App: FC = () => {
 
   const handleEventDeleted = useCallback(
     (args: MbscEventDeletedEvent) => {
-      setDeletedEvents(args.events!);
+      const deleted = args.events!;
+      const setEvents = activeCalendar === 'first' ? setFirstEvents : setSecondEvents;
+      const notDeleted = (ev: MbscCalendarEvent) => !deleted.some((event) => event.id === ev.id);
+
+      setDeletedEvents(deleted);
+      setEvents((events) => events.filter(notDeleted));
       action.current = 'delete';
       setTimeout(() => {
         setSnackbarButton({
           action: () => {
-            const activeEvents = activeCalendar === 'first' ? firstEvents : secondEvents;
-            let eventsToUpdate = [...activeEvents];
-            for (const event of deletedEvents) {
-              eventsToUpdate = eventsToUpdate.filter((ev) => ev.id !== event.id);
-            }
-
-            if (activeCalendar === 'first') {
-              setFirstEvents(eventsToUpdate);
-            } else {
-              setSecondEvents(eventsToUpdate);
-            }
-
+            setEvents((events) => [...events.filter(notDeleted), ...deleted]);
             setDeletedEvents([]);
           },
           text: 'Undo',
         });
-        setSnackbarMessage('Event' + (deletedEvents.length === 1 ? '' : 's') + ' deleted');
+        setSnackbarMessage('Event' + (deleted.length === 1 ? '' : 's') + ' deleted');
         setSnackbarOpen(true);
       });
       dummyRef.current!.focus();
     },
-    [activeCalendar, deletedEvents, firstEvents, secondEvents],
+    [activeCalendar],
   );
 
   const getActiveEvents = useCallback(
