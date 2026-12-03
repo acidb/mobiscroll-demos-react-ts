@@ -8,6 +8,8 @@ With the agenda you can list out events for any range grouped by days. Use it as
 
 You can add the components - like the calendar and agenda - and configure them in the `view` option.
 
+With the [swipe](https://docs.mobiscroll.com/react/eventcalendar/agenda#view-agenda-swipe) property of the agenda view set to `true`, the daily agenda can be swiped left or right on touch devices. The swipe selects the previous or next day, and the week calendar goes to the previous or next week when needed.
+
 - **Interested to learn about the calendar view?** [Check out the event calendar →](https://demo.mobiscroll.com/react/eventcalendar/#)
 
 ## Related demos
@@ -16,7 +18,8 @@ You can add the components - like the calendar and agenda - and configure them i
 
 ## Implementation instructions
 
-- Use `view: { calendar: { type: 'week' }, agenda: { type: 'day' } }` — the week calendar grid and the daily agenda list are rendered together as a single component; clicking a day in the calendar scrolls the agenda to that day.
+- Use `view: { calendar: { type: 'week' }, agenda: { type: 'day', swipe: true } }` — the week calendar grid and the daily agenda list are rendered together as a single component; clicking a day in the calendar scrolls the agenda to that day.
+- `swipe: true` on the agenda view (new in 6.3.0, `false` by default) enables swiping between days on touch devices. With the calendar view it has effect only when the agenda shows one day or the same page as the calendar; the previous and next days are rendered during the swipe.
 - Load events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP using `getJson(url, callback, 'jsonp')`. Angular: use `HttpClient.jsonp()` instead. JS/jQuery: call `inst.setEvents(events)` in the callback.
 - On `onEventClick`: show a Mobiscroll `Toast` with `args.event.title`.
 
@@ -30,6 +33,7 @@ You can add the components - like the calendar and agenda - and configure them i
 - **Event markers** Days with events show a small dot marker inside the day cell.
 - **Agenda list** The area below the calendar lists events for the selected day.
 - **Date selection** Selecting a day in the week calendar updates the agenda to show events for that date.
+- **Swipe navigation** On touch devices, swiping the agenda left or right selects the previous or next day, and the week calendar follows to the previous or next week when needed.
 - **Events** Events are displayed as agenda cards with a colored strip on the left, the event title next to it, and the start and end time stacked on the right.
 - **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it, then shows a toast message with the event title.

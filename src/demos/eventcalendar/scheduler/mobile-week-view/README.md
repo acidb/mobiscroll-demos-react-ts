@@ -6,13 +6,16 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 A full week can be rendered on small screens if needed. The header with the days of the week fixed at the top while the schedule is scrollable.
 
+With the [swipe](https://docs.mobiscroll.com/react/eventcalendar/scheduler#view-scheduler-swipe) property of the scheduler view set to `true`, the schedule can be swiped left or right on touch devices to go to the previous or next week. The adjacent weeks are displayed with their events during the swipe.
+
 The screen can easily become crowded so it might be a good idea to think in a responsive implementation - [daily schedule on small screens and weekly schedule on bigger screens](https://demo.mobiscroll.com/react/scheduler/responsive-day-week-schedule#).
 
 - **Interested in daily schedule?** [Explore this example &#8594;](https://demo.mobiscroll.com/react/scheduler/mobile-day-view#)
 
 ## Implementation instructions
 
-- Use `view: { scheduler: { type: 'week' } }` — a full-week scheduler. The day-of-week header stays fixed at the top while the time grid scrolls vertically.
+- Use `view: { scheduler: { type: 'week', swipe: true } }` — a full-week scheduler. The day-of-week header stays fixed at the top while the time grid scrolls vertically.
+- `swipe: true` (new in 6.3.0, `false` by default) enables swiping between weeks on touch devices. The range passed to `onPageLoading` includes the previous and next weeks as well. The swipe does not start where the scheduler can be scrolled horizontally (e.g. many days or resources); it scrolls instead.
 - Load events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP using `getJson(url, callback, 'jsonp')`. For the imperative API, call `inst.setEvents(events)` in the callback.
 - Handle `onEventClick` to show a toast with `args.event.title`.
 
@@ -23,6 +26,7 @@ The screen can easily become crowded so it might be a good idea to think in a re
 - **Week view** The fixed weekly strip below the header shows the days of the week, with the current date highlighted by a blue circle.
 - **All-day events** All-day events are displayed in a dedicated row that stays fixed above the time grid.
 - **Time grid** The scheduler grid scrolls vertically through the hours of the selected week.
+- **Swipe navigation** On touch devices, swiping the schedule left or right moves to the previous or next week, with the adjacent weeks rendered with their events during the swipe.
 - **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
 - **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date.

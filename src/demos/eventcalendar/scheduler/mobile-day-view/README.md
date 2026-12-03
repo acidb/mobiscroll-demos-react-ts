@@ -10,11 +10,14 @@ All-day events are fixed at the top below the header and calendar.
 
 The dates can be quickly navigated by clicking on the month & year indicator.
 
+With the [swipe](https://docs.mobiscroll.com/react/eventcalendar/scheduler#view-scheduler-swipe) property of the scheduler view set to `true`, the schedule can be swiped left or right on touch devices to go to the previous or next day. Together with the week calendar on top, the swipe selects the previous or next day, and the calendar goes to the previous or next week when needed.
+
 - **Interested in weekly schedule?** [Explore this example &#8594;](https://demo.mobiscroll.com/react/scheduler/desktop-week-view#)
 
 ## Implementation instructions
 
-- Use `view: { scheduler: { type: 'day' } }` — a single-day scheduler with a scrollable time grid.
+- Use `view: { calendar: { type: 'week' }, scheduler: { type: 'day', swipe: true } }` — a week calendar above a single-day scheduler with a scrollable time grid. Selecting a day in the week calendar shows that day in the scheduler.
+- `swipe: true` on the scheduler view (new in 6.3.0, `false` by default) enables swiping between days on touch devices. With the calendar view it has effect only when the scheduler shows one day or the same page as the calendar. Without the calendar view, a swipeable day view shows the day of the page in its header instead of the days of the week, which is why the week calendar is added here.
 - Load events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP using `getJson(url, callback, 'jsonp')`. For the imperative API, call `inst.setEvents(events)` in the callback.
 - Handle `onEventClick` to show a toast with `args.event.title`.
 
@@ -23,6 +26,7 @@ The dates can be quickly navigated by clicking on the month & year indicator.
 - A mobile daily scheduler view with a fixed week strip at the top, a fixed all-day row below it, and a scrollable time grid for the selected day.
 - **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between dates and jump back to the current day.
 - **Week view** The fixed week strip below the header shows the surrounding dates for quick day switching. Dates highlight on hover, and the selected day is marked with a blue circle.
+- **Swipe navigation** On touch devices, swiping the schedule left or right moves to the previous or next day; the adjacent days are rendered with their events during the swipe, and the week strip follows to the previous or next week when needed.
 - **All-day events** All-day events are displayed in a dedicated row that stays fixed above the time grid.
 - **Time grid** The scheduler below the all-day row scrolls vertically through the hours of the selected day.
 - **Hover feedback** Hovering the time grid shows a time indicator that follows the pointer in 15-minute increments.

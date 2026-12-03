@@ -10,11 +10,17 @@ records in a single, clear view.
 
 By combining the `eventDisplay: 'exact'` setting under the `view` option with customizable `renderCalendarEventContent` , you can tailor the calendar to your specific needs. This allows you to create an efficient and user-friendly booking planning UI, ensuring all your bookings are easily managed and clearly displayed.
 
+A sidebar at the end of each calendar row summarizes the occupancy of the week. It is added with the `renderCalendarSidebarEnd`
+option, while its header cell is customized with the
+`renderCalendarSidebarEndHeader`
+option . The sidebar receives the first and last displayed day of the row together with the events of the row, which are used to calculate the occupancy percentage, the number of booked nights and the number of check-ins for the week. A sidebar can also be added at the start of the rows in the same way.
+
 ## Implementation instructions
 
 - Use `calendar: { type: 'month', eventDisplay: 'exact' }` in the view config so each booking renders as a proportional bar spanning its exact check-in-to-check-out date range.
 - Give each event a custom `icon` property (platform logo URL), a `title` (guest name), a per-platform `color`, and `start`/`end` both set to 12:00 to represent noon check-in and noon check-out.
 - Use `renderCalendarEventContent` (Angular: `calendarEventContentTemplate`, Vue: `calendarEventContent`) to render each label as the platform icon image followed by the guest name.
+- Use `renderCalendarSidebarEnd` (Angular: `calendarSidebarEndTemplate`, Vue: `calendarSidebarEnd` slot; new in 6.3.0) to render the weekly occupancy summary at the end of each row, and `renderCalendarSidebarEndHeader` (Angular: `calendarSidebarEndHeaderTemplate`, Vue: `calendarSidebarEndHeader` slot) for the "Occupancy" header cell. The sidebar receives the row data (`MbscCalendarDayData`): `startDate`, `endDate`, `weekNr`, and `events` (every event of the row listed once). For each day of the row, count a booked night when a reservation spans the following midnight; count a check-in for each reservation starting within the row; occupancy is booked nights divided by the nights of the row, with level thresholds at 70% (high) and 40% (medium). The sidebar is not displayed for multi-month and year views.
 - Set `extendDefaultEvent` to snap newly created reservations to noon boundaries: set `start` to 12:00 on the drag-start day and `end` to 12:00 on the following day.
 - Enable `clickToCreate`, `dragToCreate`, `dragToMove`, and `dragToResize`; set `eventOverlap: false` to prevent bookings from overlapping.
 - In `onEventCreateFailed` and `onEventUpdateFailed`, show a `Toast` with an overlap error message.
@@ -26,6 +32,7 @@ By combining the `eventDisplay: 'exact'` setting under the `view` option with cu
 - **Event labels** Reservation labels use exact timing, so they appear inside the day cells according to their start and end times.
 - **Event label content** Each booking label shows the reservation guest name and the logo of the platform where the booking was made, such as Airbnb, Booking.com, or MakeMyTrip.
 - **Platform colors** Label colors identify the booking platform: yellow for Airbnb, red for Booking.com, and green for MakeMyTrip.
+- **Weekly occupancy sidebar** A sidebar column at the end of each week row, under an "Occupancy" header, shows the percentage of booked nights in bold, a progress bar colored green (70% and above), yellow (40% to 69%) or red (below 40%), the booked nights out of the nights of the week, and the number of check-ins for the week.
 - **Event selection** Clicking a reservation label selects it and highlights the selected booking.
 - **Cell hover state** Hovering over a day cell highlights the day number in the top-right corner.
 - **Day selection** Clicking empty space in a day cell selects that day and highlights the day number with a blue background.
@@ -39,3 +46,4 @@ By combining the `eventDisplay: 'exact'` setting under the `view` option with cu
 - **Reservation management** Booking systems that need to display reservations with exact time labels instead of all-day occupancy blocks.
 - **Multi-platform booking records** Workflows that collect reservations from platforms such as Airbnb, Booking.com, and MakeMyTrip into one calendar view.
 - **Operational overview** Monthly planning screens where users need to review existing bookings, spot availability, and keep reservation records organized.
+- **Weekly booking summaries** Month views that show per-week totals, such as occupancy, booked nights, or check-ins, next to each calendar row.
