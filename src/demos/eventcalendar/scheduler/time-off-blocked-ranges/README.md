@@ -11,17 +11,7 @@ To disable specific times, ranges, days or recurring days and times you can pass
 - To disable weekends, use the [recurring object](https://demo.mobiscroll.com/react/scheduler/recurring-events#) - `recurring: { repeat: 'weekly', weekDays: 'SA,SU' }`
 - Lunch break between 12 PM and 1 PM with `title` - `{ start: "12:00", end: "13:00", title: 'Lunch break', recurring: { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' }`
 
-When dragging events onto disabled days or time-slots, they will automatically be denied and
-
-`onEventCreateFailed`
-
- /
-
-`onEventUpdateFailed`
-
- events will be triggered, from which custom logic can be executed to show a toast or maybe a modal for data correction.
-The built-in logic of how the calendar handles validation on user interaction can be controlled through the
-`invalidateEvent` option:
+When dragging events onto disabled days or time-slots, they will automatically be denied and `onEventCreateFailed` / `onEventUpdateFailed` events will be triggered, from which custom logic can be executed to show a toast or maybe a modal for data correction. The built-in logic of how the calendar handles validation on user interaction can be controlled through the `invalidateEvent` option:
 
 - `'strict'` - Strict being the default, no event overlap is allowed with invalid ranges.
 - `'start-end'` - With start-end validation the calendar checks if the start or end of the event coincides with any invalid range. Other overlaps are allowed.

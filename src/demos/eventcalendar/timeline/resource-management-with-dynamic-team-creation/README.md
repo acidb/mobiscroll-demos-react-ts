@@ -15,11 +15,7 @@ Resources can be created by dragging and dropping an external element onto the t
 
 Use the `Draggable` component to specify a skeleton event through its `dragData` option and reference the draggable container in the `element` option. The `dragData` accepts a full event definition that will be added to the event calendar on drop. If omitted, a default event will be created.
 
-Use the
-
-`onResourceCreate`
-
-for triggering a custom logic on drop like showing a toast.
+Use the `onResourceCreate` for triggering a custom logic on drop like showing a toast.
 
 **Dragging resources off the timeline)**
 
@@ -27,20 +23,16 @@ Additionally resource can be removed by dragging them out from the timeline and 
 onto an external drop container. To activate this, you will need to:
 
 - Enable the timeline to allow dragging events out by setting `externalResourceDrag` to `true`.
-- Initialize the :::framework{only="vue"} `dropcontainer` ::: :::framework{only="angular"} `dropcontainer`. ::: :::framework{only="react"} `dropcontainer`. ::: :::framework{only="javascript"} `dropcontainer`. ::: :::framework{only="jquery"} `dropcontainer`. :::
+
+- Initialize the `dropcontainer`.
 
 Use the `dropcontainer` component and its `onItemDrop` event to handle dropped events.
 
 Resources can also be dropped on another timeline with `externalResourceDrop` enabled.
 
-When a resource is dropped into an external drop container or another timeline, it will be deleted from the original
-calendar and the 
+When a resource is dropped into an external drop container or another timeline, it will be deleted from the original calendar and the `onResourceDelete` will be fired.
 
-`onResourceDelete`
-
- will be fired.
-
-You can also use the :::framework{only="vue"} `resource-drag-leave` ::: :::framework{only="angular"} `onResourceDragLeave` ::: :::framework{only="react"} `onResourceDragLeave` ::: :::framework{only="javascript"} `onResourceDragLeave` ::: :::framework{only="jquery"} `onResourceDragLeave` ::: and :::framework{only="vue"} `resource-drag-enter` ::: :::framework{only="angular"} `onResourceDragEnter` ::: :::framework{only="react"} `onResourceDragEnter` ::: :::framework{only="javascript"} `onResourceDragEnter` ::: :::framework{only="jquery"} `onResourceDragEnter` :::, and the drop container's `onItemDragEnter` and `onItemDragLeave` events to provide visual feedback or running custom logic during drag.
+You can also use the `onResourceDragLeave` and `onResourceDragEnter`, and the drop container's `onItemDragEnter` and `onItemDragLeave` events to provide visual feedback or running custom logic during drag.
 
 - **Looking for external event drag & drop?** [Check out this example &#8594;](https://demo.mobiscroll.com/react/timeline/external-drag-drop-sortable-dragula#)
 

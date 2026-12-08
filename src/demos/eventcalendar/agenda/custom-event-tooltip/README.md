@@ -12,15 +12,9 @@ For showing a custom text use the `tooltip` property of the data object. This to
 If you want to hide the native tooltip, you can set the `showEventTooltip` to `false`.
 
 **Fully custom tooltip**
-Setting the `showEventTooltip` to false gives room for a fully custom tooltip that can be implemented by using the
 
-`onEventHoverIn`
+Setting the `showEventTooltip` to false gives room for a fully custom tooltip that can be implemented by using the `onEventHoverIn` and `onEventHoverOut` lifecycle events. With the help of the Mobiscroll popup you can show a custom tooltip that holds details, actions applicable to the event it is anchored to.
 
- and
-
-`onEventHoverOut`
-
- lifecycle events. With the help of the Mobiscroll popup you can show a custom tooltip that holds details, actions applicable to the event it is anchored to.
 **Showing a third party popup**
 There are cases when you are using a third party library, something like md-boostrap. For those cases, turn the browser native tooltip off with the
 `showEventTooltip` option and use the third-party tooltip accordingly.

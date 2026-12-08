@@ -29,20 +29,7 @@ Events can be created and scheduled by dragging items from third-party lists int
 The event data will be read from the dragged element's `data-drag-data` attribute, or the plugin's options expose an `eventData` function where the event
 definition (title, start, end, resource, etc.) can be specified.
 
-You can then handle the calendars lifecycle events such as 
-
-`onEventCreate`
-
-,
-
-`onEventCreated`
-
- or
-
-`onEventCreateFailed`
-
- to run custom logic (e.g. showing a toast) when
-a drop succeeds or fails.
+You can then handle the calendars lifecycle events such as `onEventCreate`, `onEventCreated` or `onEventCreateFailed` to run custom logic (e.g. showing a toast) when a drop succeeds or fails.
 
 **Unscheduling events (or dragging them off a calendar)**
 
@@ -57,14 +44,9 @@ Use the `dropcontainer` component and its `onItemDrop` event to handle dropped e
 
 Events can also be dropped on another event calendar with `externalDrop` enabled.
 
-When an event is dropped into an external drop container or another calendar, it will be deleted from the original
-calendar and the 
+When an event is dropped into an external drop container or another calendar, it will be deleted from the original calendar and the `onEventDelete` will be fired.
 
-`onEventDelete`
-
- will be fired.
-
-You can also use the :::framework{only="vue"} `event-drag-leave` ::: :::framework{only="angular"} `onEventDragLeave` ::: :::framework{only="react"} `onEventDragLeave` ::: :::framework{only="javascript"} `onEventDragLeave` ::: :::framework{only="jquery"} `onEventDragLeave` ::: and :::framework{only="vue"} `event-drag-enter` ::: :::framework{only="angular"} `onEventDragEnter` ::: :::framework{only="react"} `onEventDragEnter` ::: :::framework{only="javascript"} `onEventDragEnter` ::: :::framework{only="jquery"} `onEventDragEnter` :::, and the drop container's `onItemDragEnter` and `onItemDragLeave` events to provide visual feedback or running custom logic during drag.
+You can also use the `onEventDragLeave` and `onEventDragEnter`, and the drop container's `onItemDragEnter` and `onItemDragLeave` events to provide visual feedback or running custom logic during drag.
 
 Learn more from the external drag & drop documentation.
 
@@ -74,9 +56,7 @@ Dropping events from the Eventcalendar to [SortableJS](https://sortablejs.github
 and `dragulaDraggable` plugins. To enable this behavior you will need to set the following under the `options` configuration:
 
 - Allow the list to receive external drops by setting `externalDrop` to `true`
-- Use the `onExternalDrop` callback to update the content of the third-party list. The function arguments return the `afterElement` - the list element before which the clone is dropped,
-
-`container` - the list container, `dragData` - the dragged event data, `position` - the index where the clone is dropped on the list.
+- Use the `onExternalDrop` callback to update the content of the third-party list. The function arguments return the `afterElement` - the list element before which the clone is dropped, `container` - the list container, `dragData` - the dragged event data, `position` - the index where the clone is dropped on the list.
 
 For details, and option lists see the `externalDrop` section in the documentation
 

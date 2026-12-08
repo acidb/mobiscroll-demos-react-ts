@@ -10,7 +10,7 @@ To simplify working with many different types of events that are rendered throug
 Through the `zoomLevel`
 option it is possible to switch between different predefined levels of granularity.
 Depending on what you are trying to accomplish, any number of levels can be specified in the
-[zoomLevels](https://docs.mobiscroll.com/react/eventcalendar/timeline#view-timeline-zoomLevels)
+[zoomLevels](https://mobiscroll.com/docs/react/eventcalendar/timeline#view-timeline-zoomLevels)
 property, controlling settings ranging from horizontal resolution, page type and size to column widths.
 
 Combined with the flexibility of templating capabilities of the event calendar header , you can add buttons, sliders to the calendar or manage everything from external controls.
