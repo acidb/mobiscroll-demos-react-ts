@@ -8,11 +8,11 @@ Visualize shifts and tasks within them using the timeline view. With the help of
 
 The shift and task events are bind together with custom data properties. Every shift contains the task IDs in the `tasks` property, and every task has a `shift` property which indicates the parent shift. These properties are used later in the validation logic to handle the two distinct event type behaviours. The validation is implemented by dynamically setting invalid ranges through the `onEventCreated`, `onEventUpdated` and `onEventDeleted` lifecycle events.
 
-- **Do you want to learn about the event ordering?** [Learn more about it in the documentation &#8594;](https://mobiscroll.com/docs/react/eventcalendar/timeline#event-order)
+- **Do you want to learn about the event ordering?** [Learn more about it in the documentation &#8594;](https://docs.mobiscroll.com/react/eventcalendar/timeline#event-order)
 
 ## Related demos
 
-- [Learn more about it in the documentation &#8594;](https://mobiscroll.com/docs/react/eventcalendar/timeline#event-order)
+- [Learn more about it in the documentation &#8594;](https://docs.mobiscroll.com/react/eventcalendar/timeline#event-order)
 
 ## Implementation instructions
 

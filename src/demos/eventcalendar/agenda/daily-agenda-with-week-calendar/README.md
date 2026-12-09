@@ -8,7 +8,7 @@ With the agenda you can list out events for any range grouped by days. Use it as
 
 You can add the components - like the calendar and agenda - and configure them in the `view` option.
 
-With the [swipe](https://mobiscroll.com/docs/react/eventcalendar/agenda#view-agenda-swipe) property of the agenda view set to `true`, the daily agenda can be swiped left or right on touch devices. The swipe selects the previous or next day, and the week calendar goes to the previous or next week when needed.
+With the [swipe](https://docs.mobiscroll.com/react/eventcalendar/agenda#view-agenda-swipe) property of the agenda view set to `true`, the daily agenda can be swiped left or right on touch devices. The swipe selects the previous or next day, and the week calendar goes to the previous or next week when needed.
 
 - **Interested to learn about the calendar view?** [Check out the event calendar →](https://demo.mobiscroll.com/react/eventcalendar/#)
 

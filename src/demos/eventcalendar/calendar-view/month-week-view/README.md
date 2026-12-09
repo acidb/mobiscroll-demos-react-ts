@@ -10,7 +10,7 @@ option to set the size of the month or week view.
 
 You can also set the first day of the week using the `firstDay` option, where Sunday is 0, Monday is 1, etc.
 
-To display only part of the week, for example the work days from Monday to Friday, use the [startDay](https://mobiscroll.com/docs/react/eventcalendar/calendar#view-calendar-startDay) and [endDay](https://mobiscroll.com/docs/react/eventcalendar/calendar#view-calendar-endDay) properties of the calendar view. Days outside of this range are not displayed, and each calendar row starts with the `startDay`. Don't mistake `startDay` for the `firstDay` option: the weeks still start with `firstDay`. If the visible range wraps around the first day of the week (e.g. Saturday to Tuesday, with Sunday as the first day), set `firstDay` to the value of `startDay`, otherwise the first visible days of a month can be left out.
+To display only part of the week, for example the work days from Monday to Friday, use the [startDay](https://docs.mobiscroll.com/react/eventcalendar/calendar#view-calendar-startDay) and [endDay](https://docs.mobiscroll.com/react/eventcalendar/calendar#view-calendar-endDay) properties of the calendar view. Days outside of this range are not displayed, and each calendar row starts with the `startDay`. Don't mistake `startDay` for the `firstDay` option: the weeks still start with `firstDay`. If the visible range wraps around the first day of the week (e.g. Saturday to Tuesday, with Sunday as the first day), set `firstDay` to the value of `startDay`, otherwise the first visible days of a month can be left out.
 
 ## Implementation instructions
 
