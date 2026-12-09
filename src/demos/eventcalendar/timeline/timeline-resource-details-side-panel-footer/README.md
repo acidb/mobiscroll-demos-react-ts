@@ -18,7 +18,7 @@ The headers are equipped with sorting functionality, allowing data to be sorted 
 Event listeners are attached to the resource, day, and sidebar headers, making them clickable.
 Each header has a custom icon indicating the current sorting state (ascending, descending, or unordered).
 Clicking a header cycles through these sorting states, with the corresponding icon reflecting the current state.
-The [initial order](https://docs.mobiscroll.com/react/eventcalendar/timeline#resource-order)
+The [initial order](https://mobiscroll.com/docs/react/eventcalendar/timeline#resource-order)
 in which the resources appear follows the order of the array passed to the component.
 
 The resources column has a default width that may not be sufficient to fit its content. This can be adjusted by overriding it with a CSS rule:

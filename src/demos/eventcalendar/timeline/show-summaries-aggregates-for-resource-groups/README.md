@@ -9,7 +9,7 @@ When scheduling across multiple groups of resources it sometimes is helpful to p
 As we are working with variable event heights, make sure to set `eventHeight: 'variable'`
 which can be configured under the `view`. This is necessary if the actual booked events have a different height than the summary events (for parent resources).
 
-- **Variable event height is an experimental feature.** [Learn more about it in the documentation &#8594;](https://docs.mobiscroll.com/react/eventcalendar/timeline#variable-event-height)
+- **Variable event height is an experimental feature.** [Learn more about it in the documentation &#8594;](https://mobiscroll.com/docs/react/eventcalendar/timeline#variable-event-height)
 
 ## Implementation instructions
 

@@ -10,7 +10,7 @@ All-day events are fixed at the top below the header and calendar.
 
 The dates can be quickly navigated by clicking on the month & year indicator.
 
-With the [swipe](https://docs.mobiscroll.com/react/eventcalendar/scheduler#view-scheduler-swipe) property of the scheduler view set to `true`, the schedule can be swiped left or right on touch devices to go to the previous or next day. Together with the week calendar on top, the swipe selects the previous or next day, and the calendar goes to the previous or next week when needed.
+With the [swipe](https://mobiscroll.com/docs/react/eventcalendar/scheduler#view-scheduler-swipe) property of the scheduler view set to `true`, the schedule can be swiped left or right on touch devices to go to the previous or next day. Together with the week calendar on top, the swipe selects the previous or next day, and the calendar goes to the previous or next week when needed.
 
 - **Interested in weekly schedule?** [Explore this example &#8594;](https://demo.mobiscroll.com/react/scheduler/desktop-week-view#)
 
