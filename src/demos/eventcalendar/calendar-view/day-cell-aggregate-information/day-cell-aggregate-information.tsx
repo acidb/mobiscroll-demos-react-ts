@@ -246,8 +246,8 @@ const App: FC = () => {
   );
 
   const getStressLevel = useCallback((nrEvents: number) => {
-    let emoji = '';
-    let color = '';
+    let emoji: string;
+    let color: string;
 
     if (nrEvents < 1) {
       emoji = '';

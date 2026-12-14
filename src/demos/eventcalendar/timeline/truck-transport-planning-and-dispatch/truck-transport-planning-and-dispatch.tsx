@@ -335,6 +335,13 @@ const allResources: CapacityGroup[] = [
   },
 ];
 
+allResources.forEach((group) => {
+  group.children.forEach((resource) => {
+    if (resource.maintenanceFrom) resource.maintenanceFrom = new Date(resource.maintenanceFrom as string);
+    if (resource.maintenanceTo) resource.maintenanceTo = new Date(resource.maintenanceTo as string);
+  });
+});
+
 function buildMaintenanceInvalids(): MbscCalendarEvent[] {
   const invalids: MbscCalendarEvent[] = [];
   allResources.forEach((group) => {
@@ -900,6 +907,174 @@ function buildViewConfig(days: number): MbscEventcalendarView {
   };
 }
 
+function filterResources(f: Filters, sq: string, now: Date, viewStart: Date, viewEnd: Date): CapacityGroup[] {
+  return allResources
+    .map((category) => {
+      const keptIds: Record<string, boolean> = {};
+      category.children.forEach((resource) => {
+        if (String(resource.id).includes('actual')) return;
+        const filterKey = getResourceMaintenanceStatus(resource, now, viewStart, viewEnd) === 'operational' ? 'operational' : 'maintenance';
+        if (
+          f[filterKey] &&
+          (!sq || resource.name!.toLowerCase().includes(sq.toLowerCase()) || resource.plate!.toLowerCase().includes(sq.toLowerCase()))
+        ) {
+          keptIds[String(resource.id)] = true;
+        }
+      });
+      return {
+        id: category.id,
+        name: category.name,
+        eventCreation: category.eventCreation,
+        children: category.children.filter((resource) => {
+          if (String(resource.id).includes('actual')) {
+            const parentId = String(resource.id).replace('-actual', '');
+            if (!keptIds[parentId]) return false;
+            const parent = category.children.find((r) => String(r.id) === parentId);
+            return !parent || getResourceMaintenanceStatus(parent, now, viewStart, viewEnd) === 'operational';
+          }
+          return keptIds[String(resource.id)];
+        }),
+      };
+    })
+    .filter((res) => res.children.length > 0 && f[res.id as string]);
+}
+
+function getMaxAvailableCapacity(f: Filters): number {
+  let max = 0;
+  allResources.forEach((group) => {
+    if (f[group.id as string]) {
+      group.children.forEach((child) => {
+        if (!String(child.id).includes('actual') && (child.capacity || 0) > max) max = child.capacity!;
+      });
+    }
+  });
+  return max;
+}
+
+function buildJobListItems(
+  externalEvents: ExternalJob[],
+  scheduledIds: number[],
+  maxCapacity: number,
+  now: Date,
+  rangeStart: Date,
+  rangeDays: number,
+): JobListItem[] {
+  const rangeEnd = new Date(rangeStart.getTime() + rangeDays * 24 * 60 * 60 * 1000);
+  const minPickup = new Date(now.getTime() + 2 * 60 * 60 * 1000);
+  const visible = externalEvents.filter((job) => {
+    if (scheduledIds.indexOf(job.id) !== -1) return false;
+    if (job.size > maxCapacity) return false;
+    const pickupStart = new Date(job.pickup[0] as string);
+    if (pickupStart < minPickup) return false;
+    return pickupStart >= rangeStart && pickupStart < rangeEnd;
+  });
+  const items: JobListItem[] = [];
+  let lastDayKey: string | null = null;
+  for (const job of visible) {
+    const pickupDate = new Date(job.pickup[0] as string);
+    const dayKey = formatDate('YYYY-MM-DD', pickupDate);
+    if (dayKey !== lastDayKey) {
+      items.push({ type: 'header', label: formatDate('DDD, DD MMM', pickupDate), key: 'hdr-' + dayKey });
+      lastDayKey = dayKey;
+    }
+    items.push({ type: 'job', job, key: 'job-' + job.id });
+  }
+  return items;
+}
+
+function formatRangeLabel(start: Date, end: Date): string {
+  return formatDate('MMM D', start) + ' – ' + formatDate('MMM D, YYYY', end);
+}
+
+function addActualEvents(events: DispatchEvent[], now: Date) {
+  const possibleOffsets = [-120, -90, -60, -30, -15, 0, 15, 30, 60, 90, 120];
+  for (let i = 0; i < events.length; ++i) {
+    const event = events[i];
+    event.start = event.start ? new Date(event.start as string) : event.start;
+    event.end = event.end ? new Date(event.end as string) : event.end;
+    if (event.status === 'actual') continue;
+    const evEnd = event.end as Date;
+    const evStart = event.start as Date;
+    if (evEnd <= now) event.color = statusColors['completed'];
+    else if (evStart < now) event.color = statusColors['in progress'];
+    else event.color = statusColors[event.status!] || statusColors['scheduled'];
+    event.editable = now < evStart;
+    if (evStart < now && evEnd > now) {
+      if (!event.actual) {
+        const dOff = possibleOffsets[Math.floor(Math.random() * possibleOffsets.length)] * 60000;
+        const aStart = new Date(evStart.getTime() + dOff);
+        const actualStart = aStart >= evStart && aStart < now ? aStart : evStart;
+        const newEvent: DispatchEvent = {
+          resource: event.resource + '-actual',
+          from: event.from,
+          to: event.to,
+          pickup: event.pickup,
+          drop: event.drop,
+          size: event.size,
+          start: actualStart,
+          end: now,
+          title: 'In progress',
+          status: 'actual',
+          color: event.color,
+          cssClass: 'mds-dispatch-actual-event mds-dispatch-pulse',
+          editable: false,
+        };
+        event.actual = true;
+        event.actualRef = newEvent;
+        events.push(newEvent);
+      } else if (event.actualRef) {
+        event.actualRef.end = now;
+      }
+    } else if (evEnd <= now) {
+      if (!event.actual) {
+        const dOff = possibleOffsets[Math.floor(Math.random() * possibleOffsets.length)] * 60000;
+        const aOff = possibleOffsets[Math.floor(Math.random() * possibleOffsets.length)] * 60000;
+        let cAStart = new Date(evStart.getTime() + dOff);
+        if (!(cAStart >= evStart && cAStart < evEnd)) cAStart = evStart;
+        const drop0 = event.drop![0] instanceof Date ? (event.drop![0] as Date).getTime() : new Date(event.drop![0] as string).getTime();
+        let cAEnd = new Date(drop0 + aOff);
+        const minEnd = new Date(cAStart.getTime() + 30 * 60000);
+        if (cAEnd < minEnd) cAEnd = minEnd;
+        const cNewEvent: DispatchEvent = {
+          resource: event.resource + '-actual',
+          from: event.from,
+          to: event.to,
+          pickup: event.pickup,
+          drop: event.drop,
+          size: event.size,
+          start: cAStart,
+          end: cAEnd,
+          title: 'Completed',
+          status: 'actual',
+          color: event.color,
+          cssClass: 'mds-dispatch-actual-event',
+          editable: false,
+        };
+        event.actual = true;
+        event.actualRef = cNewEvent;
+        events.push(cNewEvent);
+      } else if (event.actualRef && event.actualRef.title !== 'Completed') {
+        const aOff = possibleOffsets[Math.floor(Math.random() * possibleOffsets.length)] * 60000;
+        const drop0 = event.drop![0] instanceof Date ? (event.drop![0] as Date).getTime() : new Date(event.drop![0] as string).getTime();
+        let cAEnd = new Date(drop0 + aOff);
+        const minEnd = new Date((event.actualRef.start as Date).getTime() + 30 * 60000);
+        if (cAEnd < minEnd) cAEnd = minEnd;
+        event.actualRef.end = cAEnd;
+        event.actualRef.color = event.color;
+        event.actualRef.cssClass = 'mds-dispatch-actual-event';
+        event.actualRef.title = 'Completed';
+      }
+    }
+  }
+}
+
+function getEffectiveStatus(ev: DispatchEvent, now: Date): string {
+  if (ev.status === 'actual') return ev.title === 'Completed' ? 'completed' : 'in progress';
+  if (ev.end && new Date(ev.end as string) <= now) return 'completed';
+  if (ev.start && new Date(ev.start as string) < now) return 'in progress';
+  return ev.status || 'scheduled';
+}
+
 function JobCard({ job }: { job: ExternalJob }) {
   const [elem, setElem] = useState<HTMLDivElement | null>(null);
   return (
@@ -964,10 +1139,6 @@ function App() {
   const todayRef = useRef<Date>(_initToday);
   const searchQueryRef = useRef<string>('');
   const calendarRef = useRef<(Eventcalendar & CalendarMethods) | null>(null);
-  const myEventsRef = useRef<DispatchEvent[]>(null!);
-  if (!myEventsRef.current) myEventsRef.current = initEvents();
-  const externalEventsRef = useRef<ExternalJob[]>(null!);
-  if (!externalEventsRef.current) externalEventsRef.current = initExternalEvents();
   const scheduledJobIdsRef = useRef<number[]>([]);
   const myInvalidsRef = useRef<MbscCalendarEvent[]>([]);
   const currentViewStartRef = useRef<Date>(_initToday);
@@ -980,14 +1151,17 @@ function App() {
   const rangePopupRef = useRef<Popup | null>(null);
   const [filterAnchor, setFilterAnchor] = useState<HTMLElement | null>(null);
 
-  const [myEvents, setMyEvents] = useState<DispatchEvent[]>(initEvents);
-  const [filteredResources, setFilteredResources] = useState<CapacityGroup[]>([]);
-  const [maintenanceInvalids] = useState<MbscCalendarEvent[]>(buildMaintenanceInvalids);
-  const [calendarInvalid, setCalendarInvalid] = useState<MbscCalendarEvent[]>(buildMaintenanceInvalids);
-  const [zoomLevel, setZoomLevel] = useState<number>(3);
-  const [calView, setCalView] = useState<MbscEventcalendarView>(() => buildViewConfig(7));
-  const [refDate, setRefDate] = useState<Date>(_initToday);
-  const [jobListItems, setJobListItems] = useState<JobListItem[]>([]);
+  const [myEvents, setMyEvents] = useState<DispatchEvent[]>(() => {
+    const events = initEvents();
+    addActualEvents(events, _initNow);
+    return events;
+  });
+  // The mutable master copy of the events, myEvents receives a new array copy after each change
+  const myEventsRef = useRef<DispatchEvent[] | null>(null);
+  if (myEventsRef.current == null) myEventsRef.current = [...myEvents];
+  const [externalEvents] = useState<ExternalJob[]>(initExternalEvents);
+  // The time the event statuses (scheduled, in progress, completed) are filtered by
+  const [currentTime, setCurrentTime] = useState<Date>(_initNow);
   const [filters, setFilters] = useState<Filters>(() => {
     const f: Filters = { operational: true, maintenance: true };
     allResources.forEach((cat) => {
@@ -995,13 +1169,29 @@ function App() {
     });
     return f;
   });
+  const [filteredResources, setFilteredResources] = useState<CapacityGroup[]>(() =>
+    filterResources(filters, '', _initNow, _initToday, new Date(_initToday.getTime() + 7 * 24 * 60 * 60 * 1000)),
+  );
+  const [maintenanceInvalids] = useState<MbscCalendarEvent[]>(buildMaintenanceInvalids);
+  const [calendarInvalid, setCalendarInvalid] = useState<MbscCalendarEvent[]>(buildMaintenanceInvalids);
+  const [zoomLevel, setZoomLevel] = useState<number>(3);
+  const [calView, setCalView] = useState<MbscEventcalendarView>(() => buildViewConfig(7));
+  const [refDate, setRefDate] = useState<Date>(_initToday);
+  const [jobListItems, setJobListItems] = useState<JobListItem[]>(() =>
+    buildJobListItems(externalEvents, [], getMaxAvailableCapacity(filters), _initNow, _initToday, 7),
+  );
   const [tempFilters, setTempFilters] = useState<Filters>({});
   const [statusFilters, setStatusFilters] = useState<string[]>(['scheduled', 'in progress', 'completed']);
   const [resetKey, setResetKey] = useState<number>(0);
-  const [rangeLabel, setRangeLabel] = useState<string>('');
+  const [rangeLabel, setRangeLabel] = useState<string>(() =>
+    formatRangeLabel(_initToday, new Date(_initToday.getTime() + 6 * 24 * 60 * 60 * 1000)),
+  );
   const [rangeSelectValue, setRangeSelectValue] = useState<string>('7');
   const [rangeInputsDisabled, setRangeInputsDisabled] = useState<boolean>(true);
-  const [calendarRangeValue, setCalendarRangeValue] = useState<[Date, Date] | null>(null);
+  const [calendarRangeValue, setCalendarRangeValue] = useState<[Date, Date] | null>(() => [
+    _initToday,
+    new Date(_initToday.getTime() + 6 * 24 * 60 * 60 * 1000),
+  ]);
   const [rangeStartInput, rangeStartRef] = useState<Input | null>(null);
   const [rangeEndInput, rangeEndRef] = useState<Input | null>(null);
   const [isToastOpen, setIsToastOpen] = useState<boolean>(false);
@@ -1012,200 +1202,32 @@ function App() {
     setIsToastOpen(true);
   }, []);
 
-  const filtersRef = useRef<Filters>(filters);
-  filtersRef.current = filters;
-
   const computeFilteredResources = useCallback(
-    (currentFilters?: Filters, currentSearchQuery?: string): CapacityGroup[] => {
-      const f = currentFilters !== undefined ? currentFilters : filtersRef.current;
-      const sq = currentSearchQuery !== undefined ? currentSearchQuery : searchQueryRef.current;
-      return allResources
-        .map((category) => {
-          const keptIds: Record<string, boolean> = {};
-          category.children.forEach((resource) => {
-            if (String(resource.id).includes('actual')) return;
-            const filterKey =
-              getResourceMaintenanceStatus(resource, nowRef.current, currentViewStartRef.current, currentViewEndRef.current) ===
-              'operational'
-                ? 'operational'
-                : 'maintenance';
-            if (
-              f[filterKey] &&
-              (!sq || resource.name!.toLowerCase().includes(sq.toLowerCase()) || resource.plate!.toLowerCase().includes(sq.toLowerCase()))
-            ) {
-              keptIds[String(resource.id)] = true;
-            }
-          });
-          return {
-            id: category.id,
-            name: category.name,
-            eventCreation: category.eventCreation,
-            children: category.children.filter((resource) => {
-              if (String(resource.id).includes('actual')) {
-                const parentId = String(resource.id).replace('-actual', '');
-                if (!keptIds[parentId]) return false;
-                const parent = category.children.find((r) => String(r.id) === parentId);
-                return (
-                  !parent ||
-                  getResourceMaintenanceStatus(parent, nowRef.current, currentViewStartRef.current, currentViewEndRef.current) ===
-                    'operational'
-                );
-              }
-              return keptIds[String(resource.id)];
-            }),
-          };
-        })
-        .filter((res) => res.children.length > 0 && f[res.id as string]);
-    },
-    [nowRef, currentViewStartRef, currentViewEndRef],
+    (currentFilters?: Filters, currentSearchQuery?: string): CapacityGroup[] =>
+      filterResources(
+        currentFilters !== undefined ? currentFilters : filters,
+        currentSearchQuery !== undefined ? currentSearchQuery : searchQueryRef.current,
+        nowRef.current,
+        currentViewStartRef.current,
+        currentViewEndRef.current,
+      ),
+    [filters, nowRef, currentViewStartRef, currentViewEndRef],
   );
-
-  const getEffectiveStatus = useCallback((ev: DispatchEvent): string => {
-    if (ev.status === 'actual') return ev.title === 'Completed' ? 'completed' : 'in progress';
-    if (ev.end && new Date(ev.end as string) <= nowRef.current) return 'completed';
-    if (ev.start && new Date(ev.start as string) < nowRef.current) return 'in progress';
-    return ev.status || 'scheduled';
-  }, []);
-
-  const getStatusFilteredEvents = useCallback(
-    (events: DispatchEvent[], currentStatusFilters?: string[]): DispatchEvent[] => {
-      const sf = currentStatusFilters || statusFilters;
-      return events.filter((ev) => sf.includes(getEffectiveStatus(ev)));
-    },
-    [statusFilters, getEffectiveStatus],
-  );
-
-  const getMaxAvailableCapacity = useCallback((currentFilters?: Filters): number => {
-    const f = currentFilters !== undefined ? currentFilters : filtersRef.current;
-    let max = 0;
-    allResources.forEach((group) => {
-      if (f[group.id as string]) {
-        group.children.forEach((child) => {
-          if (!String(child.id).includes('actual') && (child.capacity || 0) > max) max = child.capacity!;
-        });
-      }
-    });
-    return max;
-  }, []);
 
   const refreshJobList = useCallback(
     (currentFilters?: Filters, currentScheduledIds?: number[], rangeStart?: Date, rangeDays?: number) => {
-      const now = nowRef.current;
-      const rStart = rangeStart || currentRangeStartRef.current;
-      const rDays = rangeDays || currentRangeDaysRef.current;
-      const rangeEnd = new Date(rStart.getTime() + rDays * 24 * 60 * 60 * 1000);
-      const minPickup = new Date(now.getTime() + 2 * 60 * 60 * 1000);
-      const maxCapacity = getMaxAvailableCapacity(currentFilters);
-      const sIds = currentScheduledIds || scheduledJobIdsRef.current;
-      const visible = externalEventsRef.current.filter((job) => {
-        if (sIds.indexOf(job.id) !== -1) return false;
-        if (job.size > maxCapacity) return false;
-        const pickupStart = new Date(job.pickup[0] as string);
-        if (pickupStart < minPickup) return false;
-        return pickupStart >= rStart && pickupStart < rangeEnd;
-      });
-      const items: JobListItem[] = [];
-      let lastDayKey: string | null = null;
-      for (const job of visible) {
-        const pickupDate = new Date(job.pickup[0] as string);
-        const dayKey = formatDate('YYYY-MM-DD', pickupDate);
-        if (dayKey !== lastDayKey) {
-          items.push({ type: 'header', label: formatDate('DDD, DD MMM', pickupDate), key: 'hdr-' + dayKey });
-          lastDayKey = dayKey;
-        }
-        items.push({ type: 'job', job, key: 'job-' + job.id });
-      }
-      setJobListItems(items);
+      setJobListItems(
+        buildJobListItems(
+          externalEvents,
+          currentScheduledIds || scheduledJobIdsRef.current,
+          getMaxAvailableCapacity(currentFilters !== undefined ? currentFilters : filters),
+          nowRef.current,
+          rangeStart || currentRangeStartRef.current,
+          rangeDays || currentRangeDaysRef.current,
+        ),
+      );
     },
-    [getMaxAvailableCapacity, nowRef, currentRangeStartRef, currentRangeDaysRef, scheduledJobIdsRef, externalEventsRef],
-  );
-
-  const addActualEvents = useCallback(
-    (events: DispatchEvent[]) => {
-      const now = nowRef.current;
-      const possibleOffsets = [-120, -90, -60, -30, -15, 0, 15, 30, 60, 90, 120];
-      for (let i = 0; i < events.length; ++i) {
-        const event = events[i];
-        event.start = event.start ? new Date(event.start as string) : event.start;
-        event.end = event.end ? new Date(event.end as string) : event.end;
-        if (event.status === 'actual') continue;
-        const evEnd = event.end as Date;
-        const evStart = event.start as Date;
-        if (evEnd <= now) event.color = statusColors['completed'];
-        else if (evStart < now) event.color = statusColors['in progress'];
-        else event.color = statusColors[event.status!] || statusColors['scheduled'];
-        event.editable = now < evStart;
-        if (evStart < now && evEnd > now) {
-          if (!event.actual) {
-            const dOff = possibleOffsets[Math.floor(Math.random() * possibleOffsets.length)] * 60000;
-            const aStart = new Date(evStart.getTime() + dOff);
-            const actualStart = aStart >= evStart && aStart < now ? aStart : evStart;
-            const newEvent: DispatchEvent = {
-              resource: event.resource + '-actual',
-              from: event.from,
-              to: event.to,
-              pickup: event.pickup,
-              drop: event.drop,
-              size: event.size,
-              start: actualStart,
-              end: now,
-              title: 'In progress',
-              status: 'actual',
-              color: event.color,
-              cssClass: 'mds-dispatch-actual-event mds-dispatch-pulse',
-              editable: false,
-            };
-            event.actual = true;
-            event.actualRef = newEvent;
-            events.push(newEvent);
-          } else if (event.actualRef) {
-            event.actualRef.end = now;
-          }
-        } else if (evEnd <= now) {
-          if (!event.actual) {
-            const dOff = possibleOffsets[Math.floor(Math.random() * possibleOffsets.length)] * 60000;
-            const aOff = possibleOffsets[Math.floor(Math.random() * possibleOffsets.length)] * 60000;
-            let cAStart = new Date(evStart.getTime() + dOff);
-            if (!(cAStart >= evStart && cAStart < evEnd)) cAStart = evStart;
-            const drop0 =
-              event.drop![0] instanceof Date ? (event.drop![0] as Date).getTime() : new Date(event.drop![0] as string).getTime();
-            let cAEnd = new Date(drop0 + aOff);
-            const minEnd = new Date(cAStart.getTime() + 30 * 60000);
-            if (cAEnd < minEnd) cAEnd = minEnd;
-            const cNewEvent: DispatchEvent = {
-              resource: event.resource + '-actual',
-              from: event.from,
-              to: event.to,
-              pickup: event.pickup,
-              drop: event.drop,
-              size: event.size,
-              start: cAStart,
-              end: cAEnd,
-              title: 'Completed',
-              status: 'actual',
-              color: event.color,
-              cssClass: 'mds-dispatch-actual-event',
-              editable: false,
-            };
-            event.actual = true;
-            event.actualRef = cNewEvent;
-            events.push(cNewEvent);
-          } else if (event.actualRef && event.actualRef.title !== 'Completed') {
-            const aOff = possibleOffsets[Math.floor(Math.random() * possibleOffsets.length)] * 60000;
-            const drop0 =
-              event.drop![0] instanceof Date ? (event.drop![0] as Date).getTime() : new Date(event.drop![0] as string).getTime();
-            let cAEnd = new Date(drop0 + aOff);
-            const minEnd = new Date((event.actualRef.start as Date).getTime() + 30 * 60000);
-            if (cAEnd < minEnd) cAEnd = minEnd;
-            event.actualRef.end = cAEnd;
-            event.actualRef.color = event.color;
-            event.actualRef.cssClass = 'mds-dispatch-actual-event';
-            event.actualRef.title = 'Completed';
-          }
-        }
-      }
-    },
-    [nowRef],
+    [externalEvents, filters, nowRef, currentRangeStartRef, currentRangeDaysRef, scheduledJobIdsRef],
   );
 
   const findResourceById = useCallback((id: string | number): TruckResource | null => {
@@ -1256,29 +1278,14 @@ function App() {
   );
 
   useEffect(() => {
-    allResources.forEach((group) => {
-      group.children.forEach((resource) => {
-        if (resource.maintenanceFrom) resource.maintenanceFrom = new Date(resource.maintenanceFrom as string);
-        if (resource.maintenanceTo) resource.maintenanceTo = new Date(resource.maintenanceTo as string);
-      });
-    });
-    addActualEvents(myEventsRef.current);
-    const fResources = computeFilteredResources(undefined, '');
-    setFilteredResources(fResources);
-    setMyEvents([...myEventsRef.current]);
-    const today = todayRef.current;
-    const end = new Date(today.getTime() + 6 * 24 * 60 * 60 * 1000);
-    setCalendarRangeValue([today, end]);
-    setRangeLabel(formatDate('MMM D', today) + ' – ' + formatDate('MMM D, YYYY', end));
-    refreshJobList(undefined, []);
     const interval = setInterval(() => {
       const currentNow = new Date();
       nowRef.current = currentNow;
-      addActualEvents(myEventsRef.current);
-      setMyEvents([...myEventsRef.current]);
+      addActualEvents(myEventsRef.current!, currentNow);
+      setMyEvents([...myEventsRef.current!]);
+      setCurrentTime(currentNow);
     }, 60000);
     return () => clearInterval(interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleZoom = useCallback(
@@ -1382,8 +1389,9 @@ function App() {
         scheduledJobIdsRef.current = [...scheduledJobIdsRef.current, event.id as number];
         const scheduledEvent = { ...event, status: 'scheduled', color: statusColors['scheduled'] };
         calendarRef.current?.updateEvent(scheduledEvent);
-        myEventsRef.current = [...myEventsRef.current, scheduledEvent];
+        myEventsRef.current = [...myEventsRef.current!, scheduledEvent];
         setMyEvents([...myEventsRef.current]);
+        setCurrentTime(nowRef.current);
         setJobListItems((prev) => prev.filter((item) => item.type !== 'job' || item.job!.id !== event.id));
       }
       showToast(event.from + ' → ' + event.to + ' added');
@@ -1534,11 +1542,14 @@ function App() {
     [computeFilteredResources],
   );
 
-  const handleFilterOpen = useCallback((e: MouseEvent<HTMLButtonElement>) => {
-    setTempFilters({ ...filtersRef.current });
-    setFilterAnchor(e.currentTarget as HTMLElement);
-    setTimeout(() => filterPopupRef.current?.open());
-  }, []);
+  const handleFilterOpen = useCallback(
+    (e: MouseEvent<HTMLButtonElement>) => {
+      setTempFilters({ ...filters });
+      setFilterAnchor(e.currentTarget as HTMLElement);
+      setTimeout(() => filterPopupRef.current?.open());
+    },
+    [filters],
+  );
 
   const renderResourceEmpty = useCallback(
     () => (
@@ -1593,7 +1604,10 @@ function App() {
     );
   }, []);
 
-  const calendarData = useMemo(() => getStatusFilteredEvents(myEvents, statusFilters), [myEvents, statusFilters, getStatusFilteredEvents]);
+  const calendarData = useMemo(
+    () => myEvents.filter((ev) => statusFilters.includes(getEffectiveStatus(ev, currentTime))),
+    [myEvents, statusFilters, currentTime],
+  );
 
   const rangeSelectData = useMemo(
     () => [
@@ -1708,6 +1722,7 @@ function App() {
               onClick={() => {
                 const now = new Date();
                 nowRef.current = now;
+                setCurrentTime(now);
                 todayRef.current = new Date(now.getFullYear(), now.getMonth(), now.getDate());
                 currentRangeStartRef.current = todayRef.current;
                 applyDaysRange(currentRangeDaysRef.current, todayRef.current);

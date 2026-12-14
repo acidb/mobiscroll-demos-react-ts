@@ -110,7 +110,7 @@ const App: FC = () => {
   const [subData, setSubData] = useState<Array<{ value: string; text: string }>>([]);
 
   const getData = useCallback((region: string | null, division: string | null) => {
-    let arr = [];
+    let arr;
 
     if (division) {
       arr = subdivisions[division];
