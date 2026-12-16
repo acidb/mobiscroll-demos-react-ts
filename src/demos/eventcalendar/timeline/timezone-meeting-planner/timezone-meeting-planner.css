@@ -81,8 +81,11 @@
 
 .mds-meeting-planner-time-slot {
   font-size: 12px;
-  opacity: 0.7;
   line-height: 50px;
   height: 100%;
   pointer-events: none;
+}
+
+.mds-meeting-planner-hour {
+  opacity: 0.7;
 }

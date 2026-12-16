@@ -7,7 +7,6 @@ import {
   dayjsTimezone,
   Eventcalendar,
   MbscCalendarCellData,
-  MbscCalendarColor,
   MbscCalendarEvent,
   MbscCalendarEventData,
   MbscCalendarInvalid,
@@ -94,6 +93,7 @@ const myResources: MbscResource[] = [
 ];
 
 const timeOffColor = '#ffbaba4d';
+const offsets: Record<string, number> = {};
 
 // The calendar dates hold the wall-clock time of the display time zone, which is UTC
 function getUtcTime(date: Date) {
@@ -102,8 +102,14 @@ function getUtcTime(date: Date) {
 
 // The time in the resource's time zone, with the offset applied in UTC mode.
 // A local date cannot hold the hour that the browser's own daylight saving change skips.
+// The offsets are cached, the time zone conversion is slow and the cells are rendered often.
 function getLocalTime(time: number, timezone: string) {
-  return dayjs.utc(time).add(dayjs(time).tz(timezone).utcOffset(), 'minute');
+  const key = timezone + time;
+
+  if (offsets[key] === undefined) {
+    offsets[key] = dayjs(time).tz(timezone).utcOffset();
+  }
+  return dayjs.utc(time).add(offsets[key], 'minute');
 }
 
 function getHourColor(hour: number) {
@@ -116,34 +122,27 @@ function getHourColor(hour: number) {
   return '#f7f7bb4d'; // Working hours
 }
 
-// The working, flex and time off hours of the displayed range, as colors and invalids.
-// Both are created from the same ranges, so the time off colors always match the closed hours.
-function getAvailability(resources: MbscResource[], start: number, end: number) {
-  const colors: MbscCalendarColor[] = [];
+// The time off hours of the displayed range, as invalids.
+// They use the same hour colors as the cells, so the time off cells always match the closed hours.
+function getTimeOff(resources: MbscResource[], start: number, end: number) {
   const invalid: MbscCalendarInvalid[] = [];
 
   for (const resource of resources) {
-    let rangeStart = start;
-    let rangeColor = '';
+    let rangeStart: number | null = null;
 
     // Check every displayed hour in the resource's own time zone
     for (let time = start; time <= end; time += 3600000) {
-      const color = time < end ? getHourColor(getLocalTime(time, resource.timezone).hour()) : '';
+      const isOff = time < end && getHourColor(getLocalTime(time, resource.timezone).hour()) === timeOffColor;
 
-      if (color !== rangeColor) {
-        if (rangeColor) {
-          colors.push({ start: new Date(rangeStart), end: new Date(time), background: rangeColor, resource: resource.id });
-
-          if (rangeColor === timeOffColor) {
-            invalid.push({ start: new Date(rangeStart), end: new Date(time), resource: resource.id });
-          }
-        }
+      if (isOff && rangeStart === null) {
         rangeStart = time;
-        rangeColor = color;
+      } else if (!isOff && rangeStart !== null) {
+        invalid.push({ start: new Date(rangeStart), end: new Date(time), resource: resource.id });
+        rangeStart = null;
       }
     }
   }
-  return { colors, invalid };
+  return invalid;
 }
 
 const App: FC = () => {
@@ -154,7 +153,6 @@ const App: FC = () => {
   const [tempEvent, setTempEvent] = useState<MbscCalendarEvent>();
   const [isNewEvent, setIsNewEvent] = useState<boolean>(false);
 
-  const [myColors, setMyColors] = useState<MbscCalendarColor[]>([]);
   const [myInvalid, setMyInvalid] = useState<MbscCalendarInvalid[]>([]);
   const loadedStart = useRef<number>(0);
 
@@ -207,14 +205,20 @@ const App: FC = () => {
     </div>
   );
 
-  const myCell = useCallback(
-    (args: MbscCalendarCellData) => (
-      <div className="mds-meeting-planner-time-slot mbsc-flex mbsc-justify-content-center">
-        {getLocalTime(getUtcTime(args.date), args.resource.timezone).format('h A')}
+  // The cell background shows the working, flex and time off hours of the resource.
+  // Painting them here is much faster than passing them in the colors option.
+  const myCell = useCallback((args: MbscCalendarCellData) => {
+    const localTime = getLocalTime(getUtcTime(args.date), args.resource.timezone);
+
+    return (
+      <div
+        className="mds-meeting-planner-time-slot mbsc-flex mbsc-justify-content-center"
+        style={{ background: getHourColor(localTime.hour()) }}
+      >
+        <div className="mds-meeting-planner-hour">{localTime.format('h A')}</div>
       </div>
-    ),
-    [],
-  );
+    );
+  }, []);
 
   const myDefaultEvent = useCallback(
     () => ({
@@ -230,11 +234,8 @@ const App: FC = () => {
 
     // Update only when the displayed week changes
     if (start !== loadedStart.current) {
-      const availability = getAvailability(myResources, start, end);
-
       loadedStart.current = start;
-      setMyColors(availability.colors);
-      setMyInvalid(availability.invalid);
+      setMyInvalid(getTimeOff(myResources, start, end));
     }
   }, []);
 
@@ -328,7 +329,6 @@ const App: FC = () => {
         view={myView}
         data={myEvents}
         resources={myResources}
-        colors={myColors}
         invalid={myInvalid}
         extendDefaultEvent={myDefaultEvent}
         renderTimelineEventContent={myEventContent}
