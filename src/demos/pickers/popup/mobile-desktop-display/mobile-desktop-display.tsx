@@ -12,6 +12,8 @@ function App() {
   const [isTopOpen, setTopOpen] = useState<boolean>(false);
   const [isCenterOpen, setCenterOpen] = useState<boolean>(false);
   const [isBottomOpen, setBottomOpen] = useState<boolean>(false);
+  const [isLeftOpen, setLeftOpen] = useState<boolean>(false);
+  const [isRightOpen, setRightOpen] = useState<boolean>(false);
   const buttonRef = useRef<Button>(null);
 
   const openAnchored = useCallback(() => {
@@ -30,6 +32,8 @@ function App() {
           <Button onClick={() => setTopOpen(true)}>Try top display mode</Button>
           <Button onClick={() => setCenterOpen(true)}>Try center display mode</Button>
           <Button onClick={() => setBottomOpen(true)}>Try bottom display mode</Button>
+          <Button onClick={() => setLeftOpen(true)}>Try left display mode</Button>
+          <Button onClick={() => setRightOpen(true)}>Try right display mode</Button>
         </div>
       </div>
 
@@ -58,6 +62,22 @@ function App() {
       </Popup>
 
       <Popup display="bottom" isOpen={isBottomOpen} onClose={() => setBottomOpen(false)}>
+        <div className="mbsc-align-center mbsc-padding">
+          <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg" alt="logo" />
+          <h4>Welcome to our website!</h4>
+          <p>Have fun navigating through the demos.</p>
+        </div>
+      </Popup>
+
+      <Popup display="left" isOpen={isLeftOpen} onClose={() => setLeftOpen(false)}>
+        <div className="mbsc-align-center mbsc-padding">
+          <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg" alt="logo" />
+          <h4>Welcome to our website!</h4>
+          <p>Have fun navigating through the demos.</p>
+        </div>
+      </Popup>
+
+      <Popup display="right" isOpen={isRightOpen} onClose={() => setRightOpen(false)}>
         <div className="mbsc-align-center mbsc-padding">
           <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg" alt="logo" />
           <h4>Welcome to our website!</h4>

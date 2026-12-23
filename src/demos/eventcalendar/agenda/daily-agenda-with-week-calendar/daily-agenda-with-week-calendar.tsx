@@ -22,7 +22,7 @@ const App: FC = () => {
   const myView = useMemo<MbscEventcalendarView>(
     () => ({
       calendar: { type: 'week' },
-      agenda: { type: 'day' },
+      agenda: { type: 'day', swipe: true },
     }),
     [],
   );

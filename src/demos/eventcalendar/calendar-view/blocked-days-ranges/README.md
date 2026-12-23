@@ -11,15 +11,7 @@ To disable specific or recurring days you can pass an array to the `invalid` opt
 - To disable weekends, use the [recurring object](https://demo.mobiscroll.com/react/eventcalendar/recurring-events#) - `recurring: { repeat: 'weekly', weekDays: 'SA,SU' }`
 - Disable a specific range - `{ start: new Date(2020, 11, 19), end: new Date(2020, 11, 20) }`
 
-When dragging events onto disabled days, they will automatically be denied and
-
-`onEventCreateFailed`
-
-/
-
-`onEventUpdateFailed`
-
-events will be triggered, from which custom logic can be executed to show a toast or maybe a modal for data correction. The built-in logic of how the calendar handles validation on user interaction can be controlled through the `invalidateEvent` option:
+When dragging events onto disabled days, they will automatically be denied and `onEventCreateFailed` / `onEventUpdateFailed` events will be triggered, from which custom logic can be executed to show a toast or maybe a modal for data correction. The built-in logic of how the calendar handles validation on user interaction can be controlled through the `invalidateEvent` option:
 
 - `'strict'` - Strict being the default, no event overlap is allowed with invalid ranges.
 - `'start-end'` - With start-end validation the calendar checks if the start or end of the event coincides with any invalid range. Other overlaps are allowed.
@@ -31,7 +23,7 @@ If you're interested in invalids for a given range (including recurring occurren
 - Set `view: { calendar: { labels: true } }`. Enable `dragToCreate: true`, `dragToMove: true`, and `dragToResize: true` so users can create and edit events interactively.
 - Pass an `invalid` array to block days. Use a recurring rule for recurring days — for example weekends: `{ recurring: { repeat: 'weekly', weekDays: 'SA,SU' } }`. Block specific date ranges with `{ allDay: true, start: '...', end: '...' }`.
 - Set `invalidateEvent` to control how strictly events interact with invalid ranges: `'strict'` (the default) blocks any overlap with an invalid range; `'start-end'` allows overlap but prevents the event start or end from landing on an invalid range.
-- Handle `onEventCreateFailed` and `onEventUpdateFailed` (Vue: `@event-create-failed`, `@event-update-failed`) to show a `Toast` when Mobiscroll blocks a creation or move due to an invalid date.
+- `onEventCreateFailed` and `onEventUpdateFailed` (Vue: `@event-create-failed`, `@event-update-failed`) fire when Mobiscroll blocks a creation or move due to an invalid date.
 - Load events from a remote endpoint using `getJson` and assign them to `data`; for the imperative API, call `inst.setEvents(events)` in the callback.
 
 ## What this demo shows

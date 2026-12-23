@@ -13,3 +13,24 @@ You can see how each example shows up by clicking on the small flag icon or chec
 ## Related demos
 
 - See what options the localization impacts →
+
+## Implementation instructions
+
+- Use `controls: ['date']` and `display: 'inline'` on a single inline `Datepicker` (wheel-style, not the month-grid `calendar` control), initialized with `locale: 'en'`. `locale` can be changed at runtime via `setOptions({ locale: mobiscroll.locale[code] })` to switch the picker's localization on the same instance.
+- React/Angular/Vue import the desired locale as a named export from `@mobiscroll/react`/`@mobiscroll/angular`/`@mobiscroll/vue` (e.g. `localeEs`) and pass it to the `locale` prop/binding. JS/jQuery reference locales off the `mobiscroll` namespace instead (e.g. `mobiscroll.localeEs`) and set it via the `locale` option.
+- `locale` also accepts a plain locale code string (e.g. `'en'`) in place of the imported locale object — useful for a picker's initial state before a full locale object is available.
+- `locale` drives month/day names, first-day-of-week, button copy, and date/time formatting conventions together; pair it with `calendarSystem` only when also switching to a non-Gregorian calendar (see the Gregorian/Jalali/Hijri demo).
+
+## What this demo shows
+
+- Shows a wheel-style inline date picker with different localizations.
+- **Locale selector** The left side of the date picker shows a "Set localization to" label with a dropdown. That opens a list of available locales that updates the date picker localization.
+- **Localization behavior** The localized setup affects date and time formatting, button labels, RTL layout support, and other built-in UI text and behaviors.
+- **Inline date picker** The example embeds the picker directly in the page without an input by using inline display mode.
+- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, while neighboring values remain visually subdued.
+- **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
+
+## Best for
+
+- **Multi-language date picker UIs** Apps that need the same date picker experience in multiple languages and regional formats.
+- **Region-specific experiences** Products that need localized date formats, time formats, and translated interface copy without rebuilding the date picker UI.

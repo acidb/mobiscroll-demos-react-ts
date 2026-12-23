@@ -1,34 +1,22 @@
-.mds-meeting-planner-cont {
-  font-size: 12px;
-  font-weight: 600;
-  height: 100%;
-  background: #1ad404;
-  position: relative;
-  box-sizing: border-box;
-  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
-  border-radius: 6px;
-  overflow: hidden;
+/* The event content shows the times in the resource's time zone, so the original times are hidden */
+.mds-meeting-planner .mbsc-schedule-event-range {
+  display: none;
 }
 
-.mds-meeting-planner-wrapper {
-  background: rgba(255, 255, 255, 0.5);
-  height: 100%;
-  box-sizing: border-box;
-  padding: 0 6px;
-  transition: background 0.15s ease-in-out;
+/* The iOS and Windows themes tint the event background with transparency, a solid base keeps the hour labels from showing through */
+.mds-meeting-planner .mbsc-ios.mbsc-schedule-event-background,
+.mds-meeting-planner .mbsc-windows.mbsc-schedule-event-background {
+  background: var(--mbsc-eventcalendar-bg-color);
 }
 
-.mbsc-schedule-event-hover .mds-meeting-planner-wrapper {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.mds-meeting-planner-title {
-  padding-top: 3px;
-  color: initial;
+.mds-meeting-planner .mbsc-schedule-event-bar {
+  z-index: 1;
 }
 
 .mds-meeting-planner-time {
-  color: #666;
+  font-weight: normal;
+  font-size: 10px;
+  opacity: 0.7;
 }
 
 .mds-meeting-planner-title,
@@ -86,14 +74,18 @@
 }
 
 .mds-meeting-participant-offset {
+  font-weight: normal;
   font-size: 12px;
   opacity: 0.6;
 }
 
 .mds-meeting-planner-time-slot {
   font-size: 12px;
-  opacity: 0.7;
   line-height: 50px;
   height: 100%;
   pointer-events: none;
+}
+
+.mds-meeting-planner-hour {
+  opacity: 0.7;
 }

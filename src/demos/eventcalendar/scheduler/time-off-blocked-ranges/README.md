@@ -11,17 +11,7 @@ To disable specific times, ranges, days or recurring days and times you can pass
 - To disable weekends, use the [recurring object](https://demo.mobiscroll.com/react/scheduler/recurring-events#) - `recurring: { repeat: 'weekly', weekDays: 'SA,SU' }`
 - Lunch break between 12 PM and 1 PM with `title` - `{ start: "12:00", end: "13:00", title: 'Lunch break', recurring: { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' }`
 
-When dragging events onto disabled days or time-slots, they will automatically be denied and
-
-`onEventCreateFailed`
-
- /
-
-`onEventUpdateFailed`
-
- events will be triggered, from which custom logic can be executed to show a toast or maybe a modal for data correction.
-The built-in logic of how the calendar handles validation on user interaction can be controlled through the
-`invalidateEvent` option:
+When dragging events onto disabled days or time-slots, they will automatically be denied and `onEventCreateFailed` / `onEventUpdateFailed` events will be triggered, from which custom logic can be executed to show a toast or maybe a modal for data correction. The built-in logic of how the calendar handles validation on user interaction can be controlled through the `invalidateEvent` option:
 
 - `'strict'` - Strict being the default, no event overlap is allowed with invalid ranges.
 - `'start-end'` - With start-end validation the calendar checks if the start or end of the event coincides with any invalid range. Other overlaps are allowed.
@@ -43,7 +33,7 @@ If you're interested in invalids for a given range (including recurring occurren
   - Lunch break: `{ start: '12:00', end: '13:00', title: 'Lunch break', recurring: { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' } }`
   - Before-hours: `{ start: '00:00', end: '08:00', recurring: { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' } }`
   - After-hours: `{ start: '17:00', end: '23:59', recurring: { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' } }`
-- On `onEventCreateFailed`, show a toast: "Can't create event on this date". On `onEventUpdateFailed`, show a toast: "Can't add event on this date".
+- `onEventCreateFailed` fires when a create is blocked by an invalid range; `onEventUpdateFailed` fires when a move/resize is blocked.
 
 ## What this demo shows
 

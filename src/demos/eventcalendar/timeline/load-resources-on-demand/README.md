@@ -8,11 +8,7 @@ The resources can be populated on initialization or in case of a bigger hierarch
 
 Getting the resources and the events in real time as the user navigates improves load performance.
 
-Use the 
-
-`onResourceExpand`
-
- lifecycle event to load the data runtime. You can [learn about lifecycle events](https://demo.mobiscroll.com/react/timeline/event-hooks#) and places where to drop logic to customize the experience.
+Use the `onResourceExpand` lifecycle event to load the data runtime. You can [learn about lifecycle events](https://demo.mobiscroll.com/react/timeline/event-hooks#) and places where to drop logic to customize the experience.
 
 ## Implementation instructions
 

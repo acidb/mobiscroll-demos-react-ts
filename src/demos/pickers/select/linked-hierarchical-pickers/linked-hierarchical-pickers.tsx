@@ -110,7 +110,7 @@ const App: FC = () => {
   const [subData, setSubData] = useState<Array<{ value: string; text: string }>>([]);
 
   const getData = useCallback((region: string | null, division: string | null) => {
-    let arr = [];
+    let arr;
 
     if (division) {
       arr = subdivisions[division];
@@ -160,7 +160,7 @@ const App: FC = () => {
               placeholder="Please select..."
               onChange={divChange}
             />
-            <Select data={subData} touchUi={false} disabled={subDisabled} label="Subivision" placeholder="Please select..." />
+            <Select data={subData} touchUi={false} disabled={subDisabled} label="Subdivision" placeholder="Please select..." />
           </div>
         </div>
       </div>

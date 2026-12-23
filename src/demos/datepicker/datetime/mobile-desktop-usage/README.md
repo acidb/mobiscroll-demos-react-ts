@@ -16,3 +16,31 @@ When linked to an input, the component will be shown on focus or when someone cl
 ## Related demos
 
 - [Check out the responsive demo →](https://demo.mobiscroll.com/react/datetime/responsive#)
+
+## Implementation instructions
+
+- Four separate `Datepicker` instances, all using `controls: ['date']` (wheel-style, not the month-grid `calendar` control).
+- The first attaches to a plain input and opens on focus/click by default (no extra options beyond `controls`).
+- Setting `showOnClick: false` and `showOnFocus: false` prevents the picker from opening via the input; it can then only be opened programmatically: React drives it with an `isOpen` prop plus `onClose` handler, Angular calls the instance's `open()` method via a `ViewChild` reference, and Vue/JS/jQuery call `.open()` on the retrieved instance directly. An initial value can be seeded without opening the picker via `onInit: (event, inst) => inst.setVal(new Date(), true)`.
+- The third attaches to an `mbsc-input`-styled input (`inputComponent="input"` in React) and opens on focus/click like the first, just with the styled input treatment.
+- The fourth embeds the picker directly with `display: 'inline'` and no associated input.
+- `touchUi` (true by default on touch devices) determines whether the picker renders as scroller wheels (`true`) or dropdowns/desktop rendering (`false`).
+
+## What this demo shows
+
+- Shows four wheel-style date picker configurations for selecting a single date in touch and desktop layouts.
+- **Date picker with inputs** The first example opens the picker when the user focuses or clicks a standard input. The second opens it only from the `Show picker` button next to the input. The third uses a Mobiscroll input.
+- **Input behavior** In the three input-based examples, the picker opens at the bottom of the container over a darkened backdrop. Clicking outside the picker closes it.
+- **Inline date picker** The fourth example embeds the picker directly in the page without an input by using inline display mode.
+- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, while neighboring values remain visually subdued.
+- **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
+- **Footer actions** In the input-based examples, the gray `Cancel` button discards the change, while the blue `Set` button confirms the selected date.
+- **Input value** In the input-based examples, confirming a date with `Set` displays the selected value in the input using a month, day, and year format.
+- **Selection pattern** The wheel interface provides an alternative to selecting a date from a calendar grid.
+
+## Best for
+
+- **Personal details** Birth dates and profile forms that require a specific date.
+- **Appointments and reservations** Booking flows where users choose an appointment or reservation date.
+- **Planning and deadlines** Forms for selecting due dates, deadlines, and other single dates.
+- **Touch and desktop forms** Date entry workflows that need layouts suited to both touch and pointer interaction.

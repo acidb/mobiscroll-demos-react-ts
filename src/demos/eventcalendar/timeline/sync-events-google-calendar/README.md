@@ -31,7 +31,7 @@ Customizing the interaction, event workflows, whether the events are read-only i
   5. Set an `invalid` block to grey out all time slots on readonly rows: `[{ recurring: { repeat: 'daily', interval: 1 }, resource: readonlyCalendarIds }]`.
   6. Call `googleCalendarSync.getEvents(calendarIds, startDate, endDate)` and map `event.resource = event.googleCalendarId` on each result.
 
-  > **Angular:** Uses `c.hexColor` instead of `c.backgroundColor` for the resource color (step 3). Wrap all Google API `.then()` callbacks in `NgZone.run()` to ensure change detection fires after async operations.
+  > **Angular:** Uses `c.hexColor` instead of `c.backgroundColor` for the resource color (step 3). The demo app is zoneless: after updating component state inside Google API `.then()` callbacks, call `ChangeDetectorRef.markForCheck()` so the view refreshes after async operations.
 
 - **`onSignedOut`**: Clear all events, resources, calendarIds, and calendarData. Close the popup if open.
 - **`onPageLoading`**: Fires on every page navigation. Debounce by 200ms (clear the previous timeout, set a new one). Inside the timeout, if `googleCalendarSync.isSignedIn()`, call `googleCalendarSync.getEvents(calendarIds, args.viewStart, args.viewEnd)` and replace the events array. Store `args.viewStart` / `args.viewEnd` in variables — they are also needed by the toggle-calendar handler.

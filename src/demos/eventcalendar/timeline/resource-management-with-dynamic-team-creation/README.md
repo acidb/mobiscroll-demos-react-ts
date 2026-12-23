@@ -15,11 +15,7 @@ Resources can be created by dragging and dropping an external element onto the t
 
 Use the `Draggable` component to specify a skeleton event through its `dragData` option and reference the draggable container in the `element` option. The `dragData` accepts a full event definition that will be added to the event calendar on drop. If omitted, a default event will be created.
 
-Use the
-
-`onResourceCreate`
-
-for triggering a custom logic on drop like showing a toast.
+Use the `onResourceCreate` for triggering a custom logic on drop like showing a toast.
 
 **Dragging resources off the timeline)**
 
@@ -27,20 +23,16 @@ Additionally resource can be removed by dragging them out from the timeline and 
 onto an external drop container. To activate this, you will need to:
 
 - Enable the timeline to allow dragging events out by setting `externalResourceDrag` to `true`.
-- Initialize the :::framework{only="vue"} `dropcontainer` ::: :::framework{only="angular"} `dropcontainer`. ::: :::framework{only="react"} `dropcontainer`. ::: :::framework{only="javascript"} `dropcontainer`. ::: :::framework{only="jquery"} `dropcontainer`. :::
+
+- Initialize the `dropcontainer`.
 
 Use the `dropcontainer` component and its `onItemDrop` event to handle dropped events.
 
 Resources can also be dropped on another timeline with `externalResourceDrop` enabled.
 
-When a resource is dropped into an external drop container or another timeline, it will be deleted from the original
-calendar and the 
+When a resource is dropped into an external drop container or another timeline, it will be deleted from the original calendar and the `onResourceDelete` will be fired.
 
-`onResourceDelete`
-
- will be fired.
-
-You can also use the :::framework{only="vue"} `resource-drag-leave` ::: :::framework{only="angular"} `onResourceDragLeave` ::: :::framework{only="react"} `onResourceDragLeave` ::: :::framework{only="javascript"} `onResourceDragLeave` ::: :::framework{only="jquery"} `onResourceDragLeave` ::: and :::framework{only="vue"} `resource-drag-enter` ::: :::framework{only="angular"} `onResourceDragEnter` ::: :::framework{only="react"} `onResourceDragEnter` ::: :::framework{only="javascript"} `onResourceDragEnter` ::: :::framework{only="jquery"} `onResourceDragEnter` :::, and the drop container's `onItemDragEnter` and `onItemDragLeave` events to provide visual feedback or running custom logic during drag.
+You can also use the `onResourceDragLeave` and `onResourceDragEnter`, and the drop container's `onItemDragEnter` and `onItemDragLeave` events to provide visual feedback or running custom logic during drag.
 
 - **Looking for external event drag & drop?** [Check out this example &#8594;](https://demo.mobiscroll.com/react/timeline/external-drag-drop-sortable-dragula#)
 
@@ -54,8 +46,8 @@ You can also use the :::framework{only="vue"} `resource-drag-leave` ::: :::frame
 - In `onResourceCreate`, remove the dropped installer from `availableInstallers` by ID, and show a `Toast` announcing that the person was added to `args.parent.name`.
 - In `onResourceDelete`, show a `Toast` announcing the removal from `args.parent.name`.
 - In `onResourceOrderUpdate`, show a `Toast` when `args.parent` and `args.oldParent` both exist (indicating a cross-team move). Remove the placeholder child from the destination team and, if the source team is now empty, push a new placeholder child onto its `children` array.
-- Use `renderResourceHeader` (Angular: `resourceHeaderTemplate`, Vue: `resourceHeader`) to render a "Set up teams" label alongside an "Add team" `Button`.
-- Use `renderResource` (Angular: `resourceTemplate`, Vue: `resource`) to handle three cases: parent/group nodes render just the team name; placeholder nodes render a styled placeholder label; leaf nodes render a colored avatar (first letter of the name), the installer's name, and their job title.
+- Use `renderResourceHeader` (Angular: `resourceHeaderTemplate`, Vue: `#resourceHeader` slot) to render a "Set up teams" label alongside an "Add team" `Button`.
+- Use `renderResource` (Angular: `resourceTemplate`, Vue: `#resource` slot) to handle three cases: parent/group nodes render just the team name; placeholder nodes render a styled placeholder label; leaf nodes render a colored avatar (first letter of the name), the installer's name, and their job title.
 - In the Add team handler, append a new group to the installers array with a placeholder child, then call `navigateToEvent` on the calendar instance ref with the new resource ID to scroll the timeline to the newly added team.
 
 ## What this demo shows

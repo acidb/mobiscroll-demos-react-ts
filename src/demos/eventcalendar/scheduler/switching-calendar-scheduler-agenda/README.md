@@ -16,7 +16,7 @@ The example features a month view with events as labels, a weekly schedule view,
   - **Week**: `{ scheduler: { type: 'week' } }`
   - **Day**: `{ scheduler: { type: 'day' } }`
   - **Agenda**: `{ calendar: { type: 'week' }, agenda: { type: 'week' } }`
-- Render a `SegmentedGroup` in the custom header with one option per view. On selection, update the active view; for the imperative API, call `inst.setOptions({ view: newViewConfig })`.
+- Use `renderHeader` (Angular: `headerTemplate`, Vue: `#header` slot) to render a `SegmentedGroup` in the custom header with one option per view. On selection, update the active view; for the imperative API, call `inst.setOptions({ view: newViewConfig })`.
 - Load events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP using `getJson(url, callback, 'jsonp')`. For the imperative API, call `inst.setEvents(events)` in the callback.
 
 ## What this demo shows
@@ -49,6 +49,6 @@ The example features a month view with events as labels, a weekly schedule view,
 
 - **Multi-level schedule browsing** Apps where users need to move between year, month, week, day, and agenda views without leaving the same calendar instance.
 - **Operational planning** Workflows that need both a broad overview of upcoming activity and detailed time-grid planning for a selected week or day.
-- **Daily event review** Interfaces where users need to select a date and review that day’s events in an agenda list.
+- **Daily event review** Interfaces where users need to select a date and review that day's events in an agenda list.
 - **Dense calendars** Schedules where month and year views need to handle days with more events than can fit visibly in the cell.
 - **Interactive scheduling** Use cases where users create events directly from the calendar or scheduler grid.

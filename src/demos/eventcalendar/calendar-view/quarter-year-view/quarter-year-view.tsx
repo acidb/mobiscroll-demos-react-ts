@@ -30,11 +30,13 @@ const App: FC = () => {
             calendar: {
               type: 'month',
               size: 3,
+              labels: true,
             },
           }
         : {
             calendar: {
               type: 'year',
+              labels: true,
             },
           },
     [calendarType],
@@ -74,7 +76,17 @@ const App: FC = () => {
     );
   }, []);
 
-  return <Eventcalendar data={myEvents} view={myView} height={calHeight} renderHeader={calendarHeader} />;
+  return (
+    <Eventcalendar
+      data={myEvents}
+      view={myView}
+      height={calHeight}
+      renderHeader={calendarHeader}
+      dragToCreate={true}
+      dragToMove={true}
+      dragToResize={true}
+    />
+  );
 };
 
 export default App;

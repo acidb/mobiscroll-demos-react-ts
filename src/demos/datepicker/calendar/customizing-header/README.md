@@ -13,13 +13,32 @@ Use the `renderCalendarHeader` option for passing a custom header layout. There 
 - **Previous month button** - `&lt;CalendarPrev /&gt;`
 - **Next month button** - `&lt;CalendarNext /&gt;`
 
+## Implementation instructions
+
+- Use `controls: ['calendar']` and `display: 'inline'`; the compact multi-row examples add `calendarType: 'week'` and `calendarSize: 2`.
+- **Default header**: no extra option needed — it renders the nav label on the left and the prev/next arrows on the right.
+- **Custom arrangement**: pass `renderCalendarHeader` (Angular: `calendarHeaderTemplate`, Vue: `#header` slot) returning custom markup that composes the predefined header sub-components — `mbsc-calendar-nav` (Vue: `MbscCalendarNav`, React: `CalendarNav`), `mbsc-calendar-prev`/`mbsc-calendar-next` (Vue: `MbscCalendarPrev`/`MbscCalendarNext`, React: `CalendarPrev`/`CalendarNext`) — in any order/position.
+- **Today button**: include `mbsc-calendar-today` (Vue: `MbscCalendarToday`, React: `CalendarToday`) alongside the prev/next controls inside the same custom header markup.
+- `calendarType` can be switched at runtime between `'week'` and `'month'`. React/Vue/Angular update it as a controlled value (`useState`, `v-model`, `[(ngModel)]`) bound to the datepicker's `calendarType` prop; JS/jQuery call `.setOptions({ calendarType: 'week' | 'month' })` on the instance.
+- **Selected-date preview**: set `headerText` to a template string containing `{value}` (e.g. `'You selected {value}'`) — it's substituted with the current selection and rendered in the header automatically, no custom renderer needed.
+- To hide the header entirely, give the datepicker a `cssClass` (e.g. `'my-calendar'`) and add `.my-calendar .mbsc-calendar-header { display: none; }`; returning empty markup from `renderCalendarHeader` is not enough, it leaves an empty band as tall as the header. Pair with a compact layout when month/year navigation isn't needed.
+
 ## What this demo shows
 
-- The header can be fully hidden, or left at its default — which shows the month, year label, and navigation arrows.
-- Clicking the month/year label opens a picker for navigating to a specific month or year.
-- The navigation arrows page the view: one full month in calendar view, one week in week view.
-- **Default header** — the out-of-the-box header with month, year label, and arrow navigation.
-- **Custom header arrangement** — CalendarNav centered, with CalendarPrev and CalendarNext placed on opposite sides, using predefined components.
-- **Add today button** — a CalendarToday control inserted between the default-positioned navigation arrows.
-- **Switch between week and month view** — a segmented control with week and month icons added to the header, letting the user dynamically toggle the calendar between week and month view.
-- **Preview section** — a header that displays the currently selected date.
+- The Datepicker calendar header can use the default layout, a custom arrangement, or be hidden completely.
+- **Default header**: Displays the current month and year with previous and next navigation controls.
+- **Month and year navigation**: Clicking the month and year label opens a picker for navigating directly to a specific month or year.
+- **Previous and next controls**: Pages the calendar by one month in month view and one week in week view.
+- **Custom header arrangement**: Centers `CalendarNav` and places `CalendarPrev` and `CalendarNext` on opposite sides using predefined calendar components.
+- **Today button**: Adds a `CalendarToday` control between the navigation buttons in their default positions.
+- **Week and month views**: Adds a segmented control with week and month icons for switching the calendar dynamically between the two views.
+- **Selected date preview**: Displays the currently selected date in the header.
+
+## Best for
+
+- **Compact date pickers**: Hide the header when month and year navigation is unnecessary or space is limited.
+- **Long-range date selection**: Open the month and year picker to reach dates that would require many previous or next navigation steps.
+- **Current-date workflows**: Add a Today button when users frequently need to return to the current date.
+- **Flexible date browsing**: Let users switch between week and month views when they need both a focused and a broader calendar view.
+- **Selection confirmation**: Show the selected date in the header when users need a clear preview of their current choice.
+- **Custom header layouts**: Rearrange the built-in navigation controls to fit the date picker's available space and surrounding interface.

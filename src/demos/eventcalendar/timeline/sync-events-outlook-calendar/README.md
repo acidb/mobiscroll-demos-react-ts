@@ -49,7 +49,7 @@ Customizing the interaction, event workflows, whether the events are read-only i
   2. Show a confirmation dialog: "Are you sure you want to delete this event?" / "This action will remove the event from your Outlook Calendar as well." / OK: "Delete".
   3. If confirmed, call `outlookCalendarSync.deleteEvent(event.outlookCalendarId, event)` and filter the event out on success.
 
-  > **Angular:** Wrap all async Outlook API `.then()` callbacks (Create, Update, Delete) in `NgZone.run()` to ensure change detection fires after async operations.
+  > **Angular:** The demo app is zoneless: after updating component state inside async Outlook API `.then()` callbacks (Create, Update, Delete), call `ChangeDetectorRef.markForCheck()` so the view refreshes after async operations.
 
   For the imperative API, use `inst.updateEvent()`, `inst.removeEvent()`, and `inst.addEvent()` to mutate the calendar directly instead of updating the events array.
 

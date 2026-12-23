@@ -21,7 +21,7 @@ const App: FC = () => {
 
   const myView = useMemo<MbscEventcalendarView>(
     () => ({
-      scheduler: { type: 'week' },
+      scheduler: { type: 'week', swipe: true },
     }),
     [],
   );

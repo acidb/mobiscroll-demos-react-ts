@@ -12,3 +12,31 @@ There are two angles regarding timezones:
 - `displayTimezone` - the calendar displays everything in this timezone. The date-times will be converted from the `dataTimezone` and displayed accordingly. It is `'local'` by default
 
 [Invalids](https://demo.mobiscroll.com/react/calendar/disabled-invalid-values#) as well as [marked, colored and labels](https://demo.mobiscroll.com/react/calendar/dots-colors-labels#) date-times will all be interpreted in `dataTimezone` when they contain no timezone info and will be shown in `displayTimezone` on the calendar.
+
+## Implementation instructions
+
+- Load Day.js with its `utc` and `timezone` plugins, call `dayjs.extend(utc)` and `dayjs.extend(timezone)`, then set `dayjsTimezone.dayjs = dayjs` before initializing the picker. In React/Angular/Vue, `dayjsTimezone` is imported directly from the framework package (e.g. `@mobiscroll/react`); in JS/jQuery it's `mobiscroll.dayjsTimezone`, referencing the plugins via `window.dayjs_plugin_utc`/`window.dayjs_plugin_timezone`.
+- Use `controls: ['calendar', 'time']` with `timezonePlugin` set to that `dayjsTimezone` object (`timezonePlugin={dayjsTimezone}` in React/Vue, `[timezonePlugin]="myTimezonePlugin"` in Angular, `timezonePlugin: mobiscroll.dayjsTimezone` in JS/jQuery), plus `dataTimezone` (the timezone the underlying value is stored/returned in, e.g. `'utc'`) and `displayTimezone` (the timezone the picker UI shows dates/times in, e.g. `'local'` or an IANA zone string like `'America/New_York'`).
+- `dataTimezone` stays fixed for the app's storage contract while `displayTimezone` can be changed per user/session.
+- Read the underlying (data-timezone) value from the change event: React binds `value`/`onChange` and reads `ev.value`; Angular/Vue bind via `[(ngModel)]`/`v-model`; JS/jQuery call `inst.getVal()` inside the `onChange` callback. The picker handles the conversion between the data and display timezones transparently.
+
+## What this demo shows
+
+- Configure the timezone used for date and time selection and display.
+- **Header navigation** Open the month and year picker from the label in the upper-left corner, or use the previous and next arrow buttons on the right to navigate between months.
+- **Month view** View abbreviated weekday names from Sunday through Saturday in a fixed header, with dates arranged in a grid below.
+- **Month navigation** Click and drag the calendar left or right to move between months.
+- **Day cell states** Hover over a date to highlight its day number with a gray background, or select a date to highlight it in blue. The current date is highlighted by default and remains blue when another date is selected.
+- **Adjacent months** View dates from the previous and next months in a muted style. Selecting one navigates to the corresponding month.
+- **Scroller time picker** Select an exact time from the scroller next to the single-month calendar. Its three columns contain hours from 1 to 12, minutes from 0 to 59, and AM/PM options.
+- **Data timezone** View the calendar's data timezone, shown as UTC in a non-editable field labeled `Date timezone is:` next to the calendar on the left.
+- **Display timezone** Use the selectable field labeled `Display timezone is:` below the data timezone field to open a timezone picker.
+- **Timezone conversion** Select a different display timezone to update the date and time shown by the picker.
+
+## Best for
+
+- **Travel booking** Let users choose dates and times in the timezone of a flight, hotel, rental, or destination.
+- **Remote appointments** Display appointment times in each participant's local timezone while keeping the underlying date-time values in a consistent data timezone.
+- **International scheduling** Support date and time selection for meetings, interviews, or services involving users in different regions.
+- **Location-based services** Show reservation, pickup, delivery, or check-in times in the timezone of the selected location.
+- **UTC-based systems** Store and return date-time values in UTC while presenting them in a user-selected display timezone.

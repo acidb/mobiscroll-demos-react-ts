@@ -4,13 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-The timeline view is virtualized which means that the markup is being generated and maintained on the fly. Navigating both vertically and horizontally through scrolling fires
-the 
-
-`onVirtualLoading`
-
- lifecycle event which can
-be used to load the data on scroll rather than load everything on initial page rendering.
+The timeline view is virtualized which means that the markup is being generated and maintained on the fly. Navigating both vertically and horizontally through scrolling fires the `onVirtualLoading` lifecycle event which can be used to load the data on scroll rather than load everything on initial page rendering.
 
 This dramatically improves performance in case of a large event count since not all data is loaded in memory from start.
 
@@ -30,7 +24,7 @@ This dramatically improves performance in case of a large event count since not 
   ```
   Format both dates with `formatDate('YYYY-MM-DD', args.viewStart)` and `formatDate('YYYY-MM-DD', args.viewEnd)`.
 - The endpoint returns a JSONP object with an `events` property (not a plain array). Read `data.events` after the fetch.
-- Fetch via JSONP using `getJson(url, callback, 'jsonp')`. The endpoint returns an object — read `data.events`, not the raw response. After loading, call `inst.setEvents(data.events)` and show a `Toast` with `duration: 1000`.
+- Fetch via JSONP using `getJson(url, callback, 'jsonp')`. The endpoint returns an object — read `data.events`, not the raw response. After loading, React/Angular/Vue: assign `data.events` to the state/property bound to the `data` prop. JS/jQuery (imperative API): call `inst.setEvents(data.events)`. Then show a `Toast` with `duration: 1000`.
 
 ## What this demo shows
 
