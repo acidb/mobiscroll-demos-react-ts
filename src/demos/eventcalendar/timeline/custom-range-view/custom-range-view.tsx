@@ -151,13 +151,9 @@ const App: FC = () => {
   }, [buttonText]);
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/timeline-events/',
-      (events: MbscCalendarEvent[]) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/timeline-events/', (events: MbscCalendarEvent[]) => {
+      setEvents(events);
+    });
   }, []);
 
   const customWithNavButtons = () => (

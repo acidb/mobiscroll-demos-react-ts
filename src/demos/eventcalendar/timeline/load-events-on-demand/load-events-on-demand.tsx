@@ -51,7 +51,7 @@ const App: FC = () => {
     const day = args.firstDay.getDate();
 
     getJson(
-      'https://trial.mobiscroll.com/weeklyevents/?year=' + year + '&month=' + month + '&day=' + day,
+      'https://node.mobiscroll.com/trial/weeklyevents/?year=' + year + '&month=' + month + '&day=' + day,
       (data: MbscCalendarEvent[]) => {
         const newEvents = [];
 
@@ -66,7 +66,6 @@ const App: FC = () => {
         setEvents(newEvents);
         setToastOpen(true);
       },
-      'jsonp',
     );
   }, []);
 

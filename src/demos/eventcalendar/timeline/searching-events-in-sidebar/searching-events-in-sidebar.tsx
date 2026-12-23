@@ -49,14 +49,10 @@ const App: FC = () => {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       if (text.length > 0) {
-        getJson(
-          'https://trial.mobiscroll.com/searchevents-timeline/?text=' + text,
-          (data: MbscCalendarEvent[]) => {
-            setListEvents(data);
-            setDisplayResults(true);
-          },
-          'jsonp',
-        );
+        getJson('https://node.mobiscroll.com/trial/searchevents-timeline/?text=' + text, (data: MbscCalendarEvent[]) => {
+          setListEvents(data);
+          setDisplayResults(true);
+        });
       } else {
         setDisplayResults(false);
       }
@@ -68,13 +64,9 @@ const App: FC = () => {
     const end = formatDate('YYYY-MM-DD', args.viewEnd);
 
     setTimeout(() => {
-      getJson(
-        'https://trial.mobiscroll.com/searchevents-timeline/?start=' + start + '&end=' + end,
-        (data: MbscCalendarEvent[]) => {
-          setCalEvents(data);
-        },
-        'jsonp',
-      );
+      getJson('https://node.mobiscroll.com/trial/searchevents-timeline/?start=' + start + '&end=' + end, (data: MbscCalendarEvent[]) => {
+        setCalEvents(data);
+      });
     });
   }, []);
 

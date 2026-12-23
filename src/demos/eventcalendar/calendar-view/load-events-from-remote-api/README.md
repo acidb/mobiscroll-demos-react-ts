@@ -15,7 +15,7 @@ The calendar can be populated by passing an array to the `data` option, that you
 ## Implementation instructions
 
 - Set `view: { calendar: { labels: true } }`.
-- Use `getJson(url, callback, 'jsonp')` to fetch events from a remote endpoint. In the callback, set the received array as the calendar's `data`. Angular: use `HttpClient.jsonp()` instead of `getJson`. JS/jQuery: call `inst.setEvents(events)` on the calendar instance in the callback.
+- Use `getJson(url, callback)` to fetch events from a remote endpoint. In the callback, set the received array as the calendar's `data`. Angular: use `HttpClient.get()` instead of `getJson`. JS/jQuery: call `inst.setEvents(events)` on the calendar instance in the callback.
 
 ## What this demo shows
 

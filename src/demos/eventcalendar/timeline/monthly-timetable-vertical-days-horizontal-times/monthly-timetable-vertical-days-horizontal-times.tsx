@@ -22,13 +22,9 @@ const App: FC = () => {
   );
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/timeline-vertical-events/',
-      (events: MbscCalendarEvent[]) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/timeline-vertical-events/', (events: MbscCalendarEvent[]) => {
+      setEvents(events);
+    });
   }, []);
 
   return (

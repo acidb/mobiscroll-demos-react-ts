@@ -77,13 +77,9 @@ function App() {
   );
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/events-variable-height/',
-      (events: MbscCalendarEvent[]) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/events-variable-height/', (events: MbscCalendarEvent[]) => {
+      setEvents(events);
+    });
   }, []);
 
   return (

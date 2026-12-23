@@ -42,13 +42,9 @@ function App() {
   }, []);
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/filter-resource-events/',
-      (events: MbscCalendarEvent[]) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/filter-resource-events/', (events: MbscCalendarEvent[]) => {
+      setEvents(events);
+    });
   }, []);
 
   return (

@@ -209,49 +209,45 @@ const App: FC = () => {
       },
     ];
 
-    getJson(
-      'https://trial.mobiscroll.com/getrentals/?year=' + now.getFullYear() + '&month=' + now.getMonth(),
-      (data) => {
-        const prices = data.prices;
-        const bookings = data.bookings;
-        const labels: Array<MbscCalendarLabel> = [];
-        const invalids: Array<object> = [];
-        let colors: Array<MbscCalendarColor> = [];
-        let endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0);
+    getJson('https://node.mobiscroll.com/trial/getrentals/?year=' + now.getFullYear() + '&month=' + now.getMonth(), (data) => {
+      const prices = data.prices;
+      const bookings = data.bookings;
+      const labels: Array<MbscCalendarLabel> = [];
+      const invalids: Array<object> = [];
+      let colors: Array<MbscCalendarColor> = [];
+      let endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0);
 
-        for (let i = 0; i < prices.length; ++i) {
-          const price = prices[i];
-          const booked = bookings.find((b: { checkIn: string }) => formatDate('YYYY-M-D', new Date(b.checkIn)) === price.date);
-          if (booked) {
-            const checkIn = new Date(booked.checkIn);
-            const checkOut = new Date(booked.checkOut);
-            const newCheckOut = new Date(checkOut.getFullYear(), checkOut.getMonth(), checkOut.getDate() - 1);
-            colors = [...colors, ...getColors(checkIn, checkOut)];
-            labels.push({
-              start: checkIn,
-              end: newCheckOut,
-              text: 'booked',
-              textColor: '#1e1e1ecc',
-            });
-            invalids.push({
-              start: checkIn,
-              end: newCheckOut,
-            });
-            endDate = checkOut;
-          } else if (new Date(price.date) >= endDate) {
-            labels.push({
-              date: new Date(price.date),
-              text: price.text,
-              textColor: price.textColor,
-            });
-          }
+      for (let i = 0; i < prices.length; ++i) {
+        const price = prices[i];
+        const booked = bookings.find((b: { checkIn: string }) => formatDate('YYYY-M-D', new Date(b.checkIn)) === price.date);
+        if (booked) {
+          const checkIn = new Date(booked.checkIn);
+          const checkOut = new Date(booked.checkOut);
+          const newCheckOut = new Date(checkOut.getFullYear(), checkOut.getMonth(), checkOut.getDate() - 1);
+          colors = [...colors, ...getColors(checkIn, checkOut)];
+          labels.push({
+            start: checkIn,
+            end: newCheckOut,
+            text: 'booked',
+            textColor: '#1e1e1ecc',
+          });
+          invalids.push({
+            start: checkIn,
+            end: newCheckOut,
+          });
+          endDate = checkOut;
+        } else if (new Date(price.date) >= endDate) {
+          labels.push({
+            date: new Date(price.date),
+            text: price.text,
+            textColor: price.textColor,
+          });
         }
-        setLabels(labels);
-        setInvalid(invalid);
-        setColors([...colors, ...monthColors]);
-      },
-      'jsonp',
-    );
+      }
+      setLabels(labels);
+      setInvalid(invalid);
+      setColors([...colors, ...monthColors]);
+    });
   }, [getColors, invalid]);
 
   return (

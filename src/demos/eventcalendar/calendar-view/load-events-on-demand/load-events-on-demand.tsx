@@ -27,12 +27,11 @@ const App: FC = () => {
     const month = event.firstDay.getMonth();
 
     getJson(
-      'https://trial.mobiscroll.com/monthlyevents/?year=' + year + '&month=' + month + '&vers=5',
+      'https://node.mobiscroll.com/trial/monthlyevents/?year=' + year + '&month=' + month + '&vers=5',
       (data: MbscCalendarEvent[]) => {
         setEvents(data);
         setToastOpen(true);
       },
-      'jsonp',
     );
   }, []);
 

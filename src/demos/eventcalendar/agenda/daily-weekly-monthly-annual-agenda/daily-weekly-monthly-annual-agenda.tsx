@@ -14,13 +14,9 @@ const App: FC = () => {
   const monthView = useMemo<MbscEventcalendarView>(() => ({ agenda: { type: 'month' } }), []);
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/events/?vers=5',
-      (events: MbscCalendarEvent[]) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/events/?vers=5', (events: MbscCalendarEvent[]) => {
+      setEvents(events);
+    });
   }, []);
 
   return (

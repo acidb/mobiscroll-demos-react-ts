@@ -102,19 +102,15 @@ const App: FC = () => {
   );
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/custom-events/',
-      (events: MbscCalendarEvent[]) => {
-        setEvents(
-          events.map((e) => {
-            e.color = myResources.find((r) => r.id === e.participant)!.color;
-            return e;
-          }),
-        );
-        setFilteredEvents(events.filter((e) => e.participant === 1));
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/custom-events/', (events: MbscCalendarEvent[]) => {
+      setEvents(
+        events.map((e) => {
+          e.color = myResources.find((r) => r.id === e.participant)!.color;
+          return e;
+        }),
+      );
+      setFilteredEvents(events.filter((e) => e.participant === 1));
+    });
   }, [myResources]);
 
   return (

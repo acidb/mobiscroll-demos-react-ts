@@ -229,13 +229,9 @@ const App: FC = () => {
   }, [dragulaCont, sortableCont]);
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/drag-drop-events/',
-      (events) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/drag-drop-events/', (events) => {
+      setEvents(events);
+    });
   }, []);
 
   return (

@@ -67,13 +67,9 @@ function App() {
   );
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/resource-events-shared/',
-      (events: MbscCalendarEvent[]) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/resource-events-shared/', (events: MbscCalendarEvent[]) => {
+      setEvents(events);
+    });
   }, []);
 
   return (

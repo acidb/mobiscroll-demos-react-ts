@@ -42,13 +42,9 @@ const App: FC = () => {
   );
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/agenda-events/',
-      (events: MbscCalendarEvent[]) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/agenda-events/', (events: MbscCalendarEvent[]) => {
+      setEvents(events);
+    });
   }, []);
 
   return <Eventcalendar renderAgendaEvent={customEvent} data={myEvents} view={myView} />;

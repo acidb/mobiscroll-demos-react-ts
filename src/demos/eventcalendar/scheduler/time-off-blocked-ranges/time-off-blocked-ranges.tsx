@@ -70,13 +70,9 @@ function App() {
   }, []);
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/workday-events/',
-      (events) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/workday-events/', (events) => {
+      setEvents(events);
+    });
   }, []);
 
   return (

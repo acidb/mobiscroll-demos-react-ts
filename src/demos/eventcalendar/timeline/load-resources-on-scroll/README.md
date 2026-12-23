@@ -24,7 +24,7 @@ This dramatically improves performance in case of a large event and resource cou
   2. **Detect whether more resources are needed**: `isEndLoaded = resources[resources.length - 1].id > args.resourceEnd`. When `isEndLoaded` is `false`, the viewport has scrolled past the last loaded resource — show the Toast "Loading Resources..." with `duration: 1000`.
   3. Build the API URL with four query params:
      ```
-     https://trial.mobiscroll.com/load-data-scroll/?start=...&end=...&rstart={args.resourceStart}&rend={args.resourceEnd}&load={!isEndLoaded ? args.resourceEnd : 0}
+     https://node.mobiscroll.com/trial/load-data-scroll/?start=...&end=...&rstart={args.resourceStart}&rend={args.resourceEnd}&load={!isEndLoaded ? args.resourceEnd : 0}
      ```
      - `rstart` / `rend` — the index range of currently visible resource rows.
      - `load` — signals the server how many resources to return: set to `args.resourceEnd` when new resources are needed, `0` otherwise.

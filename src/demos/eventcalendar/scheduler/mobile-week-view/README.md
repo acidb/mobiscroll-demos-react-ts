@@ -16,7 +16,7 @@ The screen can easily become crowded so it might be a good idea to think in a re
 
 - Use `view: { scheduler: { type: 'week', swipe: true } }` — a full-week scheduler. The day-of-week header stays fixed at the top while the time grid scrolls vertically.
 - `swipe: true` (new in 6.3.0, `false` by default) enables swiping between weeks on touch devices. The range passed to `onPageLoading` includes the previous and next weeks as well. The swipe does not start where the scheduler can be scrolled horizontally (e.g. many days or resources); it scrolls instead.
-- Load events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP using `getJson(url, callback, 'jsonp')`. For the imperative API, call `inst.setEvents(events)` in the callback.
+- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. For the imperative API, call `inst.setEvents(events)` in the callback.
 - Handle `onEventClick` to show a toast with `args.event.title`.
 
 ## What this demo shows

@@ -239,16 +239,12 @@ const App: FC = () => {
     [totalRevenue],
   );
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/multiday-events/',
-      (events) => {
-        setEvents(events);
-        setTimeout(() => {
-          refreshData();
-        });
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/multiday-events/', (events) => {
+      setEvents(events);
+      setTimeout(() => {
+        refreshData();
+      });
+    });
   }, [refreshData]);
 
   return (

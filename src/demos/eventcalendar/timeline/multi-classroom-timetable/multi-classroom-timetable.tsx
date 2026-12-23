@@ -93,13 +93,9 @@ const App: FC = () => {
   );
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/timetable-events/',
-      (events: MbscCalendarEvent[]) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/timetable-events/', (events: MbscCalendarEvent[]) => {
+      setEvents(events);
+    });
   }, []);
 
   return (

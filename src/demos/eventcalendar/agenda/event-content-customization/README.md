@@ -15,7 +15,7 @@ Pass a rendering function to the renderAgendaEventContent option. All original e
 
 ## Implementation instructions
 
-- Use `view: { calendar: { type: 'week' }, agenda: { type: 'day' } }`. Load events from `https://trial.mobiscroll.com/custom-events/` via JSONP using `getJson(url, callback, 'jsonp')`. Angular: use `HttpClient.jsonp()`. For the imperative API, call `inst.setEvents(events)` in the callback. Events have a custom `participant` field (integer key) referencing a local participants lookup.
+- Use `view: { calendar: { type: 'week' }, agenda: { type: 'day' } }`. Load events from `https://node.mobiscroll.com/trial/custom-events/` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()`. For the imperative API, call `inst.setEvents(events)` in the callback. Events have a custom `participant` field (integer key) referencing a local participants lookup.
 - Use `renderAgendaEventContent` (Angular: `agendaEventContentTemplate`, Vue: `agendaEventContent` slot) for content-only customization — the calendar keeps default `start`/`end`, `allDay`, and `color` rendering while the template controls the inner content. The template receives a `data` object with `title`, `original` (the full event with custom fields), `isMultiDay`, and `lastDay`.
 - Render the participant's avatar image and name from the lookup map, plus an "Add participant" Button. On button click, show a Toast with the event title.
 

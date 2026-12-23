@@ -33,28 +33,24 @@ const App: FC = () => {
     const invalid: Array<object> = [];
     const labels: MbscCalendarLabel[] = [];
 
-    getJson(
-      'https://trial.mobiscroll.com/getprices/?year=' + d.getFullYear() + '&month=' + d.getMonth(),
-      (bookings) => {
-        for (let i = 0; i < bookings.length; ++i) {
-          const booking = bookings[i];
-          const d = new Date(booking.d);
+    getJson('https://node.mobiscroll.com/trial/getprices/?year=' + d.getFullYear() + '&month=' + d.getMonth(), (bookings) => {
+      for (let i = 0; i < bookings.length; ++i) {
+        const booking = bookings[i];
+        const d = new Date(booking.d);
 
-          if (booking.price > 0) {
-            labels.push({
-              start: d,
-              title: '$' + booking.price,
-              textColor: '#e1528f',
-            });
-          } else {
-            invalid.push(d);
-          }
+        if (booking.price > 0) {
+          labels.push({
+            start: d,
+            title: '$' + booking.price,
+            textColor: '#e1528f',
+          });
+        } else {
+          invalid.push(d);
         }
-        setSingleLabels(labels);
-        setSingleInvalid(invalid);
-      },
-      'jsonp',
-    );
+      }
+      setSingleLabels(labels);
+      setSingleInvalid(invalid);
+    });
   }, []);
 
   const handlePageLoadingDatetime = useCallback((args: MbscDatepickerPageLoadingEvent) => {
@@ -62,29 +58,25 @@ const App: FC = () => {
     const invalid: Array<object> = [];
     const labels: MbscCalendarLabel[] = [];
 
-    getJson(
-      'https://trial.mobiscroll.com/getbookingtime/?year=' + d.getFullYear() + '&month=' + d.getMonth(),
-      (bookings) => {
-        for (let i = 0; i < bookings.length; ++i) {
-          const booking = bookings[i];
-          const d = new Date(booking.d);
+    getJson('https://node.mobiscroll.com/trial/getbookingtime/?year=' + d.getFullYear() + '&month=' + d.getMonth(), (bookings) => {
+      for (let i = 0; i < bookings.length; ++i) {
+        const booking = bookings[i];
+        const d = new Date(booking.d);
 
-          if (booking.nr > 0) {
-            labels.push({
-              start: d,
-              title: booking.nr + ' SPOTS',
-              textColor: '#e1528f',
-            });
-            invalid.push(...booking.invalid);
-          } else {
-            invalid.push(d);
-          }
+        if (booking.nr > 0) {
+          labels.push({
+            start: d,
+            title: booking.nr + ' SPOTS',
+            textColor: '#e1528f',
+          });
+          invalid.push(...booking.invalid);
+        } else {
+          invalid.push(d);
         }
-        setDatetimeLabels(labels);
-        setDatetimeInvalid(invalid);
-      },
-      'jsonp',
-    );
+      }
+      setDatetimeLabels(labels);
+      setDatetimeInvalid(invalid);
+    });
   }, []);
 
   const handlePageLoadingMultiple = useCallback((args: MbscDatepickerPageLoadingEvent) => {
@@ -92,28 +84,24 @@ const App: FC = () => {
     const invalid: Array<object> = [];
     const labels: MbscCalendarLabel[] = [];
 
-    getJson(
-      'https://trial.mobiscroll.com/getbookings/?year=' + d.getFullYear() + '&month=' + d.getMonth(),
-      (bookings) => {
-        for (let i = 0; i < bookings.length; ++i) {
-          const booking = bookings[i];
-          const d = new Date(booking.d);
+    getJson('https://node.mobiscroll.com/trial/getbookings/?year=' + d.getFullYear() + '&month=' + d.getMonth(), (bookings) => {
+      for (let i = 0; i < bookings.length; ++i) {
+        const booking = bookings[i];
+        const d = new Date(booking.d);
 
-          if (booking.nr > 0) {
-            labels.push({
-              start: d,
-              title: booking.nr + ' SPOTS',
-              textColor: '#e1528f',
-            });
-          } else {
-            invalid.push(d);
-          }
+        if (booking.nr > 0) {
+          labels.push({
+            start: d,
+            title: booking.nr + ' SPOTS',
+            textColor: '#e1528f',
+          });
+        } else {
+          invalid.push(d);
         }
-        setMultipleLabels(labels);
-        setMultipleInvalid(invalid);
-      },
-      'jsonp',
-    );
+      }
+      setMultipleLabels(labels);
+      setMultipleInvalid(invalid);
+    });
   }, []);
 
   const handleChangeMultiple = useCallback((args: MbscDatepickerChangeEvent) => {

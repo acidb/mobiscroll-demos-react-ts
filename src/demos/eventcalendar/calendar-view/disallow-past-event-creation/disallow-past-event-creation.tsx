@@ -82,20 +82,16 @@ const App: FC = () => {
   }, []);
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/events/?vers=5',
-      (events) => {
-        for (const event of events) {
-          // Convert dates to date objects
-          event.start = event.start ? new Date(event.start) : event.start;
-          event.end = event.end ? new Date(event.end) : event.end;
-          // Mark past events as fixed by setting the event.editable property to false
-          event.editable = event.start && today < event.start;
-        }
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/events/?vers=5', (events) => {
+      for (const event of events) {
+        // Convert dates to date objects
+        event.start = event.start ? new Date(event.start) : event.start;
+        event.end = event.end ? new Date(event.end) : event.end;
+        // Mark past events as fixed by setting the event.editable property to false
+        event.editable = event.start && today < event.start;
+      }
+      setEvents(events);
+    });
   }, []);
 
   return (

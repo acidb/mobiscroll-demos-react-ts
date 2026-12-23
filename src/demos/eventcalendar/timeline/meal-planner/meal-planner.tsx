@@ -287,13 +287,9 @@ const App: FC = () => {
   }, []);
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/meal-planner/',
-      (events: MbscCalendarEvent[]) => {
-        setMyMeals(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/meal-planner/', (events: MbscCalendarEvent[]) => {
+      setMyMeals(events);
+    });
   }, []);
 
   return (

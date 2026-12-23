@@ -12,12 +12,15 @@ There are three ways to use the calendar:
 - Let the component generate the Mobiscroll input. Give it the extra styling and overrides through options
 - Embed the picker without an input. This can be the page itself or a more complex popup
 
+Set the inlineStyle option to match the embedded picker to the outline or box inputs of a form, and try the three styles with the Standard, Outline and Box switch in the demo.
+
 ## Implementation instructions
 
 - **On an input, generated Mobiscroll input**: use `controls: ['calendar']` with `display: 'anchored'` (the default) on a labeled input (`label`, `inputStyle`, `labelStyle`, `placeholder`) — the picker opens on focus/click and writes the formatted value back into the input.
 - **On an input, custom external input**: React/Vue bind the picker to a plain `<input>` (or any custom input component) via the `inputComponent` option, optionally with `inputProps` for attributes like `placeholder`. Angular applies the picker as a directive directly on an existing input element (e.g. `<input mbsc-datepicker>`, including third-party inputs like `ion-input`) instead of using the standalone component. JS/jQuery don't need this variant — their generated Mobiscroll input already covers both input cases.
 - **Multiple dates on a generated input**: `controls: ['calendar']` with `selectMultiple: true` on a tag-enabled input (`tags: true` / `data-tags="true"`) — confirmed dates render as removable chips inside the generated Mobiscroll input.
 - **Inline, no input**: use `controls: ['calendar']` with `display: 'inline'` on a plain container instead of an input.
+- **Inline style**: `inlineStyle` (`'standard'`, `'outline'` or `'box'`, new in 6.4.0) sets the look of an inline picker to match the inputs: `'outline'` adds a border, rounded corners and margins, `'box'` the rounded corners and margins without the border (in the Windows theme the two look the same). The demo switches it with a segmented control, together with `inputStyle` on the generated Mobiscroll input (`'underline'` for Standard). JS/jQuery apply the change with `setOptions` on the inline picker and on the input's form control instance (`mobiscroll.getInst(element, true)`).
 
 ## What this demo shows
 
@@ -33,6 +36,7 @@ There are three ways to use the calendar:
 - **Footer actions** In the input-based examples, the gray Cancel button discards the change, while the blue Set button confirms the selected date.
 - **Input value** After the user confirms a single date with Set, the input displays it in month, day, and year format.
 - **Multiple date selection** The second example supports selecting multiple dates. Selected days have a blue background, and confirming with Set displays them as removable date chips in the input. Clicking a chip's remove button removes that date from the selection.
+- **Inline style** A Standard, Outline and Box segmented control switches the look of the inline picker: Outline gives it a border, rounded corners and margins that match the outline inputs, Box the rounded corners and margins without the border, and Standard the theme's default look. In the demo apps, it also switches the style of the generated Mobiscroll input (Standard uses the underline input style).
 
 ## Best for
 
@@ -40,3 +44,4 @@ There are three ways to use the calendar:
 - **Multiple nonconsecutive dates** Selecting several dates for attendance, availability, recurring visits, or planned workdays and reviewing them as removable chips in an input.
 - **Compact forms** Keeping the date picker hidden until the user focuses or clicks a date field.
 - **Always-visible date selection** Embedding a monthly picker directly in a page when users need immediate access to calendar navigation and date selection.
+- **Forms with outline or box inputs** Embedding an always-visible picker that matches the style of the inputs around it.

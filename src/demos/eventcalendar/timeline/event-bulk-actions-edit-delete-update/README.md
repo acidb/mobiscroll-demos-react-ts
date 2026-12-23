@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-Multiple event selection can be turned on with the `selectMultipleEvents` option. Selecting multiple events can be done through user interaction with `CTRL`/`SHIFT`/`CMD` + click or programmatically eg. click of a button or 'select all' checkbox.
+Multiple event selection can be turned on with the `selectMultipleEvents` option. Selecting multiple events can be done through user interaction with `CTRL`/`SHIFT`/`CMD` + click, by dragging an area over the events (holding `SHIFT` when events can be created by dragging), or programmatically eg. click of a button or 'select all' checkbox.
 
 Bulk operations like delete, update can be applied the selected events. Things like deleting with the `backspace` or `delete` buttons work out of the box but custom actions can be also applied. The selection can be easily retrieved and updated with the `selectedEvents` option and the `onSelectedEventsChange` event.
 
@@ -13,9 +13,9 @@ Custom actions can be performed with external buttons or with context menu activ
 ## Implementation instructions
 
 - Use `timeline: { type: 'week' }` — a weekly view.
-- Set `selectMultipleEvents: true` to enable Ctrl/Shift/Cmd+click multi-selection.
+- Set `selectMultipleEvents: true` to enable Ctrl/Shift/Cmd+click multi-selection and Shift + drag area selection.
 - Define 6 named resources (Ryan, Kate, John, Mark, Sharon, Ashley) each with `id`, `name`, and `color`.
-- Load events asynchronously from `https://trial.mobiscroll.com/timeline-events/` via JSONP; set them on the calendar after load.
+- Load events asynchronously from `https://node.mobiscroll.com/trial/timeline-events/` as JSON; set them on the calendar after load.
 - Use a two-column layout: the calendar occupies 9/12 columns (pushed right), the sidebar 3/12 (pulled left). The sidebar contains three action buttons ("Select all from view", "Reset selection", "Update selected") and a scrollable list of currently selected event titles.
 - Track `firstDay` and `lastDay` via `onPageLoading` (`args.firstDay` / `args.lastDay`). These are used by "Select all from view".
 - `onSelectedEventsChange` → update the current selection and refresh the displayed titles list. React/Angular/Vue: the selection is tracked via the bound `selectedEvents` prop/binding (two-way); this handler just mirrors it into local state for the titles list.
@@ -42,6 +42,7 @@ Custom actions can be performed with external buttons or with context menu activ
 - **Update selected** Clicking this action changes the color of all selected events to orange and shows a bottom-centered toast message: `All selected event's color changed to orange`.
 - **Currently selected** The side panel includes a `Currently selected` section that is empty by default and lists the titles of all selected events when one or more events are selected.
 - **Multi-selection** Users can select multiple events with `CTRL`/`SHIFT`/`CMD` + click.
+- **Area selection** Holding `SHIFT` and dragging from an empty cell draws an area and selects every event it touches.
 - **Context menu** Right-clicking an event opens a small popup with `Update` and `Delete` actions for that event.
 - **Event cards** Events appear as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed below the title.
 - **Variable event height** Timeline events grow to fit their custom event content instead of forcing every event into the same fixed height.

@@ -12,6 +12,8 @@ There are three ways to use the date picker:
 - Let the component generate the Mobiscroll input. Give it the extra styling and overrides through options
 - Embed the picker without an input. This can be the page itself or a more complex popup
 
+Set the inlineStyle option to match the embedded picker to the outline or box inputs of a form, and try the three styles with the Standard, Outline and Box switch in the demo.
+
 ## Implementation instructions
 
 - All examples use `controls: ['date']` — this demo only varies how the picker attaches to the page, not which controls it renders; there is no multiple-date/chip variant here.
@@ -19,6 +21,7 @@ There are three ways to use the date picker:
 - **On a generated Mobiscroll input**: for React and Angular, omitting `inputComponent`/the directive form and just rendering `<Datepicker controls={['date']} />` / `<mbsc-datepicker [controls]="['date']">` lets the component generate its own styled Mobiscroll input.
 - **Inline, no input**: use `controls: ['date']` with `display: 'inline'` on a plain container instead of an input. JS/jQuery initialize on a `<div>` (or a hidden `<input type="hidden">`) rather than a visible text input, since there is no input to render when the picker is embedded directly in the page.
 - `display: 'anchored'` (the default) is used for the input-bound variants; it is not set explicitly in the framework snippets since it's the default.
+- **Inline style**: `inlineStyle` (`'standard'`, `'outline'` or `'box'`, new in 6.4.0) sets the look of an inline picker to match the inputs: `'outline'` adds a border, rounded corners and margins, `'box'` the rounded corners and margins without the border (in the Windows theme the two look the same). The demo switches it with a segmented control, together with `inputStyle` on the generated Mobiscroll input (`'underline'` for Standard). JS/jQuery apply the change with `setOptions` on the inline picker and on the input's form control instance (`mobiscroll.getInst(element, true)`).
 
 ## What this demo shows
 
@@ -30,9 +33,11 @@ There are three ways to use the date picker:
 - **Scrolling behavior** Users can scroll or click and drag separate columns vertically through neighboring values to move between dates, including dates in other months or years.
 - **Footer actions** In the input-based examples, the gray `Cancel` button discards the change, while the blue `Set` button confirms the selected date.
 - **Input value** In the input-based examples, confirming a date with `Set` displays the selected value in the input using a month, day, and year format.
+- **Inline style** A Standard, Outline and Box segmented control switches the look of the inline picker: Outline gives it a border, rounded corners and margins that match the outline inputs, Box the rounded corners and margins without the border, and Standard the theme's default look. In the demo apps, it also switches the style of the generated Mobiscroll input (Standard uses the underline input style).
 
 ## Best for
 
 - **Single-date form fields** Choosing one date for an appointment, reservation, delivery, or deadline from an input-based picker.
 - **Compact forms** Keeping the date picker hidden until the user focuses or clicks a date field.
 - **Always-visible date selection** Embedding a wheel-style picker directly in a page when users need immediate access to date selection.
+- **Forms with outline or box inputs** Embedding an always-visible picker that matches the style of the inputs around it.

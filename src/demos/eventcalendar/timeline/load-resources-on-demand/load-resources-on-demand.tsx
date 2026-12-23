@@ -163,20 +163,16 @@ const App: FC = () => {
       const resource = args.resourceObj!;
 
       if (!resource!.loaded) {
-        getJson(
-          'https://trial.mobiscroll.com/load-resources/?res=' + args.resource,
-          (data) => {
-            const newEvents = [...myEvents, ...data.events];
+        getJson('https://node.mobiscroll.com/trial/load-resources/?res=' + args.resource, (data) => {
+          const newEvents = [...myEvents, ...data.events];
 
-            resource!.children = data.resources;
-            resource!.loaded = true;
+          resource!.children = data.resources;
+          resource!.loaded = true;
 
-            setEvents(newEvents);
-            setResources([...myResources]);
-            setToastOpen(true);
-          },
-          'jsonp',
-        );
+          setEvents(newEvents);
+          setResources([...myResources]);
+          setToastOpen(true);
+        });
       }
     },
     [myEvents, myResources],

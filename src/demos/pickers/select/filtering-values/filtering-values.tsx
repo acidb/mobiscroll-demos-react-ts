@@ -73,17 +73,13 @@ const App: FC = () => {
   const [remoteData, setRemoteData] = useState<(string | number | MbscSelectData)[]>([]);
 
   const remoteFiltering = useCallback((filterText: string) => {
-    getJson(
-      'https://trial.mobiscroll.com/airports/' + encodeURIComponent(filterText),
-      (data) => {
-        const airports = [];
-        for (const item of data) {
-          airports.push({ text: item.name, value: item.code });
-        }
-        setRemoteData(airports);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/airports/' + encodeURIComponent(filterText), (data) => {
+      const airports = [];
+      for (const item of data) {
+        airports.push({ text: item.name, value: item.code });
+      }
+      setRemoteData(airports);
+    });
   }, []);
 
   const onFilter = useCallback(
@@ -96,7 +92,7 @@ const App: FC = () => {
 
   useEffect(() => {
     remoteFiltering('');
-  });
+  }, [remoteFiltering]);
 
   return (
     <div className="mbsc-grid mbsc-form-grid">

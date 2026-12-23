@@ -259,13 +259,9 @@ function App() {
   );
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/timeline-events/',
-      (events) => {
-        setMyEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/timeline-events/', (events) => {
+      setMyEvents(events);
+    });
   }, []);
 
   return (

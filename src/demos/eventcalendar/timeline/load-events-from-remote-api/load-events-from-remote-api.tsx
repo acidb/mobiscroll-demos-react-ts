@@ -55,13 +55,9 @@ const App: FC = () => {
   const myView = useMemo<MbscEventcalendarView>(() => ({ timeline: { type: 'day' } }), []);
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/timeline-events/',
-      (events: MbscCalendarEvent[]) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/timeline-events/', (events: MbscCalendarEvent[]) => {
+      setEvents(events);
+    });
   }, []);
 
   return <Eventcalendar data={myEvents} resources={myResources} view={myView} />;

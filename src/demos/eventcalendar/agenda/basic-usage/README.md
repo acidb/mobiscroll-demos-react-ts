@@ -17,7 +17,7 @@ The events can be [passed in a couple of different ways](https://demo.mobiscroll
 ## Implementation instructions
 
 - Use `view: { agenda: { type: 'month' } }`.
-- Load events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP using `getJson(url, callback, 'jsonp')`. Angular: use `HttpClient.jsonp()` instead. JS/jQuery: call `inst.setEvents(events)` in the callback.
+- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()` instead. JS/jQuery: call `inst.setEvents(events)` in the callback.
 - On `onEventClick`: show a Mobiscroll `Toast` with `args.event.title` as the message.
 
 ## What this demo shows

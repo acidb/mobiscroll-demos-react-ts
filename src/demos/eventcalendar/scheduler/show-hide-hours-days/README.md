@@ -21,7 +21,7 @@ Customize the visible days and hours along with the scale of the time grid throu
   - `startDay`/`endDay`: first and last visible day (0 = Sunday … 6 = Saturday)
   - `timeCellStep`: grid interval in minutes; `timeLabelStep`: interval between time axis labels — both set to 30 here, but they can differ (e.g. 15-minute cells with 60-minute labels)
 - React additionally defines a recurring `invalid` range (12:00–13:00, Mon–Fri, weekly) and passes it as the `invalid` prop to block the lunch hour across all weekdays.
-- Load events from `https://trial.mobiscroll.com/workday-events/?vers=5` via JSONP: React/Vue call `getJson(url, callback, 'jsonp')`; JS calls `mobiscroll.getJson(url, callback, 'jsonp')`; jQuery calls `$.getJSON(url + '&callback=?', callback)`; Angular uses `HttpClient.jsonp()`. Imperative API (JS/jQuery): call `inst.setEvents(events)` in the callback.
+- Load events from `https://node.mobiscroll.com/trial/workday-events/?vers=5` as JSON: React/Vue call `getJson(url, callback)`; JS calls `mobiscroll.getJson(url, callback)`; jQuery calls `$.getJSON(url, callback)`; Angular uses `HttpClient.get()`. Imperative API (JS/jQuery): call `inst.setEvents(events)` in the callback.
 
 ## What this demo shows
 

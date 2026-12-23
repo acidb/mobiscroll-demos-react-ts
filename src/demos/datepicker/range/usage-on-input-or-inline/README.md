@@ -13,6 +13,8 @@ There are four ways to use the range picker:
 - Use it with two separate inputs of any type, one for `start` and another for `end`
 - Embed the picker without an input. This can be the page itself or a more complex popup
 
+Set the inlineStyle option to match the embedded picker to the outline or box inputs of a form, and try the three styles with the Standard, Outline and Box switch in the demo.
+
 ## Implementation instructions
 
 - Set `select: 'range'` on `Datepicker` to enable range selection; `controls: ['calendar']` restricts it to the calendar-only mode used in this demo.
@@ -20,6 +22,7 @@ There are four ways to use the range picker:
 - Two-input mode is set with `startInput`/`endInput`: in JS/jQuery these take a selector string (`startInput: '#start', endInput: '#end'`); in React/Vue they take input element/ref values (`startInput={start}`, `:startInput="startInput"`); in Angular they take template reference variables (`[startInput]="start"`, `[endInput]="end"` bound to `#start`/`#end` on `mbsc-input` elements).
 - Embedding without an input is done with `display: 'inline'`, which renders the calendar directly in the page or a container instead of anchoring it to an input.
 - `showRangeLabels: true` displays the Start/End clickable input labels above the calendar header when using range selection.
+- **Inline style**: `inlineStyle` (`'standard'`, `'outline'` or `'box'`, new in 6.4.0) sets the look of an inline picker to match the inputs: `'outline'` adds a border, rounded corners and margins, `'box'` the rounded corners and margins without the border (in the Windows theme the two look the same). The demo switches it with a segmented control, together with `inputStyle` on the generated Mobiscroll range, start and end inputs (`'underline'` for Standard). JS/jQuery apply the change with `setOptions` on the inline picker and on the inputs' form control instances (`mobiscroll.getInst(element, true)`).
 
 ## What this demo shows
 
@@ -35,6 +38,7 @@ There are four ways to use the range picker:
 - **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
 - **Footer actions** In the input-based examples, the gray `Cancel` button discards the change, while the blue `Set` button confirms the selected date range. Until a range is selected, the `Set` button remains inactive.
 - **Input value** In the input-based examples, confirming a date range with `Set` displays the selected range in the input using a month, day, and year format.
+- **Inline style** A Standard, Outline and Box segmented control switches the look of the inline picker: Outline gives it a border, rounded corners and margins that match the outline inputs, Box the rounded corners and margins without the border, and Standard the theme's default look. In the demo apps, it also switches the style of the generated Mobiscroll range, start and end inputs (Standard uses the underline input style).
 
 ## Best for
 
@@ -43,3 +47,4 @@ There are four ways to use the range picker:
 - **Date-based filtering** Filtering reports, analytics, or other data by a specific date range.
 - **Separate date inputs** Forms that require dedicated inputs for the start and end dates.
 - **Inline date selection** Interfaces where the date range picker needs to remain permanently visible on the page.
+- **Forms with outline or box inputs** Embedding an always-visible picker that matches the style of the inputs around it.

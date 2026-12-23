@@ -73,13 +73,9 @@ const App: FC = () => {
   }, [inst]);
 
   useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/daily-weekly-events/',
-      (events: MbscCalendarEvent[]) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
+    getJson('https://node.mobiscroll.com/trial/daily-weekly-events/', (events: MbscCalendarEvent[]) => {
+      setEvents(events);
+    });
   }, []);
 
   return (

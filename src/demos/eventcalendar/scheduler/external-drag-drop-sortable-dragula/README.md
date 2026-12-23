@@ -68,7 +68,7 @@ For details, and option lists see the `externalDrop` section in the documentatio
 
 ## Implementation instructions
 
-- Use `view: { scheduler: { type: 'week' } }`. Enable `externalDrop: true`, `externalDrag: true`, `dragToMove: true`, `dragToCreate: true`. Load events via `getJson` from a JSONP endpoint on mount.
+- Use `view: { scheduler: { type: 'week' } }`. Enable `externalDrop: true`, `externalDrag: true`, `dragToMove: true`, `dragToCreate: true`. Load events via `getJson` from a JSON endpoint on mount.
 - The sidebar has three separate task lists, each demonstrating a different integration path:
   - **Mobiscroll Draggable** (red, tasks 1–4): wrap each item with `Draggable` (Angular: `mbsc-draggable` directive, Vue: `MbscDraggable`) passing `dragData` set to the event object. Wrap the list in a `Dropcontainer` with `onItemDrop` to re-add events dragged back from the calendar.
   - **SortableJS** (orange, tasks 5–8): `new Sortable(container, { animation: 150, forceFallback: true })`; call `sortableJsDraggable.init(sortableInstance, { externalDrop: true, onExternalDrop })` to connect to the calendar and handle back-drops.

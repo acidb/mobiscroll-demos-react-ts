@@ -73,7 +73,7 @@ const App: FC = () => {
       }
 
       getJson(
-        'https://trial.mobiscroll.com/load-data-scroll/?start=' +
+        'https://node.mobiscroll.com/trial/load-data-scroll/?start=' +
           start +
           '&end=' +
           end +
@@ -89,7 +89,6 @@ const App: FC = () => {
           }
           setEvents(data.events);
         },
-        'jsonp',
       );
     },
     [myResources],
