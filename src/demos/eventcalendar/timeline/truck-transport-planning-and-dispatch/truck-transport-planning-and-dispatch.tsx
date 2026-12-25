@@ -1765,6 +1765,7 @@ function App() {
                 dragToMove={true}
                 externalDrop={true}
                 eventOverlap={false}
+                showControls={false}
                 cssClass="mds-dispatch-calendar"
                 refDate={refDate}
                 zoomLevel={zoomLevel}

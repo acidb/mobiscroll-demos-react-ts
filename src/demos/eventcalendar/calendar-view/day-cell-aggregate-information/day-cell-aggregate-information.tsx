@@ -383,7 +383,7 @@ const App: FC = () => {
       <>
         <CalendarNav className="mds-cell-template-nav" />
         <div className="mds-cell-template-view-controls mbsc-flex-1-0">
-          <Button color="secondary" startIcon="close" className="mds-cell-template-back" onClick={handleBackToView}>
+          <Button color="secondary" startIcon="close" className="mbsc-button-block mds-cell-template-back" onClick={handleBackToView}>
             Back to calendar
           </Button>
           <div className="mds-cell-template-view-switch">

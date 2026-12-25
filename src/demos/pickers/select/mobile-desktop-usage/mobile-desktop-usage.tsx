@@ -89,7 +89,7 @@ const App: FC = () => {
               />
             </div>
             <div className="mbsc-col-4">
-              <Button variant="outline" color="primary" className="md-mobile-picker-button" onClick={handleClick}>
+              <Button variant="outline" color="primary" className="mbsc-button-block md-mobile-picker-button" onClick={handleClick}>
                 Show picker
               </Button>
             </div>

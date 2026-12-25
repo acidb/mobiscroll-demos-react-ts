@@ -89,11 +89,6 @@
   color: #666;
 }
 
-.md-timeline-template .mbsc-timeline-column,
-.md-timeline-template .mbsc-timeline-header-column {
-  min-width: 100px;
-}
-
 .md-timeline-template .mbsc-timeline-resource,
 .md-timeline-template .mbsc-timeline-row {
   min-height: 100px;

@@ -40,9 +40,8 @@
 }
 
 .mds-cell-template-back.mbsc-button {
-  width: 100%;
   height: 32px;
-  margin: 0 6px;
+  margin: 0;
   padding: 0 12px;
   display: none;
 }

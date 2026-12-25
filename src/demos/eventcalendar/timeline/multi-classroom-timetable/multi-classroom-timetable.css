@@ -6,11 +6,6 @@
   height: 8px;
 }
 
-.md-timetable .mbsc-timeline-column,
-.md-timetable .mbsc-timeline-header-column {
-  width: 130px;
-}
-
 .md-timetable .mbsc-schedule-event-range {
   display: none;
 }

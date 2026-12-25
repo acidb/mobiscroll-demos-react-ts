@@ -1,6 +1,5 @@
 import { Button, Dropdown, Input, Page, setOptions /* localeImport */ } from '@mobiscroll/react';
 import { FC } from 'react';
-import './desktop.css';
 
 setOptions({
   // localeJs,

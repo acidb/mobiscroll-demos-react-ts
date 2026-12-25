@@ -20,6 +20,7 @@ const App: FC = () => {
     () => ({
       timeline: {
         type: 'day',
+        columnWidth: 'medium',
       },
     }),
     [],

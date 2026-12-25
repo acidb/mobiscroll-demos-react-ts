@@ -24,6 +24,7 @@ const App: FC = () => {
     () => ({
       timeline: {
         type: 'week',
+        columnWidth: 'xlarge',
         startDay: 1,
         endDay: 5,
         startTime: '08:00',
