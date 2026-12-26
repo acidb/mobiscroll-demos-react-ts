@@ -22,12 +22,12 @@ Use the `onPageLoading` lifecycle event to load the data runtime. You can [learn
 - Define 5 resources: Resource A (yellow `#fdf500`), Resource B (red `#ff0101`), Resource C (blue `#01adff`), Resource D (green `#239a21`), Resource E (orange `#ff4600`).
 - **On-demand loading** is driven by `onPageLoading` (Vue: `@page-loading`), which fires on every page navigation. Inside the handler, read `args.firstDay` to get the first visible day, then build the API URL:
   ```
-  https://node.mobiscroll.com/trial/weeklyevents/?year=YYYY&month=M&day=D
+  https://trial.mobiscroll.com/weeklyevents/?year=YYYY&month=M&day=D
   ```
   using `args.firstDay.getFullYear()`, `args.firstDay.getMonth()`, `args.firstDay.getDate()`.
-- The endpoint returns a JSON array. Map each item to `{ start, end, title, resource }` and push to a new array, then set it as the calendar's events.
+- The endpoint returns a JSONP array. Map each item to `{ start, end, title, resource }` and push to a new array, then set it as the calendar's events.
 - After loading completes, show a Toast with message `"New events loaded"`.
-- Fetch as JSON using `getJson(url, callback)`. In the callback, map each returned item to `{ start, end, title, resource }`, set as the calendar's events, and show a `Toast` with `"New events loaded"`. Use `inst.setEvents(events)` for the imperative API.
+- Fetch via JSONP using `getJson(url, callback, 'jsonp')`. In the callback, map each returned item to `{ start, end, title, resource }`, set as the calendar's events, and show a `Toast` with `"New events loaded"`. Use `inst.setEvents(events)` for the imperative API.
 
 ## What this demo shows
 

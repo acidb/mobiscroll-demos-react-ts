@@ -20,7 +20,7 @@ properties of the timeline to set such a view up.
 
 - Use `type: 'week'` with `startDay: 1` and `endDay: 5` to limit the view to Monday through Friday.
 - Set `startTime: '08:00'` and `endTime: '20:00'` to restrict the horizontal time axis to the relevant school hours.
-- Set `resolutionHorizontal: 'hour'` so each column on the time axis represents one hour.
+- Set `resolutionHorizontal: 'hour'` so each column on the time axis represents one hour, and `columnWidth: 'xlarge'` so the names of the professors fit.
 - Set `resolutionVertical: 'day'` to make the vertical axis repeat all resources under each day of the week, creating a timetable layout where rows represent classroom-per-day combinations rather than resources alone.
 - Define resources as a flat list of classrooms. Each classroom row appears once under every day in the vertical axis.
 - Use `renderTimelineDay` (Angular: `timelineDayTemplate`, Vue: `#timelineDay` slot) to render a custom day label with the full day name and the formatted date.

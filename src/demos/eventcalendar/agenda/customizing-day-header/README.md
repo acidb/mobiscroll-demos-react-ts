@@ -12,7 +12,7 @@ In this demo, setting the `showEmptyDays`  property to true allows us to add fun
 
 - Use `view: { agenda: { type: 'month', showEmptyDays: true } }`. `showEmptyDays: true` ensures days with no events still render their day header row, which is where the custom template appears.
 - Pass a custom day header via `renderAgendaDay` (React/JS/jQuery) / `agendaDayTemplate` (Angular) / `agendaDay` slot (Vue). The template receives the `day` object — render the date with `formatDate('D MMM YYYY', day.date)` and an "Add event" Button alongside it.
-- On "Add event" click: append `{ title: 'Event', start: day.date }` to the events array (frameworks) or call `inst.addEvent(...)` (JS/jQuery), then show a Toast confirmation. Load initial events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()`. JS/jQuery: call `inst.setEvents(events)` in the callback.
+- On "Add event" click: append `{ title: 'Event', start: day.date }` to the events array (frameworks) or call `inst.addEvent(...)` (JS/jQuery), then show a Toast confirmation. Load initial events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP using `getJson(url, callback, 'jsonp')`. Angular: use `HttpClient.jsonp()`. JS/jQuery: call `inst.setEvents(events)` in the callback.
 
 ## What this demo shows
 

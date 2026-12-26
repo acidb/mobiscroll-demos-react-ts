@@ -17,7 +17,7 @@ The `responsive` option is equipped with five breakpoints - `xsmall`, `small`, `
   - `custom` with `breakpoint: 600`: `scheduler: { type: 'week' }` — week scheduler at 600px and above
 - The five built-in breakpoint keys are `xsmall`, `small`, `medium`, `large`, `xlarge`. Custom numeric breakpoints can be added under any key using the `breakpoint` property.
 - Since `xsmall` starts at 0px, every container width is covered and no top-level `view` is needed. Each breakpoint entry can override any `Eventcalendar` option, not just `view`.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. For the imperative API, call `inst.setEvents(events)` in the callback.
+- Load events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP using `getJson(url, callback, 'jsonp')`. For the imperative API, call `inst.setEvents(events)` in the callback.
 
 ## What this demo shows
 

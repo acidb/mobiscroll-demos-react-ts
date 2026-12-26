@@ -8,7 +8,7 @@ Customize the date headers of the scheduler by adding relevant content, labels o
 
 ## Implementation instructions
 
-- Use `view: { scheduler: { type: 'week', allDay: false, startDay: 1, endDay: 5, startTime: '08:00', endTime: '17:00' } }` — Mon–Fri, 8am–5pm, no all-day row. Set `groupBy: 'date'`. Load events via `getJson` from a JSON endpoint on mount.
+- Use `view: { scheduler: { type: 'week', allDay: false, startDay: 1, endDay: 5, startTime: '08:00', endTime: '17:00' } }` — Mon–Fri, 8am–5pm, no all-day row. Set `groupBy: 'date'`. Load events via `getJson` from a JSONP endpoint on mount.
 - Define 3 resources, each with `id`, `name`, `color`, and `img` (avatar URL): Ryan, Kate, John.
 - Define a local `milestones` array of 3 objects (`date`, `name`, `color`) with dates relative to today (2 days ago, yesterday, tomorrow).
 - Pass a custom day header renderer to `renderSchedulerDay` (Angular: `schedulerDayTemplate`, Vue: `#schedulerDay` slot). The renderer receives `args.date` — render the full day name with `formatDate('DDDD', date)` and the month/day with `formatDate('MMMM DD', date)`. Look up a milestone by comparing `+new Date(milestone.date) === +date`; if found, render a colored badge with the milestone name.

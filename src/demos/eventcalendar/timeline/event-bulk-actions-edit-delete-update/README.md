@@ -15,7 +15,7 @@ Custom actions can be performed with external buttons or with context menu activ
 - Use `timeline: { type: 'week' }` — a weekly view.
 - Set `selectMultipleEvents: true` to enable Ctrl/Shift/Cmd+click multi-selection and Shift + drag area selection.
 - Define 6 named resources (Ryan, Kate, John, Mark, Sharon, Ashley) each with `id`, `name`, and `color`.
-- Load events asynchronously from `https://node.mobiscroll.com/trial/timeline-events/` as JSON; set them on the calendar after load.
+- Load events asynchronously from `https://trial.mobiscroll.com/timeline-events/` via JSONP; set them on the calendar after load.
 - Use a two-column layout: the calendar occupies 9/12 columns (pushed right), the sidebar 3/12 (pulled left). The sidebar contains three action buttons ("Select all from view", "Reset selection", "Update selected") and a scrollable list of currently selected event titles.
 - Track `firstDay` and `lastDay` via `onPageLoading` (`args.firstDay` / `args.lastDay`). These are used by "Select all from view".
 - `onSelectedEventsChange` → update the current selection and refresh the displayed titles list. React/Angular/Vue: the selection is tracked via the bound `selectedEvents` prop/binding (two-way); this handler just mirrors it into local state for the titles list.

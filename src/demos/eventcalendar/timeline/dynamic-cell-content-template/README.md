@@ -16,7 +16,7 @@ to try out different timeline resolution settings.
 
 ## Implementation instructions
 
-- Use `timeline: { type: 'month', resolutionHorizontal: 'day', startDay: 1, endDay: 5, eventDisplay: 'fill' }` — a monthly timeline with one column per day, Mon–Fri only, events listed as fills rather than positioned by time.
+- Use `timeline: { type: 'month', resolutionHorizontal: 'day', startDay: 1, endDay: 5, eventDisplay: 'fill', columnWidth: 'large' }` — a monthly timeline with one column per day, Mon–Fri only, events listed as fills rather than positioned by time.
 - Define 4 plain resources (Resource A–D) with only `id` and `name` — no `color` needed. Events have no `color` either; the cell badge provides the workload indicator instead.
 - Build an `iconMap` that maps event title strings to Mobiscroll icon names (e.g. `Review → 'calendar'`, `Demo → 'play'`, `Kickoff → 'flag'`). Use the keys of this map as the pool of valid event titles.
 - Use `renderCell` (Angular: `cellTemplate`, Vue: `#cell`) to inject content into each timeline cell. The render function receives a `cell` object with `cell.events` (the events on that cell), `cell.date`, and `cell.resource`. From `cell.events`, compute the total scheduled hours by summing each event's duration, and render: a workload badge showing `{hours}h / 8h`, a "+" add button, and a row of deduplicated event-type icons (one icon per distinct title using `mbsc-icon-{iconName}`).

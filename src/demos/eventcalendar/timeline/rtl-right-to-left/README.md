@@ -16,7 +16,7 @@ RTL support is built in and can be explicitly controlled through the `rtl` optio
 
 - Use `timeline: { type: 'day' }` — a single-day timeline view.
 - Define 6 resources with `id`, `name`, and `color`.
-- Load events from `https://node.mobiscroll.com/trial/timeline-events/` as JSON using `getJson(url, callback)`. Call `inst.setEvents(events)` for the imperative API.
+- Load events from `https://trial.mobiscroll.com/timeline-events/` via JSONP using `getJson(url, callback, 'jsonp')`. Call `inst.setEvents(events)` for the imperative API.
 - Pass `rtl={true}` to the `Eventcalendar`. This flips the entire layout: the resource column moves to the right, the timeline scrolls right-to-left, and the header navigation mirrors accordingly.
 - No locale needs to be set — `rtl` can be applied independently of locale. When a locale with built-in RTL support is applied (e.g. Arabic, Hebrew, Farsi), the `rtl` direction is inherited automatically from the locale without needing to set the prop explicitly.
 

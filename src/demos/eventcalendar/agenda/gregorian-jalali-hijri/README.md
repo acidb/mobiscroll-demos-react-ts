@@ -24,7 +24,7 @@ The agenda supports multiple calendar systems. You can control it with the `cale
   - **Jalali**: `calendarSystem: jalaliCalendar`, `locale: localeFa`
   - **Hijri**: `calendarSystem: hijriCalendar`, `locale: localeAr`
   - Import `jalaliCalendar`, `hijriCalendar`, `localeEn`, `localeFa`, `localeAr` from the Mobiscroll package.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON once using `getJson(url, callback)`. Angular: use `HttpClient.get()`. Pass the same events array to all three instances. For the imperative API, call `inst.setEvents(events)` on all three instances in the callback.
+- Load events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP once using `getJson(url, callback, 'jsonp')`. Angular: use `HttpClient.jsonp()`. Pass the same events array to all three instances. For the imperative API, call `inst.setEvents(events)` on all three instances in the callback.
 
 ## What this demo shows
 

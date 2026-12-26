@@ -20,7 +20,7 @@ With the [swipe](https://mobiscroll.com/docs/react/eventcalendar/agenda#view-age
 
 - Use `view: { calendar: { type: 'week' }, agenda: { type: 'day', swipe: true } }` — the week calendar grid and the daily agenda list are rendered together as a single component; clicking a day in the calendar scrolls the agenda to that day.
 - `swipe: true` on the agenda view (new in 6.3.0, `false` by default) enables swiping between days on touch devices. With the calendar view it has effect only when the agenda shows one day or the same page as the calendar; the previous and next days are rendered during the swipe.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()` instead. JS/jQuery: call `inst.setEvents(events)` in the callback.
+- Load events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP using `getJson(url, callback, 'jsonp')`. Angular: use `HttpClient.jsonp()` instead. JS/jQuery: call `inst.setEvents(events)` in the callback.
 - On `onEventClick`: show a Mobiscroll `Toast` with `args.event.title`.
 
 ## What this demo shows

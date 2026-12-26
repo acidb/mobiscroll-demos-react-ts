@@ -19,8 +19,8 @@ Use the `onPageLoading` lifecycle event to load the data runtime. You can [learn
 ## Implementation instructions
 
 - Use `view: { scheduler: { type: 'day' } }`.
-- **On-demand loading** is driven by `onPageLoading`, which fires on every page navigation. Inside the handler, read the year, month, and day from the event args — React/Vue use `args.month`; Angular/JS/jQuery use `args.firstDay` — then build `https://node.mobiscroll.com/trial/weeklyevents/?year=YYYY&month=M&day=D`.
-- Fetch as JSON: React/Vue call `getJson(url, callback)`; JS calls `mobiscroll.getJson(url, callback)`; jQuery calls `$.getJSON(url, callback)`; Angular uses `HttpClient.get()`. React/Angular/JS/jQuery map each returned item to `{ start, end: item.end || '', allDay, title, color }` before setting events; Vue sets the raw response directly. Imperative API (JS/jQuery): call `inst.setEvents(events)` in the callback. Show a `Toast` with `"New events loaded"` after each load.
+- **On-demand loading** is driven by `onPageLoading`, which fires on every page navigation. Inside the handler, read the year, month, and day from the event args — React/Vue use `args.month`; Angular/JS/jQuery use `args.firstDay` — then build `https://trial.mobiscroll.com/weeklyevents/?year=YYYY&month=M&day=D`.
+- Fetch via JSONP: React/Vue call `getJson(url, callback, 'jsonp')`; JS calls `mobiscroll.getJson(url, callback, 'jsonp')`; jQuery calls `$.getJSON(url + '&callback=?', callback)`; Angular uses `HttpClient.jsonp()`. React/Angular/JS/jQuery map each returned item to `{ start, end: item.end || '', allDay, title, color }` before setting events; Vue sets the raw response directly. Imperative API (JS/jQuery): call `inst.setEvents(events)` in the callback. Show a `Toast` with `"New events loaded"` after each load.
 
 ## What this demo shows
 

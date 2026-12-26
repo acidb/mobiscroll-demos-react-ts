@@ -16,7 +16,7 @@ While users interact with the UI events like `onEventClick`, `onInit`, `onSelect
 
 ## Implementation instructions
 
-- Use `view: { agenda: { type: 'month' } }`. Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()`. For the imperative API, call `inst.setEvents(events)` in the callback.
+- Use `view: { agenda: { type: 'month' } }`. Load events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP using `getJson(url, callback, 'jsonp')`. Angular: use `HttpClient.jsonp()`. For the imperative API, call `inst.setEvents(events)` in the callback.
 - Wire all lifecycle hooks on the `Eventcalendar` component. Each handler receives an `args` object (except `onInit` and `onDestroy`). Group the hooks by purpose:
   - **Initialization**: `onInit` — fires once when the component initialises; `onDestroy` — fires on teardown.
   - **Event interaction**: `onEventClick`, `onEventDoubleClick`, `onEventHoverIn`, `onEventHoverOut`, `onEventRightClick` — each receives `args` with the event data and DOM event.

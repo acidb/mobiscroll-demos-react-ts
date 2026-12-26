@@ -14,7 +14,7 @@ The buffers can be customized through the `renderBufferBefore` and `renderBuffer
 
 ## Implementation instructions
 
-- Use `timeline: { type: 'day' }` for a single-day view with all resources as rows.
+- Use `timeline: { type: 'day', columnWidth: 'medium' }` for a single-day view with all resources as rows and columns wide enough for the custom events.
 - Define 3 person resources (Ryan, Kate, John), each with `id`, `name`, and `color`. Event colors are set per-event independently of resource colors.
 - Add a custom `taskType` property to each event containing a Mobiscroll icon name string (e.g. `'cogs'`, `'material-repeat'`, `'material-search'`, `'material-format-paint'`). Each event also carries `bufferBefore` and `bufferAfter` values in minutes. Use `dyndatetime` offsets so events always fall on today.
 - Use `renderTimelineEvent` (Angular: `timelineEventTemplate`, Vue: `#timelineEvent`) to fully replace the default event rendering. The render function receives `data` with `data.original` (the raw event object), `data.color` (the resolved event color), and `data.start` (a pre-formatted start time string). Render a Mobiscroll icon via the class `mbsc-icon mbsc-font-icon mbsc-icon-{taskType}`, the formatted start time, and the event title.
