@@ -34,7 +34,7 @@ For a custom order on a theme to theme basis, you will need to use a little CSS.
 
 ## Implementation instructions
 
-- Start with `view: { scheduler: { type: 'week' } }`. Load events via `getJson` from a JSONP endpoint on mount.
+- Start with `view: { scheduler: { type: 'week' } }`. Load events via `getJson` from a JSON endpoint on mount.
 - Track the current date via `onSelectedDateChange` so the custom navigation buttons know where the view is.
 - Pass a custom header renderer to `renderHeader` (Angular: `headerTemplate`, Vue: `#header` slot). The header contains three sections:
   - **Left**: `CalendarNav` — displays the current period label.

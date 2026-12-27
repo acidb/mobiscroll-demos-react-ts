@@ -18,7 +18,7 @@ This a great way for adding special meaning to certain days and time ranges.
 
 - Use `timeline: { allDay: false, type: 'week', startDay: 1, endDay: 5, startTime: '09:00', endTime: '18:00' }` — a Mon–Fri work week view with the 9am–6pm time range and no all-day row.
 - Define 5 resources (A–E), each with `id`, `name`, and `color`.
-- Load events from `https://trial.mobiscroll.com/timeline-events/` via JSONP using `getJson(url, callback, 'jsonp')`. In the callback, call `inst.setEvents(events)` for the imperative API.
+- Load events from `https://node.mobiscroll.com/trial/timeline-events/` as JSON using `getJson(url, callback)`. In the callback, call `inst.setEvents(events)` for the imperative API.
 - **Invalid block** — pass one entry to the `invalid` array: 12:00–13:00 recurring on weekdays (`weekDays: 'MO,TU,WE,TH,FR'`), with `title: 'Lunch break'` and `cssClass: 'md-lunch-break-class mbsc-flex'`. This blocks the lunch slot across all resources and renders it with a custom diagonal grey-stripe pattern, centered bold text.
 - **Color overlays** — pass 12 entries to the `colors` array, each targeting a specific resource and time range recurring on one weekday. Assign one of three CSS classes per entry:
   - `md-rect-bg`: a pink checkerboard pattern (4 entries across different resources and weekdays)

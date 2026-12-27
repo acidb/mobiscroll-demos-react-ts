@@ -20,11 +20,11 @@ This dramatically improves performance in case of a large event count since not 
 - Define 25 resources (Resource 1–25) with varied colors.
 - **Scroll-triggered loading** is driven by `onVirtualLoading`, which fires whenever the user scrolls horizontally or vertically through the virtualized timeline. Inside the handler, read `args.viewStart` and `args.viewEnd` to get the currently visible time window, then build the API URL:
   ```
-  https://trial.mobiscroll.com/load-data-scroll/?start=YYYY-MM-DD&end=YYYY-MM-DD
+  https://node.mobiscroll.com/trial/load-data-scroll/?start=YYYY-MM-DD&end=YYYY-MM-DD
   ```
   Format both dates with `formatDate('YYYY-MM-DD', args.viewStart)` and `formatDate('YYYY-MM-DD', args.viewEnd)`.
-- The endpoint returns a JSONP object with an `events` property (not a plain array). Read `data.events` after the fetch.
-- Fetch via JSONP using `getJson(url, callback, 'jsonp')`. The endpoint returns an object — read `data.events`, not the raw response. After loading, React/Angular/Vue: assign `data.events` to the state/property bound to the `data` prop. JS/jQuery (imperative API): call `inst.setEvents(data.events)`. Then show a `Toast` with `duration: 1000`.
+- The endpoint returns a JSON object with an `events` property (not a plain array). Read `data.events` after the fetch.
+- Fetch as JSON using `getJson(url, callback)`. The endpoint returns an object — read `data.events`, not the raw response. After loading, React/Angular/Vue: assign `data.events` to the state/property bound to the `data` prop. JS/jQuery (imperative API): call `inst.setEvents(data.events)`. Then show a `Toast` with `duration: 1000`.
 
 ## What this demo shows
 

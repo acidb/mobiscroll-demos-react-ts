@@ -9,7 +9,7 @@ The empty space above the resource list can be customized through the `renderRes
 ## Implementation instructions
 
 - Use `timeline: { type: 'week', startDay: 1, endDay: 5 }` — a Mon–Fri week view.
-- Define 6 venue resources (Flatiron Room, The Capital City, Heroes Square, Thunderdome, King's Landing, Gathering Field), each with `id`, `name`, `color`, and a custom `seats` property (capacity count). Load events from `https://trial.mobiscroll.com/daily-weekly-events/` via `getJson` (Angular: `HttpClient.jsonp`).
+- Define 6 venue resources (Flatiron Room, The Capital City, Heroes Square, Thunderdome, King's Landing, Gathering Field), each with `id`, `name`, `color`, and a custom `seats` property (capacity count). Load events from `https://node.mobiscroll.com/trial/daily-weekly-events/` via `getJson` (Angular: `HttpClient.get`).
 - Use `renderResource` (Angular: `resourceTemplate`, Vue: `#resource`) to render each resource row label. The renderer receives the resource object — render `resource.name` and `resource.seats + ' seats'` as two separate elements side by side.
 - Use `renderResourceHeader` (Angular: `resourceHeaderTemplate`, Vue: `#resourceHeader`) to replace the empty top-left corner above the resource sidebar. This renderer receives no arguments — it renders static column labels (`'Room'` and `'Capacity'`) that visually align with the two elements rendered by `renderResource` below.
 

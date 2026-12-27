@@ -27,7 +27,7 @@ If you're interested in invalids for a given range (including recurring occurren
 ## Implementation instructions
 
 - Use `view: { scheduler: { type: 'week' } }`. Enable `dragToCreate: true`, `dragToMove: true`, `dragToResize: true`. Set `invalidateEvent: 'strict'`.
-- Load events via `getJson` from a JSONP endpoint on mount; for the imperative API, call `inst.setEvents(events)`.
+- Load events via `getJson` from a JSON endpoint on mount; for the imperative API, call `inst.setEvents(events)`.
 - Pass an `invalid` array with four recurring ranges:
   - Weekends: `{ recurring: { repeat: 'weekly', weekDays: 'SA,SU' } }`
   - Lunch break: `{ start: '12:00', end: '13:00', title: 'Lunch break', recurring: { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' } }`

@@ -18,7 +18,7 @@ With the [swipe](https://mobiscroll.com/docs/react/eventcalendar/scheduler#view-
 
 - Use `view: { calendar: { type: 'week' }, scheduler: { type: 'day', swipe: true } }` — a week calendar above a single-day scheduler with a scrollable time grid. Selecting a day in the week calendar shows that day in the scheduler.
 - `swipe: true` on the scheduler view (new in 6.3.0, `false` by default) enables swiping between days on touch devices. With the calendar view it has effect only when the scheduler shows one day or the same page as the calendar. Without the calendar view, a swipeable day view shows the day of the page in its header instead of the days of the week, which is why the week calendar is added here.
-- Load events from `https://trial.mobiscroll.com/events/?vers=5` via JSONP using `getJson(url, callback, 'jsonp')`. For the imperative API, call `inst.setEvents(events)` in the callback.
+- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. For the imperative API, call `inst.setEvents(events)` in the callback.
 - Handle `onEventClick` to show a toast with `args.event.title`.
 
 ## What this demo shows

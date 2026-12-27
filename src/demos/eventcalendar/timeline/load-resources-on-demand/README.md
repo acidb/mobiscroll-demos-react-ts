@@ -25,7 +25,7 @@ Use the `onResourceExpand` lifecycle event to load the data runtime. You can [le
 - **`onResourceExpand` handler** (`loadChildResources`):
   1. Get `args.resourceObj` — the expanded group's resource object.
   2. Guard with `if (!resource.loaded)` to prevent re-fetching an already-expanded group.
-  3. Fetch `https://trial.mobiscroll.com/load-resources/?res={args.resource}` (JSONP, where `args.resource` is the group's id).
+  3. Fetch `https://node.mobiscroll.com/trial/load-resources/?res={args.resource}` (JSON, where `args.resource` is the group's id).
   4. On response: mutate `resource.children = data.resources` and `resource.loaded = true`, then merge `data.events` into the existing events array.
   5. Update both events and resources state with the merged arrays (spread to signal change), and show a Toast `"Resources loaded"`; for the imperative API, call `inst.setOptions({ data: newEvents, resources: newResources })`.
 
