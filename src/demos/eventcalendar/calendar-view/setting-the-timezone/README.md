@@ -29,7 +29,7 @@ There are two angles regarding timezones:
 - **Creating events** Clicking and dragging across day cells creates a new event.
 - **Day states** Hovering over a day cell highlights the day number in the top-right corner with a gray background.
 - **Calendar header** The header shows the current month and year on the left. On the right side, the previous and next arrow buttons for changing months, and a Today button for returning to the current date.
-- **Timezone controls** A `Date timezone is:` label appears next to the month view left uppder sied which shows the event data timezone as UTC in a non-editable input.
+- **Timezone controls** A `Data timezone is:` label appears on the upper left side, next to the month view, and shows the event data timezone as UTC in a non-editable input.
 - **Display timezone selector** A `Display timezone is:` label appears below the data timezone field and is paired with a selectable input that opens a timezone picker.
 - **Timezone conversion** Choosing a different display timezone updates the visible event times in the month view based on the selected timezone.
 

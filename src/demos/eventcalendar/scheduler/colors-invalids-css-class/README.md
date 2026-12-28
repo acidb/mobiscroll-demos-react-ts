@@ -12,7 +12,7 @@ you can customize how these blocks and disabled times look by passing a `cssClas
 `invalid` array elements.
 
 The output could be a custom pattern, custom styling for the labels or anything that you'd like to render as the background.
-This a great way for adding special meaning to certain days and time ranges.
+This is a great way for adding special meaning to certain days and time ranges.
 
 ## Implementation instructions
 

@@ -22,7 +22,7 @@ Build in responsiveness into your @framework form using the grid layout. Define 
 
 ## What this demo shows
 
-- Shows a sesponsive form grid which adapts the form layout to different viewport widths.
+- Shows a responsive form grid which adapts the form layout to different viewport widths.
 - **Breakpoint behavior** Changes fields from a single-column layout to multiple columns as more horizontal space becomes available.
 - **Column spans** Uses different column widths to control how much horizontal space each field occupies at each breakpoint.
 - **Screen sizes** Uses the same form configuration to create layouts suited to mobile, tablet, and desktop screens.

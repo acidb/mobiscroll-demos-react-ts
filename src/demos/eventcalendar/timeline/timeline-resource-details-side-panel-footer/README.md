@@ -24,8 +24,8 @@ in which the resources appear follows the order of the array passed to the compo
 The resources column has a default width that may not be sufficient to fit its content. This can be adjusted by overriding it with a CSS rule:
 
 ```css
-.md-resource-details .mbsc-timeline-resource-col {
-width: 280px;
+.mds-resource-details .mbsc-timeline-resource-col {
+width: 335px;
 }
 ```
 
@@ -41,7 +41,7 @@ width: 280px;
 - **Sidebar column (right side):** Shows calculated revenue per resource using `renderSidebar` / `sidebarTemplate` / `sidebar` slot. Revenue = sum of `days × price` across all events booked on that resource in the visible month, where days = date difference between event start and end.
 - **Sidebar header:** Render a sortable "Revenue" header using `renderSidebarHeader` / `sidebarHeaderTemplate` / `sidebarHeader` slot. Clicking it sorts resources by revenue with the same asc/desc/def cycle.
 - **Sidebar footer:** Show the total revenue across all resources using `renderSidebarFooter` / `sidebarFooterTemplate` / `sidebarFooter` slot. Recompute on every event change.
-- **Day column header:** Render each day's header as a clickable sort control using `renderTimelineDay` (Angular: `timelineDayTemplate`, Vue: `#timelineDay`). Clicking a day header sorts resources by `busyHours` on that day — total booked hours per resource for that specific date. Apply the same sort arrow CSS class as resource headers.
+- **Day column header:** Render each day's header as a clickable sort control using `renderTimelineDay` (Angular: `timelineDayTemplate`, Vue: `#timelineDay`). Clicking a day header sorts resources by `busyHours` on that day — total booked hours per resource for that specific date. Apply the same sort arrow CSS class as resource headers. A custom header replaces the built-in mark of the current day, so add a CSS class when `isActive` is `true` in the template's data.
 - **Day footer:** Show occupancy percentage per day using `renderDayFooter` / `dayFooterTemplate` / `dayFooter` slot. Occupancy = count of distinct resources that have at least one event on that day, divided by total resource count, expressed as a percentage.
 - **Sorting logic:** Maintain `sortColumn`, `sortDirection` (asc/desc/def), and `sortDay` (the clicked day's timestamp, or null for resource-column sorts). Clicking the same column again cycles direction; clicking a different column resets to ascending. When `sortDirection` is `def`, restore original resource order (by `id`). Before sorting by `busyHours`, pre-compute `resource.busyHours` for the clicked day from the loaded events.
 - **Data refresh:** Call `refreshData()` in `onPageLoading` (fires on initial load and month navigation) and after `onEventCreated`, `onEventDeleted`, and `onEventUpdated`. After refresh, re-apply the current sort so the order stays consistent.

@@ -36,7 +36,7 @@ There are two angles regarding timezones:
 ## What this demo shows
 
 - A desktop weekly timeline where days are arranged horizontally and resources are listed as rows on the left.
-- **Timezone controls** A `Date timezone is:` label appears next to the week view left uppder sied which shows the event data timezone as UTC in a non-editable input.
+- **Timezone controls** A `Data timezone is:` label appears on the upper left side, next to the week view, and shows the event data timezone as UTC in a non-editable input.
 - **Display timezone selector** A `Display timezone is:` label appears below the data timezone field and is paired with a selectable input that opens a timezone picker.
 - **Timezone conversion** Choosing a different display timezone updates the visible event times in the week view based on the selected timezone.
 - **Header navigation** The month and year label opens date navigation, while the previous and next arrows move between weeks and the Today button returns to the current date.

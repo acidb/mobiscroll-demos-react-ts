@@ -8,7 +8,7 @@ Managing a fleet of delivery trucks means constantly matching incoming jobs agai
 
 To enable external drops from the sidebar, set `externalDrop` to `true` on the timeline, and initialize each job card in the sidebar using the `draggable` component with `dragData` pointing to the full job object.
 
-When the dispatcher starts dragging a job, the `onEventDragStart` event fires and drives a real-time resource validation pass: trucks with insufficient cargo capacity or a conflicting scheduled trip are filtered out of the resource list, and the grid is locked outside the job's pickup-to-drop-off window using the `invalid` option. This gives the dispatcher an immediate visual map of valid drop targets.
+When the dispatcher starts dragging a job, the `onEventDragStart` event fires and drives a real-time resource validation pass: trucks with insufficient cargo capacity or a conflicting scheduled trip are grayed out in the resource list, and the grid is locked outside the job's pickup-to-drop-off window using the `invalid` option. This gives the dispatcher an immediate visual map of valid drop targets.
 
 A successful drop is confirmed via `onEventCreated`, which removes the job from the sidebar and marks it as scheduled. If the drop lands in an invalid position, `onEventCreateFailed` snaps the job to the first free slot within the time window instead of rejecting the drop outright. The same snap logic runs for existing event moves via `onEventUpdateFailed`.
 

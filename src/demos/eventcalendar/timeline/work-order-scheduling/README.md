@@ -28,7 +28,7 @@ to show the $ value and print the total daily revenue below every day in the hea
 - Use `renderTimelineEventContent` (Angular: `timelineEventContentTemplate`, Vue: `#timelineEventContent` slot) to display a custom event body that shows the work order title alongside a cost badge.
 - Use `renderTimelineDay` (Angular: `timelineDayTemplate`, Vue: `#timelineDay` slot) to render a custom column header for each day. Calculate the total daily revenue by summing the `cost` field from the `events` array provided in the render args, and display it below the date label.
 - Use `onEventCreated` to intercept newly created events and open the add popup. Use `onEventClick` to open the edit popup for existing events. Pass `args.target` from `onEventCreated` as the popup `anchor` so the anchored popover positions itself relative to the new event.
-- Build the popup with the `Popup` component. Use the `responsive` option to show a full-screen bottom sheet on mobile and a fixed-width anchored popover on larger screens.
+- Build the popup with the `Popup` component. Use the `responsive` option to show a full-screen bottom sheet on mobile and a fixed-width anchored popover on larger screens. Set `closeOnOverlayClick: false` on the popup, so that a click outside doesn't close the form and lose what was typed.
 - Include a resource assignment section in the popup using checkboxes for each leaf resource, grouped visually by subcategory. Initialize the checked state from the event's `resource` array and write it back on save so the work order is reassigned across the correct rows.
 - After saving, call `navigateToEvent` on the calendar instance ref to scroll the timeline to the updated or newly created work order.
 - For deletion, remove the event immediately from the data array and show a `Snackbar` with an Undo action that restores it if the user reverses the action.
@@ -54,7 +54,7 @@ to show the $ value and print the total daily revenue below every day in the hea
 - **Time selection** The start and end inputs open a time picker with range selection.
 - **Event editing** Clicking or tapping an existing event opens the same dialog in edit mode with the current values prefilled.
 - **Editable properties** In edit mode, event details can be changed before saving.
-- **Save and close behavior** Clicking outside the dialog or pressing Cancel closes the editor without applying changes, while Save updates or save the event.
+- **Save and close behavior** Pressing Cancel or Escape closes the editor without applying changes, while Save updates the event. A click outside the dialog keeps it open with what was typed.
 - **Delete flow** The edit dialog includes a Delete work order action that removes the event from the timeline.
 - **Undo feedback** After deletion, a centered bottom toast appears with an Undo action so the deleted event can be restored.
 - **Event interaction** Events are highlighted on hover and show drag and resize handles for repositioning or changing duration.

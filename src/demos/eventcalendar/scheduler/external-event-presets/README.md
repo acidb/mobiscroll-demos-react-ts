@@ -18,7 +18,7 @@ Whenever there is more information to be captured, like detailed task notes, cus
 - Define an `invalid` array with two recurring ranges: weekends (`SA,SU`) and a lunch break (`12:00–12:30`, Mon–Fri).
 - Define 6 static preset tasks, each with `title`, `color`, `start`, `end` (time strings that determine event duration when dropped), and `length` (display string): Tire change (0.5h), Brake maintenance (1.5h), Fluid maintenance (2h), Oil change (2h), Electrical inspection (2.5h), Engine inspection (4.5h).
 - Render each task as a draggable item: wrap it with `Draggable` (Angular: `mbsc-draggable` directive, Vue: `MbscDraggable`) and pass `dragData` set to the task object. Tasks remain in the list after dropping — they are presets, not consumed items.
-- On `onEventCreated`, open a `Popup` anchored to `args.target` with the title "Assign task". The popup contains a read-only `Input` pre-filled with the task title, a `Textarea` for details, and a `Select` for technician (7 names). On popup close, show a toast "New task added".
+- On `onEventCreated`, open a `Popup` anchored to `args.target` with the title "Assign task". The popup contains a read-only `Input` pre-filled with the task title, a `Textarea` for details, and a `Select` for technician (7 names). On popup close, show a toast "New task added". Set `closeOnOverlayClick: false` on the popup, so that a click outside doesn't close the form and lose what was typed.
 - On `onEventCreateFailed`, show a toast "Can't create event on this date". On `onEventUpdateFailed`, show a toast "Can't add event on this date".
 
 ## What this demo shows

@@ -12,11 +12,11 @@ you can customize how these blocks and disabled times look by passing a `cssClas
 `invalid` array elements.
 
 The output could be a custom pattern, custom styling for the labels or anything that you'd like to render as the background.
-This a great way for adding special meaning to certain days and time ranges.
+This is a great way for adding special meaning to certain days and time ranges.
 
 ## Implementation instructions
 
-- Use `timeline: { allDay: false, type: 'week', startDay: 1, endDay: 5, startTime: '09:00', endTime: '18:00' }` — a Mon–Fri work week view with the 9am–6pm time range and no all-day row.
+- Use `timeline: { type: 'week', startDay: 1, endDay: 5, startTime: '09:00', endTime: '18:00' }` — a Mon–Fri work week view with the 9am–6pm time range.
 - Define 5 resources (A–E), each with `id`, `name`, and `color`.
 - Load events from `https://node.mobiscroll.com/trial/timeline-events/` as JSON using `getJson(url, callback)`. In the callback, call `inst.setEvents(events)` in JavaScript and jQuery.
 - **Invalid block** — pass one entry to the `invalid` array: 12:00–13:00 recurring on weekdays (`weekDays: 'MO,TU,WE,TH,FR'`), with `title: 'Lunch break'` and `cssClass: 'md-lunch-break-class mbsc-flex'`. This blocks the lunch slot across all resources and renders it with a custom diagonal grey-stripe pattern, centered bold text.
@@ -50,7 +50,7 @@ This a great way for adding special meaning to certain days and time ranges.
 
 ## Best for
 
-- **Recurring marked hours** Highlighting repeated time ranges such as lunch breaks, maintenance windows, or blocked working hours in a weekly timline.
+- **Recurring marked hours** Highlighting repeated time ranges such as lunch breaks, maintenance windows, or blocked working hours in a weekly timeline.
 - **Special dates and observances** Marking public holidays, company observances, or other notable dates directly in the timeline background.
 - **Timeline overview screens** Adding background cues that help people scan important hours while keeping event cards visible and readable.
 - **Availability context** Showing non-event time markers alongside scheduled events without turning those markers into regular event cards.

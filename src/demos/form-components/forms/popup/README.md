@@ -15,7 +15,7 @@ When working with the [event calendar](https://demo.mobiscroll.com/react/eventca
 ## Implementation instructions
 
 - `Popup` renders arbitrary content as children; the demo places two `mbsc-form-group` blocks inside it containing an `Input` (Title), a `Textarea` (Description), a `Switch` (All-day), two more `Input`s (Starts/Ends), and a `SegmentedGroup` with two segments (Show as busy/free).
-- `buttons: ['set', 'cancel']` renders Set/Cancel action buttons in the popup's footer.
+- `buttons: ['set', 'cancel']` renders Set/Cancel action buttons in the popup's footer. `closeOnOverlayClick: false` keeps the form open when the user clicks outside it, so what was typed isn't lost.
 - `display: 'anchored'` anchors the popup to a trigger element rather than centering it; `anchor` is the DOM element it positions against. In JS/jQuery, `anchor` is applied via `.setOptions({ anchor: event.target })` right before calling `.open()`; React/Vue bind it as an `anchor`/`:anchor` prop driven by state set to `event.target` on click.
 - `contentPadding: false` removes the popup's default inner padding so the form fields control their own spacing.
 - `fullScreen: true` makes the popup fill the screen; `responsive: { medium: { display: 'anchored', width: 400, fullScreen: false, touchUi: false } }` overrides `display`, `width`, `fullScreen`, and `touchUi` at the `medium` breakpoint so larger screens get a fixed-width anchored panel with desktop (non-touch) styling instead of the full-screen mobile layout.

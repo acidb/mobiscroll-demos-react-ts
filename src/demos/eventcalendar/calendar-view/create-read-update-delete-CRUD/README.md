@@ -29,7 +29,7 @@ Delete can be implemented inside the edit dialog with a button. It's just a matt
 - **On popup close (add mode, not confirmed)**: if `isEdit` is false and `isSuccess` is false, refresh the events array (spread trick) to strip the temporary event; in JavaScript and jQuery, call `calendar.removeEvent(event)` in the popup's `onClose` handler.
 - **"Add" button**: build the event from form state, append to the events array, set `isSuccess = true`, call `inst.navigateToEvent(newEvent)`, close popup.
 - **"Save" button**: build updated event from form state, find by `id` and splice in place, call `inst.navigateToEvent(updatedEvent)`, close popup.
-- **Popup form fields**: **Title** (`Input`), **Description** (`Textarea`), **All-day** (`Switch` — when on, switches the date picker to date-only and removes the Travel time row), **Start/End** (a `Datepicker` in range mode with `startInput`/`endInput`; controls are `['datetime']` normally, `['date']` for all-day), **Travel time** (`Dropdown` with None/5/15/30 min/1 h/1.5 h/2 h options mapped to `bufferBefore` in minutes — hidden when all-day), **Color** (a clickable row opening a color picker popup with 10 swatches), **Show as busy / free** (`SegmentedGroup` mapping to the `free` boolean), and a **Delete event** button (visible in edit mode only).
+- **Popup form fields**: **Title** (`Input`), **Description** (`Textarea`), **All-day** (`Switch` — when on, switches the date picker to date-only and removes the Travel time row), **Start/End** (a `Datepicker` in range mode with `startInput`/`endInput`; controls are `['datetime']` normally, `['date']` for all-day), **Travel time** (`Dropdown` with None/5/15/30 min/1 h/1.5 h/2 h options mapped to `bufferBefore` in minutes — hidden when all-day), **Color** (a clickable row opening a color picker popup with 10 swatches), **Show as busy / free** (`SegmentedGroup` mapping to the `free` boolean), and a **Delete event** button (visible in edit mode only). Set `closeOnOverlayClick: false` on the popup, so that a click outside doesn't close the form and lose what was typed.
 - The color picker is a separate `Popup` with 10 color swatches in 2 rows of 5: `#ffeb3c`, `#ff9900`, `#f44437`, `#ea1e63`, `#9c26b0` / `#3f51b5`, empty string (no color), `#009788`, `#4baf4f`, `#7e5d4e`. On desktop (`display: 'anchored'`, no buttons): clicking applies and closes immediately. On mobile: bottom-sheet with "Set"/"Cancel". The active swatch is highlighted.
 - **Delete from popup**: filter the event from the array by `id`, close the popup, show a snackbar with "Undo".
 
@@ -39,10 +39,10 @@ Delete can be implemented inside the edit dialog with a button. It's just a matt
 - **Event creation** Users can create events by clicking and dragging across calendar cells or by double-clicking a day cell.
 - **New event dialog** Creating an event opens a dialog with fields for title, description, all-day, start and end date selection, travel time, event color, and busy or free status.
 - **Date selection** The start and end inputs open a date picker calendar with range selection.
-- **Cancel behavior** Clicking outside the dialog or pressing Cancel closes it and removes the temporary event from the calendar.
+- **Cancel behavior** Pressing Cancel or Escape closes the dialog and removes the temporary event from the calendar.
 - **Event editing** Clicking or tapping an existing event opens the same dialog in edit mode with the current values prefilled.
 - **Editable properties** In edit mode, the event details and event color can be changed before saving.
-- **Save and close behavior** Clicking outside the dialog or pressing Cancel closes the editor without applying changes, while Save updates the event.
+- **Save and close behavior** Pressing Cancel or Escape closes the editor without applying changes, while Save updates the event. A click outside the dialog keeps it open with what was typed.
 - **Delete flow** The edit dialog includes a Delete event action that removes the event from the calendar.
 - **Undo feedback** After deletion, a centered bottom toast appears with an Undo action so the deleted event can be restored.
 - **Responsive behavior** The dialog adapts to screen size and device type, using touch-optimized controls such as scrollers on smaller or touch devices.

@@ -27,7 +27,7 @@ specifically for the event using the `timezone` property of the [event data](htt
 ## What this demo shows
 
 - A desktop weekly scheduler layout with a fixed week strip at the top, a fixed all-day row below it, and a scrollable scheduler time grid for the selected week.
-- **Timezone controls** A `Date timezone is:` label appears next to the week view left uppder sied which shows the event data timezone as UTC in a non-editable input.
+- **Timezone controls** A `Data timezone is:` label appears on the upper left side, next to the week view, and shows the event data timezone as UTC in a non-editable input.
 - **Display timezone selector** A `Display timezone is:` label appears below the data timezone field and is paired with a selectable input that opens a timezone picker.
 - **Timezone conversion** Choosing a different display timezone updates the visible event times in the week view based on the selected timezone.
 - **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.

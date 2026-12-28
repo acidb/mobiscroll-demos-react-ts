@@ -29,7 +29,7 @@ These areas can help you visualize delays or added minutes for tasks. Here are s
 - **Time grid** The scheduler grid scrolls vertically through the hours of the selected week.
 - **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title. 
 - **Event buffers** When event buffer display is enabled, buffer time renders before and/or after the event block to show added time around the scheduled event.
-- **Eventt buffer controls** A `Displaye the event buffer display globally` label appears next to the week view left uppder sied and under that a switchable button lets users turn event buffer display on or off. By default it's enabled. 
+- **Event buffer controls** A `Control the event buffer display globally` label appears on the upper left side, next to the week view, and under that a switchable button lets users turn event buffer display on or off. By default it's enabled. 
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
 - **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date.
 - **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
