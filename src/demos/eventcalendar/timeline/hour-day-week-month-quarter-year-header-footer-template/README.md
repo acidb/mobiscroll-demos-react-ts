@@ -29,7 +29,7 @@ Add summaries, statistics or simply color the background depending on the number
   - Yearly: `timeline: { type: 'year', resolutionHorizontal: 'year', size: 6 }` — 6 year columns
 - Implement two helper functions shared across all renderers:
   - `getEventOccurrence(events)` — categorizes the array length as `'none'` (0), `'one'` (1), `'few'` (2–3), or `'more'` (4+). Used to vary the visual density indicator in headers.
-  - `getOccuppancy(events)` — counts distinct resource IDs present in the events array, then returns `(count / totalResources * 100).toFixed(0)`. Used to show the occupancy percentage in footers.
+  - `getOccupancy(events)` — counts distinct resource IDs present in the events array, then returns `(count / totalResources * 100).toFixed(0)`. Used to show the occupancy percentage in footers.
 - Each instance uses a **header renderer** and a **footer renderer**. Both receive `args` with `args.events` (all events overlapping that column) and `args.date`. The week header additionally receives `args.startDate` and `args.endDate`. Use `formatDate` for date formatting:
   - Hour: `formatDate('h:mm A', args.date)`
   - Day: `formatDate('DDD', args.date)` (abbreviated day name) + `formatDate('DD', args.date)` (day number)
@@ -37,7 +37,7 @@ Add summaries, statistics or simply color the background depending on the number
   - Month: `formatDate('MMM', args.date)`
   - Quarter: compute as `args.date.getMonth() / 3 + 1` and render `'Quarter N'`
   - Year: `formatDate('YYYY', args.date)`
-- All footer renderers are identical: render `getOccuppancy(args.events) + ' %'`.
+- All footer renderers are identical: render `getOccupancy(args.events) + ' %'`.
 - The renderer option names differ per resolution. React names → Angular template option → Vue slot:
   - Hour header: `renderHour` → `hourTemplate` → `#hour`
   - Hour footer: `renderHourFooter` → `hourFooterTemplate` → `#hourFooter`

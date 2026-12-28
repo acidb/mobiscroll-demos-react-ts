@@ -37,7 +37,7 @@ width: 280px;
 - Enable all interactions: `clickToCreate: true`, `dragToCreate: true`, `dragToMove: true`, `dragToResize: true`.
 - **Resource column — 3 sub-columns:** Each row shows name, seat count, and price. Implement this with `renderResource` / `resourceTemplate` / `resource` slot. Each row renders three `<div>` cells: name, `{seats} seats`, and `${price}`.
 - **Resource column header:** Render three sortable header cells — "Room", "Capacity", "Price/day" — using `renderResourceHeader` / `resourceHeaderTemplate` / `resourceHeader` slot. Each cell is clickable; clicking cycles the sort state for that column (ascending → descending → default). Apply a CSS class (`mds-resource-sort-asc`, `mds-resource-sort-desc`, `mds-resource-sort-def`) to show the current sort arrow.
-- **Resource column footer:** Render a static label "Occuppancy" using `renderResourceFooter` / `resourceFooterTemplate` / `resourceFooter` slot.
+- **Resource column footer:** Render a static label "Occupancy" using `renderResourceFooter` / `resourceFooterTemplate` / `resourceFooter` slot.
 - **Sidebar column (right side):** Shows calculated revenue per resource using `renderSidebar` / `sidebarTemplate` / `sidebar` slot. Revenue = sum of `days × price` across all events booked on that resource in the visible month, where days = date difference between event start and end.
 - **Sidebar header:** Render a sortable "Revenue" header using `renderSidebarHeader` / `sidebarHeaderTemplate` / `sidebarHeader` slot. Clicking it sorts resources by revenue with the same asc/desc/def cycle.
 - **Sidebar footer:** Show the total revenue across all resources using `renderSidebarFooter` / `sidebarFooterTemplate` / `sidebarFooter` slot. Recompute on every event change.
