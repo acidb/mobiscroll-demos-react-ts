@@ -19,8 +19,8 @@ Moving the past occurrences need to be handled in the `onEventUpdate` and `onEve
 ## Implementation instructions
 
 - Use `view: { scheduler: { type: 'week' } }`. Enable all four interaction modes: `clickToCreate: true`, `dragToCreate: true`, `dragToMove: true`, `dragToResize: true`.
-- Compute two date references at module level: `today = new Date(now.setMinutes(59))` (current time with minutes snapped to `:59` — represents the boundary of the blocked past range) and `yesterday` (midnight of the previous day).
-- Pass an `invalid` array with two entries: `{ recurring: { repeat: 'daily', until: yesterday } }` (blocks all day slots through yesterday) and `{ start: yesterday, end: today }` (a continuous block from midnight yesterday through the current `:59` mark, covering all of yesterday and the elapsed portion of today). Together these prevent creating or dropping events at any past time.
+- Compute two date references at module level: `today = new Date()` (the current time — represents the boundary of the blocked past range) and `yesterday` (midnight of the previous day).
+- Pass an `invalid` array with two entries: `{ recurring: { repeat: 'daily', until: yesterday } }` (blocks all day slots through yesterday) and `{ start: yesterday, end: today }` (a continuous block from midnight yesterday through the current time, covering all of yesterday and the elapsed portion of today). Together these prevent creating or dropping events at any past time.
 - Load events as JSON. After loading, convert `event.start` and `event.end` to `Date` objects (`new Date(event.start)`), then set `event.editable = event.start && today < event.start` — only future events are editable; past events get `editable: false`. In JavaScript and jQuery, call `inst.setEvents(events)`.
 - **`onEventCreateFailed`** — show a toast ("Can't create event in the past") only when `args.originEvent` is absent (guards against false positives from recurring events).
 - **`onEventUpdateFailed`** — show a toast ("Can't move event in the past") only when `args.oldEventOccurrence` is absent.

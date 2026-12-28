@@ -20,13 +20,13 @@ Use the configurator to experiment, build strings and objects that you can grab 
 
   1. **Daily** — "Holiday" (`allDay: true`, assigned to all 5 resources via `resource: [1, 2, 3, 4, 5]`):
      ```
-     recurring: { repeat: 'daily', from: '2021-06-01', until: '2021-07-20' }
-     recurringException: ['2021-07-05', new Date(2021, 6, 6)]
+     recurring: { repeat: 'daily', from, until }
+     recurringException: [yesterday, tomorrow]
      recurringExceptionRule: { repeat: 'monthly', day: 1 }
      ```
-     - `from`/`until` bound the occurrence range to June 1–July 20, 2021.
-     - `recurringException` removes specific dates: July 5 (ISO string) and July 6 (Date object) — showing that both formats are accepted.
-     - `recurringExceptionRule` removes all occurrences that fall on the 1st of any month (in this range, July 1).
+     - `from`/`until` bound the occurrence range, from the first day of the previous month to the 20th of the next month. Count the dates from today, so the rule and its gaps are in the week that opens.
+     - `recurringException` removes specific dates: yesterday (ISO string) and tomorrow (Date object) — showing that both formats are accepted.
+     - `recurringExceptionRule` removes all occurrences that fall on the 1st of any month.
 
   2. **Weekly** — "Shopping day" (resource D):
      ```
@@ -40,7 +40,7 @@ Use the configurator to experiment, build strings and objects that you can grab 
      ```
      Repeats on the 15th of each month for 12 occurrences total.
 
-  4. **Yearly** — "New Year's Eve" (resource B):
+  4. **Yearly** — "New Year's Day" (resource B):
      ```
      recurring: { repeat: 'yearly', day: 1, month: 1 }
      ```

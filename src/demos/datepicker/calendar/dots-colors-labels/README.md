@@ -25,7 +25,7 @@ Use the `onPageLoading` lifecycle event to load the data runtime. You can [learn
 - Use `controls: ['calendar']` and `display: 'inline'`.
 - **Marked days**: pass an array to `marked`, each entry with `date` (or a `recurring` rule) and `color` — renders as one or more small colored dots below the date. Multiple entries can share the same `date` to show several dots.
 - **Cell backgrounds / highlighted days**: pass an array to `colors`, each entry with `date` (or `recurring`) and either `background` (rectangular cell background color) or `highlight` (circular highlight around the day number) — an entry can set both on the same date.
-- **Labels**: pass an array to `labels`, each entry with `date` (or `recurring`), `text`, and `color`/`textColor` — renders a colored text label below the date.
+- **Labels**: pass an array to `labels`, each entry with `date` (or `recurring`), `title`, and `color`/`textColor` — renders a colored text label below the date.
 - `marked`, `colors`, and `labels` can each be set/cleared independently via `setOptions`. `marked` and `labels` both render below the day number and would visually compete for space if combined, though nothing prevents setting both directly via the API.
 - All three options (`marked`, `colors`, `labels`) accept a `recurring` object instead of a fixed `date` for repeating entries, e.g. `{ recurring: { repeat: 'yearly', month: 5, day: 1 } }`.
 

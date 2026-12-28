@@ -17,7 +17,7 @@ The `order` property of the event data can be used to override the default order
 ## Implementation instructions
 
 - Use `view: { agenda: { type: 'week' } }`.
-- Define a static inline event array — all events are all-day (`allDay: true`). Assign an `order` property to each event to control display sequence: `order: 1` for pending/proposed items (yellow, `#e7b300`), `order: 2` for approved items (green, `#00ca10`). Events with equal `order` fall back to default rules (all-day first, then by start time, then alphabetically by title). Use relative dates so events always land on the current week.
+- Define a static inline event array — all events are all-day (`allDay: true`). Assign an `order` property to each event to control display sequence: `order: 1` for pending/proposed items (yellow, `#e7b300`), `order: 2` for approved items (green, `#00ca10`). Events with equal `order` fall back to default rules (all-day first, then by start time, then alphabetically by title). Count the dates from today, from two days before to two days after, so there are events in the week that opens on any day.
 
 ## What this demo shows
 

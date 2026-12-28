@@ -17,7 +17,7 @@ Use the configurator to experiment, build strings and objects that you can grab 
 - Use `view: { scheduler: { type: 'week' } }`.
 - Define 4 events, each demonstrating a different `recurring` repeat type:
 
-  1. **Daily** — `recurring: { repeat: 'daily', from: '2021-06-01', until: '2021-07-20' }`, `allDay: true`, with `recurringException: ['2021-07-05', new Date(2021, 6, 6)]` and `recurringExceptionRule: { repeat: 'monthly', day: 1 }`. `from`/`until` bound the occurrence range; `recurringException` removes specific dates (accepts both ISO strings and Date objects); `recurringExceptionRule` removes all occurrences falling on the 1st of any month.
+  1. **Daily** — `recurring: { repeat: 'daily', from, until }`, `allDay: true`, with `recurringException: [yesterday, tomorrow]` and `recurringExceptionRule: { repeat: 'monthly', day: 1 }`. Count the dates from today, so the rule and its gaps are in the week that opens: `from` is the first day of the previous month, `until` the 20th of the next month. `from`/`until` bound the occurrence range; `recurringException` removes specific dates (accepts both ISO strings and Date objects); `recurringExceptionRule` removes all occurrences falling on the 1st of any month.
 
   2. **Weekly** — `recurring: { repeat: 'weekly', weekDays: 'SA', interval: 2 }` — every other Saturday. `weekDays` accepts comma-separated day codes: `SU`, `MO`, `TU`, `WE`, `TH`, `FR`, `SA`.
 
