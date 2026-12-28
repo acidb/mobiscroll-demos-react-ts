@@ -15,7 +15,7 @@ Using `onCellHoverIn` and `onCellHoverOut` events, each tooltip dynamically disp
 - **`onCellHoverIn`**: compute the cell's end time by creating a copy of `args.date` and calling `setHours(getHours() + 1)`. Format the date label as `formatDate('DDDD MMM D, YYYY, HA - ', args.date) + formatDate('HA', endDate)`. Read counts: `args.events?.length ?? 0`, `args.invalids?.length ?? 0`, `args.colors?.length ?? 0`. Open the tooltip anchored to `args.target`.
 - **`onCellHoverOut`**: close the tooltip.
 - **Tooltip popup**: `display: 'anchored'`, `showOverlay: false`, `touchUi: false`, `scrollLock: false`. Content: a title div showing the formatted date/time range, then a three-column flex row showing "Events", "Invalid", and "Colors" counts.
-- **Anchor wiring**: bind `anchor` and `isOpen` as props, setting them from state in the hover callbacks; Angular: use `@ViewChild` to get the popup instance and call `.open()` / `.close()` directly; for the imperative API, instantiate the popup separately, then call `popup.setOptions({ anchor: args.target })` + `popup.open()` in `onCellHoverIn` and `popup.close()` in `onCellHoverOut`.
+- **Anchor wiring**: bind `anchor` and `isOpen` as props, setting them from state in the hover callbacks; Angular: use `@ViewChild` to get the popup instance and call `.open()` / `.close()` directly; in JavaScript and jQuery, instantiate the popup separately, then call `popup.setOptions({ anchor: args.target })` + `popup.open()` in `onCellHoverIn` and `popup.close()` in `onCellHoverOut`.
 
 ## What this demo shows
 

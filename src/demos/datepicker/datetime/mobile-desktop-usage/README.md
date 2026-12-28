@@ -21,7 +21,7 @@ When linked to an input, the component will be shown on focus or when someone cl
 
 - Four separate `Datepicker` instances, all using `controls: ['date']` (wheel-style, not the month-grid `calendar` control).
 - The first attaches to a plain input and opens on focus/click by default (no extra options beyond `controls`).
-- Setting `showOnClick: false` and `showOnFocus: false` prevents the picker from opening via the input; it can then only be opened programmatically: React drives it with an `isOpen` prop plus `onClose` handler, Angular calls the instance's `open()` method via a `ViewChild` reference, and Vue/JS/jQuery call `.open()` on the retrieved instance directly. An initial value can be seeded without opening the picker via `onInit: (event, inst) => inst.setVal(new Date(), true)`.
+- Setting `showOnClick: false` and `showOnFocus: false` prevents the picker from opening via the input; it can then only be opened programmatically: React drives it with an `isOpen` prop plus `onClose` handler, Angular binds `[isOpen]` and resets it in `(onClose)`, Vue binds `:isOpen` and resets it in `@close`, and JavaScript and jQuery call `open()` on the instance. An initial value can be seeded without opening the picker via `onInit: (event, inst) => inst.setVal(new Date(), true)`.
 - The third attaches to an `mbsc-input`-styled input (`inputComponent="input"` in React) and opens on focus/click like the first, just with the styled input treatment.
 - The fourth embeds the picker directly with `display: 'inline'` and no associated input.
 - `touchUi` (true by default on touch devices) determines whether the picker renders as scroller wheels (`true`) or dropdowns/desktop rendering (`false`).

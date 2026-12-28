@@ -20,7 +20,7 @@ View virtualization is always enabled and doesn't need to be turned on explicitl
   2. Wrap the entire event-generation loop in `setTimeout` (no delay) to defer heavy computation off the current render cycle and avoid UI blocking.
   3. Generate 10,000 events. For each, pick random values for `month` (0–11), `day` (1–31), `length` (2–5 days, used to compute `end`), `resource` (1–200), `color` (from a fixed palette), and `title` (`'Event ' + i`).
   4. After the loop, update the calendar's events.
-- Update the events inside the `setTimeout` callback; for the imperative API, call `inst.setEvents(myEvents)`.
+- Update the events inside the `setTimeout` callback; in JavaScript and jQuery, call `inst.setEvents(myEvents)`.
 
 ## What this demo shows
 

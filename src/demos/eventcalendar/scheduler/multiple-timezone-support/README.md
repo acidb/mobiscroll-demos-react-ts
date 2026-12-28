@@ -16,7 +16,7 @@ Set the timezone of the incoming data through the `dataTimezone` - eg. `'utc'`, 
 - Use `view: { scheduler: { type: 'week' } }`.
 - Use `renderHeader` (Angular: `headerTemplate`, Vue: `#header` slot) to build the header: `CalendarNav` on the left, and a right-aligned group containing `CalendarPrev`, `CalendarToday`, `CalendarNext`, followed by a `Select`.
 - Configure the `Select` with `inputStyle="box"`, `touchUi={false}`, `display="anchored"`. Pass 9 `{ text, value }` objects covering US, UTC, European, and Asian timezones (America/Los_Angeles through Asia/Tokyo). Default selection is `'utc'`.
-- Bind the selected timezone value to `displayTimezone` on the Eventcalendar; for the imperative API, call `inst.setOptions({ displayTimezone: ev.value })` in the `Select`'s `onChange`.
+- Bind the selected timezone value to `displayTimezone` on the Eventcalendar; in JavaScript and jQuery, call `inst.setOptions({ displayTimezone: ev.value })` in the `Select`'s `onChange`.
 
 ## What this demo shows
 

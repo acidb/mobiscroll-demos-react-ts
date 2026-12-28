@@ -17,7 +17,7 @@ The number of visible labels are determined by the available space and the ones 
 ## Implementation instructions
 
 - Set `view: { calendar: { labels: true } }` to display a month grid with inline event labels in each day cell. When labels overflow the available cell height, the remainder appear in an `X more` popover automatically.
-- Load events from a remote endpoint using `getJson` and assign them to `data`; for the imperative API, call `inst.setEvents(events)` in the callback.
+- Load events from a remote endpoint using `getJson` and assign them to `data`; in JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
 - Handle `onEventClick` to show a `Toast` with `args.event.title`.
 
 ## What this demo shows

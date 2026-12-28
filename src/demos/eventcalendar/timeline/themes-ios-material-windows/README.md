@@ -17,9 +17,9 @@ You can also see how every example looks by changing the theme from the header.
 
 - Use `timeline: { type: 'day' }` — a single-day timeline view.
 - Define 6 resources, each with `id`, `name`, and `color`.
-- Load events from `https://node.mobiscroll.com/trial/timeline-events/` as JSON using `getJson(url, callback)`. In the callback, call `inst.setEvents(events)` for the imperative API.
+- Load events from `https://node.mobiscroll.com/trial/timeline-events/` as JSON using `getJson(url, callback)`. In the callback, call `inst.setEvents(events)` in JavaScript and jQuery.
 - Pass `theme` and `themeVariant` as props to the `Eventcalendar`. Both default to `'auto'` — `theme: 'auto'` lets Mobiscroll pick the theme based on the platform, and `themeVariant: 'auto'` follows the OS light/dark preference.
-- `theme` accepts `'auto'`, `'ios'`, `'material'`, or `'windows'`; `themeVariant` accepts `'auto'`, `'light'`, or `'dark'`. Both can be changed at runtime: declaratively by updating the `theme`/`themeVariant` prop, or imperatively via `inst.setOptions({ theme: value })` / `inst.setOptions({ themeVariant: value })`.
+- `theme` accepts `'auto'`, `'ios'`, `'material'`, or `'windows'`; `themeVariant` accepts `'auto'`, `'light'`, or `'dark'`. Both can be changed at runtime: declaratively by updating the `theme`/`themeVariant` prop, or, in JavaScript and jQuery, with `inst.setOptions({ theme: value })` / `inst.setOptions({ themeVariant: value })`.
 - Wrap the whole page in a Mobiscroll `Page` component. Use a flex column layout (`mbsc-flex-col`) so the dropdowns sit above the calendar and the calendar fills the remaining height (`mbsc-flex-1-1`).
 - Add a `.mds-full-height { height: 100%; }` CSS rule to make the page and calendar fill the available viewport height.
 

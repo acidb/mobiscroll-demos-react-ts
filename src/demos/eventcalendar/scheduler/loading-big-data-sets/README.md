@@ -18,7 +18,7 @@ View virtualization is always enabled and doesn't need to be turned on explicitl
   1. Extract `year` and `month` from `args.firstDay.getFullYear()` / `args.firstDay.getMonth()`.
   2. Wrap the generation loop in `setTimeout` (no delay) to defer heavy computation off the current render cycle.
   3. For each event, pick a random `day`, `resource`, `color`, `startHour`, and `startMinute` (multiples of 15), then compute `end` as 2–8 × 15-minute blocks after `start`. Skip any event whose end crosses midnight — all generated events stay within a single day.
-  4. After the loop, update the events; for the imperative API, call `inst.setEvents(myEvents)`.
+  4. After the loop, update the events; in JavaScript and jQuery, call `inst.setEvents(myEvents)`.
 
 ## What this demo shows
 

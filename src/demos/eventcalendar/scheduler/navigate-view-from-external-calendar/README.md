@@ -12,7 +12,7 @@ The Datepicker updates the `selectedDate` option of the Scheduler in its `onChan
 
 - Place a `Datepicker` with `display="inline"` in a sidebar next to the `Eventcalendar`. `display="inline"` renders it as an embedded mini calendar.
 - Configure the `Eventcalendar` with `view: { scheduler: { type: 'day' } }`. Load events on mount via `getJson` from a remote JSON endpoint.
-- Bind both components to the same selected date. In `Datepicker`'s `onChange`, update the shared date and sync the `Eventcalendar`; for the imperative API, call `calendarInst.navigate(args.value)`. In `Eventcalendar`'s `onSelectedDateChange`, sync back to the `Datepicker`; for the imperative API, call `datepickerInst.setVal(args.date)`.
+- Bind both components to the same selected date. In `Datepicker`'s `onChange`, update the shared date and sync the `Eventcalendar`; in JavaScript and jQuery, call `calendarInst.navigate(args.value)`. In `Eventcalendar`'s `onSelectedDateChange`, sync back to the `Datepicker`; in JavaScript and jQuery, call `datepickerInst.setVal(args.date)`.
 
 ## What this demo shows
 

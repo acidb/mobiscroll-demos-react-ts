@@ -40,8 +40,8 @@ For a custom order on a theme to theme basis, you will need to use a little CSS.
   - **Left**: `CalendarNav` — displays the current period label.
   - **Center**: back arrow `Button`, `CalendarToday`, forward arrow `Button`.
   - **Right**: `SegmentedGroup` with two `Segmented` options — schedule (list icon) and calendar (calendar icon).
-- **View switching**: on `SegmentedGroup` change, update the active view config between `{ scheduler: { type: 'week' } }` and `{ calendar: { labels: true } }`; for the imperative API, call `inst.setOptions({ view: newViewConfig })`.
-- **Custom navigation**: the prev/next arrow buttons call a `navigatePage(prev)` function. In calendar view, jump to the first day of the prev/next month; in scheduler view, compute the first day of the prev/next week. Update `selectedDate` to the new date; for the imperative API, call `inst.navigate(date)`.
+- **View switching**: on `SegmentedGroup` change, update the active view config between `{ scheduler: { type: 'week' } }` and `{ calendar: { labels: true } }`; in JavaScript and jQuery, call `inst.setOptions({ view: newViewConfig })`.
+- **Custom navigation**: the prev/next arrow buttons call a `navigatePage(prev)` function. In calendar view, jump to the first day of the prev/next month; in scheduler view, compute the first day of the prev/next week. Update `selectedDate` to the new date; in JavaScript and jQuery, call `inst.navigate(date)`.
 
 ## What this demo shows
 

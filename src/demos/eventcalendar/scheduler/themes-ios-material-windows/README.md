@@ -16,8 +16,8 @@ You can also see how every example looks by changing the theme from the header.
 ## Implementation instructions
 
 - Use `view: { scheduler: { type: 'week' } }`. Pass `theme` and `themeVariant` as props to the Eventcalendar. Both default to `'auto'` — `theme: 'auto'` lets Mobiscroll pick based on the platform, `themeVariant: 'auto'` follows the OS light/dark preference.
-- `theme` accepts `auto`, `ios`, `material`, `windows`; `themeVariant` accepts `auto`, `light`, `dark`. For the imperative API, both can be updated at runtime via `inst.setOptions({ theme: value })` / `inst.setOptions({ themeVariant: value })`.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. For the imperative API, call `inst.setEvents(events)` in the callback.
+- `theme` accepts `auto`, `ios`, `material`, `windows`; `themeVariant` accepts `auto`, `light`, `dark`. In JavaScript and jQuery, both can be updated at runtime via `inst.setOptions({ theme: value })` / `inst.setOptions({ themeVariant: value })`.
+- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
 - Wrap the page in a Mobiscroll `Page` component. Use a `mbsc-flex-col` layout so the dropdowns sit above the calendar and the calendar fills the remaining height.
 
 ## What this demo shows

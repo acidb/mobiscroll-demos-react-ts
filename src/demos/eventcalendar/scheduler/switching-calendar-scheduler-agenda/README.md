@@ -16,8 +16,8 @@ The example features a month view with events as labels, a weekly schedule view,
   - **Week**: `{ scheduler: { type: 'week' } }`
   - **Day**: `{ scheduler: { type: 'day' } }`
   - **Agenda**: `{ calendar: { type: 'week' }, agenda: { type: 'week' } }`
-- Use `renderHeader` (Angular: `headerTemplate`, Vue: `#header` slot) to render a `SegmentedGroup` in the custom header with one option per view. On selection, update the active view; for the imperative API, call `inst.setOptions({ view: newViewConfig })`.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. For the imperative API, call `inst.setEvents(events)` in the callback.
+- Use `renderHeader` (Angular: `headerTemplate`, Vue: `#header` slot) to render a `SegmentedGroup` in the custom header with one option per view. On selection, update the active view; in JavaScript and jQuery, call `inst.setOptions({ view: newViewConfig })`.
+- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
 
 ## What this demo shows
 

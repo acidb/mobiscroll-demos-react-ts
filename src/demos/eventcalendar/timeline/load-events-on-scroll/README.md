@@ -24,7 +24,7 @@ This dramatically improves performance in case of a large event count since not 
   ```
   Format both dates with `formatDate('YYYY-MM-DD', args.viewStart)` and `formatDate('YYYY-MM-DD', args.viewEnd)`.
 - The endpoint returns a JSON object with an `events` property (not a plain array). Read `data.events` after the fetch.
-- Fetch as JSON using `getJson(url, callback)`. The endpoint returns an object — read `data.events`, not the raw response. After loading, React/Angular/Vue: assign `data.events` to the state/property bound to the `data` prop. JS/jQuery (imperative API): call `inst.setEvents(data.events)`. Then show a `Toast` with `duration: 1000`.
+- Fetch as JSON using `getJson(url, callback)`. The endpoint returns an object — read `data.events`, not the raw response. After loading, React/Angular/Vue: assign `data.events` to the state/property bound to the `data` prop. JavaScript and jQuery: call `inst.setEvents(data.events)`. Then show a `Toast` with `duration: 1000`.
 
 ## What this demo shows
 

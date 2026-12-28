@@ -15,7 +15,7 @@ The events are shown as labels (`calendar.labels`), and they can be moved, resiz
 - Define two view configs controlled by a state variable: quarter uses `{ calendar: { type: 'month', size: 3, labels: true } }` and year uses `{ calendar: { type: 'year', labels: true } }`. Also toggle `height` between `'auto'` (quarter) and `'100%'` (year) so the year grid fills the container.
 - Use `renderHeader` (Angular: `headerTemplate`, Vue: `#header` slot) to build a custom header: `CalendarNav` on the left, a `SegmentedGroup` with `Quarter` and `Year` options in the center, and `CalendarPrev`, `CalendarToday`, `CalendarNext` on the right. When the segmented selection changes, update both the view config and the height.
 - Set `dragToCreate`, `dragToMove` and `dragToResize` to `true` to create, move and resize the events with drag and drop. The drag works only with the labels shown.
-- Load events from a remote endpoint using `getJson` and assign them to `data`; for the imperative API, call `inst.setEvents(events)` in the callback.
+- Load events from a remote endpoint using `getJson` and assign them to `data`; in JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
 
 ## What this demo shows
 

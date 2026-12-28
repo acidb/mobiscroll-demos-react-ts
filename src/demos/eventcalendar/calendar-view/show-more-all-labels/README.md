@@ -22,7 +22,7 @@ By default the width of the labels fill the day cells (`eventDisplay: 'fill'`) b
   - `labels: 3` — at most 3 labels per day cell; extra events are hidden behind an `X more` indicator that opens a popover on click
   - `labels: true` — shows as many labels as fit the cell at equal row height; extras are hidden behind `X more`
 - Month view configs: `{ calendar: { type: 'month', labels: 'all' } }`, `{ calendar: { type: 'month', labels: 3 } }`, `{ calendar: { labels: true } }`. Week view configs: `{ calendar: { type: 'week', labels: 'all' } }`, `{ calendar: { type: 'week', labels: 3 } }`, `{ calendar: { type: 'week', labels: true } }`.
-- Load events from a remote endpoint using `getJson` and pass the same `data` array to all six instances; for the imperative API, call `inst.setEvents(events)` on each in the callback.
+- Load events from a remote endpoint using `getJson` and pass the same `data` array to all six instances; in JavaScript and jQuery, call `inst.setEvents(events)` on each in the callback.
 
 ## What this demo shows
 

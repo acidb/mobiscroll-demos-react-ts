@@ -32,7 +32,7 @@ This dramatically improves performance in case of a large event and resource cou
      - If `data.resources` is present: append new resources to the existing list and update events.
      - Otherwise: update events only (no new resources for this scroll position).
 
-- **State update after fetch**: spread new resources into the existing array (`[...resources, ...data.resources]`) and update events; for the imperative API, use `inst.setOptions({ resources: updatedList, data: data.events })` when resources change, or `inst.setEvents(data.events)` when only events change.
+- **State update after fetch**: spread new resources into the existing array (`[...resources, ...data.resources]`) and update events; in JavaScript and jQuery, use `inst.setOptions({ resources: updatedList, data: data.events })` when resources change, or `inst.setEvents(data.events)` when only events change.
 
 ## What this demo shows
 

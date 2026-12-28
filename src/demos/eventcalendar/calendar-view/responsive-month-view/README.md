@@ -22,7 +22,7 @@ Custom breakpoints can be added if necessary: `my-custom-breakpoint: { breakpoin
   - `xsmall`: `view: { calendar: { type: 'week' }, agenda: { type: 'day' } }` — a week grid with a single-day agenda for narrow screens
   - `custom`: `{ breakpoint: 600, view: { calendar: { labels: true } } }` — a full month grid with inline event labels from 600px and above
 - The built-in named breakpoints are `xsmall` (≤575px), `small` (≤767px), `medium` (≤991px), `large` (≤1199px), and `xlarge` (≥1200px). Custom numeric breakpoints can be mixed in alongside them.
-- Load events from a remote endpoint using `getJson` and assign them to `data`; for the imperative API, call `inst.setEvents(events)` in the callback.
+- Load events from a remote endpoint using `getJson` and assign them to `data`; in JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
 
 ## What this demo shows
 

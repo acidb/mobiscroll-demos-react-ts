@@ -15,7 +15,7 @@ To display only part of the week, for example the work days from Monday to Frida
 ## Implementation instructions
 
 - Render three separate `Eventcalendar` instances side by side. Use `type: 'week'` in each `calendar` config, varying `size` to display 1, 2, or 3 weeks: `{ calendar: { type: 'week' } }`, `{ calendar: { type: 'week', size: 2 } }`, `{ calendar: { type: 'week', size: 3 } }`.
-- Load events from a remote endpoint using `getJson` and pass the same `data` array to all three instances; for the imperative API, call `inst.setEvents(events)` in the callback.
+- Load events from a remote endpoint using `getJson` and pass the same `data` array to all three instances; in JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
 - To hide weekdays, add `startDay` and `endDay` (new in 6.3.0) to the `calendar` config, e.g. `{ calendar: { type: 'month', startDay: 1, endDay: 5 } }` for Monday to Friday. Sunday is 0, Monday is 1, etc.; `startDay` defaults to `firstDay` and `endDay` to the day before `firstDay`. The interactive configurator on the demo page passes the selected values to both the month and week views; the three-instance demo code does not set them.
 
 ## What this demo shows

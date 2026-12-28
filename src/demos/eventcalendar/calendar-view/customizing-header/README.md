@@ -40,7 +40,7 @@ For a custom order on a theme to theme basis, you will need to use a little CSS.
   - Center: two flat icon `Button` components (`material-arrow-back` and `material-arrow-forward`) flanking `CalendarToday` — these replace the built-in `CalendarPrev`/`CalendarNext`
   - Right: an icon-only `SegmentedGroup` with a `calendar` icon and a `material-list` icon for switching between views
 - Track the currently displayed date in a `selectedDate` state variable, kept in sync via `onSelectedDateChange`. The custom prev/next buttons call a `navigatePage()` helper that computes the target date based on the active view: in calendar view, it adds or subtracts one month; in schedule view, it adds or subtracts one week. Update `selectedDate` with the result to drive navigation. JS/jQuery: call `inst.navigate(date)` instead of updating a bound prop.
-- Load events from a remote endpoint using `getJson` and assign them to `data`; for the imperative API, call `inst.setEvents(events)` in the callback.
+- Load events from a remote endpoint using `getJson` and assign them to `data`; in JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
 
 ## What this demo shows
 
