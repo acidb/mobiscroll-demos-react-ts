@@ -2,6 +2,7 @@ import {
   Datepicker,
   Input,
   MbscDatepickerChangeEvent,
+  MbscDatepickerTempChangeEvent,
   MbscDateType,
   MbscPopupButton,
   Page,
@@ -20,11 +21,6 @@ const now = new Date();
 const min = now;
 const max = new Date(now.getFullYear(), now.getMonth() + 6, now.getDate());
 
-function nrOfValues(instance: Datepicker | null) {
-  const tempVal = ((instance && instance.getTempVal()) as MbscDateType[]) || [];
-  return tempVal.filter((v) => v).length;
-}
-
 const App: FC = () => {
   const [start, setStart] = useState<Input | null>(null);
   const [end, setEnd] = useState<Input | null>(null);
@@ -35,7 +31,7 @@ const App: FC = () => {
   const [bookingType, setBookingType] = useState<string>('round');
   const [inst, setInst] = useState<Datepicker | null>(null);
   const [val, setVal] = useState<(MbscDateType | null)[]>();
-  const [disabled, setDisabled] = useState(nrOfValues(inst) === 0);
+  const [tempStart, setTempStart] = useState<MbscDateType>();
 
   const invalid = useMemo(
     () => [
@@ -60,25 +56,24 @@ const App: FC = () => {
     setVal(ev.value as MbscDateType[]);
   }, []);
 
-  const changeTripType = useCallback(() => {
-    setDisabled(nrOfValues(inst) < 1);
-  }, [inst]);
+  const changeTripType = useCallback((ev: MbscDatepickerTempChangeEvent) => {
+    setTempStart((ev.value as MbscDateType[])[0]);
+  }, []);
 
   const buttons = useMemo<(string | MbscPopupButton)[]>(
     () => [
       'cancel',
       {
-        disabled,
+        disabled: !tempStart,
         handler: () => {
-          const start = inst!.getTempVal() as MbscDateType[];
-          setVal([start[0], null]);
+          setVal([tempStart!, null]);
           inst!.close();
         },
         text: 'One way only',
       },
       'set',
     ],
-    [disabled, inst],
+    [tempStart, inst],
   );
 
   return (

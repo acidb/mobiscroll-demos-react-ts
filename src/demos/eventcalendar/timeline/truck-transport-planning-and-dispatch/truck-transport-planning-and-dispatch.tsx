@@ -9,6 +9,7 @@ import {
   MbscCalendarEvent,
   MbscCalendarEventData,
   MbscDatepickerChangeEvent,
+  MbscDateType,
   MbscEventcalendarView,
   MbscEventClickEvent,
   MbscEventCreatedEvent,
@@ -19,6 +20,7 @@ import {
   MbscPopupButton,
   MbscResource,
   MbscSelectChangeEvent,
+  MbscSelectedDateChangeEvent,
   Page,
   Popup,
   Segmented,
@@ -98,14 +100,6 @@ interface JobListItem {
 }
 
 type Filters = Record<string, boolean>;
-
-interface CalendarMethods {
-  navigate(date: Date): void;
-  getEvents(): MbscCalendarEvent[];
-  updateEvent(event: MbscCalendarEvent): void;
-  addEvent(event: MbscCalendarEvent): void;
-  navigateToEvent(event: { start?: Date | string; resource?: string | number }): void;
-}
 
 const allResources: CapacityGroup[] = [
   {
@@ -1138,7 +1132,7 @@ function App() {
   const nowRef = useRef<Date>(_initNow);
   const todayRef = useRef<Date>(_initToday);
   const searchQueryRef = useRef<string>('');
-  const calendarRef = useRef<(Eventcalendar & CalendarMethods) | null>(null);
+  const calendarRef = useRef<Eventcalendar | null>(null);
   const scheduledJobIdsRef = useRef<number[]>([]);
   const myInvalidsRef = useRef<MbscCalendarEvent[]>([]);
   const currentViewStartRef = useRef<Date>(_initToday);
@@ -1147,8 +1141,6 @@ function App() {
   const currentRangeDaysRef = useRef<number>(7);
   const pendingRangeStartRef = useRef<Date>(_initToday);
   const pendingRangeDaysRef = useRef<number>(7);
-  const filterPopupRef = useRef<Popup | null>(null);
-  const rangePopupRef = useRef<Popup | null>(null);
   const [filterAnchor, setFilterAnchor] = useState<HTMLElement | null>(null);
 
   const [myEvents, setMyEvents] = useState<DispatchEvent[]>(() => {
@@ -1177,6 +1169,7 @@ function App() {
   const [zoomLevel, setZoomLevel] = useState<number>(3);
   const [calView, setCalView] = useState<MbscEventcalendarView>(() => buildViewConfig(7));
   const [refDate, setRefDate] = useState<Date>(_initToday);
+  const [selectedDate, setSelectedDate] = useState<MbscDateType>(_initNow);
   const [jobListItems, setJobListItems] = useState<JobListItem[]>(() =>
     buildJobListItems(externalEvents, [], getMaxAvailableCapacity(filters), _initNow, _initToday, 7),
   );
@@ -1194,6 +1187,8 @@ function App() {
   ]);
   const [rangeStartInput, rangeStartRef] = useState<Input | null>(null);
   const [rangeEndInput, rangeEndRef] = useState<Input | null>(null);
+  const [isFilterOpen, setIsFilterOpen] = useState<boolean>(false);
+  const [isRangeOpen, setIsRangeOpen] = useState<boolean>(false);
   const [isToastOpen, setIsToastOpen] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string>('');
 
@@ -1305,10 +1300,10 @@ function App() {
       setCalView(buildViewConfig(days));
       const fResources = computeFilteredResources();
       setFilteredResources(fResources);
-      const navigateTo = todayRef.current >= target && todayRef.current < currentViewEndRef.current ? nowRef.current : target;
-      setTimeout(() => calendarRef.current?.navigate(navigateTo), 100);
+      const now = new Date();
+      setSelectedDate(now >= target && now < currentViewEndRef.current ? now : target);
     },
-    [computeFilteredResources, todayRef, nowRef, currentViewStartRef, currentViewEndRef, calendarRef],
+    [computeFilteredResources, todayRef, currentViewStartRef, currentViewEndRef],
   );
 
   const applyPendingRange = useCallback(() => {
@@ -1320,7 +1315,7 @@ function App() {
     const end = new Date(start.getTime() + (days - 1) * 24 * 60 * 60 * 1000);
     setRangeLabel(formatDate('MMM D', start) + ' – ' + formatDate('MMM D, YYYY', end));
     refreshJobList();
-    rangePopupRef.current?.close();
+    setIsRangeOpen(false);
   }, [applyDaysRange, refreshJobList]);
 
   const invalidateResources = useCallback(
@@ -1382,21 +1377,24 @@ function App() {
     }
   }, []);
 
+  const scheduleJob = useCallback((job: DispatchEvent) => {
+    const scheduledEvent = { ...job, status: 'scheduled', color: statusColors['scheduled'] };
+    scheduledJobIdsRef.current = [...scheduledJobIdsRef.current, job.id as number];
+    myEventsRef.current = [...myEventsRef.current!, scheduledEvent];
+    setMyEvents([...myEventsRef.current]);
+    setCurrentTime(nowRef.current);
+    setJobListItems((prev) => prev.filter((item) => item.type !== 'job' || item.job!.id !== job.id));
+  }, []);
+
   const onEventCreated = useCallback(
     (args: MbscEventCreatedEvent) => {
       const event = args.event as DispatchEvent;
       if (args.action === 'externalDrop') {
-        scheduledJobIdsRef.current = [...scheduledJobIdsRef.current, event.id as number];
-        const scheduledEvent = { ...event, status: 'scheduled', color: statusColors['scheduled'] };
-        calendarRef.current?.updateEvent(scheduledEvent);
-        myEventsRef.current = [...myEventsRef.current!, scheduledEvent];
-        setMyEvents([...myEventsRef.current]);
-        setCurrentTime(nowRef.current);
-        setJobListItems((prev) => prev.filter((item) => item.type !== 'job' || item.job!.id !== event.id));
+        scheduleJob(event);
       }
       showToast(event.from + ' → ' + event.to + ' added');
     },
-    [showToast],
+    [scheduleJob, showToast],
   );
 
   const onEventCreateFailed = useCallback(
@@ -1406,18 +1404,14 @@ function App() {
       if (slot) {
         draggedEvent.start = slot.start;
         draggedEvent.end = slot.end;
-        calendarRef.current?.addEvent(draggedEvent);
-        if (args.action === 'externalDrop') {
-          scheduledJobIdsRef.current = [...scheduledJobIdsRef.current, draggedEvent.id as number];
-          setJobListItems((prev) => prev.filter((item) => item.type !== 'job' || item.job!.id !== draggedEvent.id));
-        }
+        scheduleJob(draggedEvent);
         setTimeout(() => calendarRef.current?.navigateToEvent({ start: draggedEvent.start, resource: draggedEvent.resource }));
         showToast(draggedEvent.from + ' → ' + draggedEvent.to + ' added to first available slot');
       } else {
         showToast('No available slot found for ' + draggedEvent.from + ' → ' + draggedEvent.to);
       }
     },
-    [findFirstSlot, showToast],
+    [findFirstSlot, scheduleJob, showToast],
   );
 
   const onEventUpdateFailed = useCallback(
@@ -1427,7 +1421,8 @@ function App() {
       if (slot) {
         draggedEvent.start = slot.start;
         draggedEvent.end = slot.end;
-        calendarRef.current?.updateEvent(draggedEvent);
+        myEventsRef.current = myEventsRef.current!.map((ev) => (ev.id === draggedEvent.id ? draggedEvent : ev));
+        setMyEvents([...myEventsRef.current]);
         setTimeout(() => calendarRef.current?.navigateToEvent({ start: draggedEvent.start, resource: draggedEvent.resource }));
         showToast(draggedEvent.from + ' → ' + draggedEvent.to + ' moved to first available slot');
       } else {
@@ -1510,6 +1505,10 @@ function App() {
     [currentViewStartRef, currentViewEndRef],
   );
 
+  const onSelectedDateChange = useCallback((args: MbscSelectedDateChangeEvent) => {
+    setSelectedDate(args.date);
+  }, []);
+
   const renderResource = useCallback(
     (resource: TruckResource) => {
       const mStatus = getResourceMaintenanceStatus(resource, nowRef.current, currentViewStartRef.current, currentViewEndRef.current);
@@ -1546,7 +1545,7 @@ function App() {
     (e: MouseEvent<HTMLButtonElement>) => {
       setTempFilters({ ...filters });
       setFilterAnchor(e.currentTarget as HTMLElement);
-      setTimeout(() => filterPopupRef.current?.open());
+      setIsFilterOpen(true);
     },
     [filters],
   );
@@ -1655,7 +1654,7 @@ function App() {
           const fResources = computeFilteredResources(tempFilters);
           setFilteredResources(fResources);
           refreshJobList(tempFilters);
-          filterPopupRef.current?.close();
+          setIsFilterOpen(false);
           showToast('Filters applied');
         },
       },
@@ -1667,7 +1666,7 @@ function App() {
     <Page className="mds-dispatch-page">
       <div className="mds-dispatch-outer mbsc-flex-col">
         <div className="mds-dispatch-custom-header mbsc-flex">
-          <Button variant="flat" onClick={() => rangePopupRef.current?.open()}>
+          <Button variant="flat" onClick={() => setIsRangeOpen(true)}>
             <span className="mds-dispatch-range-label">{rangeLabel}</span>
           </Button>
           <div className="mds-dispatch-header-right mbsc-flex">
@@ -1730,7 +1729,6 @@ function App() {
                 const days = currentRangeDaysRef.current;
                 const end = new Date(start.getTime() + (days - 1) * 24 * 60 * 60 * 1000);
                 setRangeLabel(formatDate('MMM D', start) + ' – ' + formatDate('MMM D, YYYY', end));
-                setTimeout(() => calendarRef.current?.navigate(now));
                 refreshJobList();
               }}
             >
@@ -1768,6 +1766,7 @@ function App() {
                 showControls={false}
                 cssClass="mds-dispatch-calendar"
                 refDate={refDate}
+                selectedDate={selectedDate}
                 zoomLevel={zoomLevel}
                 view={calView}
                 data={calendarData}
@@ -1784,13 +1783,15 @@ function App() {
                 onEventDragEnd={onEventDragEnd}
                 onEventClick={onEventClick}
                 onPageLoaded={onPageLoaded}
+                onSelectedDateChange={onSelectedDateChange}
               />
             </div>
           </div>
         </div>
 
         <Popup
-          ref={filterPopupRef}
+          isOpen={isFilterOpen}
+          onClose={() => setIsFilterOpen(false)}
           buttons={filterPopupButtons}
           contentPadding={false}
           display="anchored"
@@ -1826,7 +1827,7 @@ function App() {
           </div>
         </Popup>
 
-        <Popup ref={rangePopupRef} responsive={rangePopupResponsive}>
+        <Popup isOpen={isRangeOpen} onClose={() => setIsRangeOpen(false)} responsive={rangePopupResponsive}>
           <div className="mds-dispatch-range-popup">
             <div className="mbsc-grid mbsc-no-padding">
               <div className="mbsc-row">
@@ -1871,7 +1872,7 @@ function App() {
                   </div>
                   <div className="mds-dispatch-range-desktop-btns mbsc-button-group-justified">
                     <Button onClick={applyPendingRange}>Apply</Button>
-                    <Button onClick={() => rangePopupRef.current?.close()}>Cancel</Button>
+                    <Button onClick={() => setIsRangeOpen(false)}>Cancel</Button>
                   </div>
                 </div>
                 <div className="mbsc-col-sm-8 mbsc-pull-sm-4">

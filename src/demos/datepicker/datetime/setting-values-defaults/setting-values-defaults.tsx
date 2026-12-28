@@ -1,5 +1,5 @@
-import { Button, Datepicker, MbscPopupButton, Page, setOptions /* localeImport */ } from '@mobiscroll/react';
-import { FC, useCallback, useMemo, useState } from 'react';
+import { Button, Datepicker, MbscDatepickerChangeEvent, MbscPopupButton, Page, setOptions /* localeImport */ } from '@mobiscroll/react';
+import { FC, useCallback, useMemo, useRef, useState } from 'react';
 
 setOptions({
   // localeJs,
@@ -9,23 +9,25 @@ setOptions({
 const App: FC = () => {
   const initialValue = new Date(2020, 11, 24);
 
-  const [now, setNow] = useState<Datepicker | null>(null);
-  const [custom, setCustom] = useState<Datepicker | null>(null);
+  const [now, setNow] = useState<Date>();
+  const [custom, setCustom] = useState<Date>();
   const [val, setVal] = useState<Date>();
+  const nowRef = useRef<Datepicker | null>(null);
+  const customRef = useRef<Datepicker | null>(null);
 
   const nowButtons = useMemo<(string | MbscPopupButton)[]>(
     () => [
       {
         text: 'Now',
         handler: () => {
-          now!.setVal(new Date());
-          now!.close();
+          setNow(new Date());
+          nowRef.current!.close();
         },
       },
       'set',
       'cancel',
     ],
-    [now],
+    [],
   );
 
   const customButtons = useMemo<(string | MbscPopupButton)[]>(
@@ -33,14 +35,14 @@ const App: FC = () => {
       {
         text: '05 Jan 2020',
         handler: () => {
-          custom!.setVal(new Date(2020, 0, 5));
-          custom!.close();
+          setCustom(new Date(2020, 0, 5));
+          customRef.current!.close();
         },
       },
       'set',
       'cancel',
     ],
-    [custom],
+    [],
   );
 
   const autoButtons = useMemo<(string | MbscPopupButton)[]>(
@@ -52,6 +54,14 @@ const App: FC = () => {
     ],
     [],
   );
+
+  const handleNowChange = useCallback((ev: MbscDatepickerChangeEvent) => {
+    setNow(ev.value as Date);
+  }, []);
+
+  const handleCustomChange = useCallback((ev: MbscDatepickerChangeEvent) => {
+    setCustom(ev.value as Date);
+  }, []);
 
   const setValue = useCallback(() => {
     setVal(new Date(2020, 0, 2));
@@ -83,8 +93,24 @@ const App: FC = () => {
 
       <div className="mbsc-form-group">
         <div className="mbsc-form-group-title">Buttons API</div>
-        <Datepicker controls={['date']} buttons={nowButtons} ref={setNow} label="Now" placeholder="Please select..."></Datepicker>
-        <Datepicker controls={['date']} buttons={customButtons} ref={setCustom} label="Custom" placeholder="Please select..."></Datepicker>
+        <Datepicker
+          controls={['date']}
+          buttons={nowButtons}
+          ref={nowRef}
+          value={now}
+          onChange={handleNowChange}
+          label="Now"
+          placeholder="Please select..."
+        ></Datepicker>
+        <Datepicker
+          controls={['date']}
+          buttons={customButtons}
+          ref={customRef}
+          value={custom}
+          onChange={handleCustomChange}
+          label="Custom"
+          placeholder="Please select..."
+        ></Datepicker>
         <Datepicker controls={['date']} buttons={autoButtons} label="Auto set" placeholder="Please select...">
           Auto set
         </Datepicker>
