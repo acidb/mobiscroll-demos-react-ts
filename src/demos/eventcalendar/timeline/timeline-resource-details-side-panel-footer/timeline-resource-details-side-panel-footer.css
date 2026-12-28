@@ -73,6 +73,11 @@
   font-size: 14px;
 }
 
+.mds-resource-sort-today {
+  color: var(--mbsc-eventcalendar-accent);
+  font-weight: 600;
+}
+
 .mds-resource-sort-header::after {
   position: absolute;
   opacity: 0.5;

@@ -66,7 +66,7 @@ const App: FC = () => (
       <div className="mbsc-form-group-title">Disabled</div>
       <SegmentedGroup name="org" disabled>
         <Segmented value="individual" defaultChecked={true}>
-          Idividual
+          Individual
         </Segmented>
         <Segmented value="team">Team</Segmented>
         <Segmented value="company">Company</Segmented>

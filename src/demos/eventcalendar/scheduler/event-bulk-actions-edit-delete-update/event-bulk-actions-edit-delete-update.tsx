@@ -38,6 +38,7 @@ const contextMenu = [
 function App() {
   const [myEvents, setMyEvents] = useState<MbscCalendarEvent[]>([]);
   const [mySelectedEvents, setSelectedEvents] = useState<MbscCalendarEvent[]>([]);
+  const [selectedEvent, setSelectedEvent] = useState<MbscCalendarEvent>();
   const [eventTitles, setEventTitles] = useState<Array<string>>([]);
   const [firstDay, setFirstDay] = useState<Date>();
   const [lastDay, setLastDay] = useState<Date>();
@@ -45,7 +46,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const [selectedValue, setSelected] = useState<string>('');
   const [confirmOpen, setConfirmOpen] = useState<boolean>(false);
-  const [confirmMessage, setConfirmMessage] = useState<string>('');
+  const [eventsToDelete, setEventsToDelete] = useState<MbscCalendarEvent[]>([]);
   const [isToastOpen, setIsToastOpen] = useState<boolean>(false);
   const [toastText, setToastText] = useState<string>('');
   const toastContext = useMemo(() => '.md-bulk-operations-border', []);
@@ -70,78 +71,79 @@ function App() {
   );
 
   const deleteSelectedEvents = useCallback(() => {
-    setConfirmMessage(getSelectedEventTitles(mySelectedEvents).join(', '));
-    setConfirmOpen(true);
-  }, [getSelectedEventTitles, mySelectedEvents]);
+    const events = selectedEvent ? [selectedEvent] : mySelectedEvents;
+    if (events.length > 0) {
+      setEventsToDelete(events);
+      setConfirmOpen(true);
+    }
+  }, [selectedEvent, mySelectedEvents]);
 
   const handleConfirmClose = useCallback(
     (result: boolean) => {
       if (result) {
-        let eventsToUpdate = [...myEvents];
-
-        for (const event of mySelectedEvents) {
+        const updatedEvents = [...myEvents];
+        for (const event of eventsToDelete) {
+          const index = updatedEvents.findIndex((x) => x.id === event.id);
+          if (index === -1) {
+            continue;
+          }
+          // Handle recurring event occurrence
           if (event.recurring) {
-            const origEvent = event.original!;
-            const updatedOrigEvent = {
-              ...origEvent,
-              recurringException: [...(((origEvent.recurringException as Array<string>) || [])), event.start as string],
-            };
-
-            // Update the event in the list
-            const index = eventsToUpdate.findIndex((x) => x.id === origEvent.id);
-            eventsToUpdate.splice(index, 1, updatedOrigEvent);
+            // Update the original event with a recurring exception
+            const updatedEvent = { ...updatedEvents[index] };
+            updatedEvent.recurringException = [...((updatedEvent.recurringException as Array<string>) || []), event.start as string];
+            updatedEvents.splice(index, 1, updatedEvent);
           } else {
-            eventsToUpdate = eventsToUpdate.filter((ev) => ev.id !== event.id);
+            // Remove the event
+            updatedEvents.splice(index, 1);
           }
         }
-
-        setMyEvents(eventsToUpdate);
+        setMyEvents(updatedEvents);
         refreshSelectedEvents([]);
-
         setToastText('Deleted');
         setIsToastOpen(true);
       }
       setConfirmOpen(false);
     },
-    [myEvents, mySelectedEvents, refreshSelectedEvents],
+    [eventsToDelete, myEvents, refreshSelectedEvents],
   );
 
   const updateSelectedEvents = useCallback(() => {
-    const events = mySelectedEvents;
-    let eventsToUpdate = [...myEvents];
-
+    const events = selectedEvent ? [selectedEvent] : mySelectedEvents;
+    if (events.length === 0) {
+      return;
+    }
+    const updatedEvents = [...myEvents];
     for (const event of events) {
+      const index = updatedEvents.findIndex((x) => x.id === event.id);
+      if (index === -1) {
+        continue;
+      }
+      // Start from the event in the list, not from the selected one
+      const updatedEvent = { ...updatedEvents[index] };
+      // Handle recurring event occurrence
       if (event.recurring) {
-        const origEvent = event.original!;
+        // Create a new event, with updated color and id
         const newEvent = {
           ...event,
-          recurring: undefined,
           color: 'orange',
           id: event.id + '_' + formatDate('YYYY-MM-DD', new Date(event.start as string)),
+          recurring: undefined,
         };
-        eventsToUpdate = [...eventsToUpdate, newEvent];
-        const updatedOrigEvent = {
-          ...origEvent,
-          recurringException: [...(((origEvent.recurringException as Array<string>) || [])), event.start as string],
-        };
-
-        // Update the event in the list
-        const index = eventsToUpdate.findIndex((x) => x.id === origEvent.id);
-        eventsToUpdate.splice(index, 1, updatedOrigEvent);
+        updatedEvents.push(newEvent);
+        // Update the original event with a recurring exception
+        updatedEvent.recurringException = [...((updatedEvent.recurringException as Array<string>) || []), event.start as string];
       } else {
-        const newEv = { ...event };
-        newEv.color = 'orange';
-        const index = eventsToUpdate.findIndex((x) => x.id === newEv.id);
-        eventsToUpdate.splice(index, 1, newEv);
+        // Update the event color
+        updatedEvent.color = 'orange';
       }
+      updatedEvents.splice(index, 1, updatedEvent);
     }
-
-    setToastText("All selected event's color changed to orange");
-    setIsToastOpen(true);
-
-    setMyEvents(eventsToUpdate);
+    setMyEvents(updatedEvents);
     refreshSelectedEvents([]);
-  }, [myEvents, mySelectedEvents, refreshSelectedEvents]);
+    setToastText("All selected events' color changed to orange");
+    setIsToastOpen(true);
+  }, [myEvents, selectedEvent, mySelectedEvents, refreshSelectedEvents]);
 
   const handleEventUpdate = useCallback(
     (args: MbscEventUpdateEvent) => {
@@ -158,8 +160,8 @@ function App() {
   const handleEventDelete = useCallback(() => {
     if (!confirmOpen) {
       deleteSelectedEvents();
-      return false;
     }
+    return false;
   }, [confirmOpen, deleteSelectedEvents]);
 
   const handlePageLoading = useCallback((args: MbscPageLoadingEvent) => {
@@ -176,13 +178,22 @@ function App() {
     [refreshSelectedEvents],
   );
 
-  const handleEventRightClick = useCallback((args: MbscEventClickEvent) => {
-    args.domEvent.preventDefault();
-    setMenuAnchor(args.domEvent.target);
-    setTimeout(() => {
-      setMenuOpen(true);
-    });
-  }, []);
+  const handleEventRightClick = useCallback(
+    (args: MbscEventClickEvent) => {
+      args.domEvent.preventDefault();
+      // The days of a repeating event have the same id
+      const isSelected = mySelectedEvents.some(
+        (e) => e.id === args.event.id && +new Date(e.start as string) === +new Date(args.event.start as string),
+      );
+      // The menu acts on the selected events, or on this event if it is not one of them
+      setSelectedEvent(isSelected ? undefined : args.event);
+      setMenuAnchor(args.domEvent.target);
+      setTimeout(() => {
+        setMenuOpen(true);
+      });
+    },
+    [mySelectedEvents],
+  );
 
   const selectAllEvents = useCallback(() => {
     const selectedEvents = calRef.current!.getEvents(firstDay, lastDay);
@@ -212,6 +223,7 @@ function App() {
   const menuClose = useCallback(() => {
     setSelected('');
     setMenuOpen(false);
+    setSelectedEvent(undefined);
   }, []);
 
   const handleCloseToast = useCallback(() => {
@@ -267,7 +279,7 @@ function App() {
           <div className="mbsc-col-sm-3 mbsc-pull-sm-9">
             <div className="mbsc-form-group">
               <div className="mbsc-button-group-block">
-                <Button onClick={selectAllEvents}>Select all this month</Button>
+                <Button onClick={selectAllEvents}>Select all from view</Button>
                 <Button onClick={resetSelection}>Reset selection</Button>
                 <Button onClick={updateSelectedEvents}>Update selected</Button>
               </div>
@@ -286,7 +298,7 @@ function App() {
       <Confirm
         isOpen={confirmOpen}
         title="Are you sure you want to delete the following events?"
-        message={confirmMessage}
+        message={eventsToDelete.map((e) => e.title).join(', ')}
         okText="Delete"
         onClose={handleConfirmClose}
       />

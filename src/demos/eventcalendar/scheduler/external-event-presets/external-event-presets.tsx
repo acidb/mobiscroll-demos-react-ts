@@ -194,6 +194,7 @@ const App: FC = () => {
         <Popup
           display="anchored"
           width={400}
+          closeOnOverlayClick={false}
           contentPadding={false}
           touchUi={false}
           headerText="Assign task"

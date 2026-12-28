@@ -80,7 +80,6 @@ const responsivePopup: MbscResponsiveOptions<MbscPopupOptions> = {
     width: 400,
     fullScreen: false,
     touchUi: false,
-    showOverlay: false,
   },
 };
 
@@ -313,6 +312,7 @@ const App: FC = () => {
       <Popup
         display="bottom"
         fullScreen={true}
+        closeOnOverlayClick={false}
         contentPadding={false}
         renderHeader={renderPopupHeader}
         buttons={popupButtons}

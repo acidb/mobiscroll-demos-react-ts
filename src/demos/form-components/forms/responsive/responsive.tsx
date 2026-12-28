@@ -42,7 +42,7 @@ const App: FC = () => (
         </div>
       </div>
       <div className="mbsc-row">
-        <div className="mbsc-col-12 mbsc-col-md-16 mbsc-col-lg-3">
+        <div className="mbsc-col-12 mbsc-col-md-12 mbsc-col-lg-3">
           <div className="mbsc-button-group-block">
             <Button color="success">Create account</Button>
           </div>

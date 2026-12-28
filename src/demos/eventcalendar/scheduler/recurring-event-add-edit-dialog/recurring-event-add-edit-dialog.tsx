@@ -393,7 +393,7 @@ const App: FC = () => {
   }, [myEvents, originalRecurringEvent, recurringEditMode, tempEvent]);
 
   const getCustomRule = useCallback(() => {
-    let recurringRule: MbscRecurrenceRule = {};
+    let recurringRule: MbscRecurrenceRule | undefined;
     const d = editFromPopup ? (popupEventDate[0] as Date) : new Date(tempEvent!.start as string);
     const weekday = d.getDay();
     const monthday = d.getDate();
@@ -1053,6 +1053,7 @@ const App: FC = () => {
       />
       <Popup
         display="bottom"
+        closeOnOverlayClick={false}
         contentPadding={false}
         fullScreen={true}
         scrollLock={false}

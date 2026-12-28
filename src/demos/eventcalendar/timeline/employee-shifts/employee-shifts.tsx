@@ -801,6 +801,7 @@ function App() {
       <Popup
         buttons={popupButtons}
         display="bottom"
+        closeOnOverlayClick={false}
         contentPadding={false}
         fullScreen={true}
         renderHeader={renderPopupHeader}

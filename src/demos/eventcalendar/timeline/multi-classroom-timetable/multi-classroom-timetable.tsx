@@ -67,7 +67,7 @@ const App: FC = () => {
     return (
       <div className="md-timetable-day">
         <div className="md-timetable-day-name">{formatDate('DDDD', date)}</div>
-        <div>{formatDate('MM/DD/YYY', date)}</div>
+        <div>{formatDate('MM/DD/YYYY', date)}</div>
       </div>
     );
   }, []);

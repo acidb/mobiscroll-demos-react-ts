@@ -185,7 +185,6 @@ const App: FC = () => {
   const myView = useMemo<MbscEventcalendarView>(
     () => ({
       timeline: {
-        allDay: false,
         type: 'week',
         startDay: 1,
         endDay: 5,
