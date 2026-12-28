@@ -183,7 +183,7 @@ const App: FC = () => {
   );
 
   const myCustomResourceFooter = useCallback(
-    () => <div className="mds-resource-details-footer mds-resource-details-occuppancy">Occuppancy</div>,
+    () => <div className="mds-resource-details-footer mds-resource-details-occupancy">Occupancy</div>,
     [],
   );
 
@@ -206,7 +206,7 @@ const App: FC = () => {
   const myCustomDayFooter = useCallback(
     (data: MbscCalendarDayData) => {
       const events = data.events;
-      let occuppancy = 0;
+      let occupancy = 0;
       if (events) {
         const resourceIds = [];
         let nr = 0;
@@ -216,9 +216,9 @@ const App: FC = () => {
             resourceIds.push(event.resource);
           }
         }
-        occuppancy = (nr * 100) / myResources.length;
+        occupancy = (nr * 100) / myResources.length;
       }
-      return <div className="mds-resource-details-footer mds-resource-details-footer-day">{occuppancy.toFixed(0) + '%'}</div>;
+      return <div className="mds-resource-details-footer mds-resource-details-footer-day">{occupancy.toFixed(0) + '%'}</div>;
     },
     [myResources.length],
   );

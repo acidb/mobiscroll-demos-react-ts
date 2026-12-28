@@ -684,8 +684,8 @@ const App: FC = () => {
     return eventOccurrence;
   }, []);
 
-  const getOccuppancy = (events: MbscCalendarEvent[]) => {
-    let occuppancy = 0;
+  const getOccupancy = (events: MbscCalendarEvent[]) => {
+    let occupancy = 0;
 
     if (events) {
       let resourceIds: Array<number> = [];
@@ -696,10 +696,10 @@ const App: FC = () => {
           resourceIds = [...resourceIds, event.resource as number];
         }
       }
-      occuppancy = +((nr * 100) / myResources.length).toFixed(0);
+      occupancy = +((nr * 100) / myResources.length).toFixed(0);
     }
 
-    return occuppancy;
+    return occupancy;
   };
 
   const renderCustomHour = (args: { date: Date; events: Array<MbscCalendarEvent[]> }) => (
@@ -709,7 +709,7 @@ const App: FC = () => {
   );
 
   const renderCustomHourFooter = (args: { date: Date; events: Array<MbscCalendarEvent[]> }) => (
-    <div className="md-date-footer">{getOccuppancy(args.events)} %</div>
+    <div className="md-date-footer">{getOccupancy(args.events)} %</div>
   );
 
   const renderCustomDay = (args: { date: Date; events: Array<MbscCalendarEvent[]> }) => {
@@ -723,7 +723,7 @@ const App: FC = () => {
   };
 
   const renderCustomDayFooter = (args: { date: Date; events: Array<MbscCalendarEvent[]> }) => (
-    <div className="md-date-footer">{getOccuppancy(args.events)} %</div>
+    <div className="md-date-footer">{getOccupancy(args.events)} %</div>
   );
 
   const renderCustomWeek = (args: { date: Date; events: Array<MbscCalendarEvent[]>; startDate: Date; endDate: Date }) => (
@@ -733,7 +733,7 @@ const App: FC = () => {
   );
 
   const renderCustomWeekFooter = (args: { date: Date; events: Array<MbscCalendarEvent[]> }) => (
-    <div className="md-date-footer">{getOccuppancy(args.events)} %</div>
+    <div className="md-date-footer">{getOccupancy(args.events)} %</div>
   );
 
   const renderCustomMonth = (args: { date: Date; events: Array<MbscCalendarEvent[]> }) => (
@@ -743,7 +743,7 @@ const App: FC = () => {
   );
 
   const renderCustomMonthFooter = (args: { date: Date; events: Array<MbscCalendarEvent[]> }) => (
-    <div className="md-date-footer">{getOccuppancy(args.events)} %</div>
+    <div className="md-date-footer">{getOccupancy(args.events)} %</div>
   );
 
   const renderCustomQuarter = (args: { date: Date; events: Array<MbscCalendarEvent[]> }) => (
@@ -753,7 +753,7 @@ const App: FC = () => {
   );
 
   const renderCustomQuarterFooter = (args: { date: Date; events: Array<MbscCalendarEvent[]> }) => (
-    <div className="md-date-footer">{getOccuppancy(args.events)} %</div>
+    <div className="md-date-footer">{getOccupancy(args.events)} %</div>
   );
 
   const renderCustomYear = (args: { date: Date; events: Array<MbscCalendarEvent[]> }) => (
@@ -763,7 +763,7 @@ const App: FC = () => {
   );
 
   const renderCustomYearFooter = (args: { date: Date; events: Array<MbscCalendarEvent[]> }) => (
-    <div className="md-date-footer">{getOccuppancy(args.events)} %</div>
+    <div className="md-date-footer">{getOccupancy(args.events)} %</div>
   );
 
   return (
