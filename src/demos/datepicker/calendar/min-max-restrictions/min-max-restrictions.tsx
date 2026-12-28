@@ -1,5 +1,6 @@
 import { Datepicker, setOptions /* localeImport */ } from '@mobiscroll/react';
 import { FC } from 'react';
+import { dyndatetime } from '../../../../dyndatetime';
 
 setOptions({
   // localeJs,
@@ -8,9 +9,9 @@ setOptions({
 
 const App: FC = () => (
   <div>
-    <Datepicker controls={['calendar']} display="inline" min="1920-01-01" max="2050-01-01" />
+    <Datepicker controls={['calendar']} display="inline" min={dyndatetime('y,m,d-2')} max={dyndatetime('y,m,d+14')} />
 
-    <Datepicker controls={['calendar', 'time']} display="inline" min="2000-01-01T12:00" max="2050-01-01T12:00" />
+    <Datepicker controls={['calendar', 'time']} display="inline" min={dyndatetime('y,m,d-2,12')} max={dyndatetime('y,m,d+14,12')} />
   </div>
 );
 export default App;

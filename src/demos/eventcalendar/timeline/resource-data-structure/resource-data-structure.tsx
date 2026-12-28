@@ -97,13 +97,13 @@ const App: FC = () => {
       {
         start: dyndatetime('y,m,d,9'),
         end: dyndatetime('y,m,d,10'),
-        text: 'Stakeholder mtg.',
+        title: 'Stakeholder mtg.',
         resource: 2,
       },
       {
         start: dyndatetime('y,m,d,13,30'),
         end: dyndatetime('y,m,d,14,30'),
-        text: "Lunch @ Butcher's",
+        title: "Lunch @ Butcher's",
         resource: 5,
       },
     ],

@@ -54,7 +54,7 @@ const App: FC = () => {
     const newEvent = {
       start: new Date(2020, 4, 19, 10, 45),
       end: new Date(2020, 4, 19, 11, 45),
-      text: 'New Event',
+      title: 'New Event',
     };
     setDateObjData((dateObjData) => [...dateObjData, newEvent]);
     setSelectedDateObj(new Date(2020, 4, 19));
@@ -64,7 +64,7 @@ const App: FC = () => {
     const newEvent = {
       start: '2020-05-20T12:30:00',
       end: '2020-05-20T13:00:00',
-      text: 'New Event',
+      title: 'New Event',
     };
     setISOData((isoData) => [...isoData, newEvent]);
     setSelectedDateISO('2020-05-20');
@@ -74,7 +74,7 @@ const App: FC = () => {
     const newEvent = {
       start: moment([2020, 4, 21, 11]),
       end: moment([2020, 4, 21, 14]),
-      text: 'New Event',
+      title: 'New Event',
     };
     setMomentData((momentData) => [...momentData, newEvent]);
     setSelectedDateMoment(moment([2020, 4, 21]));

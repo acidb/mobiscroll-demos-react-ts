@@ -18,9 +18,8 @@ setOptions({
   // themeJs
 });
 
-const now = new Date();
-const today = new Date(now.setMinutes(59));
-const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+const today = new Date();
+const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
 
 const App: FC = () => {
   const [myEvents, setEvents] = useState<MbscCalendarEvent[]>([]);
@@ -71,7 +70,7 @@ const App: FC = () => {
     const start = oldEvent && oldEvent.start ? oldEvent.start : null;
 
     // Handle recurring events
-    if (start && start < now) {
+    if (start && start < today) {
       setToastMessage("Can't move past event");
       setToastOpen(true);
       return false;
@@ -85,7 +84,7 @@ const App: FC = () => {
     const occurrenceStart = oldEventOccurrence && oldEventOccurrence.start ? oldEventOccurrence.start : null;
 
     // Handle recurring events
-    if ((start && start < now) || (occurrenceStart && occurrenceStart < now)) {
+    if ((start && start < today) || (occurrenceStart && occurrenceStart < today)) {
       return false;
     }
   }, []);

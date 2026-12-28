@@ -71,6 +71,10 @@ const App: FC = () => {
     setVal(new Date());
   }, []);
 
+  const handleValueChange = useCallback((ev: MbscDatepickerChangeEvent) => {
+    setVal(ev.value as Date);
+  }, []);
+
   return (
     <Page>
       <div className="mbsc-form-group">
@@ -88,7 +92,7 @@ const App: FC = () => {
           <Button onClick={setValue}>02-01-2020</Button>
           <Button onClick={setToday}>Today</Button>
         </div>
-        <Datepicker controls={['calendar']} display="inline" value={val} />
+        <Datepicker controls={['calendar']} display="inline" value={val} onChange={handleValueChange} />
       </div>
 
       <div className="mbsc-form-group">

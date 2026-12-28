@@ -86,7 +86,7 @@ const App: FC = () => {
     const newEvent = {
       start: new Date(2020, 4, 19, 10, 45),
       end: new Date(2020, 4, 19, 11, 45),
-      text: 'New Event',
+      title: 'New Event',
       resource: 4,
     };
     setDateObjData((dateObjData) => [...dateObjData, newEvent]);
@@ -97,7 +97,7 @@ const App: FC = () => {
     const newEvent = {
       start: '2020-05-20T12:30:00',
       end: '2020-05-20T13:00:00',
-      text: 'New Event',
+      title: 'New Event',
       resource: 1,
     };
     setISOData((isoData) => [...isoData, newEvent]);
@@ -108,7 +108,7 @@ const App: FC = () => {
     const newEvent = {
       start: moment([2020, 4, 21, 11]),
       end: moment([2020, 4, 21, 14]),
-      text: 'New Event',
+      title: 'New Event',
       resource: 5,
     };
     setMomentData((momentData) => [...momentData, newEvent]);

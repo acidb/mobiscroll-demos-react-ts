@@ -1,4 +1,4 @@
-import { Button, Datepicker, Page, setOptions, Toast /* localeImport */ } from '@mobiscroll/react';
+import { Button, Datepicker, MbscDatepickerChangeEvent, Page, setOptions, Toast /* localeImport */ } from '@mobiscroll/react';
 import { FC, useCallback, useState } from 'react';
 import './presets.css';
 
@@ -55,6 +55,10 @@ const App: FC = () => {
     openToast('Clear Value');
   };
 
+  const handleRangeChange = (ev: MbscDatepickerChangeEvent) => {
+    setValue(ev.value as Array<Date>);
+  };
+
   return (
     <Page className="md-range-filter">
       <h4 className="md-header">Filter Results by</h4>
@@ -77,7 +81,14 @@ const App: FC = () => {
       </div>
       <div className="mbsc-form-group">
         <div className="mbsc-form-group-title">Or by a custom range</div>
-        <Datepicker controls={['calendar']} select="range" display="inline" showRangeLabels={false} value={value} />
+        <Datepicker
+          controls={['calendar']}
+          select="range"
+          display="inline"
+          showRangeLabels={false}
+          value={value}
+          onChange={handleRangeChange}
+        />
       </div>
       <Toast message={toastMsg} isOpen={isOpen} onClose={handleCloseToast} />
     </Page>

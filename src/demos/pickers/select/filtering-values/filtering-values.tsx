@@ -70,6 +70,7 @@ const names = [
 ];
 
 const App: FC = () => {
+  const [allAirports, setAllAirports] = useState<(string | number | MbscSelectData)[]>([]);
   const [remoteData, setRemoteData] = useState<(string | number | MbscSelectData)[]>([]);
 
   const remoteFiltering = useCallback((filterText: string) => {
@@ -77,6 +78,9 @@ const App: FC = () => {
       const airports = [];
       for (const item of data) {
         airports.push({ text: item.name, value: item.code });
+      }
+      if (!filterText) {
+        setAllAirports(airports);
       }
       setRemoteData(airports);
     });
@@ -89,6 +93,11 @@ const App: FC = () => {
     },
     [remoteFiltering],
   );
+
+  // Show the whole list again after a search
+  const onClose = useCallback(() => {
+    setRemoteData(allAirports);
+  }, [allAirports]);
 
   useEffect(() => {
     remoteFiltering('');
@@ -118,6 +127,7 @@ const App: FC = () => {
             labelStyle="stacked"
             placeholder="Please select..."
             onFilter={onFilter}
+            onClose={onClose}
           />
         </div>
       </div>

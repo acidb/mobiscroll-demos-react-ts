@@ -1,5 +1,6 @@
 import { Datepicker, setOptions /* localeImport */ } from '@mobiscroll/react';
 import { FC, useMemo } from 'react';
+import { dyndatetime } from '../../../../dyndatetime';
 
 setOptions({
   // localeJs,
@@ -9,8 +10,8 @@ setOptions({
 const App: FC = () => {
   const myInvalid = useMemo(
     () => [
-      '2020-02-12',
-      '2020-05-20',
+      dyndatetime('y,m,d-2'),
+      dyndatetime('y,m,d+2'),
       {
         recurring: {
           repeat: 'weekly',
@@ -44,12 +45,12 @@ const App: FC = () => {
         },
       },
       {
-        start: '2020-03-15',
-        end: '2020-03-30',
+        start: dyndatetime('y,m,d-12'),
+        end: dyndatetime('y,m,d-6'),
       },
       {
-        start: '2020-07-05',
-        end: '2020-08-20',
+        start: dyndatetime('y,m,d+6'),
+        end: dyndatetime('y,m,d+12'),
       },
     ],
     [],

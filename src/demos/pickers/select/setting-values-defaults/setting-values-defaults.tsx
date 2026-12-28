@@ -1,4 +1,4 @@
-import { Button, MbscPopupButton, Select, setOptions /* localeImport */ } from '@mobiscroll/react';
+import { Button, MbscPopupButton, MbscSelectChangeEvent, Page, Select, setOptions /* localeImport */ } from '@mobiscroll/react';
 import { FC, useCallback, useMemo, useRef, useState } from 'react';
 
 setOptions({
@@ -64,8 +64,12 @@ const App: FC = () => {
     setCustomSelected('lon');
   }, []);
 
+  const handleCustomChange = useCallback((ev: MbscSelectChangeEvent) => {
+    setCustomSelected(ev.value);
+  }, []);
+
   return (
-    <>
+    <Page>
       <div className="mbsc-form-group">
         <div className="mbsc-form-group-title">Controlling the default value</div>
         <Select data={myData} label="Default" inputProps={inputProps} />
@@ -77,14 +81,14 @@ const App: FC = () => {
           <Button onClick={setBoston}>Boston</Button>
           <Button onClick={setLondon}>London</Button>
         </div>
-        <Select data={myData} display="inline" value={customSelected} />
+        <Select data={myData} display="inline" value={customSelected} onChange={handleCustomChange} />
       </div>
       <div className="mbsc-form-group">
         <div className="mbsc-form-group-title">Buttons API</div>
         <Select data={myData} ref={selectRef} label="Custom" inputProps={inputProps} buttons={customButtons} />
         <Select data={myData} label="Auto set" inputProps={inputProps} buttons={['cancel']} />
       </div>
-    </>
+    </Page>
   );
 };
 export default App;
