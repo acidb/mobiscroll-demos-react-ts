@@ -27,7 +27,7 @@ function App() {
         <div className="mbsc-form-group-title">Try different display modes</div>
         <div className="mbsc-form-group mbsc-button-group-block">
           <Button ref={buttonRef} onClick={openAnchored}>
-            Try anhored display mode
+            Try anchored display mode
           </Button>
           <Button onClick={() => setTopOpen(true)}>Try top display mode</Button>
           <Button onClick={() => setCenterOpen(true)}>Try center display mode</Button>
