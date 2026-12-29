@@ -323,7 +323,7 @@ const App: FC = () => {
       cost: popupEventBill,
       notes: popupEventNotes,
       start: popupEventDate[0],
-      end: popupEventDate[1],
+      end: popupEventDate[1] || popupEventDate[0],
       color: tempEvent!.color,
       resource: checkedResources,
     };
@@ -362,7 +362,7 @@ const App: FC = () => {
     setBill(event.cost);
     setNotes(event.notes);
     setDate([event.start!, event.end!]);
-    setCheckedResources([event.resource as string]);
+    setCheckedResources(Array.isArray(event.resource) ? (event.resource as string[]) : [event.resource as string]);
   }, []);
 
   // Handle popup form changes

@@ -42,7 +42,7 @@ const App: FC = () => {
     [calendarType],
   );
 
-  const calHeight = useMemo<string>(() => (calendarType === 'quarter' ? 'auto' : 'height:100%'), [calendarType]);
+  const calHeight = useMemo<string>(() => (calendarType === 'quarter' ? 'auto' : '100%'), [calendarType]);
 
   const changeView = useCallback((event: ChangeEvent<HTMLInputElement>) => {
     setCalendarType(event.target.value);

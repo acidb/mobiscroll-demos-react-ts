@@ -70,6 +70,6 @@ const App: FC = () => {
 
   const view = useMemo<MbscEventcalendarView>(() => ({ scheduler: { type: 'week' } }), []);
 
-  return <Eventcalendar data={myEvents} view={view} />;
+  return <Eventcalendar showEventBuffer={true} data={myEvents} view={view} />;
 };
 export default App;

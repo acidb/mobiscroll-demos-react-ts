@@ -72,7 +72,7 @@ const App: FC = () => {
 
   const renderCustomResource = useCallback(
     (resource: MbscResource) => (
-      <div className="md-resource-header-template-title">
+      <div className="md-resource-header-template-cont">
         <div className="md-resource-header-template-name">{resource.name}</div>
         <div className="md-resource-header-template-seats">{resource.seats} seats</div>
       </div>
@@ -91,7 +91,7 @@ const App: FC = () => {
   );
 
   useEffect(() => {
-    getJson('https://node.mobiscroll.com/trial/resource-events/', (events: MbscCalendarEvent[]) => {
+    getJson('https://node.mobiscroll.com/trial/daily-weekly-events/', (events: MbscCalendarEvent[]) => {
       setEvents(events);
     });
   }, []);

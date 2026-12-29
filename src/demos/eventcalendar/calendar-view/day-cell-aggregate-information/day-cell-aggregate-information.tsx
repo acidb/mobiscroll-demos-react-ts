@@ -9,6 +9,7 @@ import {
   MbscCalendarEvent,
   MbscCellClickEvent,
   MbscEventcalendarView,
+  MbscEventCreatedEvent,
   MbscEventDeletedEvent,
   MbscSelectedDateChangeEvent,
   Segmented,
@@ -434,6 +435,10 @@ const App: FC = () => {
     [selectedView, setCalendarView],
   );
 
+  const handleEventCreated = useCallback((args: MbscEventCreatedEvent) => {
+    setEvents((prevEvents) => [...prevEvents, args.event]);
+  }, []);
+
   const handleEventDeleted = useCallback((args: MbscEventDeletedEvent) => {
     setEvents((prevEvents) => prevEvents.filter((event) => event.id !== args.event.id));
   }, []);
@@ -463,6 +468,7 @@ const App: FC = () => {
         renderSchedulerDay={customDay}
         renderHeader={customHeader}
         onCellClick={onCellClick}
+        onEventCreated={handleEventCreated}
         onEventDeleted={handleEventDeleted}
         onSelectedDateChange={handleSelectedDateChange}
       />

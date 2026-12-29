@@ -23,8 +23,8 @@ const App: FC = () => {
   }, []);
 
   const onPageLoading = useCallback((event: MbscPageLoadingEvent) => {
-    const year = event.firstDay.getFullYear();
-    const month = event.firstDay.getMonth();
+    const year = event.month!.getFullYear();
+    const month = event.month!.getMonth();
 
     getJson(
       'https://node.mobiscroll.com/trial/monthlyevents/?year=' + year + '&month=' + month + '&vers=5',

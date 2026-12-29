@@ -7,6 +7,7 @@ import {
   MbscCalendarEvent,
   MbscEventcalendarView,
   MbscEventClickEvent,
+  MbscEventCreatedEvent,
   MbscEventUpdateEvent,
   MbscPageLoadingEvent,
   MbscSelectChangeEvent,
@@ -40,7 +41,7 @@ const App: FC = () => {
 
   const calRef = useRef<Eventcalendar>(null);
 
-  const myView = useMemo<MbscEventcalendarView>(() => ({ calendar: { labels: true } }), []);
+  const myView = useMemo<MbscEventcalendarView>(() => ({ calendar: { labels: 'all' } }), []);
 
   const selectData = useMemo(
     () => [
@@ -141,6 +142,10 @@ const App: FC = () => {
     [confirmOpen, deleteSelectedEvents],
   );
 
+  const handleEventCreated = useCallback((args: MbscEventCreatedEvent) => {
+    setEvents((prevEvents) => [...prevEvents, ...args.eventItems.map((item) => item.event)]);
+  }, []);
+
   const handleEventDelete = useCallback(() => {
     if (!confirmOpen) {
       deleteSelectedEvents();
@@ -235,6 +240,7 @@ const App: FC = () => {
               view={myView}
               selectMultipleEvents={true}
               selectedEvents={mySelectedEvents}
+              onEventCreated={handleEventCreated}
               onEventDelete={handleEventDelete}
               onEventUpdate={handleEventUpdate}
               onEventRightClick={handleEventRightClick}

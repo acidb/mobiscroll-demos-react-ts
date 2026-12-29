@@ -77,7 +77,7 @@ const App: FC = () => {
   return (
     <>
       <Eventcalendar view={myView} data={myEvents} resources={myResources} onVirtualLoading={handleVirtualLoading} />
-      <Toast message="Loading Resources..." duration={1000} isOpen={isToastOpen} onClose={handleToastClose} />
+      <Toast message="Loading events..." duration={1000} isOpen={isToastOpen} onClose={handleToastClose} />
     </>
   );
 };

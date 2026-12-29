@@ -301,6 +301,7 @@ const App: FC = () => {
         setResourceCost('$' + resource.cost);
         setResourceDate(formatDate('D DDD MMM YYYY', mySelectedDate.current));
         setResourceTotal(totalHours + 'h, $' + totalHours * resource.cost);
+        target.classList.add('mds-resource-info-hover');
 
         popupInst.current!.position();
         setTooltipOpen(true);

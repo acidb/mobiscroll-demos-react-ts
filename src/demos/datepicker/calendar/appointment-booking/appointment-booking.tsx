@@ -8,7 +8,7 @@ import {
   Page,
   setOptions /* localeImport */,
 } from '@mobiscroll/react';
-import { FC, useCallback, useState } from 'react';
+import { FC, useCallback, useRef, useState } from 'react';
 import { dyndatetime } from '../../../../dyndatetime';
 import './appointment-booking.css';
 
@@ -18,7 +18,7 @@ setOptions({
 });
 
 const App: FC = () => {
-  const [multiple, setMultiple] = useState<MbscDateType[]>([dyndatetime('y,m,11'), dyndatetime('y,m,16'), dyndatetime('y,m,17')]);
+  const [multiple, setMultiple] = useState<MbscDateType[]>([dyndatetime('y,m+1,11'), dyndatetime('y,m+1,16'), dyndatetime('y,m+1,17')]);
   const min = dyndatetime('y,m,d');
   const max = dyndatetime('y,m+6,d');
   const [singleLabels, setSingleLabels] = useState<MbscCalendarLabel[]>([]);
@@ -27,13 +27,21 @@ const App: FC = () => {
   const [datetimeInvalid, setDatetimeInvalid] = useState<Array<object>>([]);
   const [multipleLabels, setMultipleLabels] = useState<MbscCalendarLabel[]>([]);
   const [multipleInvalid, setMultipleInvalid] = useState<Array<object>>([]);
+  const lastSingle = useRef<Date | null>(null);
+  const lastDatetime = useRef<Date | null>(null);
+  const lastMultiple = useRef<Date | null>(null);
 
   const handlePageLoadingSingle = useCallback((args: MbscDatepickerPageLoadingEvent) => {
     const d = args.firstDay;
     const invalid: Array<object> = [];
     const labels: MbscCalendarLabel[] = [];
 
+    lastSingle.current = d;
     getJson('https://node.mobiscroll.com/trial/getprices/?year=' + d.getFullYear() + '&month=' + d.getMonth(), (bookings) => {
+      // Skip a late answer for an earlier page
+      if (d !== lastSingle.current) {
+        return;
+      }
       for (let i = 0; i < bookings.length; ++i) {
         const booking = bookings[i];
         const d = new Date(booking.d);
@@ -58,7 +66,12 @@ const App: FC = () => {
     const invalid: Array<object> = [];
     const labels: MbscCalendarLabel[] = [];
 
+    lastDatetime.current = d;
     getJson('https://node.mobiscroll.com/trial/getbookingtime/?year=' + d.getFullYear() + '&month=' + d.getMonth(), (bookings) => {
+      // Skip a late answer for an earlier page
+      if (d !== lastDatetime.current) {
+        return;
+      }
       for (let i = 0; i < bookings.length; ++i) {
         const booking = bookings[i];
         const d = new Date(booking.d);
@@ -84,7 +97,12 @@ const App: FC = () => {
     const invalid: Array<object> = [];
     const labels: MbscCalendarLabel[] = [];
 
+    lastMultiple.current = d;
     getJson('https://node.mobiscroll.com/trial/getbookings/?year=' + d.getFullYear() + '&month=' + d.getMonth(), (bookings) => {
+      // Skip a late answer for an earlier page
+      if (d !== lastMultiple.current) {
+        return;
+      }
       for (let i = 0; i < bookings.length; ++i) {
         const booking = bookings[i];
         const d = new Date(booking.d);

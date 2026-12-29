@@ -148,7 +148,7 @@ function App() {
                   allDay: popupEventAllDay,
                   status: popupEventStatus,
                   start: popupEventDate[0],
-                  end: popupEventDate[1],
+                  end: popupEventDate[1] || popupEventDate[0],
                 };
                 setMyEvents([...myEvents, newEvent]);
                 setSelectedDate(newEvent.start);
@@ -178,6 +178,7 @@ function App() {
                 display="anchored"
                 controls={controls}
                 touchUi={true}
+                showOverlay={false}
                 startInput={start}
                 endInput={end}
                 showRangeLabels={false}

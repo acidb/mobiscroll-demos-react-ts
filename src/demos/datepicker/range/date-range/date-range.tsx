@@ -12,9 +12,22 @@ const App: FC = () => {
 
   return (
     <Page>
-      <Datepicker controls={['calendar']} select="range" calendarType="month" pages={2} display="inline" />
+      <Datepicker
+        controls={['calendar']}
+        select="range"
+        calendarType="month"
+        responsive={{ xsmall: { pages: 1 }, small: { pages: 2 } }}
+        display="inline"
+      />
       <Datepicker controls={['date']} select="range" display="inline" />
-      <Datepicker controls={['calendar']} select="preset-range" display="inline" pages={2} firstSelectDay={2} selectSize={10} />
+      <Datepicker
+        controls={['calendar']}
+        select="preset-range"
+        display="inline"
+        responsive={{ xsmall: { pages: 1 }, small: { pages: 2 } }}
+        firstSelectDay={2}
+        selectSize={10}
+      />
       <Datepicker
         controls={['calendar']}
         select="range"

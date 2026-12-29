@@ -7,6 +7,7 @@ import {
   MbscCalendarEvent,
   MbscEventcalendarView,
   MbscEventClickEvent,
+  MbscEventCreatedEvent,
   MbscEventUpdateEvent,
   MbscPageLoadingEvent,
   MbscResource,
@@ -163,6 +164,10 @@ function App() {
     [confirmOpen, deleteSelectedEvents],
   );
 
+  const handleEventCreated = useCallback((args: MbscEventCreatedEvent) => {
+    setMyEvents((prevEvents) => [...prevEvents, ...args.eventItems.map((item) => item.event)]);
+  }, []);
+
   const handleEventDelete = useCallback(() => {
     if (!confirmOpen) {
       deleteSelectedEvents();
@@ -293,6 +298,7 @@ function App() {
               clickToCreate={true}
               selectMultipleEvents={true}
               selectedEvents={mySelectedEvents}
+              onEventCreated={handleEventCreated}
               onEventDelete={handleEventDelete}
               onPageLoading={handlePageLoading}
               onEventUpdate={handleEventUpdate}

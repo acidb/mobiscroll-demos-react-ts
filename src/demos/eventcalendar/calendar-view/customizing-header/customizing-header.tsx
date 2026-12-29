@@ -20,7 +20,7 @@ setOptions({
 });
 
 const App: FC = () => {
-  const [view, setView] = useState('schedule');
+  const [view, setView] = useState('calendar');
   const [myEvents, setEvents] = useState<MbscCalendarEvent[]>([]);
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
   const [calView, setCalView] = useState<MbscEventcalendarView>({ calendar: { labels: true } });
@@ -89,8 +89,8 @@ const App: FC = () => {
       </div>
       <div className="md-custom-header-view">
         <SegmentedGroup value={view} onChange={changeView}>
-          <SegmentedItem value="schedule" icon="material-list" />
           <SegmentedItem value="calendar" icon="calendar" />
+          <SegmentedItem value="schedule" icon="material-list" />
         </SegmentedGroup>
       </div>
     </>

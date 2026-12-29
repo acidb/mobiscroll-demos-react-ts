@@ -11,6 +11,7 @@ import {
 } from '@mobiscroll/react';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { dyndatetime } from '../../../../dyndatetime';
+import './custom-event-tooltip.css';
 
 setOptions({
   // localeJs,

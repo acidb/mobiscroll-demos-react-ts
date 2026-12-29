@@ -60,9 +60,9 @@ const App: FC = () => {
     () => ({
       timeline: {
         type: 'week',
-        allDay: false,
         startDay: 1,
         endDay: 5,
+        eventDisplay: 'fill',
       },
     }),
     [],

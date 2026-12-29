@@ -204,7 +204,7 @@ const months = [
   },
 ];
 
-const ordinalList: { [key: number]: string } = { 1: 'first', 2: 'second', 3: 'third', 4: 'fourth' };
+const ordinalList: { [key: number]: string } = { 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth' };
 
 const dayInputProps = {
   className: 'custom-repeat-input custom-repeat-select-nr',
@@ -223,21 +223,7 @@ const dateInputProps = {
 
 // Returns the weeknumber of the passed date
 function getWeekDayNum(date: Date): number {
-  const year = date.getFullYear();
-  const month = date.getMonth();
-  const firstDayOfMonth = new Date(year, month, 1);
-  const lastDayOfMonth = new Date(year, month + 1, 0);
-  let count = 0;
-
-  for (let d = firstDayOfMonth; d < lastDayOfMonth; d.setDate(d.getDate() + 7)) {
-    if (date >= d) {
-      count++;
-    } else {
-      break;
-    }
-  }
-
-  return Math.max(1, count);
+  return Math.ceil(date.getDate() / 7);
 }
 
 function getMonthDays(month: number) {
@@ -327,6 +313,10 @@ const App: FC = () => {
   const [recurringEditMode, setRecurringEditMode] = useState<'all' | 'current' | 'following'>('current');
   const [editFromPopup, setEditFromPopup] = useState<boolean>(false);
 
+  // If a date is missing, use the other one, or the event's own dates
+  const eventStart = popupEventDate[0] || popupEventDate[1] || tempEvent?.start;
+  const eventEnd = popupEventDate[1] || popupEventDate[0] || tempEvent?.end;
+
   // Set custom values to default
   const resetCustomValues = useCallback(() => {
     setRepeatType('daily');
@@ -347,7 +337,7 @@ const App: FC = () => {
     let nextYear = 0;
 
     // Navigate the calendar to the correct view
-    if (rec && rec.repeat === 'yearly') {
+    if (rec && rec.repeat === 'yearly' && rec.day) {
       if (d.getMonth() + 1 > +rec.month! && d.getDay() > +rec.day!) {
         nextYear = 1;
       }
@@ -372,11 +362,9 @@ const App: FC = () => {
         break;
       }
       case 'following': {
-        let exceptions = tempEvent!.recurringException || [];
-        exceptions = [...(exceptions as Array<string | object | Date>), tempEvent!.start];
-
-        const newE = { ...originalRecurringEvent, recurringException: exceptions };
-        (newE.recurring as MbscRecurrenceRule).until = tempEvent!.start;
+        const newE = { ...originalRecurringEvent };
+        // The end date is included, so end the series right before the deleted event
+        (newE.recurring as MbscRecurrenceRule).until = new Date(+new Date(tempEvent!.start as string) - 1);
         const i = myEvents.findIndex((x) => x.id === originalRecurringEvent!.id);
         const newEvList = [...myEvents];
 
@@ -394,139 +382,77 @@ const App: FC = () => {
 
   const getCustomRule = useCallback(() => {
     let recurringRule: MbscRecurrenceRule | undefined;
-    const d = editFromPopup ? (popupEventDate[0] as Date) : new Date(tempEvent!.start as string);
+    const d = new Date(eventStart as Date);
     const weekday = d.getDay();
     const monthday = d.getDate();
     const weekNr = getWeekDayNum(d);
 
-    if (editFromPopup && tempEvent!.start && tempEvent!.recurring) {
-      switch (selectedRepeat) {
-        default:
-        case 'daily':
-          recurringRule = {
-            repeat: 'daily',
-          };
-          break;
-        case 'weekly':
-          recurringRule = {
-            repeat: 'weekly',
-            weekDays: days[weekday].short,
-          };
-          break;
-        case 'monthly':
-          recurringRule = {
-            repeat: 'monthly',
-            day: monthday,
-          };
-          break;
-        case 'monthly-pos':
-          recurringRule = {
-            repeat: 'monthly',
-            weekDays: days[weekday].short,
-            pos: weekNr,
-          };
-          break;
-        case 'yearly':
-          recurringRule = {
-            repeat: 'yearly',
-            day: monthday,
-            month: d.getMonth() + 1,
-          };
-          break;
-        case 'yearly-pos':
-          setTempEvent((e) => ({
-            ...e,
-            recurring: {
-              repeat: 'yearly',
-              month: d.getMonth() + 1,
-              weekDays: days[weekday].short,
-              pos: weekNr,
-            },
-          }));
-          break;
-      }
-    } else {
-      switch (selectedRepeat) {
-        case 'daily':
-          recurringRule = { repeat: 'daily' };
-          break;
-        case 'weekly':
-          recurringRule = { repeat: 'weekly', weekDays: days[d.getDay()].short };
-          break;
-        case 'monthly':
-          recurringRule = { repeat: 'monthly', day: d.getDate() };
-          break;
-        case 'monthly-pos':
-          recurringRule = { repeat: 'monthly', weekDays: days[weekday].short, pos: weekNr };
-          break;
-        case 'yearly':
-          recurringRule = { repeat: 'yearly', month: d.getMonth() + 1 };
-          break;
-        case 'yearly-pos':
-          recurringRule = { repeat: 'yearly', month: d.getMonth() + 1, weekDays: days[weekday].short, pos: weekNr };
-          break;
-        case 'weekday':
-          recurringRule = { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' };
-          break;
-        case 'custom':
-        case 'custom-value':
-          recurringRule = {
-            repeat: repeatType,
-            interval: repeatNr,
-          };
+    switch (selectedRepeat) {
+      case 'daily':
+        recurringRule = { repeat: 'daily' };
+        break;
+      case 'weekly':
+        recurringRule = { repeat: 'weekly', weekDays: days[weekday].short };
+        break;
+      case 'monthly':
+        recurringRule = { repeat: 'monthly', day: monthday };
+        break;
+      case 'monthly-pos':
+        recurringRule = { repeat: 'monthly', weekDays: days[weekday].short, pos: weekNr };
+        break;
+      case 'yearly':
+        recurringRule = { repeat: 'yearly', day: monthday, month: d.getMonth() + 1 };
+        break;
+      case 'yearly-pos':
+        recurringRule = { repeat: 'yearly', month: d.getMonth() + 1, weekDays: days[weekday].short, pos: weekNr };
+        break;
+      case 'weekday':
+        recurringRule = { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' };
+        break;
+      case 'custom':
+      case 'custom-value':
+        recurringRule = {
+          repeat: repeatType,
+          interval: repeatNr,
+        };
 
-          switch (repeatType) {
-            case 'weekly':
-              recurringRule.weekDays = weekDays.join(',');
-              break;
-            case 'monthly':
-              recurringRule.day = monthlyDay;
-              break;
-            case 'yearly':
-              recurringRule.day = yearlyDay;
-              recurringRule.month = selectedMonth;
-              break;
+        switch (repeatType) {
+          case 'weekly':
+            recurringRule.weekDays = weekDays.join(',');
+            break;
+          case 'monthly':
+            recurringRule.day = monthlyDay;
+            break;
+          case 'yearly':
+            recurringRule.day = yearlyDay;
+            recurringRule.month = selectedMonth;
+            break;
 
-            default:
-          }
+          default:
+        }
 
-          switch (condition) {
-            case 'until':
-              recurringRule.until = untilDate;
-              break;
-            case 'count':
-              recurringRule.count = occurrences;
-              break;
-            default:
-          }
-          break;
-        default:
-      }
+        switch (condition) {
+          case 'until':
+            recurringRule.until = untilDate;
+            break;
+          case 'count':
+            recurringRule.count = occurrences;
+            break;
+          default:
+        }
+        break;
+      default:
     }
     return recurringRule;
-  }, [
-    editFromPopup,
-    popupEventDate,
-    tempEvent,
-    selectedRepeat,
-    repeatType,
-    repeatNr,
-    condition,
-    weekDays,
-    monthlyDay,
-    yearlyDay,
-    selectedMonth,
-    untilDate,
-    occurrences,
-  ]);
+  }, [eventStart, selectedRepeat, repeatType, repeatNr, condition, weekDays, monthlyDay, yearlyDay, selectedMonth, untilDate, occurrences]);
 
   const saveEvent = useCallback(() => {
     const newEv = {
       id: tempEvent!.id,
       title: popupEventTitle,
       description: popupEventDescription,
-      start: popupEventDate[0],
-      end: popupEventDate[1],
+      start: eventStart,
+      end: eventEnd,
       allDay: popupEventAllDay,
       color: tempEvent!.color,
       recurring: getCustomRule(),
@@ -552,7 +478,18 @@ const App: FC = () => {
     navigateTo();
     // Close the popup
     setOpen(false);
-  }, [tempEvent, popupEventTitle, popupEventDescription, popupEventDate, popupEventAllDay, getCustomRule, isEdit, navigateTo, myEvents]);
+  }, [
+    tempEvent,
+    popupEventTitle,
+    popupEventDescription,
+    eventStart,
+    eventEnd,
+    popupEventAllDay,
+    getCustomRule,
+    isEdit,
+    navigateTo,
+    myEvents,
+  ]);
 
   const deleteEvent = useCallback(
     (event: MbscCalendarEvent) => {
@@ -584,7 +521,7 @@ const App: FC = () => {
             item.text = 'Annually on ' + months[d.getMonth()].text + ' ' + monthday;
             break;
           case 'yearly-pos':
-            item.text = 'Annually on the ' + ordinalList[weekNr] + ' ' + days[weekday].name + ' of ' + months[d.getMonth()];
+            item.text = 'Annually on the ' + ordinalList[weekNr] + ' ' + days[weekday].name + ' of ' + months[d.getMonth()].text;
             break;
           default:
         }
@@ -606,7 +543,7 @@ const App: FC = () => {
       const d = new Date(event.start as string);
       const weekday = d.getDay();
       const monthday = d.getDate();
-      const newData = repeatData.slice(0);
+      const newData = repeatData.filter((item) => item.value !== 'custom-value');
       const weekNr = getWeekDayNum(d);
 
       // Update select texts by selected date
@@ -626,7 +563,7 @@ const App: FC = () => {
             item.text = 'Annually on ' + months[d.getMonth()].text + ' ' + monthday;
             break;
           case 'yearly-pos':
-            item.text = 'Annually on the ' + ordinalList[weekNr] + ' ' + days[weekday].name + ' of ' + months[d.getMonth()];
+            item.text = 'Annually on the ' + ordinalList[weekNr] + ' ' + days[weekday].name + ' of ' + months[d.getMonth()].text;
             break;
           default:
         }
@@ -637,14 +574,22 @@ const App: FC = () => {
       const rec = event.recurring as MbscRecurrenceRule;
 
       if (rec) {
+        const nr = rec.interval || 1;
+        const day = (rec.day as number) || 1;
+        const month = (rec.month as number) || 1;
+        const recDays = rec.repeat === 'weekly' ? rec.weekDays!.split(',') : ['SU'];
+
         setRepeatType(rec.repeat);
-        setWeekDays(rec.repeat === 'weekly' ? rec.weekDays!.split(',') : ['SU']);
-        if (rec.interval) {
+        setWeekDays(recDays);
+        setRepeatNr(nr);
+        setMonthlyDay(day);
+        setYearlyDay(day);
+        setMonth(month);
+        setOccurrences(rec.count || 10);
+        setCondition(rec.until ? 'until' : rec.count ? 'count' : 'never');
+        if (rec.interval || rec.count || rec.until || (recDays.length > 1 && rec.weekDays !== 'MO,TU,WE,TH,FR')) {
           // Set custom text
           let customText = '';
-          const nr = rec.interval;
-
-          setRepeatNr(nr);
 
           switch (rec.repeat) {
             case 'daily':
@@ -655,33 +600,25 @@ const App: FC = () => {
               customText += ' on ' + rec.weekDays;
               break;
             case 'monthly':
-              setMonthlyDay(rec.day as number);
               customText = nr > 1 ? 'Every ' + nr + ' months' : 'Monthly';
-              customText += ' on day ' + rec.day;
+              customText += ' on day ' + day;
               break;
             case 'yearly':
-              setYearlyDay(rec.day as number);
-              setMonth(rec.month as number);
-              customText = nr > 1 ? 'Every ' + nr + ' years' : 'Annualy';
-              customText += ' on ' + months[+rec.month! - 1].text + ' ' + rec.day;
+              customText = nr > 1 ? 'Every ' + nr + ' years' : 'Annually';
+              customText += ' on ' + months[month - 1].text + ' ' + day;
               break;
             default:
           }
 
           if (rec.until) {
-            setCondition('until');
             setUntilDate(rec.until as string);
             customText += ' until ' + formatDate('MMMM D, YYYY', new Date(rec.until as string));
           } else if (rec.count) {
-            setCondition('count');
-            setOccurrences(rec.count);
             customText += ', ' + rec.count + ' times';
-          } else {
-            setCondition('never');
           }
 
           // Add custom value
-          setRepeatData([...repeatData, { value: 'custom-value', text: customText }]);
+          setRepeatData([...newData, { value: 'custom-value', text: customText }]);
           // Set custom value
           setSelectedRepeat('custom-value');
         } else if (rec.weekDays === 'MO,TU,WE,TH,FR') {
@@ -712,11 +649,11 @@ const App: FC = () => {
 
   const dateChange = useCallback(
     (args: MbscDatepickerChangeEvent) => {
-      const d = args.value as Date[];
-      setDate(d);
-      updateOptionDates(d[0]);
+      const dates = (args.value || []) as Date[];
+      setDate(dates);
+      updateOptionDates(new Date(dates[0] || dates[1] || tempEvent!.start));
     },
-    [updateOptionDates],
+    [tempEvent, updateOptionDates],
   );
 
   const onDeleteClick = useCallback(() => {
@@ -831,9 +768,9 @@ const App: FC = () => {
     const event = args.event;
     if (event.recurring) {
       setOriginalRecurringEvent(args.oldEvent);
-      setTempEvent(event);
+      setTempEvent(args.oldEventOccurrence);
       setEventOccurrence(args.oldEventOccurrence);
-      if (args.domEvent.keyCode === 46) {
+      if (args.isDelete) {
         setRecurringText('Delete');
         setRecurringDelete(true);
         setRecurringEditOpen(true);
@@ -965,8 +902,8 @@ const App: FC = () => {
             if (editFromPopup) {
               updatedEvent.title = popupEventTitle;
               updatedEvent.description = popupEventDescription;
-              updatedEvent.start = popupEventDate[0];
-              updatedEvent.end = popupEventDate[1];
+              updatedEvent.start = eventStart;
+              updatedEvent.end = eventEnd;
               updatedEvent.allDay = popupEventAllDay;
               updatedEvent.recurring = getCustomRule();
             }
@@ -1000,6 +937,9 @@ const App: FC = () => {
             setOpen(false);
             setRecurringEditOpen(false);
           }
+          // Start with the default mode at the next edit
+          setEditFromPopup(false);
+          setRecurringEditMode('current');
         },
         keyCode: 'enter',
         text: 'Ok',
@@ -1015,7 +955,8 @@ const App: FC = () => {
       newEvent,
       originalRecurringEvent,
       popupEventAllDay,
-      popupEventDate,
+      eventStart,
+      eventEnd,
       popupEventDescription,
       popupEventTitle,
       recurringDelete,

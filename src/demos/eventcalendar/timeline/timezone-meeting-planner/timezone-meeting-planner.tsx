@@ -43,6 +43,7 @@ const defaultEvents: MbscCalendarEvent[] = [
     end: dyndatetime('y,m,d,15'),
     title: 'General orientation',
     color: '#76c96a',
+    resource: [1, 2, 3, 4, 5, 6],
   },
 ];
 

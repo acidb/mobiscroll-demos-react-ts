@@ -183,11 +183,13 @@ function App() {
   );
 
   const saveEvent = useCallback(() => {
+    const dates = popupEventDate || [];
     const newEvent = {
       id: tempEvent!.id,
       title: popupEventTitle,
-      start: popupEventDate[0],
-      end: popupEventDate[1],
+      // If a date is missing, use the other one, or the event's own dates
+      start: dates[0] || dates[1] || tempEvent!.start,
+      end: dates[1] || dates[0] || tempEvent!.end,
       resource: popupEventResource,
       progress: popupEventProgress,
     };

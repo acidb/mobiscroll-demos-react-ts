@@ -4,6 +4,7 @@ import {
   MbscCellClickEvent,
   MbscEventcalendarView,
   MbscEventClickEvent,
+  MbscEventCreatedEvent,
   MbscEventDeletedEvent,
   MbscPageLoadingEvent,
   MbscSelectChangeEvent,
@@ -16,7 +17,7 @@ import {
   Snackbar,
   Toast /* localeImport */,
 } from '@mobiscroll/react';
-import { ChangeEvent, FC, KeyboardEvent, useCallback, useRef, useState } from 'react';
+import { ChangeEvent, FC, KeyboardEvent, useCallback, useMemo, useRef, useState } from 'react';
 import { dyndatetime } from '../../../../dyndatetime';
 import './cut-copy-paste-events-between-calendars.css';
 
@@ -57,14 +58,10 @@ const App: FC = () => {
   const [firstSelectedEvents, setFirstSelectedEvents] = useState<MbscCalendarEvent[]>([]);
   const [secondSelectedEvents, setSecondSelectedEvents] = useState<MbscCalendarEvent[]>([]);
   const [selectedEvents, setSelectedEvents] = useState<MbscCalendarEvent[]>([]);
-  const [moveEvents, setMoveEvents] = useState<MbscCalendarEvent[]>([]);
-  const [pastedEvents, setPastedEvents] = useState<MbscCalendarEvent[]>([]);
-  const [deletedEvents, setDeletedEvents] = useState<MbscCalendarEvent[]>([]);
   const [isToastOpen, setToastOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [isSnackbarOpen, setSnackbarOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState('');
-  const [snackbarButton, setSnackbarButton] = useState<{ action: () => void; text: string }>();
 
   const [firstEvents, setFirstEvents] = useState<MbscCalendarEvent[]>([
     {
@@ -129,6 +126,12 @@ const App: FC = () => {
   const dummyRef = useRef<HTMLDivElement>(null);
   const isMenuOpen = useRef<boolean>(false);
   const action = useRef<string>(undefined);
+  const lastChange = useRef<{
+    setSource: typeof setFirstEvents;
+    taken: MbscCalendarEvent[];
+    setTarget: typeof setFirstEvents;
+    pasted: MbscCalendarEvent[];
+  }>(undefined);
 
   const handleToastClose = useCallback(() => {
     setToastOpen(false);
@@ -168,13 +171,10 @@ const App: FC = () => {
 
   const handleEventRightClick = useCallback(
     (args: MbscEventClickEvent) => {
-      const activeEvents = activeCalendar === 'first' ? firstEvents : secondEvents;
-      if (activeEvents.length <= 1) {
-        if (activeCalendar === 'first') {
-          setFirstEvents([args.event]);
-        } else {
-          setSecondEvents([args.event]);
-        }
+      const selected = activeCalendar === 'first' ? firstSelectedEvents : secondSelectedEvents;
+      if (!selected.some((event) => event.id === args.event.id)) {
+        const setSelected = activeCalendar === 'first' ? setFirstSelectedEvents : setSecondSelectedEvents;
+        setSelected([args.event]);
       }
       args.domEvent.preventDefault();
       setMenuData(menu);
@@ -184,52 +184,77 @@ const App: FC = () => {
       });
       isMenuOpen.current = true;
     },
+    [activeCalendar, firstSelectedEvents, secondSelectedEvents],
+  );
+
+  const handleEventCreated = useCallback(
+    (args: MbscEventCreatedEvent) => {
+      const setEvents = activeCalendar === 'first' ? setFirstEvents : setSecondEvents;
+      setEvents((events) => [...events, args.event]);
+    },
+    [activeCalendar],
+  );
+
+  // Undo the last delete or paste
+  const undoEvents = useCallback(() => {
+    const change = lastChange.current;
+    if (change) {
+      change.setTarget((events) => events.filter((ev) => !change.pasted.some((event) => event.id === ev.id)));
+      change.setSource((events) => [...events, ...change.taken]);
+      if (change.pasted.length > 0) {
+        setToastMessage('Event' + (change.pasted.length === 1 ? '' : 's') + ' reverted');
+        setToastOpen(true);
+      }
+      lastChange.current = undefined;
+    }
+  }, []);
+
+  const snackbarButton = useMemo(() => ({ action: undoEvents, text: 'Undo' }), [undoEvents]);
+
+  const removeEvents = useCallback(
+    (deleted: MbscCalendarEvent[]) => {
+      const isDeleted = (ev: MbscCalendarEvent) => deleted.some((event) => event.id === ev.id);
+      const taken = (activeCalendar === 'first' ? firstEvents : secondEvents).filter(isDeleted);
+      if (taken.length > 0) {
+        const setEvents = activeCalendar === 'first' ? setFirstEvents : setSecondEvents;
+
+        setEvents((events) => events.filter((ev) => !isDeleted(ev)));
+        lastChange.current = { setSource: setEvents, taken, setTarget: setEvents, pasted: [] };
+        setTimeout(() => {
+          setSnackbarMessage('Event' + (taken.length === 1 ? '' : 's') + ' deleted');
+          setSnackbarOpen(true);
+        });
+        dummyRef.current!.focus();
+      }
+    },
     [activeCalendar, firstEvents, secondEvents],
   );
 
   const handleEventDeleted = useCallback(
     (args: MbscEventDeletedEvent) => {
-      const deleted = args.events!;
-      const setEvents = activeCalendar === 'first' ? setFirstEvents : setSecondEvents;
-      const notDeleted = (ev: MbscCalendarEvent) => !deleted.some((event) => event.id === ev.id);
-
-      setDeletedEvents(deleted);
-      setEvents((events) => events.filter(notDeleted));
-      action.current = 'delete';
-      setTimeout(() => {
-        setSnackbarButton({
-          action: () => {
-            setEvents((events) => [...events.filter(notDeleted), ...deleted]);
-            setDeletedEvents([]);
-          },
-          text: 'Undo',
-        });
-        setSnackbarMessage('Event' + (deleted.length === 1 ? '' : 's') + ' deleted');
-        setSnackbarOpen(true);
-      });
-      dummyRef.current!.focus();
+      removeEvents(args.events!);
     },
-    [activeCalendar],
+    [removeEvents],
   );
 
-  const getActiveEvents = useCallback(
-    () => (activeCalendar === 'first' ? firstEvents : secondEvents),
-    [activeCalendar, firstEvents, secondEvents],
-  );
-
-  const getActiveSelectedEvents = useCallback(
-    () => (activeCalendar === 'first' ? firstSelectedEvents : secondSelectedEvents),
-    [activeCalendar, firstSelectedEvents, secondSelectedEvents],
-  );
+  // The selected events that are still in the calendar
+  const getActiveSelectedEvents = useCallback(() => {
+    const events = activeCalendar === 'first' ? firstEvents : secondEvents;
+    const selected = activeCalendar === 'first' ? firstSelectedEvents : secondSelectedEvents;
+    return events.filter((ev) => selected.some((event) => event.id === ev.id));
+  }, [activeCalendar, firstEvents, secondEvents, firstSelectedEvents, secondSelectedEvents]);
 
   const monthDiff = useCallback((d1: Date, d2: Date) => d2.getMonth() - d1.getMonth() + 12 * (d2.getFullYear() - d1.getFullYear()), []);
 
   const pasteEvents = useCallback(() => {
-    const activeEvents = getActiveEvents();
-    const activeSelectedEvents = selectedEvents;
-    let eventsToUpdate = [...activeEvents];
-    if (activeSelectedEvents.length > 0) {
-      for (const event of activeSelectedEvents) {
+    const isCut = action.current === 'cut';
+    const isSelected = (ev: MbscCalendarEvent) => selectedEvents.some((event) => event.id === ev.id);
+    // A cut event can only be pasted while it is still in its calendar
+    const events = isCut ? (cutCalendar === 'first' ? firstEvents : secondEvents).filter(isSelected) : selectedEvents;
+    if (events.length > 0) {
+      const setSource = cutCalendar === 'first' ? setFirstEvents : setSecondEvents;
+      const setTarget = activeCalendar === 'first' ? setFirstEvents : setSecondEvents;
+      const pasted = events.map((event) => {
         const newEvent = Object.assign({}, event);
         const startDate = new Date(event.start as string);
         const endDate = new Date(event.end as string);
@@ -240,215 +265,62 @@ const App: FC = () => {
 
         delete newEvent.id;
 
-        eventsToUpdate = [...eventsToUpdate, newEvent];
+        return newEvent;
+      });
+      const message = 'Event' + (pasted.length === 1 ? '' : 's') + ' pasted';
 
-        setPastedEvents([...pastedEvents, newEvent]);
-      }
+      setTarget((prevEvents) => [...prevEvents, ...pasted]);
+      lastChange.current = { setSource, taken: isCut ? events : [], setTarget, pasted };
 
-      if (activeCalendar === 'first') {
-        setFirstEvents(eventsToUpdate);
-      } else {
-        setSecondEvents(eventsToUpdate);
-      }
-
-      if (action.current === 'cut') {
-        let cutEvs = activeCalendar === cutCalendar ? eventsToUpdate : cutCalendar === 'first' ? firstEvents : secondEvents;
-        setMoveEvents([...selectedEvents]);
-        for (const event of selectedEvents) {
-          cutEvs = cutEvs.filter((ev) => ev.id !== event.id);
-        }
-        if (cutCalendar === 'first') {
-          setFirstEvents(cutEvs);
-        } else {
-          setSecondEvents(cutEvs);
-        }
-
+      if (isCut) {
+        setSource((prevEvents) => prevEvents.filter((ev) => !isSelected(ev)));
+        setSelectedEvents([]);
         setTimeout(() => {
-          setSnackbarButton({
-            action: () => {
-              let revertEvs = cutCalendar === 'first' ? firstEvents : secondEvents;
-              for (const event of moveEvents) {
-                revertEvs = [...revertEvs, event];
-              }
-              if (cutCalendar === 'first') {
-                setFirstEvents(revertEvs);
-              } else {
-                setSecondEvents(revertEvs);
-              }
-
-              let cutEvs = getActiveEvents();
-              for (const event of pastedEvents) {
-                cutEvs = cutEvs.filter((ev) => ev.id !== event.id);
-              }
-              if (activeCalendar === 'first') {
-                setFirstEvents(cutEvs);
-              } else {
-                setSecondEvents(cutEvs);
-              }
-              setToastMessage('Event' + (selectedEvents.length === 1 ? '' : 's') + ' reverted');
-              setToastOpen(true);
-            },
-            text: 'Undo',
-          });
-          setSnackbarMessage('Event' + (selectedEvents.length === 1 ? '' : 's') + ' pasted');
+          setSnackbarMessage(message);
           setSnackbarOpen(true);
         });
-        dummyRef.current!.focus();
       } else {
-        setToastMessage('Event' + (activeSelectedEvents.length === 1 ? '' : 's') + ' pasted');
+        setToastMessage(message);
         setToastOpen(true);
       }
-      if (action.current !== 'copy') {
-        setSelectedEvents([]);
-      }
-    }
-  }, [
-    action,
-    activeCalendar,
-    cutCalendar,
-    firstEvents,
-    getActiveEvents,
-    monthDiff,
-    moveEvents,
-    originDate,
-    pastedEvents,
-    secondEvents,
-    selectedEvents,
-    toDate,
-  ]);
-
-  const deleteEvents = useCallback(() => {
-    const activeEvents = getActiveEvents();
-    let eventsToUpdate = [...activeEvents];
-    action.current = 'delete';
-    const activeSelectedEvents = getActiveSelectedEvents();
-
-    if (activeSelectedEvents.length > 0) {
-      setDeletedEvents(activeSelectedEvents);
-
-      for (const event of activeSelectedEvents) {
-        eventsToUpdate = eventsToUpdate.filter((ev) => ev.id !== event.id);
-      }
-
-      if (activeCalendar === 'first') {
-        setFirstEvents(eventsToUpdate);
-      } else {
-        setSecondEvents(eventsToUpdate);
-      }
-      setTimeout(() => {
-        setSnackbarButton({
-          action: () => {
-            for (const event of activeSelectedEvents) {
-              eventsToUpdate = [...eventsToUpdate, event];
-            }
-            if (activeCalendar === 'first') {
-              setFirstEvents(eventsToUpdate);
-            } else {
-              setSecondEvents(eventsToUpdate);
-            }
-            setDeletedEvents([]);
-          },
-          text: 'Undo',
-        });
-        setSnackbarMessage('Event' + (activeSelectedEvents.length === 1 ? '' : 's') + ' deleted');
-        setSnackbarOpen(true);
-      });
       dummyRef.current!.focus();
     }
-  }, [activeCalendar, getActiveEvents, getActiveSelectedEvents]);
+  }, [activeCalendar, cutCalendar, firstEvents, monthDiff, originDate, secondEvents, selectedEvents, toDate]);
 
   const activateAction = useCallback(
-    (type: string) => {
-      if (selectedEvents.length > 0) {
-        const act = type == 'copy' ? ' copied' : ' cut';
-        setOriginDate(toDate);
-        setToastMessage('Event' + (selectedEvents.length === 1 ? '' : 's') + act);
-        setToastOpen(true);
-      }
+    (type: string, events: MbscCalendarEvent[]) => {
+      const act = type == 'copy' ? ' copied' : ' cut';
+      setSelectedEvents(events);
+      setOriginDate(toDate);
+      setToastMessage('Event' + (events.length === 1 ? '' : 's') + act);
+      setToastOpen(true);
     },
-    [selectedEvents, toDate],
+    [toDate],
   );
 
   const copyEvents = useCallback(() => {
-    if (activeCalendar === 'first') {
-      if (firstSelectedEvents.length > 0) {
-        action.current = 'copy';
-        setSelectedEvents(firstSelectedEvents);
-        activateAction('copy');
-      }
-    } else {
-      if (secondSelectedEvents.length > 0) {
-        action.current = 'copy';
-        setSelectedEvents(secondSelectedEvents);
-        activateAction('copy');
-      }
+    const events = getActiveSelectedEvents();
+    if (events.length > 0) {
+      action.current = 'copy';
+      activateAction('copy', events);
     }
-  }, [activateAction, activeCalendar, firstSelectedEvents, secondSelectedEvents]);
+  }, [activateAction, getActiveSelectedEvents]);
 
   const cutEvents = useCallback(() => {
-    if (activeCalendar === 'first') {
-      if (firstSelectedEvents.length > 0) {
-        action.current = 'cut';
-        setSelectedEvents(firstSelectedEvents);
-        setCutCalendar(activeCalendar);
-        activateAction('cut');
-        setDeletedEvents([]);
-      }
-    } else {
-      if (secondSelectedEvents.length > 0) {
-        action.current = 'cut';
-        setSelectedEvents(secondSelectedEvents);
-        setCutCalendar(activeCalendar);
-        activateAction('cut');
-        setDeletedEvents([]);
-      }
+    const events = getActiveSelectedEvents();
+    if (events.length > 0) {
+      action.current = 'cut';
+      lastChange.current = undefined;
+      setCutCalendar(activeCalendar);
+      activateAction('cut', events);
     }
-  }, [activateAction, activeCalendar, firstSelectedEvents, secondSelectedEvents]);
-
-  const undoEvents = useCallback(() => {
-    const activeEvents = getActiveEvents();
-    let eventsToUpdate = [...activeEvents];
-    if (action.current === 'delete') {
-      for (const event of deletedEvents) {
-        eventsToUpdate = [...eventsToUpdate, event];
-      }
-      if (activeCalendar === 'first') {
-        setFirstEvents(eventsToUpdate);
-      } else {
-        setSecondEvents(eventsToUpdate);
-      }
-      setDeletedEvents([]);
-    } else if (action.current === 'cut') {
-      let revertEvs = cutCalendar === 'first' ? firstEvents : secondEvents;
-      for (const event of moveEvents) {
-        revertEvs = [...revertEvs, event];
-      }
-      if (cutCalendar === 'first') {
-        setFirstEvents(revertEvs);
-      } else {
-        setSecondEvents(revertEvs);
-      }
-
-      let cutEvs = getActiveEvents();
-      for (const event of pastedEvents) {
-        cutEvs = cutEvs.filter((ev) => ev.id !== event.id);
-      }
-      if (activeCalendar === 'first') {
-        setFirstEvents(cutEvs);
-      } else {
-        setSecondEvents(cutEvs);
-      }
-
-      setMoveEvents([]);
-      setPastedEvents([]);
-    }
-  }, [action, activeCalendar, cutCalendar, deletedEvents, firstEvents, getActiveEvents, moveEvents, pastedEvents, secondEvents]);
+  }, [activateAction, activeCalendar, getActiveSelectedEvents]);
 
   const detectAction = useCallback(
     (key: string) => {
       switch (key) {
         case 'delete': // Delete
-          deleteEvents();
+          removeEvents(getActiveSelectedEvents());
           break;
         case 'c': // Copy
           copyEvents();
@@ -465,7 +337,7 @@ const App: FC = () => {
         default:
       }
     },
-    [copyEvents, cutEvents, deleteEvents, pasteEvents, undoEvents],
+    [copyEvents, cutEvents, getActiveSelectedEvents, pasteEvents, removeEvents, undoEvents],
   );
 
   const onFirstSelectedEventsChange = useCallback((args: MbscSelectedEventsChangeEvent) => {
@@ -544,6 +416,7 @@ const App: FC = () => {
                 onPageLoading={handlePageLoading}
                 onCellRightClick={handleCellRightClick}
                 onEventRightClick={handleEventRightClick}
+                onEventCreated={handleEventCreated}
                 onEventDeleted={handleEventDeleted}
               />
             </div>
@@ -562,12 +435,14 @@ const App: FC = () => {
                 onPageLoading={handlePageLoading}
                 onCellRightClick={handleCellRightClick}
                 onEventRightClick={handleEventRightClick}
+                onEventCreated={handleEventCreated}
                 onEventDeleted={handleEventDeleted}
               />
             </div>
             <Select
               touchUi={false}
               display="anchored"
+              focusTrap={false}
               anchor={menuAnchor}
               isOpen={menuOpen}
               buttons={[]}

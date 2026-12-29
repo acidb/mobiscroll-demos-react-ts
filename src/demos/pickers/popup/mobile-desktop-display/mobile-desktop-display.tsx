@@ -37,7 +37,7 @@ function App() {
         </div>
       </div>
 
-      <Popup display="anchored" anchor={myAnchor} isOpen={isAnchoredOpen} onClose={() => setAnchoredOpen(false)}>
+      <Popup display="anchored" anchor={myAnchor} isOpen={isAnchoredOpen} buttons={['cancel', 'ok']} onClose={() => setAnchoredOpen(false)}>
         <div className="mbsc-align-center mbsc-padding">
           <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg" alt="logo" />
           <h4>Welcome to our website!</h4>
@@ -45,7 +45,7 @@ function App() {
         </div>
       </Popup>
 
-      <Popup display="top" isOpen={isTopOpen} onClose={() => setTopOpen(false)}>
+      <Popup display="top" isOpen={isTopOpen} buttons={['cancel', 'ok']} onClose={() => setTopOpen(false)}>
         <div className="mbsc-align-center mbsc-padding">
           <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg" alt="logo" />
           <h4>Welcome to our website!</h4>
@@ -53,7 +53,7 @@ function App() {
         </div>
       </Popup>
 
-      <Popup display="center" isOpen={isCenterOpen} onClose={() => setCenterOpen(false)}>
+      <Popup display="center" isOpen={isCenterOpen} buttons={['cancel', 'ok']} onClose={() => setCenterOpen(false)}>
         <div className="mbsc-align-center mbsc-padding">
           <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg" alt="logo" />
           <h4>Welcome to our website!</h4>
@@ -61,7 +61,7 @@ function App() {
         </div>
       </Popup>
 
-      <Popup display="bottom" isOpen={isBottomOpen} onClose={() => setBottomOpen(false)}>
+      <Popup display="bottom" isOpen={isBottomOpen} buttons={['cancel', 'ok']} onClose={() => setBottomOpen(false)}>
         <div className="mbsc-align-center mbsc-padding">
           <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg" alt="logo" />
           <h4>Welcome to our website!</h4>
@@ -69,7 +69,7 @@ function App() {
         </div>
       </Popup>
 
-      <Popup display="left" isOpen={isLeftOpen} onClose={() => setLeftOpen(false)}>
+      <Popup display="left" isOpen={isLeftOpen} buttons={['cancel', 'ok']} onClose={() => setLeftOpen(false)}>
         <div className="mbsc-align-center mbsc-padding">
           <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg" alt="logo" />
           <h4>Welcome to our website!</h4>
@@ -77,7 +77,7 @@ function App() {
         </div>
       </Popup>
 
-      <Popup display="right" isOpen={isRightOpen} onClose={() => setRightOpen(false)}>
+      <Popup display="right" isOpen={isRightOpen} buttons={['cancel', 'ok']} onClose={() => setRightOpen(false)}>
         <div className="mbsc-align-center mbsc-padding">
           <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg" alt="logo" />
           <h4>Welcome to our website!</h4>

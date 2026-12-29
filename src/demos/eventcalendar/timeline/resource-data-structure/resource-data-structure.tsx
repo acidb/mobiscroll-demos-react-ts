@@ -111,7 +111,7 @@ const App: FC = () => {
   );
 
   const renderCustomResource = useCallback(
-    () => (resource: MbscResource) => (
+    (resource: MbscResource) => (
       <div>
         <div className="resource-name">{resource.name}</div>
         {!resource.isParent && <div className="md-resource-data-structure-title">{resource.title}</div>}

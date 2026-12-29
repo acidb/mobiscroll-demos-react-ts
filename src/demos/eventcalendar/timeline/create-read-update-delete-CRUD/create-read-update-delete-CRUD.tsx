@@ -203,14 +203,27 @@ const App: FC = () => {
       title: eventTitle,
       description: eventDescription,
       allDay: eventAllDay,
-      start: eventStart!,
-      end: eventEnd!,
+      // If a date is missing, use the other one, or the event's own dates
+      start: eventStart || eventEnd || editedEvent?.start,
+      end: eventEnd || eventStart || editedEvent?.end,
       bufferBefore: eventBuffer,
       color: eventColor,
       free: eventStatus,
       resource: eventResource,
     }),
-    [eventId, eventTitle, eventDescription, eventAllDay, eventStart, eventEnd, eventBuffer, eventColor, eventStatus, eventResource],
+    [
+      eventId,
+      eventTitle,
+      eventDescription,
+      eventAllDay,
+      eventStart,
+      eventEnd,
+      eventBuffer,
+      eventColor,
+      eventStatus,
+      eventResource,
+      editedEvent,
+    ],
   );
 
   const addEditPopupButtons = useMemo<(string | MbscPopupButton)[]>(() => {
@@ -282,7 +295,7 @@ const App: FC = () => {
   }, []);
 
   const handleDateChange = useCallback((args: MbscDatepickerChangeEvent) => {
-    const value = args.value as MbscDateType[];
+    const value = (args.value || []) as MbscDateType[];
     setEventStart(value[0]);
     setEventEnd(value[1]);
   }, []);

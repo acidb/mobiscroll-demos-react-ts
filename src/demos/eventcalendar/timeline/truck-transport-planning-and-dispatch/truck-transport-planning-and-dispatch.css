@@ -145,10 +145,10 @@
 .mds-dispatch-calendar.mbsc-eventcalendar .mbsc-calendar-wrapper {
   border: none;
 }
+.mbsc-popup-bottom .mds-dispatch-range-desktop-btns {
+  display: none;
+}
 @media (max-width: 575px) {
-  .mds-dispatch-range-desktop-btns {
-    display: none;
-  }
   .mds-dispatch-range-popup .mbsc-textfield-wrapper-box {
     margin-left: 0;
   }

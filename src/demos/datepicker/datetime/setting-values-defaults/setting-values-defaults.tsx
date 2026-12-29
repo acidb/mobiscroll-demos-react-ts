@@ -89,8 +89,8 @@ const App: FC = () => {
       <div className="mbsc-form-group">
         <div className="mbsc-form-group-title">Setting a custom value</div>
         <div className="mbsc-button-group-block">
-          <Button onClick={setValue}>02-01-2020</Button>
-          <Button onClick={setToday}>Today</Button>
+          <Button onClick={setValue}>Set 02-01-2020</Button>
+          <Button onClick={setToday}>Set today</Button>
         </div>
         <Datepicker controls={['date']} display="inline" value={val} onChange={handleValueChange} />
       </div>

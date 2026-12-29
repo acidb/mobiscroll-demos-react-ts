@@ -180,9 +180,6 @@ const App: FC = () => {
         onInit={() => {
           // Logic running on component init
         }}
-        onLabelClick={() => {
-          // Logic for label click
-        }}
         onPageChange={() => {
           // Your custom event handler goes here
         }}

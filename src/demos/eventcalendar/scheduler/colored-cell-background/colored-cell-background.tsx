@@ -55,13 +55,14 @@ const App: FC = () => {
           background: '#fbedd080',
         },
         {
-          start: '08:00',
-          end: '10:00',
+          start: '12:00',
+          end: '13:00',
           background: '#ffdbdb80',
           recurring: {
             repeat: 'weekly',
-            weekDays: 'WE',
+            weekDays: 'MO,TU,WE,TH,FR',
           },
+          title: 'Lunch',
         },
       ]}
     />

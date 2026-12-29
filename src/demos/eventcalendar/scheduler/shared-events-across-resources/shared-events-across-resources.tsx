@@ -128,11 +128,7 @@ const App: FC = () => {
     setParticipants(resources);
 
     // Set anchor for the popup
-    if (args as MbscEventCreatedEvent) {
-      setAnchor((args as MbscEventCreatedEvent).target);
-    } else if (args as MbscEventClickEvent) {
-      setAnchor((args as MbscEventClickEvent).domEvent.target);
-    }
+    setAnchor((args as MbscEventCreatedEvent).target || (args as MbscEventClickEvent).domEvent.target);
     setOpen(true);
   }, []);
 
@@ -158,6 +154,8 @@ const App: FC = () => {
     },
     [myEvents],
   );
+
+  const handleExtendDefaultEvent = useCallback(() => ({ color: '#4a9e42' }), []);
 
   const popupButtons = useMemo<(string | MbscPopupButton)[]>(
     () => [
@@ -221,6 +219,7 @@ const App: FC = () => {
         dragToCreate={true}
         dragToMove={true}
         dragToResize={true}
+        extendDefaultEvent={handleExtendDefaultEvent}
         onEventCreated={handleEventCreated}
         onEventDoubleClick={handleEventDoubleClick}
         onEventDeleted={handleEventDeleted}

@@ -32,15 +32,6 @@ const App: FC = () => (
       onOpen={() => {
         // Your custom event handler goes here
       }}
-      onPageChange={() => {
-        // Your custom event handler goes here
-      }}
-      onPageLoaded={() => {
-        // Use it to inject custom markup & attach custom listeners
-      }}
-      onPageLoading={() => {
-        // Use it to load data on demand
-      }}
       onTempChange={() => {
         // Logic for temporary value change
       }}

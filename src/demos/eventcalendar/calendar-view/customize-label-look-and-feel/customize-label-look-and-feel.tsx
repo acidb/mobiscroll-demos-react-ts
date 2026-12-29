@@ -32,7 +32,7 @@ const App: FC = () => {
     const original = data.original!;
     if (data.isMultiDay) {
       return (
-        <div style={{ background: original.color }} className="multi-day-event">
+        <div style={{ background: original.color, color: '#000' }} className="multi-day-event">
           {original!.title}
         </div>
       );

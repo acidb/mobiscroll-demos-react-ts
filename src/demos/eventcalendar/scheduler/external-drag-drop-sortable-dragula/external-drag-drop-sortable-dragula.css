@@ -1,12 +1,27 @@
-.mds-external-third-party-drop-calendar {
+.mds-full-height {
+  height: 100%;
+}
+
+.mds-drag-drop-sort-calendar {
   border-right: 1px solid #ccc;
 }
 
-.mds-external-third-party-drag-container {
+.mds-drag-drop-sort-container {
   margin: 10px;
 }
 
-.mds-external-third-party-task {
+.mds-drag-drop-sort-container-wrapper {
+  overflow: auto;
+}
+
+.mds-third-party-title {
+  margin-top: 12px;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mds-drag-drop-sort-task {
   margin: 10px;
   padding: 10px;
   touch-action: none;

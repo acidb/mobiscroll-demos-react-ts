@@ -60,7 +60,7 @@ const App: FC = () => {
   };
 
   const renderCustomItem = useCallback(
-    () => (item: MbscSelectItemData) => (
+    (item: MbscSelectItemData) => (
       <div className="md-image-text-item">
         <img className="md-image-text-avatar" src={'https://img.mobiscroll.com/demos/' + item.data.avatar + '.png'} alt="Cover" />
         <div className="md-image-text-name">{item.display}</div>
@@ -69,12 +69,9 @@ const App: FC = () => {
     [],
   );
 
-  const handleOnChange = useCallback(
-    () => (ev: MbscSelectChangeEvent) => {
-      setValue(ev.value);
-    },
-    [],
-  );
+  const handleOnChange = useCallback((ev: MbscSelectChangeEvent) => {
+    setValue(ev.value);
+  }, []);
 
   return (
     <Select

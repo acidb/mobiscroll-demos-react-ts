@@ -12,7 +12,7 @@ import {
   MbscDatepickerValue,
   MbscDateType,
   MbscEventcalendarView,
-  MbscPageLoadingEvent,
+  MbscPageLoadedEvent,
   MbscResource,
   MbscSelectedDateChangeEvent,
   setOptions /* localeImport */,
@@ -115,8 +115,8 @@ const App: FC = () => {
     setRangeVal([startDate.current, endDate.current]);
   }, [getNrDays]);
 
-  const onPageLoading = useCallback(
-    (args: MbscPageLoadingEvent) => {
+  const onPageLoaded = useCallback(
+    (args: MbscPageLoadedEvent) => {
       const sDate = args.firstDay;
       const end = args.lastDay;
       const eDate = new Date(end.getFullYear(), end.getMonth(), end.getDate() - 1, 0);
@@ -187,7 +187,7 @@ const App: FC = () => {
       view={calView}
       data={myEvents}
       resources={myResources}
-      onPageLoading={onPageLoading}
+      onPageLoaded={onPageLoaded}
       onSelectedDateChange={onSelectedDateChange}
       refDate={refDate}
     />

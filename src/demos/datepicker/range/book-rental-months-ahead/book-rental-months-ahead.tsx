@@ -8,6 +8,7 @@ import {
   getJson,
   MbscCalendarColor,
   MbscCalendarLabel,
+  parseDate,
   setOptions /* localeImport */,
 } from '@mobiscroll/react';
 import { FC, useCallback, useEffect, useState } from 'react';
@@ -23,7 +24,7 @@ const now = new Date();
 
 const App: FC = () => {
   const [labels, setLabels] = useState<MbscCalendarLabel[]>([]);
-  const [invalid, setInvalid] = useState([]);
+  const [invalid, setInvalid] = useState<Array<object>>([]);
   const [colors, setColors] = useState<MbscCalendarColor[]>([]);
 
   const getColors = useCallback(
@@ -219,6 +220,7 @@ const App: FC = () => {
 
       for (let i = 0; i < prices.length; ++i) {
         const price = prices[i];
+        const priceDate = parseDate('YYYY-M-D', price.date, {});
         const booked = bookings.find((b: { checkIn: string }) => formatDate('YYYY-M-D', new Date(b.checkIn)) === price.date);
         if (booked) {
           const checkIn = new Date(booked.checkIn);
@@ -236,19 +238,19 @@ const App: FC = () => {
             end: newCheckOut,
           });
           endDate = checkOut;
-        } else if (new Date(price.date) >= endDate) {
+        } else if (priceDate >= endDate) {
           labels.push({
-            date: new Date(price.date),
+            date: priceDate,
             title: price.text,
             textColor: price.textColor,
           });
         }
       }
       setLabels(labels);
-      setInvalid(invalid);
+      setInvalid(invalids);
       setColors([...colors, ...monthColors]);
     });
-  }, [getColors, invalid]);
+  }, [getColors]);
 
   return (
     <Datepicker

@@ -23,10 +23,11 @@
   margin-bottom: 0;
 }
 
+.mbsc-popup-bottom .demo-date-filtering-desktop-buttons {
+  display: none;
+}
+
 @media (max-width: 575px) {
-  .demo-date-filtering-desktop-buttons {
-    display: none;
-  }
   .demo-date-filtering-popup .mbsc-textfield-wrapper-box {
     margin-left: 0;
   }

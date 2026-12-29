@@ -2,7 +2,6 @@ import {
   CalendarNav,
   CalendarNext,
   CalendarPrev,
-  CalendarToday,
   Datepicker,
   MbscDatepickerChangeEvent,
   MbscDatepickerPageChangeEvent,
@@ -89,7 +88,6 @@ const App: FC = () => {
           </SegmentedGroup>
         </div>
         <CalendarPrev />
-        <CalendarToday />
         <CalendarNext />
       </>
     ),

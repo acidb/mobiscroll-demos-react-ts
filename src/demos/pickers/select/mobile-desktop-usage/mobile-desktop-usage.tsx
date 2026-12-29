@@ -28,7 +28,7 @@ const myData = [
 
 const App: FC = () => {
   const [openPicker, setOpenPicker] = useState<boolean>(false);
-  const [selected, setSelected] = useState<string>('1');
+  const [selected, setSelected] = useState<string>('atl');
 
   const handleClick = useCallback(() => {
     setOpenPicker(true);

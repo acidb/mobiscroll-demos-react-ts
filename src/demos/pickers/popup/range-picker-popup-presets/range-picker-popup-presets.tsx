@@ -14,7 +14,7 @@ import {
   Select,
   setOptions /* localeImport */,
 } from '@mobiscroll/react';
-import { FC, useCallback, useEffect, useState } from 'react';
+import { FC, useCallback, useState } from 'react';
 import { dyndatetime } from '../../../../dyndatetime';
 import './range-picker-popup-presets.css';
 
@@ -69,13 +69,22 @@ const myData = [
   },
 ];
 
+function getInputValue(range: MbscDateType[] | null): string {
+  const locale = options.locale || {};
+  const dateFormat = locale.dateFormat || 'MM/DD/YYYY';
+
+  // An empty range means no filter
+  return range ? formatDate(dateFormat, new Date(range[0] as Date)) + ' - ' + formatDate(dateFormat, new Date(range[1] as Date)) : '';
+}
+
 const App: FC = () => {
   const [isOpen, setOpen] = useState<boolean>(false);
   const [start, startRef] = useState<Input | null>(null);
   const [end, endRef] = useState<Input | null>(null);
   const [selected, setSelected] = useState<string>('custom');
-  const [selectedDate, setSelectedDate] = useState<MbscDateType[]>([startDate, endDate]);
-  const [inputValue, setInputValue] = useState<string>('');
+  const [selectedDate, setSelectedDate] = useState<MbscDateType[] | null>([startDate, endDate]);
+  const [appliedPreset, setAppliedPreset] = useState<string>('custom');
+  const [appliedRange, setAppliedRange] = useState<MbscDateType[] | null>([startDate, endDate]);
   const [disabledInput, setDisabledInput] = useState<boolean>(false);
 
   const respPopup: MbscResponsiveOptions<MbscPopupOptions> = {
@@ -85,18 +94,13 @@ const App: FC = () => {
       buttons: [
         {
           text: 'Apply',
-          handler: () => {
-            const date = selectedDate;
-
-            changeInputValue(date[0] as string, (date[1] as string) || (date[0] as string));
-            setOpen(false);
-          },
+          handler: () => applyClick(),
         },
         'cancel',
       ],
     },
     custom: {
-      breakpoint: 559,
+      breakpoint: 576,
       buttons: [],
       display: 'anchored',
       anchor: document.querySelector('.date-filter-input') as HTMLInputElement,
@@ -109,20 +113,18 @@ const App: FC = () => {
   };
 
   const inputClick = useCallback(() => {
+    // Go back to the applied range, a cancelled one is forgotten
+    setSelected(appliedPreset);
+    setSelectedDate(appliedRange);
+    setDisabledInput(appliedPreset !== 'custom');
     setOpen(true);
-  }, []);
-
-  const changeInputValue = useCallback((start: string, end: string) => {
-    const locale = options.locale || {};
-    const dateFormat = locale.dateFormat || 'MM/DD/YYYY';
-
-    setInputValue(formatDate(dateFormat, new Date(start)) + ' - ' + formatDate(dateFormat, new Date(end)));
-  }, []);
+  }, [appliedPreset, appliedRange]);
 
   const applyClick = useCallback(() => {
-    changeInputValue(selectedDate[0] as string, (selectedDate[1] as string) || (selectedDate[0] as string));
+    setAppliedPreset(selected);
+    setAppliedRange(selectedDate && [selectedDate[0] || selectedDate[1], selectedDate[1] || selectedDate[0]]);
     setOpen(false);
-  }, [selectedDate, changeInputValue]);
+  }, [selected, selectedDate]);
 
   const cancelClick = useCallback(() => {
     setOpen(false);
@@ -166,7 +168,7 @@ const App: FC = () => {
   }, []);
 
   const onDateChange = useCallback((ev: MbscDatepickerChangeEvent) => {
-    const date = ev.value as MbscDateType[];
+    const date = ev.value as MbscDateType[] | null;
 
     setDisabledInput(false);
     setSelected('custom');
@@ -177,14 +179,10 @@ const App: FC = () => {
     setOpen(false);
   }, []);
 
-  useEffect(() => {
-    changeInputValue(startDate, endDate);
-  }, [changeInputValue]);
-
   return (
     <Page>
       <div className="mbsc-form-group">
-        <Input inputStyle="box" onClick={inputClick} defaultValue={inputValue} className="date-filter-input"></Input>
+        <Input inputStyle="box" onClick={inputClick} value={getInputValue(appliedRange)} readOnly className="date-filter-input"></Input>
       </div>
       <Popup isOpen={isOpen} onClose={onClose} responsive={respPopup} cssClass="demo-date-filtering-popup">
         <div className="mbsc-grid mbsc-no-padding">
@@ -237,7 +235,6 @@ const App: FC = () => {
                 pages="auto"
                 startInput={start}
                 endInput={end}
-                returnFormat="iso8601"
                 showOnClick={false}
                 showOnFocus={false}
                 value={selectedDate}

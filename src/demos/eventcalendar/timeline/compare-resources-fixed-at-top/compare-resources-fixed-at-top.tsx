@@ -435,7 +435,7 @@ const App: FC = () => {
   const toggleComparison = useCallback(
     (resource: MbscResource) => {
       const isFixed = resource.fixed;
-      const origResource = myResources.find((r) => r.id === resource.id)!;
+      const origResource = resources.find((r) => r.id === resource.id)!;
       let newFixedResources;
       let newFixedNr = fixedNr;
 
@@ -450,7 +450,7 @@ const App: FC = () => {
       }
 
       const newResources = [...newFixedResources];
-      myResources.forEach((r) => {
+      resources.forEach((r) => {
         if (!r.fixed) {
           newResources.push(r);
         }
@@ -464,7 +464,7 @@ const App: FC = () => {
         setIsToastOpen(true);
       }
     },
-    [fixedNr, fixedResources, myResources],
+    [fixedNr, fixedResources],
   );
 
   const customResource = useCallback(
