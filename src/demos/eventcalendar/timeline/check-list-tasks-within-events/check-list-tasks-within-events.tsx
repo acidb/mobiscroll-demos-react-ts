@@ -4,6 +4,7 @@ import {
   MbscCalendarEvent,
   MbscCalendarEventData,
   MbscEventcalendarView,
+  MbscEventDeletedEvent,
   MbscResource,
   Prompt,
   setOptions,
@@ -123,6 +124,10 @@ function App() {
     [addTask],
   );
 
+  const handleEventDeleted = useCallback((args: MbscEventDeletedEvent) => {
+    setEvents((prevEvents) => prevEvents.filter((event) => event.id !== args.event.id));
+  }, []);
+
   const handleClosePrompt = useCallback(
     (value: string | null) => {
       if (value) {
@@ -163,6 +168,7 @@ function App() {
         extendDefaultEvent={handleDefaultEvent}
         renderResource={customResource}
         renderTimelineEventContent={customScheduleEventContent}
+        onEventDeleted={handleEventDeleted}
       />
       <Prompt title={promptTitle} isOpen={isPromptOpen} onClose={handleClosePrompt} />
       <Toast isOpen={isToastOpen} message={toastMessage} onClose={handleCloseToast} duration={3000} />

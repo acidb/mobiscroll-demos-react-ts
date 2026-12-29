@@ -7,6 +7,7 @@ import {
   MbscDatepickerChangeEvent,
   MbscDateType,
   MbscEventcalendarView,
+  MbscEventDeletedEvent,
   MbscPopupButton,
   MbscPopupOptions,
   MbscResource,
@@ -291,6 +292,10 @@ function App() {
     setPopupOpen(false);
   }, [isEdit, myEvents]);
 
+  const handleEventDeleted = useCallback((args: MbscEventDeletedEvent) => {
+    setMyEvents((prevEvents) => prevEvents.filter((event) => event.id !== args.event.id));
+  }, []);
+
   const handleEventUpdated = useCallback(
     (args: MbscCalendarEvent) => {
       updateEvent(args.event);
@@ -392,6 +397,7 @@ function App() {
         dragToResize={true}
         onEventClick={handleEventClick}
         onEventCreated={handleEventCreated}
+        onEventDeleted={handleEventDeleted}
         onEventUpdated={handleEventUpdated}
         renderResource={renderCustomResource}
         renderTimelineEvent={renderCustomEvent}

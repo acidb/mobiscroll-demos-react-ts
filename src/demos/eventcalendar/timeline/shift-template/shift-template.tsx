@@ -4,6 +4,7 @@ import {
   MbscCalendarColor,
   MbscCalendarEvent,
   MbscEventcalendarView,
+  MbscEventDeletedEvent,
   MbscEventUpdateEvent,
   MbscNewEventData,
   MbscResource,
@@ -218,6 +219,10 @@ function App() {
     };
   }, []);
 
+  const handleEventDeleted = useCallback((args: MbscEventDeletedEvent) => {
+    setShifts((prevShifts) => prevShifts.filter((shift) => shift.id !== args.event.id));
+  }, []);
+
   const handleEventUpdate = useCallback(
     (args: MbscEventUpdateEvent) => {
       const event = args.event;
@@ -242,6 +247,7 @@ function App() {
       dragToMove={true}
       dragToResize={false}
       renderSlot={renderMySlot}
+      onEventDeleted={handleEventDeleted}
       onEventUpdate={handleEventUpdate}
       extendDefaultEvent={extendMyDefaultEvent}
       cssClass="md-shift-template"

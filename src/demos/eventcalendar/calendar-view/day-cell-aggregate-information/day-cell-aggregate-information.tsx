@@ -9,6 +9,7 @@ import {
   MbscCalendarEvent,
   MbscCellClickEvent,
   MbscEventcalendarView,
+  MbscEventDeletedEvent,
   MbscSelectedDateChangeEvent,
   Segmented,
   SegmentedGroup,
@@ -433,6 +434,10 @@ const App: FC = () => {
     [selectedView, setCalendarView],
   );
 
+  const handleEventDeleted = useCallback((args: MbscEventDeletedEvent) => {
+    setEvents((prevEvents) => prevEvents.filter((event) => event.id !== args.event.id));
+  }, []);
+
   const handleSelectedDateChange = useCallback((args: MbscSelectedDateChangeEvent) => {
     setCurrentDate(args.date as Date);
   }, []);
@@ -458,6 +463,7 @@ const App: FC = () => {
         renderSchedulerDay={customDay}
         renderHeader={customHeader}
         onCellClick={onCellClick}
+        onEventDeleted={handleEventDeleted}
         onSelectedDateChange={handleSelectedDateChange}
       />
       <Toast isOpen={isToastOpen} message={toastMessage} onClose={handleToastClose} />
