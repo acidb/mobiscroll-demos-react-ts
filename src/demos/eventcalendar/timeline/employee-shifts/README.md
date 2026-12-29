@@ -29,6 +29,7 @@ Customize the dialog header with a custom header renderer function using the `re
 - Build the add/edit popup with the `Popup` component. Use the `responsive` option to switch from a full-screen bottom sheet on mobile to a centered fixed-width dialog on larger screens. Set `closeOnOverlayClick: false` on the popup, so that a click outside doesn't close the form and lose what was typed.
 - Render a custom popup header with a primary line — such as "Edit Ryan's hours" or "New shift" — and a secondary line with the day name, slot name, and date.
 - Inside the popup, use a `Datepicker` in range mode with `controls={['time']}`. Connect it to two `Input` fields via `startInput` and `endInput` refs so the start and end times appear as separate labelled inputs that open the shared range picker. Constrain the allowed range with `minTime` and `maxTime` derived from the current slot.
+- On save, when only one of the two times is set, use it for both `start` and `end`. When the user emptied both, the value of the date picker is `null`: keep the event's own `start` and `end`.
 - For deletion, add a Delete button to the edit popup that removes the shift immediately and closes the popup, then shows a `Snackbar` with an Undo action that restores the deleted shift if the user reverses the action.
 
 ## What this demo shows

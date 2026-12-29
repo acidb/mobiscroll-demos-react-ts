@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-Enable group headers through the `group` property of the options or the `optgroup` of the native select.
+Enable group headers through the `group` property of the options.
 
 Grouping works for both single and multiple select pickers.
 

@@ -10,7 +10,7 @@ Drag to create and click to create is enabled. Events can be created by dragging
 
 **Edit existing events**
 
-Drag to resize and drag to move is enabled. Events can be reordered and resized. In addition to that, clicking on the event will open a custom dialog that enables editing the various properties.
+Drag to resize and drag to move is enabled. Events can be moved and resized. In addition to that, clicking on the event will open a custom dialog that enables editing the various properties.
 
 **Delete events**
 
@@ -29,6 +29,7 @@ Delete can be implemented inside the edit dialog with a button. It's just a matt
 - **On popup close (add mode, not confirmed)**: if `isEdit` is false and `isSuccess` is false, refresh the events array (spread trick) to strip the temporary event; in JavaScript and jQuery, call `calendar.removeEvent(event)` in the popup's `onClose` handler, but only when a `success` flag shows that "Add" wasn't pressed (`close()` triggers `onClose` too).
 - **"Add" button**: build the event from form state, append to the events array, set `isSuccess = true`, call `inst.navigateToEvent(newEvent)`, close popup.
 - **"Save" button**: build updated event from form state, find by `id` and splice in place, call `inst.navigateToEvent(updatedEvent)`, close popup.
+- **Missing dates ("Add" and "Save")**: when only one of the two dates is set, use it for both `start` and `end`. When the user emptied both, the value of the date picker is `null`: keep the event's own `start` and `end`.
 - **Popup form fields**: **Title** (`Input`), **Description** (`Textarea`), **All-day** (`Switch` — when on, switches the date picker to date-only and removes the Travel time row), **Start/End** (a `Datepicker` in range mode with `startInput`/`endInput`; controls are `['datetime']` normally, `['date']` for all-day), **Travel time** (`Dropdown` with None/5/15/30 min/1 h/1.5 h/2 h options mapped to `bufferBefore` in minutes — hidden when all-day), **Color** (a clickable row opening a color picker popup with 10 swatches), **Show as busy / free** (`SegmentedGroup` mapping to the `free` boolean), and a **Delete event** button (visible in edit mode only). Set `closeOnOverlayClick: false` on the popup, so that a click outside doesn't close the form and lose what was typed.
 - The color picker is a separate `Popup` with 10 color swatches in 2 rows of 5. On desktop: clicking applies and closes immediately. On mobile: bottom-sheet with "Set"/"Cancel". The active swatch is highlighted.
 - **Delete from popup**: filter the event from the array by `id`, close the popup, show a snackbar with "Undo".

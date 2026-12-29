@@ -6,7 +6,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 Adjust the gaps between the time picker values as needed. Use these three options for setting the steps:
 
-- `stepHour` - adjusts the gaps between the values for the time wheel
+- `stepHour` - adjusts the gaps between the values for the hour wheel
 - `stepMinute` - adjusts the gaps between the values for the minute wheel
 - `stepSecond` - adjusts the gaps between the values for the second wheel
 

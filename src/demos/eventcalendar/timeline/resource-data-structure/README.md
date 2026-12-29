@@ -8,7 +8,7 @@ The resource data structure for the scheduler is straightforward with a couple o
 
 - `id` - This is an id that can be referenced in the event `data`
 - `name` - The name of the resource that will be printed at the top of the respective column
-- `color` - The color controls the default event color of the resource. Event colors can be specific above this. If the color is omitted the underlying events will inherit the default calendar color
+- `color` - The color controls the default event color of the resource. Event colors can be specified on top of this. If the color is omitted the underlying events will inherit the default calendar color
 - `eventCreation` - This controls if events can be created or dropped onto this resource
 - `children` - Array of resource objects which will render as a child of the specified resource
 - `collapsed` - Defines the displayed state of the child resoruce group

@@ -6,7 +6,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 The select has a liquid layout, which means it nicely adapts to its surroundings. There are times however when you would like to set up the component responsively.
 
-Use the responsive option to configure the picker and change the options based on the viewport width. There are five predefined breakpoints:
+Use the responsive option to configure the picker and change the options based on the available width. There are five predefined breakpoints:
 
 - `xsmall` - min-width: 0px
 - `small` - min-width: 576px
@@ -15,14 +15,14 @@ Use the responsive option to configure the picker and change the options based o
 - `xlarge` - min-width: 1200px
 - use `custom` for setting a custom `breakpoint`
 
-It is a good idea to change the `display` or `controls` option to tailor the UX. This way you can have a **bottom positioned picker on mobile**, a **popover anchored to the input on tablet** and **desktop display on large screens**.
+It is a good idea to change the `display` or `touchUi` option to tailor the UX. This way you can have a **bottom positioned picker on mobile**, a **popover anchored to the input on tablet** and **desktop display on large screens**.
 
 ## Implementation instructions
 
 - `responsive` is an object keyed by breakpoint name, where each value is a partial options object applied when the available width matches that breakpoint. This demo overrides `display` and `touchUi` per breakpoint, but other options can be set the same way.
 - The five predefined breakpoint keys are `xsmall` (min-width 0px), `small` (min-width 576px), `medium` (min-width 768px), `large` (min-width 992px), and `xlarge` (min-width 1200px). Any other key, such as `custom`, is an arbitrary threshold.
 - A custom key requires its own `breakpoint` field with a pixel value (e.g. `custom: { breakpoint: 800, display: 'anchored', touchUi: false }`). The five predefined breakpoints have built-in widths.
-- In this demo, `xsmall` sets `{ display: 'bottom' }`, `small` sets `{ display: 'anchored' }`, and the `custom` (800px) breakpoint sets `display: 'anchored'` and `touchUi: false`. So the picker moves from a bottom-sheet, to an anchored popover, to a pointer-optimized anchored popover as the viewport widens. Below 800px, `touchUi` has its default, `'auto'`: the touch-optimized wheel on touch devices, and the list with a mouse. Set `touchUi: true` in the first two entries to show the wheel with a mouse too.
+- In this demo, `xsmall` sets `{ display: 'bottom', touchUi: true }`, `small` sets `{ display: 'anchored', touchUi: true }`, and the `custom` (800px) breakpoint sets `display: 'anchored'` and `touchUi: false`. So the picker moves from a touch bottom-sheet, to a touch-optimized anchored popover, to a pointer-optimized anchored popover as the viewport widens.
 - The options of the highest breakpoint that fits apply, together with the options set on the select itself. Only one entry applies at a time, so repeat a value in each entry that needs it.
 - `responsive` resolves at runtime as the window width (or the width of the `context` element, if it is set) crosses a breakpoint, also while the picker is open. No resize handler is needed.
 - Pass the object to the `responsive` prop. The demo creates it with `useMemo`, so it stays the same object between renders.
@@ -33,9 +33,9 @@ It is a good idea to change the `display` or `controls` option to tailor the UX.
 ## What this demo shows
 
 - Shows a single-value select with nine cities. Its position and layout follow the width of the screen.
-- **Small screen layout** Below `576px`, the picker opens at the bottom of the screen, with a gray `Cancel` button that discards changes and a blue `Set` button that confirms the selection.
-- **Medium screen layout** From `576px`, the picker opens in a popover anchored to the input. On touch devices it has the `Cancel` and `Set` buttons too.
-- **Touch devices** On both, the options are a wheel-style scroller. Users can scroll or drag through the options, and the current value appears in a centered gray selection band while the other options use muted text. The page behind the picker is darkened. With a mouse, the options are a list instead.
+- **Small screen layout** Below `576px`, the picker opens at the bottom of the screen with a wheel-style scroller. Users can scroll or drag through the options, and the current value appears in a centered gray selection band while the other options use muted text.
+- **Medium screen layout** From `576px`, the picker opens in a popover anchored to the input. It uses the same wheel-style scrolling and centered selection band as the small screen layout.
+- **Actions** On both, the bottom of the picker contains a gray `Cancel` button that discards changes and a blue `Set` button that confirms the selection. The page behind the picker is darkened.
 - **Large screen layout** From `800px`, a custom breakpoint, the picker is anchored to the input too, and it has the desktop layout on touch devices as well: a list without buttons. Hovering highlights an option. Selecting it puts it into the input at once and closes the picker, and a checkmark identifies the current value.
 - **Opening the picker** Clicking the input opens the picker. On touch devices, focusing the input opens it too.
 - **Dismissal** Clicking outside the picker closes it.

@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-Resources can be dynamically turned on and off. This will show or hide the resource and can be done runtime the same way as for any other calendar option.
+Resources can be dynamically turned on and off. This will show or hide the resource and can be done at runtime the same way as for any other calendar option.
 
 ## Implementation instructions
 

@@ -6,7 +6,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 The select ships with different event hooks for deep customization. Events are triggered through the lifecycle of the component where you can tie in custom functionality and code.
 
-While users interact with the UI events like `onChange`, `onSet`, `onInit` ... will be triggered.
+While users interact with the UI events like `onChange`, `onOpen`, `onInit` ... will be triggered.
 
 - **For a complete list of events go to the documentation** See available lifecycle events →
 

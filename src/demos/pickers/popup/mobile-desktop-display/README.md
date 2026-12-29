@@ -15,7 +15,7 @@ The popup has six built-in display modes that can be controlled through the `dis
 
 A `left` or `right` panel shows on top of the page content and takes its width from its content or the `width` option.
 
-The defaults change on a theme-to-theme basis. it defaults to `bottom` for the iOS theme and to `center` for all other themes.
+Without `display`, the popup opens in the center.
 
 - **Want to see how to set up responsiveness?** [Check out this example →](https://demo.mobiscroll.com/react/popup/responsive#)
 
@@ -32,7 +32,7 @@ The defaults change on a theme-to-theme basis. it defaults to `bottom` for the i
 - `display: 'anchored'` requires an `anchor` (a DOM element) to position against. Without it, the popup has nothing to attach to. The other modes need none.
 - `anchor` is the DOM element of the button. Keep it in state: get the button with a `ref`, and set the state to `buttonRef.current.nativeElement` in its `onClick`, before the popup opens.
 - Each popup has its own open state in `useState`, passed as `isOpen`. The `onClick` of its button sets it to `true`, and `onClose` sets it back to `false`: a popup doesn't close by itself while `isOpen` is `true`.
-- **Also possible, not in this demo: buttons.** `buttons: ['ok', 'cancel']` shows two predefined buttons at the bottom. Without `buttons`, the popup has none.
+- `buttons: ['cancel', 'ok']` shows the two predefined buttons at the bottom of every popup in this demo. Without `buttons`, a popup has none. A side panel can fill the whole screen of a small phone. Then nothing is left outside to tap, and it needs a button that closes it.
 - `touchUi` chooses between the touch-optimized (`true`) and the pointer-optimized (`false`) look, independent of `display`. With `touchUi: true`, the anchored popup darkens the page too, and the top and bottom popups are closer to the edge. The default, `'auto'`, follows the device.
 - The demo doesn't set `touchUi`, so the default applies.
 - **Also possible, not in this demo: `display: 'inline'`.** It shows the content of the popup directly on the page. It isn't opened or closed.
@@ -46,7 +46,7 @@ The defaults change on a theme-to-theme basis. it defaults to `bottom` for the i
 - **Bottom popup** Opens as a modal that slides up from the bottom of the viewport.
 - **Left and right popups** Open as full-height side panels that slide in from the left or right edge of the viewport, on top of the page content.
 - **Custom content** Each popup contains a logo, the heading `Welcome to our website!`, and a line of text.
-- **Closing** The popups have no buttons. A click outside and the Esc key close them.
+- **Button actions** Each popup has a gray `Cancel` and a blue `Ok` button. Both close it, and so do a click outside and the Esc key.
 - **Visual separation** A shadow and a modal overlay, which darkens the page, separate the popup from the underlying content. With a mouse, the anchored popup doesn't darken the page.
 
 ## Best for

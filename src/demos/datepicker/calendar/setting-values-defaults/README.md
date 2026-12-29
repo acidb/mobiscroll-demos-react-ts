@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-Values can change in a couple of different ways: through defaults, interacting with the UI or programmatically. The date and time picker defaults to `now`, which can be easily overridden with the `defaultSelection` option. The values are set by interacting with the component and making a selection or it can be done programmatically by updating the bound value. Use the `buttons` option for showing/hiding `set`, `cancel` or add custom buttons.
+Values can change in a couple of different ways: through defaults, interacting with the UI or programmatically. The date and time picker has no value at first and opens at the current date and time. The `defaultSelection` option changes this pre-selection. The values are set by interacting with the component and making a selection or it can be done programmatically by updating the bound value. Use the `buttons` option for showing/hiding `set`, `cancel` or add custom buttons.
 
 ## Implementation instructions
 
@@ -33,7 +33,7 @@ Values can change in a couple of different ways: through defaults, interacting w
 - **Footer actions** The `Now` and `Custom` pickers have a gray `Cancel` button, which discards the change, and a blue `Set` button, which confirms the selected date. The two pickers of the first group have them on touch devices, where a picker opens at the bottom of the screen over a darkened backdrop (in the iOS theme). With a mouse, a selection in these two goes into the input at once.
 - **Input value** The input displays the selected date in a month, day, and year format, such as `12/18/2026`.
 - **Default values** The first example group, `Controlling the default value`, has two inputs that are empty at first. `Default` shows the default behavior, and `Custom default` a picker initialized with December 24, 2020 through the `defaultSelection` option. On touch devices, where the picker has a `Set` button, they open with the current date and with this date selected.
-- **Runtime values** The second example group, `Setting a custom value`, combines interactive selection in an inline picker with programmatic updates. Two external buttons set a specific date, January 2, 2020 (`02-01-2020`), or return the picker to the current date (`Today`).
+- **Runtime values** The second example group, `Setting a custom value`, combines interactive selection in an inline picker with programmatic updates. Two external buttons set a specific date, January 2, 2020 (`Set 02-01-2020`), or return the picker to the current date (`Set today`).
 - **Button-based values** The third example group, `Buttons API`, demonstrates the button API with three configurations: a `Now` button that selects the current date, a custom button (`05 Jan 2020`) that selects a predefined date, and automatic value confirmation with the `Set` button removed. The first two buttons also close the picker. In the third picker, a selected day goes into the input at once and the picker closes.
 
 ## Best for

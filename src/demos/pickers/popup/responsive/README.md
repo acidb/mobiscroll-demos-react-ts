@@ -15,7 +15,7 @@ Use the responsive option to configure the popup and change the options based on
 - `xlarge` - min-width: 1200px
 - use `custom` for setting a custom `breakpoint`
 
-It is a good idea to adjust the `display` to tailor the UX. This allows you to have the popup **bottom-positioned on mobile devices**, **centered on tablets**, and **anchored to input on larger screens** to enhance the user experience.
+It is a good idea to adjust the `display` to tailor the UX. This allows you to have the popup **bottom-positioned on mobile devices**, **centered on tablets**, and **anchored to the button on larger screens** to enhance the user experience.
 
 ## Implementation instructions
 

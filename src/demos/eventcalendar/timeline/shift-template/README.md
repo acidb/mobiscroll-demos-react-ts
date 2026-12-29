@@ -16,6 +16,8 @@ Use the `renderSlot` option for rendering a custom time slot header. Customize h
 - Use `extendDefaultEvent` to set correct defaults when a new event is created via click-to-create. The function receives `args` with `args.start` and `args.slot`. Compute `start` and `end` Date objects using the slot's hours (slot 1 → 7:00–13:00, slot 2 → 12:00–18:00), then return `{ title, start, end }` where `title` is formatted with `formatDate('HH:mm', start) + ' - ' + formatDate('HH:mm', end)`.
 - Handle `onEventUpdate`: when a drag-to-move moves an event to a different slot, update the event's `title` to match the new slot's time range.
 - Set `clickToCreate: true`, `dragToMove: true`, `dragToResize: false`.
+- In `onEventCreated`, add the new shift to the state that is bound to `data`: `setShifts((prevShifts) => [...prevShifts, args.event])`. Without it, the calendar shows a new shift only until `data` changes the next time.
+- In `onEventDeleted`, take the shift out of the same state, with `filter((shift) => shift.id !== args.event.id)`. Otherwise a deleted shift comes back when `data` changes.
 
 ## What this demo shows
 

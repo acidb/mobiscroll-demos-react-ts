@@ -4,10 +4,11 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-The select/combobox has five built-in display modes that can be controlled through the display option:
+The select/combobox has seven built-in display modes that can be controlled through the display option:
 
 - `top` - modal that slides down from the top
 - `bottom` - modal that slides up from the bottom
+- `left` and `right` - side panel docked to the edge of the viewport (from 6.4.0)
 - `center` - modal that shows up in the middle with a pop animation
 - `anchored` - modal that shows up anchored to an input or any dom element
 - `inline` - embeddable picker that is rendered into the markup without its own modal

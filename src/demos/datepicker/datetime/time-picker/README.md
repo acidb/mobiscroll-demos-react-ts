@@ -12,7 +12,7 @@ The date picker ships with five built-in variations for rendering the UI. The co
 - `datetime` - renders a date & time scroller or dropdown
 - `calendar` - renders a calendar view for date picking
 
-When passing `controls: ['time']`, it will render a time-only picker - scroller for `touchUi: true` and a dropdown for `touchUi: false`. For a time grid use `controls: ['timegrid'] instead.`
+When passing `controls: ['time']`, it will render a time-only picker - scroller for `touchUi: true` and a dropdown for `touchUi: false`. For a time grid use `controls: ['timegrid']` instead.
 
 You can change the `timeFormat` or rely on the formats coming from the [locale settings](https://demo.mobiscroll.com/react/datetime/localization#).
 

@@ -30,6 +30,7 @@ to show the $ value and print the total daily revenue below every day in the hea
 - Use `onEventCreated` to intercept newly created events and open the add popup. Use `onEventClick` to open the edit popup for existing events. Pass `args.target` from `onEventCreated` as the popup `anchor` so the anchored popover positions itself relative to the new event.
 - Build the popup with the `Popup` component. Use the `responsive` option to show a full-screen bottom sheet on mobile and a fixed-width anchored popover on larger screens. Set `closeOnOverlayClick: false` on the popup, so that a click outside doesn't close the form and lose what was typed.
 - Include a resource assignment section in the popup using checkboxes for each leaf resource, grouped visually by subcategory. Initialize the checked state from the event's `resource` array and write it back on save so the work order is reassigned across the correct rows.
+- On save, when only one of the two times is set, use it for both `start` and `end`. When the user emptied both, the value of the date picker is `null`: keep the event's own `start` and `end`.
 - After saving, call `navigateToEvent` on the calendar instance ref to scroll the timeline to the updated or newly created work order.
 - For deletion, remove the event immediately from the data array and show a `Snackbar` with an Undo action that restores it if the user reverses the action.
 

@@ -11,7 +11,7 @@ Forms can be themed and customized. There are four levels of customization:
 - Custom themes: Use the [theme builder](https://mobiscroll.com/themebuilder) to customize the colors and make it match your brand.
 - Custom Sass and CSS: If you need further customization, the sky is the limit with Sass and CSS overrides.
 
-You can also see how the other demos look by changing the theme in the floating action bar on the right side (not this example, the themes are hardcoded here).
+You can also see the other form examples in another theme by changing the `theme` and `themeVariant` options.
 
 ## Implementation instructions
 

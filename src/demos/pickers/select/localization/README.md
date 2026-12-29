@@ -5,7 +5,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 ## Demo description
 
 All components are fully localized. In case of the select this covers button copy, rtl and more.
-You can see how each example shows up by clicking on the small flag icon or checking the examples below.
+You can see each example in another language by changing the `locale` option.
 
 - **All settings can be manually overridden** See what options the localization impacts →
 

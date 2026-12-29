@@ -22,6 +22,7 @@ Besides being able to update progress right on the event, it is also possible to
 - Enable `clickToCreate: true` and `dragToCreate: true` for event creation. Use `onEventCreated` to open the add popup with `args.target` as the anchor. Use `onEventClick` to open the edit popup with `args.domEvent.target` as the anchor. Use `onEventUpdated` to persist drag-to-move and drag-to-resize changes.
 - Build the popup with `Popup`; default to full-screen bottom sheet on mobile and switch to an anchored 400px popup at the medium breakpoint. Set `closeOnOverlayClick: false` on the popup, so that a click outside doesn't close the form and lose what was typed.
 - Include a `Datepicker` in range mode with `startInput`/`endInput` refs for editing the task date range, and a native `<input type="range">` (0–100) for updating the progress value directly in the form.
+- On save, when only one of the two dates is set, use it for both `start` and `end`. When the user emptied both, the value of the date picker is `null`: keep the event's own `start` and `end`.
 - On popup close when the add form is canceled, refresh the events list to remove the temporary placeholder event.
 
 ## What this demo shows

@@ -9,13 +9,13 @@ Use the range picker for both mobile and desktop or set it up responsively.
 The main difference between the two rendering modes is how the picker is laid out. Set the `touchUi` option to `false` and the component shows up suitable for larger screens and pointer interaction while setting it to `true` renders it suitable for touch screens.
 
 Use it on an existing form field, custom input or use it on Mobiscroll form fields. You can also embed it directly into your page.
-When linked to an input, the component will be shown on focus or when someone clicks on the field. Alternatively, you can leave the input editable and show the component only on a button click.
+When linked to an input, the component will be shown when someone clicks on the field, and on touch devices also on focus. Alternatively, you can leave the input editable and show the component only on a button click.
 
-- **Handle different screen sizes by setting it up responsively** [Check out the responsive demo →](https://demo.mobiscroll.com/react/datetime/responsive#)
+- **Handle different screen sizes by setting it up responsively** [Check out the responsive demo →](https://demo.mobiscroll.com/react/range/responsive#)
 
 ## Related demos
 
-- [Check out the responsive demo →](https://demo.mobiscroll.com/react/datetime/responsive#)
+- [Check out the responsive demo →](https://demo.mobiscroll.com/react/range/responsive#)
 
 ## Implementation instructions
 

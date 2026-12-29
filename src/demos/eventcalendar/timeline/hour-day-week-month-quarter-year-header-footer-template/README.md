@@ -37,7 +37,7 @@ Add summaries, statistics or simply color the background depending on the number
   - Month: `formatDate('MMM', args.date)`
   - Quarter: compute as `args.date.getMonth() / 3 + 1` and render `'Quarter N'`
   - Year: `formatDate('YYYY', args.date)`
-- All footer renderers are identical: render `getOccupancy(args.events) + ' %'`.
+- All footer renderers are identical: render `getOccupancy(args.events)` with a percent sign after it.
 - The renderer option names differ per resolution. React names → Angular template option → Vue slot:
   - Hour header: `renderHour` → `hourTemplate` → `#hour`
   - Hour footer: `renderHourFooter` → `hourFooterTemplate` → `#hourFooter`

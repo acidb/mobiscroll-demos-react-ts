@@ -8,7 +8,7 @@ Configure `daily`, `weekly`, `monthly` and `yearly` recurring events. On top of 
 
 You can pass the recurrence rule in the `recurring` property of the event as an object or a string in `RRULE` format. [Learn about the event data structure and where to place the recurring rules](https://demo.mobiscroll.com/react/eventcalendar/event-data-structure#).
 
-Use the configurator to experiment, build strings and objects that you can grab and use.
+Set the rule with `repeat`, `interval`, `weekDays`, `day`, `month`, `pos`, `from`, `until` and `count`. Exclude specific dates with `recurringException`, and a repeating pattern with `recurringExceptionRule`.
 
 - **Interested in adding recurrence configuration to your UI?** [Take a look at this add/edit dialog &#8594;](https://demo.mobiscroll.com/react/eventcalendar/recurring-event-add-edit-dialog#)
 

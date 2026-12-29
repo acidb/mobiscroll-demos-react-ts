@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-The empty space above the resource list can be customized through the `renderResourceHeader` function. This a perfect place for filtering or headers in case of a resource grid and everything that helps the users in the context of the timeline.
+The empty space above the resource list can be customized through the `renderResourceHeader` function. This is a perfect place for filtering or headers in case of a resource grid and everything that helps the users in the context of the timeline.
 
 ## Implementation instructions
 

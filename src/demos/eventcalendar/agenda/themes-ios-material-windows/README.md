@@ -6,12 +6,12 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 The look and feel of the agenda can be deeply customized. There are four levels of customization:
 
-- Base themes: Choose between `Mobiscroll`, `iOS`, `Android Material` and `Windows`.
+- Base themes: Choose between `iOS`, `Material` and `Windows`.
 - Light or dark: Every theme has a `light` and `dark` variant. Setting the `themeVariant` to `'auto'` will switch based on system settings.
 - Custom themes: Use the [theme builder](https://mobiscroll.com/themebuilder) to customize the colors and make it match your brand.
 - Custom CSS: If you need further customization, the sky is the limit with CSS overrides.
 
-You can also see how every example looks by changing the theme from the header.
+You can also see every example in another theme by changing the `theme` and `themeVariant` options.
 
 ## Implementation instructions
 

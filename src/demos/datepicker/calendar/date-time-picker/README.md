@@ -4,17 +4,12 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-The date picker ships with five built-in variations for rendering the UI. The controls option supports the following:
+The controls option sets what the date picker shows. Combine `'calendar'` with a time control to select a date and a time in the same picker:
 
-- `date` - renders a date-only scroller or dropdown control
-- `time` - renders a time-only scroller or dropdown control
-- `timegrid` - renders a time grid for time selection
-- `datetime` - renders a date & time scroller or dropdown
-- `calendar` - renders a calendar view for date picking
+- `controls: ['calendar', 'time']` - renders a calendar and a time scroller, for selecting any time
+- `controls: ['calendar', 'timegrid']` - renders a calendar and a grid of time slots, for selecting from fixed times. The slots are 30 minutes apart by default, and the `stepMinute` option changes that
 
-Use `controls: ['datetime']` for rendering a date & time picker within the same control, tied to the same input, or use them separately for two inputs - `controls: ['date']` and `controls: ['time']`. It will render a scrollers for `touchUi: true` and a dropdowns for `touchUi: false`.
-
-For a time grid use the `controls: ['timegrid']` instead of `'time'`.
+Both examples are rendered into the page with `display: 'inline'`.
 
 - **Interested in dynamically switching between modes?** [Learn how to set up responsive behavior →](https://demo.mobiscroll.com/react/calendar/responsive#)
 

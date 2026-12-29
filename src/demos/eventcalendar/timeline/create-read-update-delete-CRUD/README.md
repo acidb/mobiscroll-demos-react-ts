@@ -10,7 +10,7 @@ Drag to create and click to create is enabled. Events can be created by dragging
 
 **Edit existing events**
 
-Drag to resize and drag to move is enabled. Events can be reordered and resized. In addition to that, clicking on the event will open a custom dialog that enables editing the various properties.
+Drag to resize and drag to move is enabled. Events can be moved and resized. In addition to that, clicking on the event will open a custom dialog that enables editing the various properties.
 
 **Delete events**
 
@@ -33,6 +33,7 @@ Delete can be implemented inside the edit dialog with a button. It's just a matt
 - **On popup close (add mode, not confirmed):** when `isEdit` is false and `isSuccess` is false, refresh the events array (set it to a copy) — this strips the temporary event Mobiscroll placed on the calendar.
 - **"Add" button:** build the event from the form values, append to the events array (as a new array), set `isSuccess = true`, call `navigateToEvent(newEvent)` on the calendar instance, close popup.
 - **"Save" button:** build updated event from the form values, find by `id` and splice in place (in a new array), call `navigateToEvent(updatedEvent)` on the calendar instance, close popup.
+- **Missing dates ("Add" and "Save"):** when only one of the two dates is set, use it for both `start` and `end`. When the user emptied both, the value of the date picker is `null`: keep the event's own `start` and `end`.
 - The popup form contains: **Title** (`Input`), **Description** (`Textarea`), **All-day** (`Switch`), **Starts/Ends** (a `Datepicker` and two separate `Input` fields), **Travel time** (`Dropdown`), **Color** (a clickable row with a color circle), **Show as busy / Show as free** (`SegmentedGroup` with two `Segmented`), and a **Delete event** `Button`.
 - **All-day:** when on, switches the date picker to date-only controls and removes the Travel time dropdown from the DOM; when off, restores both.
 - Switch the date picker by changing its `controls` and `responsive` options with the all-day value.

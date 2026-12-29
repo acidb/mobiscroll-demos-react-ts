@@ -8,11 +8,11 @@ Use the `dateFormat`, `timeFormat` options to customize how the values show up i
 
 Besides customizing the date and time formats you can reorder the picker wheels and change its formats with the `dateWheels` and `timeWheels` options.
 
-- **Interested in learning about localization?** [Check out how the return format changes based on locale →](https://demo.mobiscroll.com/react/datetime/localization#)
+- **Interested in learning about localization?** [Check out how the displayed format changes based on locale →](https://demo.mobiscroll.com/react/datetime/localization#)
 
 ## Related demos
 
-- [Check out how the return format changes based on locale →](https://demo.mobiscroll.com/react/datetime/localization#)
+- [Check out how the displayed format changes based on locale →](https://demo.mobiscroll.com/react/datetime/localization#)
 
 ## Implementation instructions
 

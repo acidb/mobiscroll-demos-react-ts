@@ -5,14 +5,14 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 ## Demo description
 
 The timeline component is ideal for highly dynamic resource management scenarios, such as tracking a global aircraft fleet, offering a powerful visualization solution. 
-The primary technical focus is on creating a 36-hour continuous, forward-looking window that automatically updates to start from the current hour, providing an adaptive "rolling" schedule view.
+The primary technical focus is on creating a 36-hour continuous, forward-looking window that starts from the current hour when the page loads, providing an adaptive "rolling" schedule view.
 
-To implement the dynamic 36-hour window, a single-day timeline view is configured. The `startTime` and `endTime` properties are calculated in JavaScript based on the 
-current system time prior to initialization. This calculation ensures the view always spans exactly 36 hours ahead, which is achieved by setting the `endTime` with a calculated date offset (e.g., +1 or +2 days) to leverage the shifted days feature for continuous rendering. 
+To implement the dynamic 36-hour window, a single-day timeline view is configured. The `startTime` and `endTime` properties are calculated from the 
+current system time before the timeline is initialized. This calculation ensures the view always spans exactly 36 hours ahead, which is achieved by setting the `endTime` with a calculated date offset (e.g., +1 or +2 days) to leverage the shifted days feature for continuous rendering. 
 The time axis resolution is hourly, which is optimal for monitoring time-sensitive flights and maintenance events.
 
-The `resources`, representing individual aircraft (tail numbers), are organized in a hierarchical structure (e.g., Airbus A350-900/Base: LAX → N351AD). This grouping allows managers to quickly drill down from a fleet level to an individual aircraft's current status. 
-`Events`, which represent flights, are labeled concisely with common IATA airport codes (e.g., "JFK → LHR") for immediate route identification.
+The `resources`, representing individual aircraft (tail numbers), are organized in a hierarchical structure (e.g., A350-900 / HND → JA01XH). This grouping allows managers to quickly drill down from a fleet level to an individual aircraft's current status. 
+`Events`, which represent flights, are labeled concisely with common IATA airport codes (e.g., "JFK → AMS") for immediate route identification.
 
 ## Implementation instructions
 

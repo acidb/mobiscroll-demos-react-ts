@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-Use it on mobile and desktop for listing different options with multiple select. It can be tied to an input, native select or rendered inline. Turn it on by setting `selectMultiple` to `true`.
+Use it on mobile and desktop for listing different options with multiple select. It can be tied to an input or rendered inline. Turn it on by setting `selectMultiple` to `true`.
 
 As an alternative to the [checkbox list](https://demo.mobiscroll.com/react/forms/checkbox#) it works great for category filtering... eg. e-commerce solutions.
 

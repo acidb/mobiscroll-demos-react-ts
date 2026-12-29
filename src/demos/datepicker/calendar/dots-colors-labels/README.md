@@ -12,7 +12,7 @@ You can add them as `exact dates`, `ranges` or specify `recurring rules`. The `r
 The passed date-times can also contain timezone data which requires a `timezonePlugin` to be interpreted correctly.
 [Check out how timezones work](https://demo.mobiscroll.com/react/calendar/setting-the-picker-timezone#) in the calendar.
 
-Use the `onPageLoading` lifecycle event to load the data runtime. You can [learn about lifecycle events](https://demo.mobiscroll.com/react/calendar/event-hooks#) and places where to drop logic to customize the experience.
+Use the `onPageLoading` lifecycle event to load the data at runtime. You can [learn about lifecycle events](https://demo.mobiscroll.com/react/calendar/event-hooks#) and places where to drop logic to customize the experience.
 
 - **Looking to show event data and use multiple labels?** [Check out the event calendar →](https://demo.mobiscroll.com/react/eventcalendar/event-labels#)
 

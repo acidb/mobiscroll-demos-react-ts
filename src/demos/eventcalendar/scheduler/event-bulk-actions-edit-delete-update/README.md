@@ -13,6 +13,7 @@ Custom actions can be performed with external buttons or with context menu activ
 ## Implementation instructions
 
 - Use `view: { scheduler: { type: 'week' } }`. Set `selectMultipleEvents: true` to enable Ctrl/Shift/Cmd+click multi-selection and Shift + drag area selection. Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON. React/Angular/Vue: assign the fetched array to the state/property bound to the `data` prop. JavaScript and jQuery: call `inst.setEvents(events)` on load.
+- **Created events**: if users can create events in the calendar, add them in `onEventCreated` to the state that is bound to `data`: `setMyEvents((prevEvents) => [...prevEvents, ...args.eventItems.map((item) => item.event)])`. `eventItems` has one item for each new event. Without it, the calendar shows a new event only until `data` changes the next time.
 - Use a two-column layout: the calendar occupies most of the space; the sidebar contains three action buttons and a scrollable list of selected event titles. Button labels: "Select all from view", "Reset selection" and "Update selected".
 - Track `firstDay` and `lastDay` via `onPageLoading` (`args.firstDay`, `args.lastDay`). `onSelectedEventsChange` → update the current selection and refresh the displayed titles list.
 - **"Select all"**: call `inst.getEvents(firstDay, lastDay)` to retrieve visible events, then set them as selected; in JavaScript and jQuery, call `inst.setSelectedEvents(events)`. Show toast.
@@ -43,7 +44,6 @@ Custom actions can be performed with external buttons or with context menu activ
 - **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date.
 - **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
 - **Event interaction** Hovering over events highlights them and shows drag and resize handles for repositioning or changing duration.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
 
 ## Best for
 

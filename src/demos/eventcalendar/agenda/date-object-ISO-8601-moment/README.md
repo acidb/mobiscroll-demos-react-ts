@@ -5,7 +5,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 ## Demo description
 
 Understanding how to work with dates inside the agenda is essential.
-You can pass to the `data`, `marked`, `colors` and `labels` in four different formats.
+You can pass dates to `data`, `marked`, `colors` and `labels` in three different formats.
 The agenda can work with **Javascript date objects, ISO strings** and **Moment.js objects**.
 
 ## Implementation instructions

@@ -4,9 +4,8 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-The select component takes care of rendering data in a scrollable and consumable way for the user. The date can be passed a couple of different ways:
+The select component takes care of rendering data in a scrollable and consumable way for the user. The data can be passed in a couple of different ways:
 
-- **Inline HTML**, embedded in the markup - This is good if you only have a couple of static options.
 - With the **`data` option** - If you want to load model data this is the way to do it. This is the way to populate the select if you want to create a [custom item template](https://demo.mobiscroll.com/react/select/item-templating#).
 - **Remote data** - Load it through the `data` option from a remote api/data source.
 

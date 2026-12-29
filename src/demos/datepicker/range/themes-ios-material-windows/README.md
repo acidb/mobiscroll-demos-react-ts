@@ -11,7 +11,7 @@ The look and feel of the date picker can be deeply customized. There are four le
 - **Custom themes:** Use the [theme builder](https://mobiscroll.com/themebuilder) to customize the colors and make it match your brand.
 - **Custom CSS:** If you need further customization, the sky is the limit with CSS overrides.
 
-You can also see how every example looks by changing the theme from the header.
+You can also see every example in another theme by changing the `theme` and `themeVariant` options.
 
 ## Implementation instructions
 

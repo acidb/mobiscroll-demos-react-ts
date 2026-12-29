@@ -4,9 +4,9 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-Disable recurring days, set marked or colored days with the help of the `recurring` object. Learn how to configure `daily`, `weekly`, `monthly` and `yearly` recurring dates and pass a rule in the `recurring` property under the `invalid`, `marked`, `colors` or `labels` options. Exceptions for specific and recurring days can be configured.
+Disable recurring days, set marked or colored days with the help of the `recurring` object. Learn how to configure `daily`, `weekly`, `monthly` and `yearly` recurring dates and pass a rule in the `recurring` property under the `invalid`, `marked`, `colors` or `labels` options.
 
-Use the configurator to experiment, build strings and objects that you can grab and use.
+Set the rule with `repeat`, `interval`, `weekDays`, `day`, `month`, `pos`, `from`, `until` and `count`. Exclude specific dates with `recurringException`, and a repeating pattern with `recurringExceptionRule`.
 
 - **Interested in disabling dates?** [Discover how invalids work →](https://demo.mobiscroll.com/react/range/disabled-invalid-values#)
 
