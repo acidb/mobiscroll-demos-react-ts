@@ -11,20 +11,21 @@ You can dynamically change the number of months or [switch between month and wee
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']`, `calendarType: 'month'`, and `display: 'inline'`.
-- Set `pages` to a number (`1`, `2`, `3`, ...) to show that many months side by side, or to `'auto'` to have the calendar fill the available container width with as many months as fit.
-- `pages` can be updated at runtime via an option update on a single instance.
+- Use `controls: ['calendar']`, `calendarType: 'month'`, and `display: 'inline'`. The demo has four separate calendars, which differ only in `pages`.
+- Set `pages` to a number (`1`, `2`, and `3` in the demo) to show that many months side by side, or to `'auto'` to follow the width available to the calendar: one month for about every 296px, from 1 to 3.
+- A number shows that many months whatever the width is, so 2 or 3 months become very narrow on a phone. `'auto'` avoids this.
+- **Also possible, not in this demo: changing `pages` later.** Keep it in state and pass it as a prop. The calendar follows it, there is no need to create it again.
 
 ## What this demo shows
 
-- This example demonstrate different ways to display one/two/ three or as many as fit months of calendar for date selection.
-- **Month count switcher** A segmented control above the date picker switches between `1`, `2`, `3`, and `auto` month layouts, updating the calendar view dynamically.
-- **Automatic month count** Setting `pages: 'auto'` displays as many months as fit within the parent container.
-- **Dynamic view updates** The number of displayed months can change without recreating the date picker component.
-- **Header navigation** The month and year label in the top left opens a month and year picker. The blue previous and next arrow buttons on the right navigate between months.
-- **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with the dates arranged in a grid below it.
+- Four inline calendars below each other for date selection. They show one, two, and three months, and as many months as fit, up to three.
+- **Month counts** The first calendar shows one month, the second two, and the third three months next to each other.
+- **Automatic month count** The fourth calendar uses `pages: 'auto'`. The number of its months follows the available width, from one to three.
+- **Header navigation** The month and year label above each month opens a month and year picker. The blue previous and next arrow buttons navigate between months. With one month they are both on the right, with more months there is one on each side.
+- **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday above each month, with the dates arranged in a grid below it.
 - **Month navigation** The months can be changed by clicking and dragging the calendar left or right.
 - **Day cell states** Hovering a day highlights the day number with a gray background. Selecting a day highlights the day number with a blue background. The current date is highlighted by default and remains blue when the user selects another date.
+- **Adjacent months** When one month is visible, dates from the previous and next months appear with a muted style. With more months they are left out.
 
 ## Best for
 

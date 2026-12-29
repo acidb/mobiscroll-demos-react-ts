@@ -24,30 +24,36 @@ The defaults change on a theme to theme basis. The `ios` theme comes with `botto
 
 ## Implementation instructions
 
-- Set the `display` option to `'inline'`, `'anchored'`, `'top'`, `'bottom'`, or `'center'` to control how the range picker is rendered relative to its trigger.
-- Use `touchUi: true`/`false` to switch between touch-optimized (larger, scroller-friendly) and pointer-optimized (compact, mouse-friendly) rendering, independent of `display`.
-- `controls` can be set to `['calendar']`, `['date']` (calendar with scroller), `['date', 'time']`, or `['time']` to change which picker control renders inside any of the five display modes, and can be updated at runtime via `setOptions` without recreating the instance.
-- Pass a `context` selector/element so a non-inline `display` mode (e.g. `'top'`, `'bottom'`, `'center'`) constrains its modal/overlay to a specific container instead of the whole viewport.
-- Default `display` values differ by theme: the `ios` theme defaults to `'bottom'` on mobile and `'anchored'` on desktop, while `material`/`windows` default to `'center'` on mobile and `'anchored'` on desktop — set `display` and `touchUi` explicitly to override the theme default, or combine with the `responsive` option to switch them automatically by breakpoint.
-- Across frameworks `display`/`touchUi`/`controls` are passed the same way as any other option: React/Vue/Angular as props/bindings on the picker component, JS/jQuery as keys in the options object passed to `mobiscroll.datepicker()`/`.mobiscroll().datepicker()`.
+- Use `controls: ['calendar']` and `select: 'range'` on five separate pickers.
+- Set the `display` option to `'inline'`, `'anchored'`, `'top'`, `'bottom'`, or `'center'` to control how the range picker is rendered: embedded in the page, next to its input, or as a modal at the top, at the bottom, or in the center.
+- The four input-based examples set `label` (`Anchored`, `Top`, `Bottom`, and `Center`), `labelStyle: 'stacked'`, `inputStyle: 'outline'`, and `placeholder`, so the picker renders a stacked-label, outline-style Mobiscroll input. The `inline` example has no associated input.
+- Pass the options as props: `<Datepicker select="range" display="top" />`.
+- The default buttons depend on `display` and `touchUi`. `'top'`, `'bottom'`, and `'center'` have a `Cancel` and a `Set` button, and so does `'anchored'` in the touch-optimized layout. `'inline'`, and `'anchored'` in the pointer-optimized layout, have none: a selection becomes the value at once. The `buttons` option overrides this.
+- `touchUi` isn't set in the demo, so its default, `'auto'`, applies: the touch-optimized layout on touch devices, and the pointer-optimized layout with a mouse. Set it to `true` or `false` to use one of them everywhere. It is independent of `display`.
+- **When `display` isn't set,** its default depends on the layout and the theme. In the pointer-optimized layout it is `'anchored'` in every theme. In the touch-optimized layout it is `'bottom'` in the `ios` theme, and `'center'` in the `material` and `windows` themes. Set `display` and `touchUi` explicitly to override this, or combine them with the `responsive` option to switch them automatically by breakpoint.
+- **Also possible, not in this demo: other controls.** Set `controls` to `['date']` (date wheels), `['calendar', 'time']`, `['date', 'time']`, or `['time']` to change which picker control renders. They work in all five display modes.
+- To change the controls later, change the `controls` option. The picker follows it, there is no need to create it again.
+- **Also possible, not in this demo: `context`.** Pass a selector or an element, and a picker that is not inline (e.g. `'top'`, `'bottom'`, `'center'`) is placed in that container instead of the whole viewport.
+- **Also possible, not in this demo: side panels.** From 6.4.0, `display: 'left'` and `display: 'right'` show the picker as a panel at the side of the viewport.
+- **Also possible, not in this demo: `anchor`.** With `display: 'anchored'`, it positions the picker next to another element than its input.
 
 ## What this demo shows
 
-- Shows five range picker examples for selecting a start and end date, time or date and time with the supported display modes.
-- **Control selection** A segmented control above the range pickker allows the user to change the range picker control, by default the calendar is selected, but they can pick from a date with scroller a date and time or a simple date controls.
-- **Inline date picker** The inline example embeds the range picker directly in the page without an input or modal.
-- **Anchored date picker** The anchored example opens from an input and positions the picker next to that input or another DOM element.
-- **Top date picker** The top example opens in a modal that slides down from the top.
-- **Bottom date picker** The bottom example opens in a modal that slides up from the bottom.
-- **Center date picker** The center example opens in the middle of the viewport with a pop animation.
-- **Start and end inputs** Clickable inputs appear above the header. The active input has a white background, while the inactive input has a gray background. A clear button appears after a range is selected.
+- Five range picker examples for selecting a start and an end date from a monthly calendar, each in another display mode: inline, anchored, top, bottom, and center.
+- **Inline range picker** The inline example embeds the range picker directly in the page without an input or modal.
+- **Anchored range picker** The anchored example opens from an input and positions the picker next to that input.
+- **Top range picker** The top example opens in a modal that slides down from the top.
+- **Bottom range picker** The bottom example opens in a modal that slides up from the bottom.
+- **Center range picker** The center example opens in the middle of the viewport with a pop animation.
+- **Modal behavior** Clicking an input opens its picker, while clicking outside the picker closes it. On touch devices, focusing the input opens the picker too, and the page behind it is darkened.
+- **Start and end fields** Clickable `Start` and `End` fields appear above the calendar header. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value.
 - **Header navigation** The month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.
 - **Month view** A fixed weekday header shows abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
 - **Month navigation** Drag the calendar left or right to move between months.
-- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Selected days are highlighted in blue. The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
-- **Footer actions** The gray `Cancel` button discards the change, while the blue `Set` button confirms the selected date range. Until a range is selected, the `Set` button remains inactive.
-- **Input value** Confirming a date with `Set` displays the selected range in the input using a month, day, and year format.
+- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Both are highlighted in blue, with a light blue band between them. The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
+- **Footer actions** The top, bottom, and center pickers have a gray `Cancel` button, which discards the change, and a blue `Set` button, which confirms the selected date range. Until a start and an end are selected, the `Set` button remains inactive. The anchored picker has the same buttons on touch devices. With a mouse it has none: a selection goes into the input at once, and selecting the end closes the picker.
+- **Input value** In the input-based examples, the selected range appears in the input, with the start and the end in a month, day, and year format.
 
 ## Best for
 

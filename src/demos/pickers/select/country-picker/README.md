@@ -14,26 +14,28 @@ For the image & text rendering use a [custom item template](https://demo.mobiscr
 
 ## Implementation instructions
 
-- `data` takes an array of `{ value, text, group? }` objects; this demo fetches it at runtime from a remote JSON endpoint and maps each raw record to `{ text: country.text, value: country.value }` before passing it in.
-- `filter: true` (Angular `[filter]="true"`) enables the built-in client-side search box in the picker header, which filters the `data` array by `text` as the user types; no `onFilter` handler is wired up in this demo since filtering stays local.
-- `display="anchored"` opens the picker as a dropdown anchored below the input instead of a modal/bottom-sheet.
+- `data` takes an array of `{ value, text, group? }` objects; this demo fetches it at runtime from a remote JSON endpoint, `https://node.mobiscroll.com/trial/content/countries.json`, and maps each raw record to `{ text: country.text, value: country.value }` before passing it in. The raw records also have a `group` (the first letter), which would add group headers to the list.
+- Fetch the list in a `useEffect` with `getJson(url, callback)`, and save the mapped array in the state that `data` is bound to (`useState([])`).
+- `filter: true` enables the built-in client-side search box in the picker header, which filters the `data` array by `text` as the user types; no filter event handler is needed, since filtering stays local.
+- `display: 'anchored'` opens the picker as a dropdown anchored to the input instead of a modal/bottom-sheet.
 - The flag image per option is rendered through a custom item template, not a `data` field: the template builds each flag's URL from `item.data.value` (the ISO country code) against a fixed `https://img.mobiscroll.com/demos/flags/<value>.png` pattern, and renders `item.display` (the resolved label) next to it.
-- Custom item markup differs per framework: React passes a `renderItem` function prop returning JSX for `(item: MbscSelectItemData)`; JS/jQuery pass a `renderItem` function option returning an HTML string; Angular uses `[itemTemplate]="itemTemp"` pointing at a named `<ng-template #itemTemp let-item>` with `item.data`/`item.display` available in scope; Vue uses the `#item` named slot on `<MbscSelect>` with `item.data`/`item.display` exposed as slot props.
-- `itemHeight` must be set to match the custom template's rendered row height (`40` here) so the virtualized/scrollable list measures rows correctly.
-- `inputStyle`/`labelStyle` (`"outline"`/`"stacked"` or similar) and `placeholder` are cosmetic input-decoration options, not select-specific behavior.
+- Pass the custom item markup as a `renderItem` function prop returning JSX, for `(item: MbscSelectItemData)`.
+- `itemHeight` must be set to match the custom template's rendered row height (`40` here) so the scrollable list measures rows correctly.
+- `inputStyle` (`'outline'`), `labelStyle` (`'stacked'`), and `placeholder` are cosmetic input-decoration options, not select-specific behavior.
 - For production use, the flags and country list should be hosted in the consuming app rather than loaded from the demo's `img.mobiscroll.com`/`node.mobiscroll.com/trial` endpoints.
 
 ## What this demo shows
 
 - A searchable country dropdown built with the select component.
-- **Select inputs** Focusing or clicking an input opens its picker.
-- **Dropdown behavior** The picker opens below the input and closes when the user clicks outside it.
+- **Select inputs** Clicking the input opens its picker. On touch devices, focusing the input opens it too.
+- **Dropdown behavior** The picker opens next to the input, below it if there is enough space, on touch devices over a darkened backdrop. It closes when the user clicks outside it.
 - **Filtering** A search bar in the picker header filters the country list by name.
-- **Picker content** Each option in the predefined list displays a country flag and country name.
+- **Picker content** Each option in the predefined list displays a country flag and country name. With a mouse, the options are a list, on touch devices a wheel: the option in the middle, on a gray band, is the selected one.
 - **Hover state** Hovering over an option highlights it in the picker.
-- **Selection** Selecting an option marks it with a checkmark to indicate the current value.
+- **Selection** With a mouse, selecting an option marks it with a checkmark to indicate the current value. On touch devices, scrolling or tapping brings an option to the middle.
 - **Scrolling** The dropdown supports scrolling through the full list of countries.
-- **Input value** Selecting a country updates the associated input with that value.
+- **Footer actions** On touch devices, a gray `Cancel` button discards the change, and a blue `Set` button confirms the selection. With a mouse there are no buttons: a selection goes into the input at once.
+- **Input value** The associated input shows the name of the selected country.
 
 ## Best for
 

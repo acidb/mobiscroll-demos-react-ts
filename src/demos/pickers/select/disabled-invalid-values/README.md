@@ -10,20 +10,21 @@ Having invalids set up correctly not just enhances the UX, but improves performa
 
 ## Implementation instructions
 
-- Two equivalent ways to mark an option unselectable, matching the two data-population paths from data-sources:
-  - **Markup-based (JS/jQuery only)**: add the `disabled` attribute to the `<option>` element, e.g. `<option value="chi" disabled>Chicago</option>`.
-  - **`data`-option based (all frameworks)**: add `disabled: true` to that item's object, e.g. `{ text: 'Chicago', value: 'chi', disabled: true }`. This is the only path available to React, Angular, and Vue — they always populate via `data`/`[data]`/`:data`, never inline markup.
-- `display: 'inline'` renders the picker directly in the page as a static list (no separate input, no popup/dropdown chrome) — this is what the demo uses so both enabled and disabled options are visible side by side at once.
-- Disabled entries stay in the list (order and full option set are preserved) but render in a muted/gray style, show a disabled indicator on hover, and cannot be clicked/selected; enabled entries remain fully interactive and the current value is marked with a checkmark as usual.
-- There is no separate `invalid`/`valid` option on Select for this — unlike Datepicker's `invalid`/`valid` options, Select disabling is per-item (`disabled` on the option/data entry), not a picker-level exclusion list.
+- An option is disabled in the place where it is defined. It stays in the list, so the order and the full set of options are preserved.
+- Add `disabled: true` to its object in the `data` array: `{ text: 'Chicago', value: 'chi', disabled: true }`. The others are plain `{ text, value }` objects.
+- `display: 'inline'` renders the picker directly in the page (no separate input, no popup), so both enabled and disabled options are visible at once.
+- Disabled entries are pale and cannot be selected. Enabled entries remain fully interactive, and the current value is marked with a checkmark as usual.
+- **Also possible, not in this demo: `invalid`.** It is an array of values to disable, such as `invalid: ['chi', 'lon']`, without touching the options themselves. It is the simpler way when the disabled values change often, or depend on another field. The Select has no `valid` option.
+- To change `invalid` later, set it to a new array.
 
 ## What this demo shows
 
-- A single-value Select with specific options disabled.
+- A single-value Select with nine cities, two of them disabled: `Chicago` and `London`.
 - **Inline select** Embeds the picker directly in the page without an input by using the inline display mode.
-- **Picker options** Displays enabled and disabled options together, with disabled values shown in gray.
-- **Hover state** Highlights an option on hover and shows an icon for disabled values to indicate that they cannot be selected.
-- **Selection** Marks the current value with a checkmark and allows selection only from enabled options.
+- **Picker options** Displays enabled and disabled options together, with disabled values shown in pale gray. The list shows seven options at a time, and scrolls through the rest.
+- **Hover state** Highlights an enabled option with a blue background. Over a disabled one there is no highlight, and the mouse pointer becomes a "not allowed" sign.
+- **Selection** Marks the current value with a checkmark and allows selection only from enabled options. Clicking a disabled one does nothing.
+- **Touch devices** The options are a wheel, with the selected one in the middle. When it stops at a disabled option, it moves on to an enabled one.
 
 ## Best for
 

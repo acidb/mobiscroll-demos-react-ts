@@ -19,21 +19,23 @@ You can add custom buttons with tailored text, style, and functionality if you h
 
 ## Implementation instructions
 
-- `buttons: []` (or the option omitted) renders the popup with no footer buttons — the default, minimal configuration.
-- `buttons: ['ok', 'cancel']` renders the two predefined buttons by name; `ok` renders as the primary (blue) action, `cancel` as the secondary (gray) action. Both predefined buttons close the popup when clicked — no handler is required.
+- `buttons: []` (or the option omitted) renders the popup with no footer buttons — the default, minimal configuration. The first popup of the demo omits it.
+- `buttons: ['ok', 'cancel']` renders the two predefined buttons by name; in the iOS theme, `ok` renders as the primary (blue) action, `cancel` as the secondary (gray) action. Both predefined buttons close the popup when clicked — no handler is required.
 - Other predefined button keywords are `'close'` (closes the popup without a confirm action) and `'set'` (applies/confirms changes, typically paired with a form).
-- A custom button is an object entry in `buttons`: `{ text: 'Custom', handler: function () { ... } }`. `text` sets the button label; `handler` runs on click and is responsible for any action, including closing the popup (a custom button does not auto-close unless the handler calls `.close()` or the popup instance's close logic).
-- In this demo the custom button's `handler` calls `mobiscroll.toast({ message: 'Custom button clicked' })` rather than closing the popup.
-- `buttons` accepts a mixed array of predefined string keywords and custom button objects in any combination, e.g. `buttons: [{ text: 'Ok', handler: 'set' }, 'cancel']` — a custom object's `handler` can also be one of the predefined action keywords (`'set'`, `'cancel'`, `'close'`) instead of a function.
-- Across frameworks the option is passed the same way: React/Vue bind it as a `buttons`/`:buttons` prop with the same array shape, Angular binds `[buttons]="[...]"`, and JS/jQuery pass it in the options object at `.popup({ buttons: [...] })`.
+- A custom button is an object entry in `buttons`: `{ text: 'Custom', handler: () => { ... } }`. `text` sets the button label; `handler` runs on click and is responsible for any action, including closing the popup (a custom button with a function as its `handler` does not close the popup by itself).
+- In this demo the custom button's `handler` shows a toast rather than closing the popup: it sets the message to `'Custom button clicked'` and `isOpen` to `true` in the state of a `Toast` component. The `onClose` of the toast sets `isOpen` back to `false`.
+- To close the popup from a custom button, set the state behind the popup's `isOpen` to `false` in the `handler`.
+- Pass the option as a prop: `buttons={['ok', 'cancel']}`.
+- Each of the three popups has `display="center"`, and its own state for `isOpen`: the `onClick` of its trigger button sets it to `true`, and the `onClose` of the popup sets it back to `false`.
+- `buttons` accepts a mixed array of predefined string keywords and custom button objects in any combination, e.g. `buttons: [{ text: 'Ok', handler: 'set' }, 'cancel']` — a custom object's `handler` can also be one of the predefined action keywords (`'set'`, `'cancel'`, `'ok'`, `'close'`) instead of a function. Such a button closes the popup.
 
 ## What this demo shows
 
 - Three popup examples demonstrate no buttons, predefined buttons, and a custom button.
-- **No buttons** The first example opens a popup without buttons, which is the default configuration.
-- **Predefined buttons** The second example opens a popup with a blue `Ok` button and a gray `Cancel` button. Both buttons closes the popup.
-- **Custom button** The third example opens a popup with a custom button. Clicking it displays the message `Custom button clicked`.
-- **Modal layout** Each popup uses the default modal layout.
+- **No buttons** The first example opens a popup without buttons, which is the default configuration. A click outside the popup or the Escape key closes it.
+- **Predefined buttons** The second example opens a popup with a blue `Ok` button and a gray `Cancel` button. Both buttons close the popup.
+- **Custom button** The third example opens a popup with a custom button. Clicking it displays the message `Custom button clicked`, and the popup stays open.
+- **Modal layout** Each popup appears as a modal in the center of the screen.
 - **Popup content** Each popup contains a heading and descriptive text.
 - **Visual separation** A modal overlay and shadow separate each popup from the underlying content.
 

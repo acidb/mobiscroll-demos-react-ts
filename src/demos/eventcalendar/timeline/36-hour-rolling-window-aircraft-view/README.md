@@ -16,13 +16,14 @@ The `resources`, representing individual aircraft (tail numbers), are organized 
 
 ## Implementation instructions
 
-- Use `type: 'day'` with dynamically computed `startTime` and `endTime` (both in `useMemo` with empty deps) to create a 36-hour rolling window anchored to the current UTC hour.
+- Use `type: 'day'` with dynamically computed `startTime` and `endTime` to create a 36-hour rolling window that starts at the current UTC hour. The window is computed once, when the page loads.
+- Compute both in `useMemo` with empty deps.
 - Compute `startTime` as `dayjs.utc().format('HH:00')`. Compute `endTime` by adding 36 hours to `dayjs.utc().startOf('hour')`, then appending a `'+N'` day-offset suffix when the window extends into a later calendar day — subtract 1 minute from the end before comparing dates to avoid counting exact midnight as the next day.
-- Set `dataTimezone` and `displayTimezone` both to `'utc'` and pass the `dayjsTimezone` plugin to `timezonePlugin` so all timestamps are interpreted and displayed in UTC.
-- Set `showControls={false}` — the view is always anchored to now and needs no date navigation.
-- Define resources as a two-level tree: parent nodes encode aircraft model and home base (e.g., `"A350-900 / LAX"`) with `eventCreation: false`, and child leaf nodes carry individual tail number IDs.
-- Label each event with IATA airport codes in `"ORIG → DEST"` format and assign a `color` per aircraft family.
-- Use `renderResourceHeader` (Angular: `resourceHeaderTemplate`, Vue: `#resourceHeader` slot) to render a static `"TIMES SHOWN IN UTC"` label in the resource column header.
+- Set `dataTimezone` and `displayTimezone` both to `'utc'` and pass the `dayjsTimezone` plugin to `timezonePlugin` so all timestamps are interpreted and displayed in UTC. The plugin needs Day.js: extend it with its `utc` and `timezone` plugins and set `dayjsTimezone.dayjs = dayjs`.
+- Set `showControls: false` — the window starts at the hour when the page loads and needs no date navigation.
+- Define resources as a two-level tree: parent nodes encode aircraft model and home base (e.g., `"A350-900 / HND"`) with `eventCreation: false`, and child leaf nodes carry the individual aircraft, with the tail number as `name`.
+- Label each event with IATA airport codes in `"ORIG → DEST"` format and assign a `color` per aircraft.
+- Use `renderResourceHeader` to render a static `"TIMES SHOWN IN UTC"` label in the resource column header.
 
 ## What this demo shows
 
@@ -37,10 +38,9 @@ The `resources`, representing individual aircraft (tail numbers), are organized 
 - **Event styling** Uses different event colors to distinguish flight assignments or aircraft schedules.
 - **UTC display** Shows the schedule in UTC, with a resource-header label indicating that times are shown in UTC.
 - **Current time** Displays a current time indicator as a vertical blue line with a time label.
-- **Hover behavior** Shows a time indicator over the grid that follows the cursor in 15-minute increments.
 - **Expandable groups** Supports expanding and collapsing aircraft groups to make larger fleets easier to navigate.
 - **Scrolling behavior** Supports horizontal and vertical scrolling for working across many aircraft and time periods.
-- **Event interaction** Highlights events on hover and exposes drag and resize handles for moving events or changing their duration.
+- **Event interaction** Highlights events on hover.
 - **Event selection** Selects and highlights an event when it is clicked.
 
 ## Best for

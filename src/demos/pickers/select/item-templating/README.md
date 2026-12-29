@@ -10,27 +10,24 @@ With the help of the renderItem option you can write a function that returns the
 
 ## Implementation instructions
 
-- By default the select renders each `data` item using only its `text`/`value` fields; any additional field on a `data` item (here `year`, `artist`, `img`) is ignored unless a custom item template is supplied.
-- `data` items in this demo carry `text`, `value`, plus custom `year`, `artist`, and `img` fields — all of which the custom template reads off `item.data`.
-- Custom templating is the mechanism, and its name and shape differ per framework:
-  - **React**: a `renderItem` prop takes a function `(item: MbscSelectItemData) => JSX.Element`; the function reads `item.data.text`/`.year`/`.artist`/`.img` and returns markup built from those fields (e.g. an `<img>` sourced from `'https://img.mobiscroll.com/demos/' + data.img + '.png'`).
-  - **Angular**: an `[itemTemplate]="itemTemp"` input points at a named `<ng-template #itemTemp let-item>`, with `item.data.*` interpolated directly in the template (`{{item.data.text}}`, `[src]="'...' + item.data.img + '.png'"`).
-  - **Vue**: the `#item` named slot on `<MbscSelect>` receives `item` as the slot prop, with `item.data.*` used inside `{{ }}` interpolations and `:src` bindings.
-  - **JS/jQuery**: a `renderItem` function option (inside `.select({ ... })`) takes `(item)` and returns an HTML string built via concatenation of `item.data.*` fields.
-- `itemHeight` (here `64`) must be set to the actual pixel height the custom row renders at — this component does not auto-measure custom template content, so a mismatch causes clipped or overlapping rows during scrolling.
+- By default the select renders each `data` item using only its `text` field; any custom field on a `data` item (here `year`, `artist`, `img`) is ignored unless a custom item template is supplied.
+- `data` items in this demo carry `text`, `value`, plus custom `year`, `artist`, and `img` fields — the custom template reads the title, the year, the artist, and the image off `item.data`.
+- Custom templating is the mechanism: a `renderItem` prop takes a function `(item: MbscSelectItemData) => JSX.Element`; the function reads `item.data.text`/`.year`/`.artist`/`.img` and returns markup built from those fields (e.g. an `<img>` sourced from `'https://img.mobiscroll.com/demos/' + item.data.img + '.png'`).
+- `itemHeight` (here `64`) must be set to the actual pixel height the custom row renders at — the select does not auto-measure custom template content, so a too small height clips the rows.
 - The album artwork itself is not a select feature — it's a plain `<img>` inside the custom template, sourced from a fixed `https://img.mobiscroll.com/demos/<img>.png` naming convention.
-- `display="anchored"` opens the picker as a dropdown anchored to the input; `inputStyle`/`labelStyle`/`placeholder` are cosmetic input-decoration options independent of templating.
+- `display: 'anchored'` opens the picker as a dropdown anchored to the input; `inputStyle`/`labelStyle`/`placeholder` are cosmetic input-decoration options independent of templating.
 
 ## What this demo shows
 
 - Shows a single-value select with custom item templating.
-- **Select input** Focusing or clicking the input opens the picker below it.
+- **Select input** Clicking the input opens the picker next to it, below it if there is enough space. On touch devices, focusing the input opens it too, over a darkened backdrop.
 - **Popup behavior** Clicking outside the picker closes it.
 - **Picker content** Each option displays album artwork, the album title, release year, and artist instead of text-only content.
 - **Scrolling** The dropdown supports scrolling through the full list of options.
 - **Hover state** Hovering over an option highlights it.
-- **Selection** Selecting an option marks it with a checkmark to indicate the current value.
-- **Input value** Selecting an option updates the associated input with that value.
+- **Selection** With a mouse, the options are a list, and selecting an option marks it with a checkmark to indicate the current value. On touch devices they are a wheel: the option in the middle, on a gray band, is the selected one, and scrolling or tapping brings an option there.
+- **Footer actions** On touch devices, a gray `Cancel` button discards the change, and a blue `Set` button confirms the selection. With a mouse there are no buttons: a selection goes into the input at once.
+- **Input value** The associated input shows the title of the selected album.
 
 ## Best for
 

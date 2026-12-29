@@ -8,22 +8,26 @@ Sometimes, the items of the select can get very long and they won't fit a single
 
 ## Implementation instructions
 
-- `data` is an array of `{ value, text }` objects; long `text` strings are what forces the wrapped, multi-line rendering shown in this demo.
-- `itemHeight` (number, px) sets a fixed row height for every option in the popup list — it must be increased from the default single-line height (e.g. to `60`) so a multi-line custom item template has room to render without clipping or overlapping neighboring rows.
-- `maxWidth` (number, px) caps the popup's width (e.g. `400`) so long option text wraps within a readable column instead of stretching the picker edge to edge.
-- Custom item markup is supplied per framework: JS/jQuery pass a `renderItem(item)` function option that returns an HTML string, using `item.display` for the option's resolved label; React passes a `renderItem` prop function that returns JSX, also reading `item.display`; Vue uses the `#item` scoped slot on `<MbscSelect>`, receiving the item as the slot prop and reading `item.display`; Angular passes `[itemTemplate]` pointing to an `<ng-template #itemTemp let-item>` and reads `item.display` via interpolation (`{{item.display}}`).
-- `item.display` is the resolved/formatted label Mobiscroll computes for the option (distinct from the raw `item.text` on the data object) — templating code should read `.display`, not `.text`, to get the same value the default renderer would have shown.
-- The custom item wrapper needs its own CSS to actually use the extra `itemHeight` (e.g. a flex container with `white-space: initial` and a height matching `itemHeight` so wrapped text is vertically centered) — this is regular page CSS, not a Select option.
+- `data` is an array of `{ value, text }` objects. The long `text` strings are what forces the wrapped, multi-line rendering shown in this demo.
+- The select renders its own Mobiscroll input: set `label: 'Multiline'`, `labelStyle: 'stacked'`, `inputStyle: 'outline'`, and a `placeholder` on it.
+- `display: 'anchored'` opens the picker next to the input on every device.
+- `itemHeight` (number, px) sets a fixed row height for every option in the popup list. It must be increased from the default single-line height (here to `60`) so a multi-line custom item template has room to render without clipping or overlapping neighboring rows.
+- Pass a `renderItem` function that returns the JSX of an option: a `<div>` with a `<span>` that contains `item.display`.
+- `item.display` is the text of the option. The item also has its `value`, and in `data` the original object of the `data` array, for further fields such as a description.
+- The custom item wrapper needs its own CSS to use the extra `itemHeight`. In the demo it is a flex container with `white-space: initial`, `line-height: normal`, `font-size: 14px`, and `height: 60px`, the same as `itemHeight`. `margin-top: auto` and `margin-bottom: auto` on the text center it vertically. This is regular page CSS, not a Select option.
+- **Also possible, not in this demo: `maxWidth`.** It caps the popup's width (number, px), e.g. `maxWidth: 400`, so long option texts wrap within a readable column on large screens too, instead of widening the popup.
 
 ## What this demo shows
 
-- Shows a single-value select with custom item templates that display options across multiple lines.
-- **Opening and closing** Focusing or clicking the input opens the picker below it. Clicking outside the picker closes it.
-- **Picker content** A predefined list of options appears in a dropdown-style popup, with each option formatted using a custom multiline template.
-- **Hover state** Hovering over an option highlights it in the picker.
-- **Selection** Selecting an option marks it with a checkmark to identify the current value.
+- Shows a single-value select with a custom item template, for option texts that are too long for one line. The label of the input is `Multiline`.
+- **Opening and closing** Clicking the input opens the picker next to it, below it if there is enough space. On touch devices, focusing the input opens it too. Clicking outside the picker closes it.
+- **Picker content** 14 long options, such as `Percentage of assets covered by systematic risk assessments (>99)`. Each one has a row that is `60px` high. In a narrow popup, as on a phone, the text wraps into several lines. When there is space, the popup is as wide as the longest text, and each text fits in one line.
+- **Touch devices** The options are a wheel: the option in the middle, on a gray band, is the selected one, and the others are muted.
+- **Hover state** Hovering over an option highlights it with a blue background.
+- **Selection** With a mouse, selecting an option marks it with a checkmark and closes the picker. On touch devices, scrolling or tapping brings an option to the middle.
 - **Scrolling** The picker supports scrolling through the full list of options.
-- **Input value** Selecting an option updates the input with the chosen value.
+- **Footer actions** On touch devices, a gray `Cancel` button discards the change, and a blue `Set` button confirms the selection. With a mouse there are no buttons: a selection goes into the input at once.
+- **Input value** The input shows the text of the selected option.
 
 ## Best for
 

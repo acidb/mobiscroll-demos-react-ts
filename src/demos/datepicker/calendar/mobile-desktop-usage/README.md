@@ -19,25 +19,32 @@ When linked to an input, the component will be shown on focus or when someone cl
 
 ## Implementation instructions
 
-- **Bind to a plain input**: Angular/Vue/JS/jQuery attach the picker directly to an existing `<input>` with `controls: ['calendar']`/`[controls]="['calendar']"`; React instead sets `inputComponent="input"` with `inputProps` (`className`, `placeholder`) so the `Datepicker` renders into a plain `<input>` — the picker opens on focus/click by default in all frameworks.
-- **Trigger-button only**: set `showOnClick: false` and `showOnFocus: false` so the input no longer opens the picker on its own; the picker can then be opened programmatically. JavaScript and jQuery call the instance's `open()` method; React drives visibility with `isOpen`/`onClose` state and Vue with `:isOpen`/`@close`; Angular binds `[isOpen]` and resets it in `(onClose)`.
-- **Mobiscroll-styled input**: render the `Datepicker`/`mbsc-datepicker` component itself (instead of binding to a plain `<input>`) with `inputStyle: 'box'` so it shows its own styled input, no separate input markup needed.
-- **Inline, no input**: set `display: 'inline'` on a plain container element instead of an input to embed the calendar directly in the page.
-- `touchUi` can be set to control whether the picker renders in touch-optimized (mobile) or desktop mode, across all frameworks.
+- Four separate date pickers, all with `controls: ['calendar']`.
+- Put a short, muted caption above each example that says how its picker is used.
+- **Bind to a plain input**: set `inputComponent="input"`, with `className` and `placeholder` in `inputProps`, so the picker renders a plain `<input>` instead of its own Mobiscroll input.
+- The picker opens when the input is clicked, and on touch devices also when it gets the focus. This is the default, it needs no option.
+- **Trigger-button only**: set `showOnClick: false` and `showOnFocus: false` so the input no longer opens the picker on its own. A button next to the input opens it.
+- Keep the open state in `useState` and pass it as `isOpen`. Set it to `true` in the `onClick` of the button, and back to `false` in `onClose`.
+- This picker starts without a value. To start with one, set `defaultValue`, for example to `new Date()`.
+- **Mobiscroll-styled input**: leave out `inputComponent`, and the picker renders its own Mobiscroll input. The demo sets `className`, `inputStyle: 'box'`, and `placeholder` for it in `inputProps`.
+- **Inline, no input**: set `display: 'inline'` to embed the calendar directly in the page.
+- `touchUi` isn't set in the demo, so its default, `'auto'`, applies: the touch-optimized layout on touch devices, and the pointer-optimized layout with a mouse. Set it to `true` or `false` to use one of them everywhere.
 
 ## What this demo shows
 
-- Shows four monthly date picker examples for selecting a single date in touch and desktop layouts.
-- **Date picker with inputs** The first example opens the picker when the user focuses or clicks a standard input. The second opens it only from the Show picker button next to the input. The third uses a Mobiscroll input. 
-- **Input behavior** In the three input-based examples, the picker opens at the bottom of the container over a darkened backdrop. Clicking outside the picker closes it. 
+- Four monthly date picker examples for selecting a single date: on a standard input, opened from a button, on a Mobiscroll input, and inline.
+- **Captions** A short, muted caption above each example says how its picker is used.
+- **Date picker with inputs** The first example opens the picker when the user clicks a standard input, and on touch devices also when the input gets the focus. The second opens it only from the `Show picker` button next to the input. The third uses a Mobiscroll input.
+- **Initial value** All four pickers start without a value.
+- **Input behavior** In the three input-based examples, the picker opens in a popup next to the input with a mouse. On touch devices it opens at the bottom of the screen over a darkened backdrop (in the iOS theme). Clicking outside the picker closes it.
 - **Inline date picker** The fourth example embeds the date picker directly in the page without an input by using inline display mode.
 - **Header navigation** The month and year label in the top left opens a month and year picker. The blue previous and next arrow buttons on the right navigate between months.
 - **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with the dates arranged in a grid below it.
 - **Month navigation** The month can be changed by clicking and dragging the calendar left or right.
-- **Day cell states** Hovering a day highlights the day number with a gray background. Selecting a day highlights the day number with a blue background. The current date is highlighted by default and remains blue when the user selects another date.
-- **Adjacent months** Dates from the previous and next months appear with a muted style. Selecting one navigates the calendar to the corresponding month. 
-- **Footer actions** In the input-based examples, the gray Cancel button discards the change, while the blue Set button confirms the selected date.
-- **Input value** In the input-based examples, confirming a date with Set displays the selected value in the input using a month, day, and year format.
+- **Day cell states** Hovering a day highlights the day number with a gray background. Selecting a day highlights the day number with a blue background. The current date is preselected in the inline picker and in the pickers that have a `Set` button. Its number remains blue when the user selects another date.
+- **Adjacent months** Dates from the previous and next months appear with a muted style. Selecting one navigates the calendar to the corresponding month. In a popup without buttons, it closes the picker instead.
+- **Footer actions** On touch devices, the input-based pickers have a gray `Cancel` button, which discards the change, and a blue `Set` button, which confirms the selected date. With a mouse there are no buttons: a selection goes into the input at once, and selecting a date closes the picker.
+- **Input value** In the input-based examples, the selected date appears in the input in a month, day, and year format.
 
 ## Best for
 

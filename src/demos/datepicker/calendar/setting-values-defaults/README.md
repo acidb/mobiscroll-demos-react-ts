@@ -8,11 +8,18 @@ Values can change in a couple of different ways: through defaults, interacting w
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']`. Without any value option set, the picker defaults to today.
-- Set `defaultSelection` to a `Date`/date string to change the initial value shown before the user makes a selection (e.g. `defaultSelection: new Date(2020, 11, 24)`).
-- The value can be updated programmatically from outside the picker: in React, set the `value` prop from component state, and update that state in `onChange` too, so a date picked by hand is kept; in Angular/Vue, assign to the `[(ngModel)]`/`v-model`-bound variable; in JS/jQuery, call `instance.setVal(date)` imperatively on the picker instance.
-- Customize the footer with `buttons`, an array mixing custom button objects (`{ text: 'Now', handler: function () { inst.setVal(new Date()); inst.close(); } }`) with built-in string tokens — the predefined tokens are `'ok'`, `'set'`, `'cancel'`, and `'close'` (default `['set', 'cancel']`) — a custom button's `handler` can also be one of these strings as shorthand instead of a function, e.g. `handler: 'cancel'` to just close the picker. In React, Angular and Vue the handler updates the bound value instead of calling `setVal`, then closes the picker.
-- A `buttons` array containing only a single close-style button (e.g. `[{ text: 'Close', handler: 'cancel' }]`, or the built-in `['close']` token alone) effectively auto-confirms the picker's live selection without a separate "Set" step, since there's no button left to discard the change.
+- Use `controls: ['calendar']` for all six pickers. Five of them open from an input, and the one in the second group is inline (`display: 'inline'`).
+- Without any value option set, the value is empty, and the picker opens at the current date.
+- Set `defaultSelection` to a `Date`/date string to change the date that the picker shows before the user makes a selection (e.g. `defaultSelection: new Date(2020, 11, 24)`, December 24, 2020: the months start at 0). It is only a pre-selection, not the value: the input stays empty until the user confirms it. It is shown in a calendar that has a `Set` button, as on touch devices, or that is inline.
+- The value can be updated programmatically from outside the picker. In the second group, one button sets `new Date(2020, 0, 2)`, January 2, 2020, and the other one `new Date()`.
+- Keep the value in state (`useState`), pass it as `value`, and set the state in the `onClick` handlers of the two buttons. Update the state in `onChange` too, from `ev.value`, so a date picked by hand is kept.
+- Customize the footer with `buttons`, an array mixing custom button objects (`{ text, handler }`) with built-in string tokens — the predefined tokens are `'ok'`, `'set'`, `'cancel'`, and `'close'`. Without `buttons`, a picker that opens from an input has a cancel and a set button on touch devices, and none with a mouse.
+- The `Now` picker uses `[{ text: 'Now', handler }, 'set', 'cancel']`, and the `Custom` picker `[{ text: '05 Jan 2020', handler }, 'set', 'cancel']`. The two handlers set the value, to `new Date()` or to `new Date(2020, 0, 5)`, and then close the picker.
+- In the handler, set the state that is passed as `value`, and close the picker with the `isOpen` option: `setNow(new Date()); setNowOpen(false);`. These two pickers also need `onChange`, as above.
+- Keep `isOpen` in a state of its own for each of the two pickers, `false` at first. Set it to `false` in `onClose` too, so it follows when the user closes the picker.
+- With `isOpen` set, a click on the input doesn't open the picker by itself. Set the state to `true` in the handlers of the input, which go into the `inputProps` option: in `onClick`, and in the keydown handler for the Enter and Space keys.
+- A custom button's `handler` can also be one of the predefined tokens as shorthand instead of a function, e.g. `handler: 'cancel'` to just close the picker, or `handler: 'set'` to confirm.
+- A `buttons` array without `'set'` or `'ok'` makes the picker apply a selected day immediately, without a separate "Set" step. There is no dedicated "auto-set" option, it's simply the absence of a `'set'` button. The demo uses a single custom button that closes the picker, `buttons: [{ text: 'Close', handler: 'cancel' }]`. The built-in `['close']` does the same. With a calendar, selecting a day also closes the picker.
 
 ## What this demo shows
 
@@ -21,12 +28,13 @@ Values can change in a couple of different ways: through defaults, interacting w
 - **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
 - **Month navigation** Users can navigate between months by dragging the calendar left or right.
 - **Day cell states** Hovering over a date adds a gray highlight, while selecting a date adds a blue highlight. The current date remains highlighted when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
-- **Footer actions** In the input-based examples, Cancel discards the change and Set confirms the selected date.
-- **Input value** Confirming a date displays it in the input using a month, day, and year format.
-- **Default values** The first example group compares the default behavior with a Datepicker initialized to a specific value through the `defaultSelection` option.
-- **Runtime values** The second example group combines interactive selection with programmatic updates. Two external buttons set a specific date or return the Datepicker to the current date.
-- **Button-based values** The third example group demonstrates the button API with three configurations: a Now button that selects the current date, a custom button that selects a predefined date, and automatic value confirmation with the Set button removed.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
+- **Input behavior** Clicking an input opens its picker in a popup next to the input. Clicking outside the popup closes it.
+- **Footer actions** The `Now` and `Custom` pickers have a gray `Cancel` button, which discards the change, and a blue `Set` button, which confirms the selected date. The two pickers of the first group have them on touch devices, where a picker opens at the bottom of the screen over a darkened backdrop (in the iOS theme). With a mouse, a selection in these two goes into the input at once.
+- **Input value** The input displays the selected date in a month, day, and year format, such as `12/18/2026`.
+- **Default values** The first example group, `Controlling the default value`, has two inputs that are empty at first. `Default` shows the default behavior, and `Custom default` a picker initialized with December 24, 2020 through the `defaultSelection` option. On touch devices, where the picker has a `Set` button, they open with the current date and with this date selected.
+- **Runtime values** The second example group, `Setting a custom value`, combines interactive selection in an inline picker with programmatic updates. Two external buttons set a specific date, January 2, 2020 (`02-01-2020`), or return the picker to the current date (`Today`).
+- **Button-based values** The third example group, `Buttons API`, demonstrates the button API with three configurations: a `Now` button that selects the current date, a custom button (`05 Jan 2020`) that selects a predefined date, and automatic value confirmation with the `Set` button removed. The first two buttons also close the picker. In the third picker, a selected day goes into the input at once and the picker closes.
 
 ## Best for
 

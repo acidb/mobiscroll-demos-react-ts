@@ -15,23 +15,24 @@ You can also see how every example looks by changing the theme from the header.
 
 ## Implementation instructions
 
-- `theme` selects the base visual theme by name: `'ios'`, `'material'`, or `'windows'`. It can be changed at runtime via `.setOptions({ theme: '<name>' })` on the select instance.
-- `themeVariant` selects `'light'`, `'dark'`, or `'auto'` (follows system/OS dark-mode setting); combined with `theme`, e.g. `theme: 'ios'` + `themeVariant: 'dark'`. Also settable at runtime through `.setOptions({ themeVariant })`.
-- A custom (Theme Builder-generated) theme is applied by passing its generated theme name as the `theme` value instead of a base name, e.g. `'material-indigo'`, `'windows-yellow'`, `'ios-gray'` — in that mode `themeVariant` is not set alongside it, since the custom theme name already encodes light/dark.
-- `display: 'inline'` renders the option list directly on the page (no separate trigger input), used here so the theme changes are visible immediately without opening a popup.
-- Per framework: JS/jQuery pass `theme`/`themeVariant` inside `.select({ ... })` at init and update them later via `.setOptions({ theme, themeVariant })`; React sets `theme`/`themeVariant` as props on `<Select>`; Angular binds `theme`/`themeVariant` as plain (non-bracketed) string attributes on `<mbsc-select>` since they're static per render; Vue sets `theme`/`themeVariant` as plain string attributes on `<MbscSelect>`.
-- Beyond the `theme`/`themeVariant` options, deeper customization (brand colors, spacing) is done outside the component API — through the Theme Builder tool or Sass variable overrides — and isn't controlled through select instance options.
+- `display: 'inline'` renders the option list directly on the page (no separate trigger input), so the theme is visible immediately without opening a popup.
+- `data` is an array of `{ text, value }` objects (e.g. `{ text: 'Atlanta', value: 'atl' }`) that defines the option list.
+- Set `theme` to pick the base theme. The demo uses `'material'`. The other values are `'ios'`, `'windows'`, and `'auto'`, which chooses the theme based on the platform.
+- Set `themeVariant` to pick the variant of the theme. The demo uses `'dark'`. The other values are `'light'` and `'auto'`, which follows the light or dark setting of the system.
+- Pass both as props: `theme="material"` and `themeVariant="dark"`.
+- **Also possible, not in this demo: a custom theme.** Create it from a base theme, with the [theme builder](https://mobiscroll.com/themebuilder) or with the Sass function `mbsc-custom-theme`. A theme made with Sass has to be registered before you use it, with `createCustomTheme('my-theme', 'material')`. Pass its name as `theme`. For a dark variant, create a second theme with the same name and `-dark` at the end (`'my-theme-dark'`), and `themeVariant` switches between the two.
+- **Also possible, not in this demo: changing the theme later.** Keep `theme` and `themeVariant` in state and pass them as props. The select follows the state.
+- Colors and spacing beyond the themes are not options of the select. Change them with a custom theme or with CSS.
 
 ## What this demo shows
 
-- An inline, single-value select is displayed alongside theme controls for previewing different appearances in the same layout.
-- **Theme controls:** A segmented control switches between the `iOS`, `Material`, and `Windows` base themes, with `iOS` selected by default.
-- **Theme variant:** A dark-theme switch is enabled by default, showing the select with the dark theme variant.
-- **Custom theme option:** A separate switch for Theme Builder or Sass-based customization is available and disabled by default.
+- An inline, single-value select in the dark variant of the Material theme.
+- **Theme:** The select uses the `Material` base theme on every platform.
+- **Theme variant:** The dark variant shows light text on a dark gray background, with blue as the highlight color.
 - **Inline select:** The picker is embedded directly in the page without an input by using inline display mode.
-- **Picker content:** The available options are displayed directly on the page.
-- **Hover state:** Hovering over an option highlights it in the picker.
-- **Selection:** Selecting an option marks it with a checkmark to indicate the current value.
+- **Picker content:** Nine cities are displayed directly on the page. With a mouse, they are a list that shows five of them at a time and scrolls through the rest. On touch devices they are a wheel, with the selected one in the middle on a blue band.
+- **Hover state:** Hovering over an option highlights it with a lighter gray background.
+- **Selection:** Selecting an option gives it a blue background to indicate the current value. The Material theme shows no checkmark.
 
 ## Best for
 

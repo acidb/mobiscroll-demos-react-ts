@@ -11,8 +11,11 @@ In this demo, setting the `showEmptyDays`  property to true allows us to add fun
 ## Implementation instructions
 
 - Use `view: { agenda: { type: 'month', showEmptyDays: true } }`. `showEmptyDays: true` ensures days with no events still render their day header row, which is where the custom template appears.
-- Pass a custom day header via `renderAgendaDay` (React/JS/jQuery) / `agendaDayTemplate` (Angular) / `agendaDay` slot (Vue). The template receives the `day` object — render the date with `formatDate('D MMM YYYY', day.date)` and an "Add event" Button alongside it.
-- On "Add event" click: append `{ title: 'Event', start: day.date, allDay: true }` to the events array (frameworks) or call `inst.addEvent(...)` (JS/jQuery), then show a Toast confirmation. Load initial events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()`. JS/jQuery: call `inst.setEvents(events)` in the callback.
+- Pass a custom day header via `renderAgendaDay`. The function receives the `day` object — render the date with `formatDate('D MMM YYYY', day.date)` and an "Add event" `Button` alongside it.
+- The button has `color: 'primary'`, `variant: 'outline'` and `startIcon: 'plus'`.
+- On "Add event" click: append `{ title: 'Event', start: day.date, allDay: true }` to the events array in the state, then show an "Event added" confirmation with the `Toast` component (`isOpen` and `onClose`).
+- Load initial events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON.
+- Use `getJson(url, callback)` for this, and set the events in the callback.
 
 ## What this demo shows
 

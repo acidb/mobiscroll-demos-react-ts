@@ -24,24 +24,23 @@ Dynamically switching between single, multiple or range select can be done with 
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']`, `display: 'inline'`, and `select: 'range'`.
-- Set `rangeHighlight: true` to shade the full range between start and end; when `false`, only the start/end dates themselves are visually marked.
-- Set `showRangeLabels: true` to display "Start"/"End" style labels on the selected boundary dates; override the default wording with `rangeStartLabel`/`rangeEndLabel` (e.g. `'Outbound'`/`'Return'`), and the placeholder text shown before a value is picked with `rangeStartHelp`/`rangeEndHelp` — leaving these unset falls back to the localized defaults.
-- Set `minRange`/`maxRange` to constrain how short/long the selected range can be — a number of days for a date-only selection, or milliseconds when the picker includes a time part.
-- These are plain reactive props/bindings in React, Vue, and Angular; in JS/jQuery update them at runtime via `setOptions({ rangeHighlight, showRangeLabels, rangeStartLabel, rangeEndLabel, minRange, maxRange })` on the instance.
+- Use a datepicker with `controls: ['calendar']`, `display: 'inline'`, and `select: 'range'`.
+- The value of a range is an array with the start and the end, `[start, end]`. The end is `null` while only the start is selected.
+- `showRangeLabels: true` shows the start and end fields above the calendar. It is the default, and the demo also sets it. The fields show the selected dates, and clicking one of them chooses whether the next day is the start or the end. With `false`, the calendar has no such fields.
+- `rangeHighlight` isn't set, so its default, `true`, applies, and the full range between the start and the end is shaded. With `false`, only the start and end dates themselves are visually marked.
+- **Also possible, not in this demo: custom labels.** `rangeStartLabel` and `rangeEndLabel` replace the `Start` and `End` texts of the fields (e.g. with `'Outbound'` and `'Return'`), and `rangeStartHelp` and `rangeEndHelp` replace the placeholder text shown before a value is picked. When they are not set, the texts of the `locale` are used.
+- **Also possible, not in this demo: a minimum or maximum length.** Set `minRange`/`maxRange` to constrain how short/long the selected range can be — a number of days for a date-only selection, with the start and the end counted in, or milliseconds when the picker includes a time part.
+- **Also possible, not in this demo: changing these options later.** Keep them in state and pass them as props. The picker follows the state.
 
 ## What this demo shows
 
 - An inline date range picker for selecting a start and end date from a calendar.
-- **Start and end inputs** Clickable inputs appear above the calendar header. The active input has a white background, while the inactive input has a gray background. A clear button appears after a range is selected.
+- **Start and end fields** Clickable `Start` and `End` fields appear above the calendar header. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value.
 - **Header navigation** The month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.
 - **Month view** A fixed weekday header shows abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
 - **Month navigation** Drag the calendar left or right to move between months.
-- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Selected days are highlighted in blue. The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
-- **Range highlighting** The configuration panel to the left of the calendar includes an enabled switch for highlighting the complete selected range or only its start and end dates.
-- **Range labels** The panel includes controls for showing or hiding the start and end labels and for replacing the localized labels with custom text. Labels are shown by default, while custom labels are disabled by default.
-- **Range length** Minimum and maximum range length controls define how many days a user may select.
+- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Both are highlighted in blue, with a light blue band between them. The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
 
 ## Best for
 

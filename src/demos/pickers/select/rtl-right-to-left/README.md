@@ -14,24 +14,28 @@ RTL support is built in and can be explicitly controlled through the `rtl` optio
 
 ## Implementation instructions
 
-- `rtl` is a boolean option on the `Select` instance; `true` mirrors the picker layout (text direction, checkmark side, popup alignment) for right-to-left locales. When left unset, direction is inherited from the active `locale`.
-- The demo toggles the switch by calling `.setOptions({ rtl: checked })` on the select instance — JS captures it directly from the return value of `mobiscroll.select(...)`, jQuery instead obtains it via `.mobiscroll('getInst')` — `rtl` can be flipped at runtime without recreating the component.
-- `inputElement` points the select at a separate `<input>` used as the trigger/display field, decoupled from the `<select>` element that supplies the option list; the popup opens on focus/click of that input and closes on outside click.
-- The underlying `<select>` element's `<option value="...">Label</option>` pairs are consumed directly as the option list — no separate `data` array is required when a native `<select>` is used as the source element.
-- Per framework: JS/jQuery pass `rtl: true` inside `.select({ ... })` / `mobiscroll.select(el, { ... })` at init and change it later via `.setOptions({ rtl })`; React sets `rtl={true}` as a prop on `<Select>`; Angular binds `[rtl]="true"` on `<mbsc-select>`; Vue binds `:rtl="true"` on `<MbscSelect>`.
+- `rtl: true` mirrors the picker layout (text direction, checkmark side, order of the buttons). Without it, the layout is left-to-right.
+- `rtl` sets only the direction of the layout. It doesn't translate anything.
+- For a right-to-left language, set its `locale` (such as `localeAr`, `localeHe`, or `localeFa`) instead. It translates the built-in texts and brings the right-to-left layout with it, so `rtl` isn't needed. When `rtl` is not set, it is inherited from the `locale`.
+- `data` is an array of `{ text, value }` objects (e.g. `{ text: 'Atlanta', value: 'atl' }`) that defines the option list. The demo has nine cities.
+- The select renders its own Mobiscroll input: set `label: 'Select'`, `labelStyle: 'stacked'`, `inputStyle: 'outline'`, and a `placeholder` on it.
+- `display: 'bottom'` opens the picker at the bottom of the screen on every device. In this mode it has a `Cancel` and a `Set` button with a mouse too.
+- **Also possible, not in this demo: changing the direction later.** Keep `rtl` in state and pass it as a prop. The select follows the state.
 
 ## What this demo shows
 
-- Shows a single-value select example with RTL support.
-- **RTL control** A side panel next to the select includes an `Enable Right-To-Left rendering` switch, which is enabled by default.
-- **Select inputs** This example opens the picker when the user focuses or clicks the input.
-- **Input behavior** The picker opens below the input and closes when the user clicks outside it.
-- **Picker content** Show a predefined list of options in a dropdown-style popup.
-- **Hover state** Hovering over an option highlights it in the picker.
-- **Selection** Selecting an option marks it with a checkmark to indicate the current value.
-- **Input value** Selecting an option updates the associated input with that value.
+- Shows a single-value select with a right-to-left layout. The label of the input is `Select`.
+- **RTL layout** The picker is mirrored: with a mouse, the options are aligned to the right, with the checkmark on their right side. The `Set` button is on the left, and the `Cancel` button on the right. The texts stay English, because the demo sets no `locale`.
+- **Input** The input is mirrored too: its label and text are on the right, and the arrow icon is on the left.
+- **Select input** Clicking the input opens the picker. On touch devices, focusing the input opens it too.
+- **Input behavior** The picker opens at the bottom of the screen. On touch devices, the page behind it is darkened. Clicking outside the picker closes it.
+- **Picker content** With a mouse, the options are a list in a dropdown-style popup. On touch devices they are a wheel: the option in the middle, on a gray band, is the selected one, and the others are muted.
+- **Hover state** Hovering over an option highlights it with a blue background.
+- **Selection** With a mouse, selecting an option marks it with a checkmark to indicate the current value. On touch devices, scrolling or tapping brings an option to the middle.
+- **Footer actions** The gray `Cancel` button discards the change, and the blue `Set` button confirms the selection.
+- **Input value** Confirming a selection updates the associated input with the selected text.
 
 ## Best for
 
-- **RTL interfaces** Building select for products used in right-to-left languages such as Arabic, Hebrew, or Farsi.
+- **RTL interfaces** Building selects for products used in right-to-left languages such as Arabic, Hebrew, or Farsi.
 - **Multilingual applications** Supporting users who need the same select workflow in both LTR and RTL rendering modes.

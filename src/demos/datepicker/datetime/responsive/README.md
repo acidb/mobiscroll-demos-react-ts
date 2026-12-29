@@ -19,24 +19,30 @@ It is a good idea to change the `display` or `controls` option to tailor the UX.
 
 ## Implementation instructions
 
-- Use the `responsive` option to configure per-breakpoint overrides; keys are the predefined breakpoints `xsmall` (min-width 0px), `small` (576px), `medium` (768px), `large` (992px), `xlarge` (1200px), or `custom` with an explicit `breakpoint` number.
-- Each breakpoint entry is a partial options object — commonly `display` (e.g. `'bottom'`, `'anchored'`, `'center'`) and `controls` (e.g. `['date']`, `['calendar']`) — plus `touchUi` to force wheel-style touch UI (`true`) or a compact desktop-style UI (`false`) regardless of viewport.
-- A typical pattern: `xsmall: { display: 'bottom', touchUi: true }`, `small: { display: 'anchored', touchUi: true }`, `custom: { breakpoint: 800, display: 'anchored', touchUi: false }` — bottom sheet on mobile, anchored popover on tablet, and a desktop-style anchored layout above the custom breakpoint.
-- `responsive` is a plain reactive prop/binding in React, Vue, and Angular; in JS/jQuery it's passed in the init config object and can be changed at runtime via `setOptions({ responsive: {...} })`.
-- Breakpoints only apply on window resize/reflow — there is no separate API for simulating a specific viewport width; `responsive` only reacts to the actual size of the container the picker is bound to.
+- Use the `responsive` option to configure per-breakpoint overrides. The demo has two date pickers with a `responsive` object each.
+- Set `inputStyle: 'box'` and `placeholder` for the input that each picker renders.
+- **First picker**: set `controls: ['date']` once, and `xsmall: { display: 'bottom' }`, `small: { display: 'anchored' }`, and `custom: { breakpoint: 800, display: 'anchored', touchUi: false }` in `responsive`. The date is on wheels at every width.
+- **Second picker**: set `controls` in each entry, to change the control too: `xsmall: { controls: ['date'], display: 'bottom', touchUi: true }`, `small: { controls: ['date'], display: 'anchored', touchUi: true }`, and `custom: { breakpoint: 800, controls: ['calendar'], display: 'anchored', touchUi: false }` — a bottom sheet with wheels on mobile, an anchored popover with wheels on tablet, and an anchored calendar above the custom breakpoint.
+- Predefined breakpoint keys are `xsmall` (min-width 0px), `small` (576px), `medium` (768px), `large` (992px), and `xlarge` (1200px). Any other key, such as `custom`, needs its own `breakpoint` (a pixel number).
+- Each breakpoint entry is a partial options object — commonly `display` (e.g. `'bottom'`, `'anchored'`, `'center'`) and `controls` (e.g. `['date']`, `['calendar']`) — plus `touchUi` to force the touch-optimized layout (`true`) or the pointer-optimized one (`false`) whatever the device is. Without `touchUi`, the device decides.
+- The breakpoints are compared with the width of the window, or of the `context` element if it is set. For an inline picker, it is the width of the picker's own place on the page. The options of the highest breakpoint that fits apply, and they follow the width when it changes.
+- The options of the matching entry are merged with the base options. Only one entry applies at a time, so repeat a value in each entry that needs it.
+- Pass the object to the `responsive` prop. The demo creates it with `useMemo`, so it stays the same object between renders.
 
 ## What this demo shows
 
-- Shows a wheel-style date picker example for selecting a single date across touch and desktop layouts.
-- **Viewport switcher** A segmented control above the date picker switches between the demo's viewport presets.
-- **Small screen layout** At the `375px` viewport preset, the date picker opens at the bottom of the screen.
-- **Medium screen layout** At the `576px` and `768px` viewport presets, the date picker opens in a popover anchored to the input.
-- **Large screen layout** At the `992px` and `1200px` viewport presets, the date picker uses a desktop display.
-- **Date picker input** Focusing or clicking the input opens the picker.
-- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, while neighboring values remain visually subdued.
+- Two input-based date picker examples for selecting a single date. Their position and layout follow the width of the screen.
+- **First picker** It shows date wheels at every width.
+- **Second picker** It shows date wheels in the touch-optimized layout below `800px`, with a mouse too, and a monthly calendar from `800px`.
+- **Small screen layout** Below `576px`, the picker opens at the bottom of the screen.
+- **Medium screen layout** From `576px`, the picker opens in a popover anchored to the input.
+- **Large screen layout** From `800px`, a custom breakpoint, the picker is anchored to the input too, and it has the desktop layout on touch devices as well.
+- **Date picker input** Clicking the input opens the picker. On touch devices, focusing the input opens it too.
+- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, with the neighboring values above and below them.
 - **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
-- **Footer actions** In the input-based examples, the gray `Cancel` button discards the change, while the blue `Set` button confirms the selected date.
-- **Input value** In the input-based examples, confirming a date with `Set` displays the selected value in the input using a month, day, and year format.
+- **Calendar** From `800px`, the second picker shows a month with the month and year label in the top left, the previous and next arrow buttons on the right, and the dates in a grid below. Selecting a date closes it.
+- **Footer actions** Below `576px`, both pickers have a gray `Cancel` button, which discards the change, and a blue `Set` button, which confirms the selected date. From `576px` up to `800px`, the second picker has them too, and the first one only on touch devices. From `800px` there are no buttons, and a selection goes into the input at once.
+- **Input value** The selected date appears in the input in a month, day, and year format.
 
 ## Best for
 

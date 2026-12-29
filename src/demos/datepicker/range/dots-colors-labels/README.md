@@ -16,27 +16,31 @@ Use the `onPageLoading` lifecycle event to load the data runtime. You can [learn
 
 ## Implementation instructions
 
-- Set `select: 'range'` (or `range: 'select'` in older syntax) on the `Datepicker` with `controls: ['calendar']` and `display: 'inline'`.
-- Use the `colors` option for cell backgrounds and highlights: pass an array of `{ date, background }` entries for a rectangular cell background, `{ date, highlight }` for a circular highlight, or both keys on the same entry to combine them. A single entry can also combine `background`/`highlight` with a `recurring` rule instead of a fixed `date` (e.g. `{ recurring: { repeat: 'yearly', month, day }, background: '#f57777' }`).
-- Use the `marked` option for colored dots: an array of `{ date, color }` (or `{ recurring: {...}, color }`) entries; multiple entries sharing the same `date` render multiple dots on that day.
-- Use the `labels` option for text labels below a date: an array of `{ date, title, color }` or `{ date, title, textColor }` entries (or `{ recurring: {...}, title, color }`), where `color` sets the label background and `textColor` sets a text-only color.
-- `marked` and `labels` are mutually exclusive — set one or the other (set the unused one to `null`/`undefined`), since both render in the same slot below the date number; `colors` can be combined with either.
-- All three options accept exact dates, `{ start, end }` ranges, or `recurring` rule objects (e.g. `{ repeat: 'yearly', month, day }`) for the `date`/range key.
-- Changes are applied at runtime via `.setOptions({ colors: [...] })`, `.setOptions({ marked: [...] })`, or `.setOptions({ labels: [...] })` on the calendar instance; passing `null` clears that option.
+- Set `select: 'range'`, `controls: ['calendar']`, `display: 'inline'`, and `showRangeLabels: false` for all three calendars. The last one hides the start and end fields above the calendar. Each calendar sets one of the options `marked`, `colors` and `labels`.
+- Use the `colors` option for cell backgrounds: pass an array of `{ date, background }` entries for a rectangular cell background. An entry can also combine `background` with a `recurring` rule instead of a fixed `date` (e.g. `{ recurring: { repeat: 'yearly', month: 12, day: 25 }, background: '#e88080' }`).
+- **Also possible, not in this demo:** `highlight` instead of `background` gives a circular highlight around the day number. An entry can also set both.
+- Use the `marked` option for colored dots: an array of `{ date, color }` (or `{ recurring: {...}, color }`) entries; multiple entries sharing the same `date` render multiple dots on that day. Without `color`, the dot has the default color of the theme.
+- Use the `labels` option for text labels below a date: an array of `{ date, title, color }` entries (or `{ recurring: {...}, title, color }`), where `color` sets the label background.
+- **Also possible, not in this demo:** `textColor` sets the color of the label's text.
+- `marked` and `labels` are mutually exclusive — set one or the other, since both render in the same place below the date number. When both are set, only the labels are shown. `colors` can be combined with either.
+- All three options accept exact dates, `{ start, end }` ranges, or `recurring` rule objects (e.g. `{ repeat: 'yearly', month, day }`) for the `date`/range key. The last day of a range is included.
+- **Also possible, not in this demo: changes at runtime.** Set the `marked`, `colors`, or `labels` option to a new array. Each option can be set independently, and `null` clears it.
 
 ## What this demo shows
 
-- This inline examples demonstrate different ways how to hilight or mark dates on the date range picker. 
-- **Background and highlight settings** The `Set the background & highlight specific or recurring dates` panel contains two switches, both disabled by default. `Show cell backgrounds` adds rectangular background colors to configured dates, while `Show highlighted days` adds circular background colors.
-- **Marked days and label settings** The `Marked days & labels are mutually exclusive` panel provides three options. `Show marked days` is selected by default and displays one or more colored dots below configured dates. `Show labels` displays colored labels below configured dates. `Don't show marked days and labels` hides both dots and labels.
+- These inline examples demonstrate different ways to highlight or mark dates on the date range picker. The three calendars are next to each other, or below each other on a narrow screen.
+- **Marked days** The `Marked days` calendar displays one or more colored dots below configured dates, for example four dots on the 13th of the current month.
+- **Colored days** The `Colored days` calendar adds rectangular background colors to configured dates, filling the whole cell.
+- **Labels** The `Labels` calendar displays colored labels with a short text below configured dates, such as `Concert` on the 3rd of the current month.
+- **Ranges and recurring dates** Each calendar also has an entry for four days in a row, from the 15th to the 18th of the next month (`Conference` in the `Labels` calendar), and entries that repeat every year, such as December 25.
 - **Inline date range picker** Display the date range picker directly on the page without an input by using inline display mode.
-- **Start and end inputs** Use the clickable inputs above the calendar header to choose which range boundary to set. The active input has a white background, while the inactive input has a gray background. A clear button appears after a range is selected.
+- **No start and end fields** The `Start` and `End` fields that a range picker has above the calendar header are hidden in all three.
 - **Header navigation** Open the month and year picker from the label in the upper-left corner, or use the previous and next arrow buttons to navigate between months.
 - **Month view** View dates in a grid below a fixed weekday header with abbreviated day names from Sunday through Saturday.
 - **Month navigation** Drag the calendar left or right to move between months.
-- **Day cell states** Hover over a day to highlight its number with a gray background. The first selected day sets the range start, and the second sets the range end. Selected days are highlighted in blue.
-- **Current date** The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
+- **Day cell states** Hover over a day to highlight its number with a gray background. The first selected day sets the range start, and the second sets the range end. Both are highlighted in blue, with a light blue band between them.
+- **Current date** The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
 
 ## Best for
 

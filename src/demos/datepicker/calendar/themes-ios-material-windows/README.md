@@ -15,26 +15,26 @@ You can also see how every example looks by changing the theme from the header.
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']` and `display: 'inline'`.
-- Set `theme` to `'ios'`, `'material'`, `'windows'`, or `'auto'` (platform-based) to pick the base theme.
-- Set `themeVariant` to `'light'`, `'dark'`, or `'auto'` (system-setting-based) to switch the variant within the chosen base theme.
-- Update either at runtime via `setOptions({ theme })` / `setOptions({ themeVariant })` on the instance.
-- For a custom/branded theme, register a custom theme name (built on top of a base theme's CSS custom properties/Sass variables) and pass that custom name as `theme` instead of one of the three built-ins.
+- Use a datepicker with `controls: ['calendar']` and `display: 'inline'`.
+- Set `theme` to pick the base theme. The demo uses `'material'`. The other values are `'ios'`, `'windows'`, and `'auto'`, which chooses the theme based on the platform.
+- Set `themeVariant` to pick the variant of the theme. The demo uses `'dark'`. The other values are `'light'` and `'auto'`, which follows the light or dark setting of the system.
+- Pass both as props: `theme="material"` and `themeVariant="dark"`.
+- **Also possible, not in this demo: a custom theme.** Create it from a base theme, with the [theme builder](https://mobiscroll.com/themebuilder) or with the Sass function `mbsc-custom-theme`. A theme made with Sass has to be registered before you use it, with `createCustomTheme('my-theme', 'material')`. Pass its name as `theme`. For a dark variant, create a second theme with the same name and `-dark` at the end (`'my-theme-dark'`), and `themeVariant` switches between the two.
+- **Also possible, not in this demo: changing the theme later.** Keep `theme` and `themeVariant` in state and pass them as props. The picker follows the state.
 
 ## What this demo shows
 
-- An inline month-view date picker calendar is shown alongside theme controls so you can preview different calendar looks in the same layout.
-- **Theme controls** A segmented picker lets you switch between the `iOS`, `Material`, and `Windows` base themes, with `iOS` selected by default.
-- **Theme variant** A dark-theme switch is enabled by default, showing how the same calendar can be previewed in a dark variant.
-- **Custom theme option** A separate switch for theme builder or Sass-based customization is present but turned off by default.
-- **Header navigation** The month and year label in the upper-left corner opens month and year selection controls. The previous and next arrow buttons on the right move between months.
-- **Month view** A fixed weekday header shows abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
+- An inline month-view date picker calendar in the dark variant of the Material theme.
+- **Theme** The picker uses the `Material` base theme on every platform.
+- **Theme variant** The dark variant shows light text on a dark gray background, with light and dark blue as the highlight colors.
+- **Header navigation** The month and year label in the upper-left corner has a small arrow and opens month and year selection controls. The previous and next arrow buttons on the right move between months.
+- **Month view** A fixed weekday header shows one-letter day names from Sunday through Saturday, with dates arranged in a grid below.
 - **Month navigation** Users can also change the displayed month by dragging the calendar left or right.
-- **Day cell states** Hovering over a day gives its number a gray background. Selecting a day gives its number a blue background. The current date is highlighted by default and remains blue when another date is selected.
+- **Day cell states** Hovering over a day gives its number a lighter gray background. Selecting a day gives its number a light blue background. The current date is highlighted by default and has a light blue outline when another date is selected.
 - **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to the corresponding month.
 
 ## Best for
 
-- **Theme comparison** Evaluating how the same desktop month-view calendar looks with the `iOS`, `Material`, and `Windows` base themes.
+- **Theme comparison** Evaluating how the same calendar looks with the `iOS`, `Material`, and `Windows` base themes, by changing one option.
 - **Light and dark mode previewing** Checking how a calendar setup behaves across light and dark theme variants.
 - **Branded calendar experiences** Exploring how a base theme can be extended with theme builder, Sass, or custom CSS to match a product's visual style.

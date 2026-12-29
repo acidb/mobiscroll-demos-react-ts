@@ -12,23 +12,24 @@ You can use the `cellCssClass` in combination with custom cell `background` to h
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']`, `select: 'range'`, `display: 'inline'`, and `pages: 2` to show a two-month inline range calendar.
+- Use `controls: ['calendar']`, `select: 'range'`, and `display: 'inline'` to show an inline range calendar.
 - Use the `colors` option's `cellCssClass` property on single-date entries (e.g. `{ date, cellCssClass: 'check-in' }`, `{ date, cellCssClass: 'check-out' }`) to attach a custom CSS class to specific day cells for fully custom styling beyond `background`/`highlight`.
-- Use a `{ start, end, background }` entry in the same `colors` array to fill a date range with a solid background color, independent of the `cellCssClass` entries marking its endpoints.
-- Write the actual visual treatment in CSS targeting the custom class combined with Mobiscroll's direction classes, e.g. `.mbsc-datepicker .mbsc-ltr.check-in` / `.mbsc-rtl.check-in` and `.check-out`, using `linear-gradient` backgrounds to render a diagonal half-day split (and a separate `.mbsc-windows.check-in`/`.check-out` override since the Windows theme needs a transparent border instead).
+- Use a `{ start, end, background: '#46c4f3' }` entry in the same `colors` array to fill the days between them with a solid background color, from the day after the check-in to the day before the check-out.
+- Define the diagonal half-day look with CSS `linear-gradient` backgrounds. Target the custom class combined with Mobiscroll's direction classes: `.mbsc-datepicker .mbsc-ltr.check-in { background: linear-gradient(to left top, #46c4f3 50%, transparent 50%) no-repeat; }`, and the inverted gradient (`transparent 50%, #46c4f3 50%`) for `.mbsc-datepicker .mbsc-ltr.check-out`. The variants for right-to-left (`.mbsc-rtl.check-in` and `.mbsc-rtl.check-out`) use `to right bottom` instead of `to left top`.
+- Also set `border-color: #46c4f3` on the LTR check-out and the RTL check-in cells (`.mbsc-datepicker .mbsc-ltr.check-out`, `.mbsc-datepicker .mbsc-rtl.check-in`), so that the color reaches the edge of the cell. This rule has to come after the library's CSS: in the iOS theme, the library's own rule for the border is just as strong. For the Windows theme, the demo sets it to `transparent` (`.mbsc-datepicker .mbsc-windows.check-in`, `.mbsc-datepicker .mbsc-windows.check-out`).
 - `date`, `start`, and `end` accept `'YYYY-MM-DD'` strings (or JS Date objects); `cellCssClass` and `background` can be combined with `recurring` rules the same way as fixed dates.
 
 ## What this demo shows
 
-- An inline date range picker calendar with two months view and custom day cell styling.
+- An inline date range picker calendar with a month view and custom day cell styling.
 - **Inline date range picker** This example embeds the date range picker directly in the page without an input by using inline display mode.
-- **Start and end inputs** Clickable inputs appear above the calendar header. The active input has a white background, while the inactive input has a gray background. A clear button appears after a range is selected.
+- **Start and end fields** Clickable `Start` and `End` fields appear above the calendar header. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value.
 - **Header navigation** The month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.
 - **Month view** A fixed weekday header shows abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
 - **Month navigation** Drag the calendar left or right to move between months.
-- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Selected days are highlighted in blue. The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
-- **Custom day cell styling** The `cellCssClass` property and a custom cell `background` highlight a date range and distinguish its check-in and check-out dates.
+- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Both are highlighted in blue, with a light blue band between them. The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
+- **Custom day cell styling** The `cellCssClass` property and a custom cell `background` highlight a date range and distinguish its check-in and check-out dates: the 12th and the 16th of the current month are half colored, with a diagonal split, and the days between them have a solid blue background.
 
 ## Best for
 

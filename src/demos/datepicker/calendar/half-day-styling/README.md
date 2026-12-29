@@ -12,10 +12,10 @@ You can use the `cellCssClass` in combination with custom cell `background` to h
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']` and `display: 'inline'` on a single inline `Datepicker`.
-- Pass an array to `colors`. For half-colored "check-in"/"check-out" cells, use single-date entries with `cellCssClass` (e.g. `{ date: ..., cellCssClass: 'check-in' }`, `{ date: ..., cellCssClass: 'check-out' }`) instead of `background`/`highlight`. For a solid-colored range between them, use a `{ start, end, background }` entry.
-- Define the diagonal half-day look with CSS `linear-gradient` backgrounds targeted directly at the LTR/RTL direction class combined with the custom class, e.g. `.mbsc-datepicker .mbsc-ltr.check-in { background: linear-gradient(to left top, #46c4f3 50%, transparent 50%) no-repeat; }` and the inverted-stop gradient (`transparent 50%, #46c4f3 50%`) for `.mbsc-ltr.check-out`; the `.mbsc-rtl.check-in`/`.mbsc-rtl.check-out` variants use a `to right bottom` gradient direction instead of `to left top`. Reset `border-color: transparent` on `.mbsc-datepicker .mbsc-windows.check-in`/`.mbsc-windows.check-out` since the Windows theme's default cell border would otherwise show a line through the diagonal.
-- Also set `border-color: #46c4f3` on the LTR "check-out"/RTL "check-in" class (`.mbsc-datepicker .mbsc-ltr.check-out`, `.mbsc-datepicker .mbsc-rtl.check-in`) to visually connect adjacent half-day cells into one continuous stay.
+- Use `controls: ['calendar']` and `display: 'inline'` on a single inline datepicker.
+- Pass an array to `colors`. For half-colored "check-in"/"check-out" cells, use single-date entries with `cellCssClass` (e.g. `{ date: ..., cellCssClass: 'check-in' }`, `{ date: ..., cellCssClass: 'check-out' }`) instead of `background`/`highlight`. For the solid-colored days between them, use a `{ start, end, background: '#46c4f3' }` entry, from the day after the check-in to the day before the check-out.
+- Define the diagonal half-day look with CSS `linear-gradient` backgrounds. Target the custom class combined with Mobiscroll's direction classes: `.mbsc-datepicker .mbsc-calendar-cell.mbsc-ltr.check-in { background: linear-gradient(to left top, #46c4f3 50%, transparent 50%) no-repeat; }`, and the inverted gradient (`transparent 50%, #46c4f3 50%`) for `.mbsc-datepicker .mbsc-calendar-cell.mbsc-ltr.check-out`. The variants for right-to-left (`.mbsc-rtl.check-in` and `.mbsc-rtl.check-out`) use `to right bottom` instead of `to left top`.
+- Also set `border-color: #46c4f3` on the LTR check-out and the RTL check-in cells (`.mbsc-datepicker .mbsc-calendar-cell.mbsc-ltr.check-out`, `.mbsc-datepicker .mbsc-calendar-cell.mbsc-rtl.check-in`), so that the color reaches the edge of the cell. For the Windows theme, the demo sets it to `transparent` (`.mbsc-datepicker .mbsc-calendar-cell.mbsc-windows.check-in`, `.mbsc-datepicker .mbsc-calendar-cell.mbsc-windows.check-out`).
 
 ## What this demo shows
 
@@ -24,7 +24,7 @@ You can use the `cellCssClass` in combination with custom cell `background` to h
 - **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
 - **Month navigation** Drag the calendar horizontally to move between months.
 - **Day cell states** Hovering over a day highlights its number with a gray background. Selecting a day highlights its number with a blue background. The current date remains highlighted in blue when another date is selected.
-- **Custom day cell styling** The `cellCssClass` property and a custom cell `background` highlight a date range and distinguish its check-in and check-out dates.
+- **Custom day cell styling** The `cellCssClass` property and a custom cell `background` highlight a date range and distinguish its check-in and check-out dates: the 12th and the 16th of the current month are half colored, with a diagonal split, and the days between them have a solid blue background.
 - **Adjacent months** Dates from the previous and next months use a muted style. Selecting one moves the calendar to the corresponding month.
 
 ## Best for

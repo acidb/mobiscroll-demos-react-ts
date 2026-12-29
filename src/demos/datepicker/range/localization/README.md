@@ -16,24 +16,26 @@ You can see how each example shows up by clicking on the small flag icon or chec
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']`, `select: 'range'`, and `display: 'inline'` for an embedded date range picker.
-- Set the `locale` option to a locale object (e.g. `mobiscroll.locale.de`) to switch date/time formatting, button copy, and RTL support for the whole picker.
-- Locale objects are exposed per framework: JS/jQuery reference `mobiscroll.locale[code]` directly on the options object; Angular imports named exports (e.g. `localeDe`) from `@mobiscroll/angular` and binds with `[locale]="localeDe"`; React passes the same imported object as the `locale` prop; Vue binds it with `:locale="locale"`.
-- Changing the active locale at runtime is done by calling `.setOptions({ locale: mobiscroll.locale[code] })` on the picker instance (JS/jQuery) or by reassigning the bound `locale` value in the framework wrappers — the component re-renders with the new formatting and copy without recreating the instance.
-- No other option needs to change per locale — `min`/`max`, `minRange`/`maxRange`, and any invalid/valid rules continue to apply under the new locale's date format.
+- Use a datepicker with `controls: ['calendar']`, `select: 'range'`, and `display: 'inline'`.
+- The value of a range is an array with the start and the end, `[start, end]`.
+- Import the locale object from `@mobiscroll/react` and pass it as the `locale` prop. The demo uses Spanish, `localeEs`.
+- The other languages follow the same naming, such as `localeDe` for German, `localeFr` for French, or `localeAr` for Arabic. Without a `locale`, the picker is in English.
+- The `locale` sets the month and day names, the first day of the week, the texts of the buttons and labels, and the date and time formats together. Right-to-left languages, such as Arabic and Hebrew, also bring their right-to-left layout.
+- The `locale` doesn't change the calendar system, except for Farsi: `localeFa` also brings the Jalali calendar. For the Hijri calendar, set `calendarSystem` too (see the Gregorian/Jalali/Hijri demo).
+- The other options don't depend on the `locale`: `min`, `max`, `minRange`, `maxRange`, `invalid`, and `valid` work the same way in every language.
+- **Also possible, not in this demo: changing the language later.** Keep `locale` in state and pass it as a prop. The picker follows the state.
 
 ## What this demo shows
 
-- Shows a date range picker example for selecting a start and end date from a monthly calendar.
-- **Locale selector** The left side of the calendar shows a "Set localization to" label with a dropdown. That opens a list of available locales that updates the date range picker calendar localization.
-- **Localization behavior** The localized setup affects date and time formatting, button labels, RTL layout support, and other built-in UI text and behaviors.
-- **Inline date range picker** This example embeds the date range picker directly in the page without an input by using inline display mode.
-- **Start and end inputs** Clickable inputs appear above the calendar header. The active input has a white background, while the inactive input has a gray background. A clear button appears after a range is selected.
-- **Header navigation** The month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.
-- **Month view** A fixed weekday header shows abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
-- **Month navigation** Drag the calendar left or right to move between months.
-- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Selected days are highlighted in blue. The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
+- An inline date range picker in Spanish, for selecting a start and an end date from a monthly calendar.
+- **Localization behavior** The month and day names are Spanish, and the week starts on Monday. The labels of the start and end fields are Spanish too (`Iniciar` and `Final`), and the dates in them are in the Spanish format, `DD/MM/YYYY`.
+- **Inline date range picker** The date range picker is directly in the page without an input, by using inline display mode.
+- **Start and end fields** Clickable fields for the start and the end appear above the calendar header. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value.
+- **Header navigation** Clicking the month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.
+- **Month view** A fixed weekday header displays abbreviated Spanish day names from Monday through Sunday, with dates arranged in a grid below.
+- **Month navigation** Dragging the calendar left or right moves between months.
+- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Both are highlighted in blue, with a light blue band between them. The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
 
 ## Best for
 

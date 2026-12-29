@@ -14,25 +14,30 @@ When passing dates to the component - eg. [invalids](https://demo.mobiscroll.com
 
 ## Implementation instructions
 
-- Use `controls: ['date']` and `display: 'inline'` on a single `Datepicker`; call `setVal(...)` on that instance to programmatically navigate to a date in any of the supported formats.
-- **JS date object** Calling `setVal(new Date(2020, 10, 15, 10, 45), ...)` combined with `returnFormat: 'jsdate'` (React/Vue/Angular/JS/jQuery all use the same `returnFormat` option name) makes `getVal()`/the bound value return a `Date` object.
-- **ISO date string** Calling `setVal('2020-05-20T12:30:00', ...)` with `returnFormat: 'iso8601'` returns the value as an ISO 8601 string; the string must be passed to `setVal`/the model as a string, not passed through `new Date()` first.
-- **Moment.js object** Calling `setVal(moment([2020, 2, 6, 15, 30]), ...)` together with `returnFormat: 'moment'` makes `getVal()`/the bound value return a Moment.js object.
-- React binds via `value`/`onChange` (`ev.value`) with `useState`; Angular/Vue use `[(ngModel)]="date"` / `v-model="date"` two-way binding; JS uses `cal.setVal(...)`/`cal.getVal()`; jQuery uses `$('#cal').mobiscroll('setVal', ...)`/`.mobiscroll('getVal')`.
-- `returnFormat` only controls the shape of the value handed back to the app — it does not change what input formats the picker accepts; dates, ISO strings, and Moment objects can all be passed in regardless of the configured `returnFormat`.
+- Create three input-based date pickers with `controls: ['date']` (the wheels), one for each date type. They differ in `returnFormat` and in the type of their value.
+- Set `returnFormat` to control the type of the value that the picker returns: `'jsdate'` (a native `Date` object, the default), `'iso8601'` (an ISO 8601 date string, such as `'2020-05-20T12:30:00'`), or `'moment'` (a Moment.js object).
+- `returnFormat` controls only what comes back. It doesn't change what the picker accepts: `Date` objects, ISO strings, and Moment.js objects can all be passed in as the value, and in options such as `min`, `max`, `invalid`, and `valid`, whatever the `returnFormat` is.
+- With `returnFormat: 'moment'`, the picker also needs the Moment.js library itself: import `moment` and pass it in the `moment` option. Without it, the picker returns native `Date` objects.
+- The example values are `new Date(2020, 10, 15, 10, 45)`, `'2020-05-20T12:30:00'`, and `moment([2020, 2, 6, 15, 30])`. In a `Date` object and in the Moment.js array the months start at 0, so `10` is November and `2` is March.
+- Pass the ISO value as a string. Don't put it into `new Date()` first.
+- The picker selects a date without a time. A value that is set by a button keeps its time (such as 10:45). A date that is picked by hand has no time of its own: a `Date` object is then at midnight. With `'iso8601'`, the string can come without a time or with it, such as `'2026-12-14'` or `'2026-12-14T00:00:00'`, depending on the value and the controls.
+- Keep each value in state (`useState`). Pass it to the picker as `value`, and update it in `onChange` from `ev.value`, so a date that is picked by hand is kept.
+- The `onClick` handler of each button sets the state to the example date. The picker follows the state.
+- To show the returned value under the input, render the state. It is empty at the start, so call `toString()` on the `Date` or the Moment.js object only when there is a value.
 
 ## What this demo shows
 
-- An inline date picker for selecting a date from a wheel-style date picker.
-- **Inline date picker** The picker is shown directly in the page without an input by using inline display mode.
-- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, while neighboring values remain visually subdued.
-- **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
-- **Example panel** Three code snippets appear to the left of the picker, each demonstrating a supported date format.
+- Three input-based date pickers, one for each date type that the picker accepts and returns. Each one selects a date on wheels.
 - **Supported formats** The examples use a `JS date object`, an `ISO date string`, and a `Moment.js object`.
-- **Navigate actions** Each code example includes a button that navigates the picker to a specific date using the corresponding format.
-- **Button labels** The buttons are labeled `Set JS date object`, `Set ISO string`, and `Set moment.js object`.
-- **Button interaction** Hovering over a button highlights it. Clicking the button navigates the picker to the example date.
+- **Example groups** The three examples are below each other. Each one has a title, a button, an input whose label names the date type, and a line for the returned value.
+- **Button labels** Each label starts with `Set:`, followed by the example date, such as `Set: 2020-05-20T12:30:00`.
+- **Button interaction** Hovering over a button highlights it. Clicking it sets the example date as the value of the picker below it: November 15, 2020, May 20, 2020, or March 6, 2020. The input shows it as `MM/DD/YYYY`.
+- **Return value** The `Return value:` line under an input shows what the picker returns, for example `2020-05-20T12:30:00` after a click on the button of the ISO string example.
+- **Input behavior** Clicking an input opens its picker in a popup next to the input. With a mouse, scrolling a wheel updates the input at once. Clicking outside the popup closes it.
+- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, with the neighboring values above and below them.
+- **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
+- **Footer actions** On touch devices the picker opens at the bottom of the screen over a darkened backdrop (in the iOS theme). A gray `Cancel` button discards the change, and a blue `Set` button confirms it. With a mouse there are no buttons, because a selection goes into the input at once.
 
 ## Best for
 
-- **Supported date inputs** Showing developers which date formats the date picker accepts and how each format can be used to navigate to a specific date.
+- **Supported date inputs** Showing developers which date formats the date picker accepts and returns, and how to set a date in each format.

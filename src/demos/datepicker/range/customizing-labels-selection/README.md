@@ -12,30 +12,28 @@ Furthermore, you have the option to toggle the range highlight with the `rangeHi
 
 ## Implementation instructions
 
-- Set `select: 'range'` with `controls: ['calendar']` or `controls: ['date']` to switch between the calendar and scroller/dropdown range views; both support the same range-labeling and highlight options.
-- Set `showRangeLabels: true`/`false` to show or hide the start/end labels above the picker.
-- Override the default "Start"/"End" microcopy with `rangeStartLabel`/`rangeEndLabel` (e.g. `'Outbound'`/`'Return'` for flights, `'Check in'`/`'Check out'` for accommodation).
-- Add helper text below each label with `rangeStartHelp`/`rangeEndHelp`.
-- Set `rangeHighlight: true`/`false` to toggle highlighting the full selected range versus only the start/end dates; `rangeHighlight` only applies to `controls: ['calendar']` — it has no effect on the scroller/dropdown (`controls: ['date']`) view.
-- Clear a custom label/helper by passing `undefined` for that option (e.g. `.setOptions({ rangeStartLabel: undefined })`), which reverts to the localized default.
-- Apply option changes at runtime via `.setOptions({ ... })` on the picker instance (JS/jQuery) or by updating the bound reactive props (React/Angular/Vue).
+- Set `select: 'range'` and `display: 'inline'`, with `controls: ['calendar']` for the calendar and `controls: ['date']` for the scroller; both support the same range-labeling options. The demo has one picker of each kind, with the same labels.
+- Set `showRangeLabels: true` to show the start/end fields above the picker, as the demo does. It is the default, and `false` hides them.
+- Override the default "Start"/"End" microcopy with `rangeStartLabel`/`rangeEndLabel` (e.g. `'Outbound'`/`'Return'` for flights, as in the demo, or `'Check in'`/`'Check out'` for accommodation).
+- Add helper text below each label with `rangeStartHelp`/`rangeEndHelp`. It is shown until a date is selected. The demo uses `'Set dates'` for both.
+- Set `rangeHighlight: true` (default) to highlight the full selected range, or `false` to highlight only the start/end dates; `rangeHighlight` only applies to `controls: ['calendar']` — it has no effect on the scroller (`controls: ['date']`).
+- **Also possible, not in this demo: changes at runtime.** Change the options. Clear a custom label/helper by setting that option to `undefined`, which reverts to the localized default.
 
 ## What this demo shows
 
-- A configuration panel for customizing the range picker inputs and selection display.
-- **View selection** Switch between the calendar and scroller range picker views. The calendar view is selected by default.
-- **Range labels** Show or hide the start and end labels. The labels are visible by default.
-- **Custom labels** Replace the default start and end labels with custom text.
-- **Label helpers** Add custom helper text below the start and end input labels.
-- **Range highlighting** Highlight the full selected range or only its start and end dates. Full-range highlighting is enabled by default.
+- Two inline range pickers below each other, a calendar and a scroller, with customized start and end fields.
+- **Calendar and scroller** The first picker selects the range on a month calendar, the second one on scroll wheels for the month, the day, and the year.
+- **Custom labels** The default `Start` and `End` labels are replaced with `Outbound` and `Return`.
+- **Label helpers** Each field shows the text `Set dates` below its label until a date is selected. Then the date takes its place.
+- **Range highlighting** In the calendar, the full selected range is highlighted, not only its start and end dates.
 - **Inline date range picker** Display the date range picker directly on the page without an input by using inline display mode.
-- **Start and end inputs** Use the clickable inputs above the calendar header to choose which range boundary to set. The active input has a white background, while the inactive input has a gray background. A clear button appears after a range is selected.
-- **Header navigation** Open the month and year picker from the label in the upper-left corner, or use the previous and next arrow buttons to navigate between months.
+- **Start and end fields** Use the clickable `Outbound` and `Return` fields at the top of each picker to choose which range boundary to set. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value.
+- **Header navigation** In the calendar, open the month and year picker from the label in the upper-left corner, or use the previous and next arrow buttons to navigate between months.
 - **Month view** View dates in a grid below a fixed weekday header with abbreviated day names from Sunday through Saturday.
 - **Month navigation** Drag the calendar left or right to move between months.
-- **Day cell states** Hover over a day to highlight its number with a gray background. The first selected day sets the range start, and the second sets the range end. Selected days are highlighted in blue.
-- **Current date** The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
+- **Day cell states** Hover over a day to highlight its number with a gray background. The first selected day sets the range start, and the second sets the range end. Both are highlighted in blue, with a light blue band between them.
+- **Current date** The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
 
 ## Best for
 

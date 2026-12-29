@@ -18,20 +18,27 @@ The date picker supports multiple calendar systems. You can control it with the 
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']` and `display: 'inline'`. `calendarSystem` and `locale` can be updated together at runtime via `setOptions({ calendarSystem, locale })` to switch which calendar system is active on a single picker instance.
-- The picker initializes with no `calendarSystem`/`locale` set, defaulting to Gregorian/English. Selecting `Jalali` sets `calendarSystem: jalaliCalendar` with `locale: localeFa`; selecting `Hijri` sets `calendarSystem: hijriCalendar` with `locale: localeAr`; selecting `Gregorian` again explicitly sets `calendarSystem: gregorianCalendar` with `locale: localeEn` — `gregorianCalendar` and `localeEn` are real exports/namespace members used to switch back, not options the API lacks.
-- React/Angular/Vue import `gregorianCalendar`, `jalaliCalendar`, `hijriCalendar`, `localeEn`, `localeFa`, `localeAr` as named exports from `@mobiscroll/react`/`@mobiscroll/angular`/`@mobiscroll/vue`; JS/jQuery reference them off the `mobiscroll` namespace (`mobiscroll.gregorianCalendar`, `mobiscroll.jalaliCalendar`, `mobiscroll.hijriCalendar`, `mobiscroll.locale.en`, `mobiscroll.locale.fa`, `mobiscroll.locale.ar`).
-- The `locale` supplies month/day names and RTL layout direction alongside the calendar system's date rules for the non-Gregorian systems.
+- Create three pickers with `controls: ['calendar']` and `display: 'inline'`. They differ only in `calendarSystem` and `locale`.
+- **Gregorian:** the default. The first picker needs no `calendarSystem`, and English is the default language.
+- **Jalali:** set `calendarSystem: jalaliCalendar` and `locale: localeFa`. The Farsi locale already contains the Jalali calendar, so `locale: localeFa` alone shows it too.
+- **Hijri:** set `calendarSystem: hijriCalendar` and `locale: localeAr`. The Arabic locale alone stays with the Gregorian calendar, so here `calendarSystem` is needed.
+- Import `jalaliCalendar`, `hijriCalendar`, `localeFa`, and `localeAr` from `@mobiscroll/react`, and pass them as the `calendarSystem` and `locale` props.
+- The `calendarSystem` supplies the rules of the dates. The `locale` supplies the names of the months and the days, the texts, the first day of the week, the date format, and the right-to-left layout.
+- The value of the picker doesn't depend on the calendar system. By default it is a native `Date` object in all three pickers.
+- **Also possible, not in this demo: one picker that switches between the systems.** Keep the two options in state and change them together. For Gregorian, set `calendarSystem` to `undefined` and `locale` to `localeEn`.
 
 ## What this demo shows
 
-- Shows date picker examples for selecting a single date.
-- **Calendar system picker** The left side of the calendar shows a "Pick a calendar system" label with three options, where Gregorian is selected by default and choosing another option (Jalali or Hijri) updates the calendar system.
-- **Header navigation** The month and year label in the top left opens a month and year picker. The blue previous and next arrow buttons on the right navigate between months.
-- **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with the dates arranged in a grid below it.
-- **Month navigation** The month can be changed by clicking and dragging the calendar left or right.
-- **Day cell states** Hovering a day highlights the day number with a gray background. Selecting a day highlights the day number with a blue background. The current date is highlighted by default and remains blue when the user selects another date.
-- **Adjacent months** Dates from the previous and next months appear with a muted style. Selecting one navigates the calendar to the corresponding month.
+- Three inline date pickers below each other, each one with a different calendar system.
+- **Gregorian calendar** The first picker is in English, with a left-to-right layout.
+- **Jalali calendar** The second picker is in Farsi, with a right-to-left layout.
+- **Hijri calendar** The third picker is in Arabic, with a right-to-left layout.
+- **Current date** Each picker highlights the current date in its own calendar system, so the day, the month, and the year differ between them.
+- **Header navigation** Clicking the month and year label opens the month and year picker, and the previous and next arrow buttons navigate between months. In the Gregorian picker the label is on the left and the arrows are on the right. In the other two it is the other way around.
+- **Month view** A fixed weekday header displays abbreviated day names, with dates arranged in a grid below. The week starts on Sunday in the Gregorian and the Hijri picker, and on Saturday in the Jalali picker.
+- **Month navigation** Dragging the calendar left or right moves between months.
+- **Day cell states** Hovering over a day highlights its number with a gray background. Selecting a day highlights its number with a blue background. The current date remains blue when another date is selected.
+- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to the corresponding month.
 
 ## Best for
 

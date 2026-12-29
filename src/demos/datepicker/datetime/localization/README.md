@@ -16,18 +16,20 @@ You can see how each example shows up by clicking on the small flag icon or chec
 
 ## Implementation instructions
 
-- Use `controls: ['date']` and `display: 'inline'` on a single inline `Datepicker` (wheel-style, not the month-grid `calendar` control), initialized with `locale: 'en'`. `locale` can be changed at runtime via `setOptions({ locale: mobiscroll.locale[code] })` to switch the picker's localization on the same instance.
-- React/Angular/Vue import the desired locale as a named export from `@mobiscroll/react`/`@mobiscroll/angular`/`@mobiscroll/vue` (e.g. `localeEs`) and pass it to the `locale` prop/binding. JS/jQuery reference locales off the `mobiscroll` namespace instead (e.g. `mobiscroll.localeEs`) and set it via the `locale` option.
-- `locale` also accepts a plain locale code string (e.g. `'en'`) in place of the imported locale object — useful for a picker's initial state before a full locale object is available.
-- `locale` drives month/day names, first-day-of-week, button copy, and date/time formatting conventions together; pair it with `calendarSystem` only when also switching to a non-Gregorian calendar (see the Gregorian/Jalali/Hijri demo).
+- Use a datepicker with `controls: ['date']` and `display: 'inline'`.
+- `controls: ['date']` shows the date on wheels, not in the month grid of the `calendar` control.
+- Import the locale object from `@mobiscroll/react` and pass it as the `locale` prop. The demo uses Spanish, `localeEs`.
+- The other languages follow the same naming, such as `localeDe` for German, `localeFr` for French, or `localeAr` for Arabic. Without a `locale`, the picker is in English.
+- The `locale` sets the month and day names, the first day of the week, the texts of the buttons and labels, and the date and time formats together. Right-to-left languages, such as Arabic and Hebrew, also bring their right-to-left layout.
+- The `locale` doesn't change the calendar system, except for Farsi: `localeFa` also brings the Jalali calendar. For the Hijri calendar, set `calendarSystem` too (see the Gregorian/Jalali/Hijri demo).
+- **Also possible, not in this demo: changing the language later.** Keep `locale` in state and pass it as a prop. The picker follows the state.
 
 ## What this demo shows
 
-- Shows a wheel-style inline date picker with different localizations.
-- **Locale selector** The left side of the date picker shows a "Set localization to" label with a dropdown. That opens a list of available locales that updates the date picker localization.
-- **Localization behavior** The localized setup affects date and time formatting, button labels, RTL layout support, and other built-in UI text and behaviors.
-- **Inline date picker** The example embeds the picker directly in the page without an input by using inline display mode.
-- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, while neighboring values remain visually subdued.
+- A wheel-style inline date picker in Spanish.
+- **Localization behavior** The month names are Spanish, and the wheels are in the order of the Spanish date format: day, month, year.
+- **Inline date picker** The picker is directly in the page without an input, by using inline display mode.
+- **Date selection** Separate scrollable wheels let users select the day, month, and year. The selected values appear in a central selection area, with the neighboring values above and below them.
 - **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
 
 ## Best for

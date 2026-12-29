@@ -10,22 +10,27 @@ You can dynamically switch between single and multiple select or range select wh
 
 ## Implementation instructions
 
-- Four separate inline picker instances render side by side, each using `display: 'inline'` — none is bound to an input.
-- **Date only**: `controls: ['date']` — a single wheel/dropdown control for the month, day, and year.
+- Four separate input-based pickers, each with `selectMultiple: false`. They differ only in `controls`.
+- **Date only**: `controls: ['date']` — separate wheels for the month, day, and year.
 - **Time only (list)**: `controls: ['time']` — separate wheels for hour, minute, and AM/PM.
-- **Time only (grid)**: `controls: ['timegrid']` — a fixed-interval time grid instead of scrollable wheels.
-- **Date and time**: `controls: ['datetime']` — combines the date and time wheels into a single scroller.
-- `selectMultiple: false` is passed explicitly in the framework code snippets for clarity even though single-date selection is the default; the live demo script omits it since it's a no-op.
-- `touchUi: false` is set in the fullscreen variant to force the dropdown rendering instead of the touch-scroller wheels; the main (non-fullscreen) demo page relies on the default touch-detected behavior.
+- **Time only (grid)**: `controls: ['timegrid']` — a fixed-interval time grid instead of scrollable wheels. The interval is 30 minutes, `stepMinute` changes it.
+- **Date and time**: `controls: ['date', 'time']` — the date wheels and the time wheels next to each other, or below each other on small screens.
+- **Also possible, not in this demo: the date on one wheel.** `controls: ['datetime']` combines the date and time into a single scroller: one wheel for the whole date, with the abbreviated weekday, month, and day (the current date is labeled `Today`), and the wheels of the time.
+- `selectMultiple: false` is passed explicitly for clarity even though single selection is the default.
+- Each picker renders its own Mobiscroll input: set `label` (`Date`, `Time`, `Time grid`, and `Date & time`), `inputStyle: 'box'`, `labelStyle: 'stacked'`, and `placeholder` on it.
+- `touchUi` is not set, so its default, `'auto'`, applies: the touch-optimized wheels on touch devices (in the iOS theme they are rounded, with faded neighboring values), and flat lists with a mouse. Set it to `true` or `false` to use one of them everywhere.
 
 ## What this demo shows
 
-- Four inline wheel-style picker configurations for selecting a single date, time, or date and time.
+- Four input-based pickers for selecting a single date, time, or date and time. The label of each input names what it selects.
+- **Input behavior** Clicking an input opens its picker, with a mouse in a popup next to the input. On touch devices it opens at the bottom of the screen over a darkened backdrop (in the iOS theme). Clicking outside the picker closes it.
 - **Date picker** Separate scrollable wheels for the month, day, and year.
 - **Time list picker** Separate scrollable wheels for the hour, minute, and AM/PM.
 - **Timegrid picker** Time slots arranged in a grid at 30-minute intervals.
-- **Date and time picker** Separate scrollable wheels for the date, hour, minute, and AM/PM. The current date is labeled `Today`; other dates display an abbreviated weekday, month, and day.
-- **Scrolling behavior** The selected values appear in a central selection area while neighboring values are visually subdued. Users scroll vertically through each wheel to change the selection.
+- **Date and time picker** Separate scrollable wheels for the month, day, year, hour, minute, and AM/PM.
+- **Scrolling behavior** The selected values appear in a central selection area, with the neighboring values above and below them. Users scroll vertically through each wheel to change the selection.
+- **Footer actions** On touch devices, a gray `Cancel` button discards the change, and a blue `Set` button confirms it. With a mouse there are no buttons: a selection goes into the input at once, and clicking outside the picker closes it.
+- **Input value** The input shows the date in a month, day, and year format, the time, or both.
 
 ## Best for
 
@@ -33,4 +38,4 @@ You can dynamically switch between single and multiple select or range select wh
 - **Time-only wheel selection** Setting an appointment time, reminder time, opening time, or daily schedule time when compact scrolling controls are preferred.
 - **Timegrid selection** Choosing an available appointment, reservation, or service time from clearly separated 30-minute slots.
 - **Date and time selection** Scheduling an appointment, pickup, delivery, or other activity that requires one specific date and time.
-- **Inline forms** Keeping the picker visible within booking, scheduling, or settings interfaces instead of opening it in an overlay.
+- **Compact forms** Keeping the picker hidden in booking, scheduling, or settings interfaces until the user clicks its input.

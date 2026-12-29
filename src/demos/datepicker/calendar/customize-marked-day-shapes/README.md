@@ -20,8 +20,9 @@ If you need to show different shapes, you can pass a custom CSS class in the `ma
 
 - Use `controls: ['calendar']` and `display: 'inline'`.
 - Pass an array of mark objects to `marked`, each with `date` and `color`; the default rendered shape is a dot.
-- To use a different shape, pass a `markCssClass` on individual mark objects (e.g. `'square-mark'`, `'triangle-mark'`) and define the shape by targeting that class name directly with CSS (e.g. `.square-mark { border-radius: 0; }`, `.triangle-mark { transform: rotate(45deg); ... }`) — no combinator with `.mbsc-calendar-mark` or extra scoping is needed.
-- Multiple marks with different `markCssClass` values (or no `markCssClass`, which renders the default dot) can share the same `date`, layering several shapes/colors on one day.
+- To use a different shape, pass a `markCssClass` on individual mark objects (e.g. `'square-mark'`, `'triangle-mark'`) and define the shape in CSS. Use the selectors `.mbsc-datepicker .mbsc-calendar-mark.square-mark` and `.mbsc-datepicker .mbsc-calendar-mark.triangle-mark`. The new class alone (`.square-mark`) isn't enough: in the iOS theme, the library's own rule for the dot is stronger.
+- Both shapes have `border-radius: 0`. The triangle is a square turned by 45 degrees, with its lower half cut off by the row of the marks: `width: 8px; height: 8px; transform: rotate(45deg); transform-origin: left bottom; position: relative; top: -2px; right: 1px`.
+- Multiple marks with different `markCssClass` values (or no `markCssClass`, which renders the default dot) can share the same `date`, showing several shapes/colors side by side on one day.
 
 ## What this demo shows
 
@@ -30,7 +31,7 @@ If you need to show different shapes, you can pass a custom CSS class in the `ma
 - **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with the dates arranged in a grid below it.
 - **Month navigation** The month can be changed by clicking and dragging the calendar left or right.
 - **Day cell states** Hovering a day highlights the day number with a gray background. Selecting a day highlights the day number with a blue background. The current date is highlighted by default and remains blue when the user selects another date.
-- **Marked days** The default shape of day marks is a dot. You can add one or more colored dots to a date through the `marked` option. In cases where different marks need to carry specific meanings, you can customize their shape using CSS and override the default styling.
+- **Marked days** The default shape of day marks is a dot. You can add one or more colored dots to a date through the `marked` option. In cases where different marks need to carry specific meanings, you can customize their shape using CSS and override the default styling. The demo marks ten days of the current month with squares, triangles, and dots in different colors. The 6th has one of each, the 16th a square and a triangle.
 - **Adjacent months** Dates from the previous and next months appear with a muted style. Selecting one navigates the calendar to the corresponding month.
 
 ## Best for

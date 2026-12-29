@@ -22,7 +22,7 @@ When passing `controls: ['calendar']`, the date picker will render a monthly cal
 
 ## Implementation instructions
 
-- `controls: ['calendar']` renders the monthly calendar view — this is the default control, so it doesn't need to be set explicitly unless overriding another value. Set `display: 'inline'` to embed the calendar directly in the page instead of opening it in a modal/popup.
+- Use a datepicker with `controls: ['calendar']`, which renders the monthly calendar view — this is the default control, so it doesn't need to be set explicitly unless overriding another value. Set `display: 'inline'` to embed the calendar directly in the page instead of opening it in a modal/popup.
 
 ## What this demo shows
 

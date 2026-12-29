@@ -19,25 +19,27 @@ It is a good idea to adjust the `display` to tailor the UX. This allows you to h
 
 ## Implementation instructions
 
-- `responsive` is an object keyed by breakpoint name, each value an object of popup options (`display`, `anchor`, etc.) applied once the viewport reaches that breakpoint's minimum width.
+- `responsive` is an object keyed by breakpoint name, each value an object of popup options (`display`, `anchor`, etc.) applied once the available width reaches that breakpoint's minimum width. That is the width of the window, or of the `context` element if it is set.
 - Predefined breakpoint keys and their `min-width` thresholds: `xsmall` (0px), `small` (576px), `medium` (768px), `large` (992px), `xlarge` (1200px). The matching options apply from that width up to the next defined breakpoint.
-- A `custom` key defines an arbitrary breakpoint via a `breakpoint` (pixel width) property alongside the options to apply at that width, e.g. `custom: { breakpoint: 800, display: 'anchored' }` — `custom` can be combined with the predefined keys in the same `responsive` object.
-- In this demo: `xsmall: { display: 'bottom' }` (mobile — popup slides up from the bottom), `small: { display: 'center' }` (tablet — centered modal), and `custom: { breakpoint: 800, display: 'anchored' }` (wider desktop — popup anchors to the trigger button).
-- When the active breakpoint sets `display: 'anchored'`, an `anchor` must also be supplied (either inside that breakpoint's options or as a top-level option) so the popup has an element to position against.
-- Options set via `responsive` override the popup's top-level options once their breakpoint is active; options not overridden at a given breakpoint fall back to the top-level (or default) value.
-- Framework binding: JS/jQuery pass `responsive` inside `.popup({ responsive: {...} })`; React passes it as a `responsive` prop object on `<Popup>`; Vue defines the object in the `<script setup>` block and binds it with `:responsive="myResp"`; Angular sets it as a property on the component's `MbscPopupOptions` object bound via `[options]`.
-- Resizing the viewport re-evaluates `responsive` live — no manual `.setOptions()` call or popup reopen is needed for the breakpoint options to take effect.
+- Any other key, such as `custom`, defines an arbitrary breakpoint. It needs a `breakpoint` (pixel width) property alongside the options to apply at that width, e.g. `custom: { breakpoint: 800, display: 'anchored' }`. It can be combined with the predefined keys in the same `responsive` object.
+- In this demo: `xsmall: { display: 'bottom' }` (mobile — popup slides up from the bottom), `small: { display: 'center' }` (tablet — centered modal), and a `custom` entry with `breakpoint: 800` and `display: 'anchored'` (wider desktop — popup anchors to the trigger button).
+- When the active breakpoint sets `display: 'anchored'`, an `anchor` must also be supplied, so the popup has an element to position against. The demo sets it inside the `custom` entry. It can also be a top-level option.
+- `anchor` is the DOM element of the button. Keep it in state: get the button with a `ref`, and set the state to `buttonRef.current.nativeElement` in its `onClick`, before the popup opens.
+- Options set via `responsive` override the popup's top-level options once their breakpoint is active. Options not overridden at a given breakpoint fall back to the top-level (or default) value, not to the entry of a smaller breakpoint.
+- Put the content (the logo, the heading, and the text) between the tags of the `Popup` component.
+- Pass the object to the `responsive` prop.
+- Opening is declarative: keep the open state in `useState`, and pass it as `isOpen`. The `onClick` of the button sets it to `true`. `onClose` has to set it back to `false`: the popup doesn't close by itself while `isOpen` is `true`.
+- `responsive` is evaluated again when the window is resized, also while the popup is open. Nothing has to be called or reopened for the options of the new breakpoint to take effect.
 
 ## What this demo shows
 
-- A responsive popup that uses different display modes across touch and desktop layouts.
-- **Viewport switcher** A segmented control above the popup switches between viewport presets.
-- **Small screen layout** At the `375px` viewport preset, the popup opens at the bottom of the screen.
-- **Medium screen layout** At the `576px` and `768px` viewport presets, the popup opens as a centered modal.
-- **Large screen layout** At the `992px` and `1200px` viewport presets, the popup opens as a popover anchored to the button.
-- **Popup layout** The popup uses a custom layout for its content.
-- **Custom content** The popup contains a custom image or logo, a heading, and descriptive text.
-- **Visual separation** A modal overlay and shadow separate the popup from the underlying content.
+- A popup that opens from the `Open popup` button. Its display mode follows the width of the screen.
+- **Small screen layout** Below `576px`, the popup opens at the bottom of the screen.
+- **Medium screen layout** From `576px`, the popup opens as a centered modal.
+- **Large screen layout** From `800px`, a custom breakpoint, the popup opens as a popover anchored to the button, with an arrow that points at it.
+- **Closing** The popup has no buttons. A click outside and the Esc key close it.
+- **Custom content** The popup contains a logo, the heading `Welcome to our website!`, and a line of text.
+- **Visual separation** A shadow and a modal overlay, which darkens the page, separate the popup from the underlying content. With a mouse, the anchored popup doesn't darken the page.
 
 ## Best for
 

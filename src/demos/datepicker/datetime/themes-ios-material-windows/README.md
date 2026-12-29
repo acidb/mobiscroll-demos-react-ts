@@ -15,24 +15,25 @@ You can also see how every example looks by changing the theme from the header.
 
 ## Implementation instructions
 
-- Use `controls: ['date']` and `display: 'inline'` — despite living under the `datetime` view, this demo's live instance is a date-only wheel picker (no time or datetime controls are used).
-- Set `theme` to `'ios'`, `'material'`, or `'windows'` to pick the base theme.
-- Set `themeVariant` to `'light'` or `'dark'` to switch the variant within the chosen base theme.
-- `theme` and `themeVariant` can be updated at runtime via `setOptions({ theme })` / `setOptions({ themeVariant })` on the same live picker instance rather than re-initializing it.
-- `theme` also accepts a custom-named theme (e.g. `'material-indigo'`, `'windows-yellow'`, `'ios-gray'`) built on top of a base theme, settable via `setOptions({ theme: customName })`; a custom theme name already encodes its own light/dark variant, so `themeVariant` does not need to be set alongside it.
+- Use a datepicker with `controls: ['date']` and `display: 'inline'`.
+- `controls: ['date']` shows only the date wheels, without a time.
+- Set `theme` to pick the base theme. The demo uses `'material'`. The other values are `'ios'`, `'windows'`, and `'auto'`, which chooses the theme based on the platform.
+- Set `themeVariant` to pick the variant of the theme. The demo uses `'dark'`. The other values are `'light'` and `'auto'`, which follows the light or dark setting of the system.
+- Pass both as props: `theme="material"` and `themeVariant="dark"`.
+- **Also possible, not in this demo: a custom theme.** Create it from a base theme, with the [theme builder](https://mobiscroll.com/themebuilder) or with the Sass function `mbsc-custom-theme`. A theme made with Sass has to be registered before you use it, with `createCustomTheme('my-theme', 'material')`. Pass its name as `theme`. For a dark variant, create a second theme with the same name and `-dark` at the end (`'my-theme-dark'`), and `themeVariant` switches between the two.
+- **Also possible, not in this demo: changing the theme later.** Keep `theme` and `themeVariant` in state and pass them as props. The picker follows the state.
 
 ## What this demo shows
 
-- An inline wheel-style date picker is shown alongside theme controls so you can preview different date picker looks in the same layout.
-- **Theme controls** A segmented picker lets you switch between the `iOS`, `Material`, and `Windows` base themes, with `iOS` selected by default.
-- **Theme variant** A dark-theme switch is enabled by default, showing how the same date picker can be previewed in a dark variant.
-- **Custom theme option** A separate switch for theme builder or Sass-based customization is present but turned off by default.
-- **Inline date picker** The example embeds the picker directly in the page without an input by using inline display mode.
-- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, while neighboring values remain visually subdued.
+- An inline wheel-style date picker in the dark variant of the Material theme.
+- **Theme** The picker uses the `Material` base theme on every platform.
+- **Theme variant** The dark variant shows light text on a dark gray background, with light and dark blue as the highlight colors.
+- **Inline date picker** The picker is directly in the page without an input, by using inline display mode.
+- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area with a dark blue background, with the neighboring values above and below them.
 - **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
 
 ## Best for
 
-- **Theme comparison** Evaluating how the same date picker looks with the `iOS`, `Material`, and `Windows` base themes.
+- **Theme comparison** Evaluating how the same date picker looks with the `iOS`, `Material`, and `Windows` base themes, by changing one option.
 - **Light and dark mode previewing** Checking how a date picker setup behaves across light and dark theme variants.
-- **Branded calendar experiences** Exploring how a base theme can be extended with theme builder, Sass, or custom CSS to match a product's visual style.
+- **Branded date picker experiences** Exploring how a base theme can be extended with theme builder, Sass, or custom CSS to match a product's visual style.

@@ -18,23 +18,27 @@ Values can be passed as [JS date objects, ISO date strings or Moment.js objects]
 
 ## Implementation instructions
 
-- A single inline `Datepicker` instance's `controls` can be switched at runtime between `['date']`, `['time']`, `['timegrid']`, and `['datetime']` via `setOptions`.
-- In `Date` mode, `min` and `max` can be set independently, e.g. `min: '1920-01-01'` and `max: '2050-01-01'`.
-- `max` can instead be set to a dynamically calculated date, e.g. an 18-years-ago date computed as `new Date(now.getFullYear() - 18, now.getMonth(), now.getDate())`, for age-based restrictions (Date mode only).
-- In `Time list` mode, `min`/`max` can be set to time-of-day values relative to the current date, e.g. `10:30` and `19:30`.
-- `Time grid` mode (`controls: ['timegrid']`) supports the same `min`/`max` time-of-day restrictions as `Time list` mode.
-- In `Date & time` mode, `min`/`max` bind full date-and-time values, e.g. `min: '2000-01-01T12:00'`, `max: '2050-01-01T12:00'`.
-- `min`/`max` values can be passed as ISO strings, `Date` objects, or Moment.js objects.
+- Create four inline datepickers (`display: 'inline'`) with `controls: ['date']`, `['time']`, `['timegrid']`, and `['datetime']`, and set `min` and `max` on each of them.
+- **Date** (`['date']`): `min` is two days before today, and `max` is 14 days after today.
+- **Time** (`['time']`): `min` and `max` are time-of-day values, `min: '10:30'` and `max: '19:30'`.
+- **Time grid** (`['timegrid']`): the same `min: '10:30'` and `max: '19:30'` as for the time wheels.
+- **Date & time** (`['datetime']`): `min` and `max` are full date-and-time values. They are two days before and 14 days after today, both at 12:00 (e.g. `min: '2026-12-27T12:00'`, `max: '2027-01-12T12:00'`).
+- Everything before `min` and after `max` is disabled. The two values themselves can be selected.
+- The demo calculates the dates from the current date when the page loads, so the allowed period moves with it.
+- `min` and `max` can each be set independently, or left unset for no restriction on that bound.
+- `min` and `max` can be passed as ISO strings, as in the demo, or as `Date` objects or Moment.js objects.
+- **Also possible, not in this demo: changing the limits later.** Keep `min` and `max` in state and pass them as props. The picker follows the state. `controls` can be changed in the same way.
+- **Also possible, not in this demo: an age limit.** Set `max` to a dynamically calculated date, e.g. 18 years before today: `new Date(now.getFullYear() - 18, now.getMonth(), now.getDate())`, where `now` is `new Date()`. It is for the date controls only, a time picker has no date.
 
 ## What this demo shows
 
-- Shows a wheel-style inline date picker for setting min and max values, restrictions.
-- **Display mode** A segmented control on the left side of the picker switches between a date, time list, time grid and date and time picker layout. The date picker is selected by default.
-- **Exact minimum and maximum values** The control panel enables both limits by default, with the minimum set to `01-01-1920` and the maximum set to `01-01-2050`. Dates or times before the minimum and after the maximum are disabled.
-- **Dynamic restriction** The `Or set a dynamically calculated date` option disables dates more than 18 years in the past. This option is disabled by default.
-- **Inline date picker** The example embeds the picker directly in the page without an input by using inline display mode.
-- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, while neighboring values remain visually subdued.
-- **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
+- Four wheel-style and grid-style inline pickers below each other, each one with a minimum and a maximum: a date picker, a time picker, a time grid, and a date and time picker.
+- **Date picker** Separate scrollable wheels let users select the month, day, and year. The dates from two days before today to 14 days after today can be selected. The other months and days are pale, and the year wheel has only the years with selectable dates.
+- **Time picker** Separate scrollable wheels for the hour, the minute, and AM/PM. The times from 10:30 AM to 7:30 PM can be selected.
+- **Time grid** The times are in a grid, in steps of 30 minutes. It lists only the times from `10:30 AM` to `7:30 PM`. The selected time has a blue background.
+- **Date and time picker** The date is on one wheel, next to the wheels for the hour, the minute, and AM/PM. The date wheel lists only the days from two days before today to 14 days after today, and the current date is labeled `Today`. The first day starts and the last day ends at 12:00 PM.
+- **Inline date picker** The examples embed the pickers directly in the page without an input by using inline display mode.
+- **Scrolling behavior** The selected values appear in a central selection area, with the neighboring values above and below them. Users scroll vertically through each wheel to change the selection. Values before the minimum and after the maximum cannot be selected: the wheel moves back to an allowed one.
 
 ## Best for
 

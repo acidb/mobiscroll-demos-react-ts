@@ -26,32 +26,38 @@ The passed date-times can also contain timezone data which requires a `timezoneP
 ## Implementation instructions
 
 - Set `select: 'range'` with `controls: ['calendar']` and `display: 'inline'`.
-- Pass the `invalid` array (or `valid` array — only one is active at a time; set the other to `undefined` to clear it) with entries in any of these shapes: exact date strings (`'2021-03-02'`), a date range (`{ start, end }`), or a recurring rule (`{ recurring: { repeat: 'weekly' | 'yearly' | 'monthly', weekDays, day, month } }`) — e.g. `{ recurring: { repeat: 'weekly', weekDays: 'SA,SU' } }` for weekends, `{ recurring: { repeat: 'yearly', day: 24, month: 12 } }` for a fixed yearly date, or `{ recurring: { repeat: 'monthly', day: -1 } }` for the last day of every month.
-- Set `inRangeInvalid: true` so only the range's start/end need to avoid invalid dates while dates in between can be invalid; set `inRangeInvalid: false` and `rangeEndInvalid: true` instead to allow the range end specifically to land on an invalid date (e.g. an accommodation checkout date) while the start still cannot.
-- Update the active rule set at runtime with `invalidDate.setOptions({ invalid: [...], valid: undefined })` (or the reverse to switch to `valid`), and `invalidDate.setOptions({ inRangeInvalid: checked })` / `{ rangeEndInvalid: checked }` to toggle those flags. React/Angular/Vue: update the bound `invalid`/`valid`/`inRangeInvalid`/`rangeEndInvalid` props/state instead of calling `setOptions`.
-- Angular binds these as `[invalid]`/`[valid]`/`[inRangeInvalid]`/`[rangeEndInvalid]`; Vue binds them as `:invalid`/`:valid`/`:inRangeInvalid`/`:rangeEndInvalid`; React passes them as props (`invalid`, `valid`, `inRangeInvalid`, `rangeEndInvalid`); JS/jQuery pass them in the options object at init and update via `setOptions`.
+- List the dates that cannot be selected in the `invalid` option. Everything else stays selectable. The demo uses `invalid` only, with all of the following entries in one array.
+- **Two single days:** two days before and two days after today, as `'YYYY-MM-DD'` date strings.
+- **Weekends:** a recurring rule, `{ recurring: { repeat: 'weekly', weekDays: 'SA,SU' } }`.
+- **Holidays:** December 24 and December 31 as yearly rules, `{ recurring: { repeat: 'yearly', day: 24, month: 12 } }` and `{ recurring: { repeat: 'yearly', day: 31, month: 12 } }`.
+- **First and last day of every month:** `{ recurring: { repeat: 'monthly', day: 1 } }` and `{ recurring: { repeat: 'monthly', day: -1 } }` — a negative `day` counts back from the end of the month.
+- **Two date ranges:** `{ start, end }` objects with `'YYYY-MM-DD'` strings, from 12 to 6 days before today and from 6 to 12 days after today.
+- Dates covered by `invalid` render disabled. They cannot be the start or the end of a range, and by default a range cannot contain them either: the end can only be selected before the next invalid date.
+- To change the dates later, change the `invalid` option: set it to a new array.
+- **Also possible, not in this demo: `inRangeInvalid: true`.** Then only the range's start and end need to avoid invalid dates, while the dates in between can be invalid.
+- **Also possible, not in this demo: `rangeEndInvalid: true`.** It allows the range end specifically to land on the first invalid date after the start (e.g. an accommodation checkout date), while the start still cannot. It works only while `inRangeInvalid` is `false`, which is the default.
+- **Also possible, not in this demo: `valid`.** It takes the same entries as `invalid`, but only the listed dates are selectable, e.g. weekdays (`{ recurring: { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' } }`). Set only one of `invalid` and `valid` at a time. If you change from one to the other later, set the other to `undefined`.
 
 ## What this demo shows
 
-- Configures invalid or valid dates in a date range picker to control which dates are available for selection.
-- **Disabled dates within a range** Allows disabled dates to appear inside a selected range while preventing them from being selected as the range start or end.
-- **Disabled range end** Optionally allows a disabled date to be selected as the range end, such as an unavailable checkout date in an accommodation booking flow.
-- **Exact dates** Disables specific dates or defines specific valid dates while treating all remaining dates as unavailable.
-- **Recurring dates** Disables repeating dates, including weekends, holidays, or the first and last day of each month.
-- **Date ranges** Disables complete ranges to block longer periods from selection.
-- **Combined rules** Applies multiple invalid-date rules to represent more complex availability and booking restrictions.
+- An inline date range picker with disabled dates. It shows several ways to disable dates together.
+- **Disabled dates and the range** A disabled date cannot be the start or the end of the range, and it cannot be inside the range either. After the start is selected, the next disabled date and every date after it are disabled for the end.
+- **Exact dates** Disables two single days, two days before and two days after today.
+- **Recurring dates** Disables repeating dates: the weekends, December 24 and 31, and the first and last day of each month.
+- **Date ranges** Disables two complete ranges to block longer periods from selection, from 12 to 6 days before today and from 6 to 12 days after today.
+- **Combined rules** Applies all these invalid-date rules together to represent more complex availability and booking restrictions.
 - **Inline date range picker** Embeds the picker directly in the page without an input by using the inline display mode.
-- **Start and end inputs** Displays clickable start and end inputs above the calendar. The active input has a white background, the inactive input has a gray background, and a clear button appears after a range is selected.
+- **Start and end inputs** Displays clickable `Start` and `End` fields above the calendar. The active field has a white background, the inactive field has a gray background, and a clear button appears in the active field when it has a value.
 - **Header navigation** Opens the month and year picker from the label in the upper-left corner. Previous and next arrow buttons navigate between months.
 - **Month view** Shows a fixed weekday header with abbreviated day names from Sunday through Saturday and dates arranged in a grid.
 - **Month navigation** Supports dragging the calendar left or right to move between months.
-- **Day cell states** Uses a muted appearance for disabled dates, a gray background on hover, and blue highlighting for selected dates. The current date is highlighted by default and remains blue when another date is selected.
+- **Day cell states** Uses a muted appearance for disabled dates, a gray background on hover, and blue highlighting for the selected start and end, with a light blue band between them. The number of the current date is blue.
 - **Range selection** Uses the first selected date as the range start and the second selected date as the range end.
-- **Adjacent months** Shows dates from the previous and next months in a muted style. Selecting one navigates to its corresponding month.
+- **Adjacent months** Shows dates from the previous and next months in a muted style. Those that are not disabled can be selected too.
 
 ## Best for
 
-- **Accommodation booking** Allowing an unavailable date to serve as the checkout date while preventing it from being used as the start of a stay.
+- **Accommodation booking** Keeping unavailable dates out of a stay. With the `rangeEndInvalid` option, an unavailable date can still serve as the checkout date, but not as the start of a stay.
 - **Reservations and rentals** Enforcing availability windows, blackout periods, and recurring restrictions when users select a date range.
 - **Appointment scheduling** Preventing bookings on unavailable dates or during blocked periods.
 - **Leave management** Restricting date ranges around weekends, holidays, and other recurring non-working days.

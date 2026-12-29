@@ -15,29 +15,31 @@ You can also see how every example looks by changing the theme from the header.
 
 ## Implementation instructions
 
-- `theme` accepts `'ios'`, `'material'`, `'windows'`, or `'auto'`; `'auto'` picks the base theme automatically based on the detected platform.
-- `themeVariant` accepts `'light'`, `'dark'`, or `'auto'`; `'auto'` follows the active system theme.
-- `display: 'anchored'` anchors the popup to a trigger element instead of centering it; `anchor` supplies the DOM element it positions against.
-- `buttons: ['ok', 'cancel']` renders Ok/Cancel action buttons in the popup's footer.
-- `showOverlay: false` removes the dimmed backdrop behind the popup so surrounding content stays visible while it's open.
-- Opening is imperative in JS/jQuery and Angular, declarative in React/Vue: JS captures the popup instance directly from the return value of `mobiscroll.popup(...)`; jQuery instead calls `.mobiscroll('getInst')` once to get it; either way, `anchor` is set on the trigger button and `.open()` is called on click; Angular keeps a `@ViewChild` reference (`popup: MbscPopup`) with `[anchor]` bound in the template and calls `popup.open()` from the click handler; React and Vue instead bind the popup's `isOpen`/`:isOpen` prop to state the click handler sets to `true` (together with an `anchor`/`:anchor` state update from the clicked element), and reset that state through an `onClose`/`@close` callback.
-- Changing the base theme or variant at runtime is imperative in JS/jQuery — call `.setOptions({ theme })` or `.setOptions({ themeVariant })` on the popup instance (and on any other themed component instances) — since `theme`/`themeVariant` are otherwise fixed props/options set once at initialization in React, Angular, and Vue.
-- `theme` and `themeVariant` are top-level options on the `Popup`/`MbscPopup` component (prop in React/Vue, `[options]` field in Angular, `.popup({...})` config in JS/jQuery) — they are not scoped to a single instance and are commonly set once globally via `setOptions()` from the framework package instead.
+- Set `theme` to pick the base theme. The demo uses `'material'`. The other values are `'ios'`, `'windows'`, and `'auto'`, which chooses the theme based on the platform.
+- Set `themeVariant` to pick the variant of the theme. The demo uses `'dark'`. The other values are `'light'` and `'auto'`, which follows the light or dark setting of the system.
+- Pass both as props: `theme="material"` and `themeVariant="dark"`.
+- Put the content (the logo, the heading, and the text) between the tags of the `Popup` component.
+- `display: 'anchored'` anchors the popup to the button instead of centering it. `anchor` supplies the DOM element it positions against.
+- `anchor` is the DOM element of the button. Keep it in state: get the button with a `ref`, and set the state to `buttonRef.current.nativeElement` in its `onClick`, before the popup opens.
+- Opening is declarative: keep the open state in `useState`, and pass it as `isOpen`. The `onClick` of the button sets it to `true`. `onClose` has to set it back to `false`: the popup doesn't close by itself while `isOpen` is `true`.
+- `buttons: ['ok', 'cancel']` shows the two predefined buttons at the bottom of the popup.
+- **Also possible, not in this demo: a custom theme.** Create it from a base theme, with the [theme builder](https://mobiscroll.com/themebuilder) or with the Sass function `mbsc-custom-theme`. A theme made with Sass has to be registered before you use it, with `createCustomTheme('my-theme', 'material')`. Pass its name as `theme`. For a dark variant, create a second theme with the same name and `-dark` at the end (`'my-theme-dark'`), and `themeVariant` switches between the two.
+- **Also possible, not in this demo: changing the theme later.** Keep `theme` and `themeVariant` in state and pass them as props. The popup follows the state.
+- **Also possible, not in this demo: one theme for all components.** Import the global function of the package, `import { setOptions } from '@mobiscroll/react'`, and call it once with `{ theme: 'material', themeVariant: 'dark' }`. It sets them for every component of the page that has no own theme.
 
 ## What this demo shows
 
-- This demo shows a popup which can be opened and closed with buttons.
-- **Theme controls** A segmented picker lets you switch between the `iOS`, `Material`, and `Windows` base themes, with `iOS` selected by default.
-- **Theme variant** A dark-theme switch is enabled by default, showing how the same popup can be previewed in a dark variant.
-- **Custom theme option** A separate switch for theme builder or Sass-based customization is present but turned off by default.
-- **Opening and closing** Buttons programmatically open and close the popup.
-- **Modal layout** The popup appears as a centered modal with a custom layout and content.
-- **Custom content** The popup contains a custom image or logo, a heading, and descriptive text.
-- **Button actions** A `Cancel` and an `Ok` button dismisses the popup.
-- **Visual separation** A modal overlay and shadow separate the popup from the underlying content.
+- This demo shows a popup in the dark variant of the Material theme, opened with a button.
+- **Theme** The popup uses the `Material` base theme on every platform. The theme is set on the popup only, the button on the page keeps its own.
+- **Theme variant** The dark variant shows light text on a dark gray background.
+- **Opening and closing** The `Open popup` button opens the popup. Its `Ok` and `Cancel` buttons, a click outside, and the Esc key close it.
+- **Anchored layout** The popup appears next to the button, below it if there is enough space, with an arrow that points at the button.
+- **Custom content** The popup contains a logo, the heading `Welcome to our website!`, and a line of text.
+- **Button actions** The `Ok` and `Cancel` buttons are light blue texts at the bottom right.
+- **Visual separation** A shadow separates the popup from the underlying content. On touch devices, a modal overlay darkens the page too.
 
 ## Best for
 
 - **Theme comparison** Evaluating how the popup looks with the `iOS`, `Material`, and `Windows` base themes.
 - **Light and dark mode previewing** Checking how a popup setup behaves across light and dark theme variants.
-- **Branded calendar experiences** Exploring how a base theme can be extended with theme builder, Sass, or custom CSS to match a product's visual style.
+- **Branded popup experiences** Exploring how a base theme can be extended with theme builder, Sass, or custom CSS to match a product's visual style.

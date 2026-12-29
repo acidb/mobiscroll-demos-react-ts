@@ -18,17 +18,26 @@ The date picker supports multiple calendar systems. You can control it with the 
 
 ## Implementation instructions
 
-- Use `controls: ['date']` and `display: 'inline'` on a single inline `Datepicker` (wheel-style, not the month-grid `calendar` control). `calendarSystem` and `locale` can be changed at runtime via `setOptions({ calendarSystem, locale })` on the same instance to switch between calendar systems.
-- The picker initializes with no `calendarSystem`/`locale` set, defaulting to Gregorian/English. Selecting `Jalali` sets `calendarSystem: jalaliCalendar` with `locale: localeFa`; selecting `Hijri` sets `calendarSystem: hijriCalendar` with `locale: localeAr`; selecting `Gregorian` again explicitly sets `calendarSystem: gregorianCalendar` with `locale: localeEn` — `gregorianCalendar` and `localeEn` are real exports/namespace members used to switch back, not options the API lacks.
-- React/Angular/Vue import `gregorianCalendar`, `jalaliCalendar`, `hijriCalendar`, `localeEn`, `localeFa`, `localeAr` as named exports from `@mobiscroll/react`/`@mobiscroll/angular`/`@mobiscroll/vue`; JS/jQuery reference them off the `mobiscroll` namespace (`mobiscroll.gregorianCalendar`, `mobiscroll.jalaliCalendar`, `mobiscroll.hijriCalendar`, `mobiscroll.locale.en`, `mobiscroll.locale.fa`, `mobiscroll.locale.ar`).
-- The `locale` supplies month/day names and RTL layout direction alongside the calendar system's date rules for the non-Gregorian systems.
+- Create three pickers with `controls: ['date']` and `display: 'inline'`. They differ only in `calendarSystem` and `locale`.
+- `controls: ['date']` shows the date on wheels, not in the month grid of the `calendar` control.
+- **Gregorian:** the default. The first picker needs no `calendarSystem`, and English is the default language.
+- **Jalali:** set `calendarSystem: jalaliCalendar` and `locale: localeFa`. The Farsi locale already contains the Jalali calendar, so `locale: localeFa` alone shows it too.
+- **Hijri:** set `calendarSystem: hijriCalendar` and `locale: localeAr`. The Arabic locale alone stays with the Gregorian calendar, so here `calendarSystem` is needed.
+- Import `jalaliCalendar`, `hijriCalendar`, `localeFa`, and `localeAr` from `@mobiscroll/react`, and pass them as the `calendarSystem` and `locale` props.
+- The `calendarSystem` supplies the rules of the dates. The `locale` supplies the names of the months and the days, the texts, the first day of the week, the date format, and the right-to-left layout.
+- The value of the picker doesn't depend on the calendar system. By default it is a native `Date` object in all three pickers.
+- **Also possible, not in this demo: one picker that switches between the systems.** Keep the two options in state and change them together. For Gregorian, set `calendarSystem` to `undefined` and `locale` to `localeEn`.
 
 ## What this demo shows
 
-- Shows a wheel-style inline date picker with different calendar systems.
-- **Calendar system picker** The left side of the calendar shows a "Pick a calendar system" label with three options, where Gregorian is selected by default and choosing another option (Jalali or Hijri) updates the calendar system.
-- **Inline date picker** The example embeds the picker directly in the page without an input by using inline display mode.
-- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, while neighboring values remain visually subdued.
+- Three inline date pickers below each other, each one with a different calendar system.
+- **Gregorian calendar** The first picker is in English, with a left-to-right layout.
+- **Jalali calendar** The second picker is in Farsi, with a right-to-left layout.
+- **Hijri calendar** The third picker is in Arabic, with a right-to-left layout.
+- **Current date** Each picker starts on the current date, in its own calendar system, so the day, the month, and the year differ between them.
+- **Inline date picker** The picker is directly in the page without an input, by using inline display mode.
+- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, with the neighboring values above and below them.
+- **Order of the wheels** The Gregorian picker has the month, the day, and the year from left to right. The Jalali picker has the year, the month, and the day from right to left, and the Hijri picker the day, the month, and the year from right to left.
 - **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
 
 ## Best for

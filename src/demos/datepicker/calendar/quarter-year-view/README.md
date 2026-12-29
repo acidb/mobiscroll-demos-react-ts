@@ -8,22 +8,26 @@ Create a calendar with quarter views that can be navigated quarter by quarter or
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']`, `display: 'inline'`, and `calendarSize: 3` so the calendar always renders three months in a grid.
+- Use `controls: ['calendar']`, `display: 'inline'`, and `calendarSize: 3` so the quarter view always renders three months in a grid.
 - **Quarter view**: `calendarType: 'month'` combined with `calendarSize: 3` renders the current quarter's three months in a multi-month grid.
-- **Year view**: setting `calendarType` to `'year'` renders all 12 months of the year in one scrollable layout; `calendarSize` is left at `3` and has no effect in year mode.
-- Set `refDate: '1970-01-01'` so the calendar's month grouping always aligns quarter boundaries to months 0/3/6/9, independent of the current date.
-- Build a custom header with `renderCalendarHeader` (Angular: `calendarHeaderTemplate`, Vue: `#header` slot) containing `CalendarNav`/`mbsc-calendar-nav` and `CalendarPrev`/`CalendarNext` (`mbsc-calendar-prev`/`mbsc-calendar-next`); the React version additionally includes a `CalendarToday` button that the other frameworks' header markup omits.
-- `calendarType` set to `'month'` renders the current quarter's months; set to `'year'` renders the year view. Navigating to a target quarter involves setting `calendarType` and calling the datepicker's `navigate(date)` method with a date of that quarter (JS/jQuery: `instance.setOptions({ calendarType })` followed by `instance.navigate(date)`; React/Angular/Vue: update the bound `calendarType`, then call `navigate(date)` on the instance, which is the ref in React, `ref.value.instance` in Vue and the `@ViewChild` in Angular). `navigate` only turns the page, so the selected date stays as it is.
-- Use the `onPageChange` event (Angular: `(onPageChange)`, Vue: `@page-change`) to read `args.firstDay`/`event.firstDay` and determine which quarter or year is now visible.
+- **Year view**: setting `calendarType` to `'year'` renders all 12 months of the year in one layout; `calendarSize` is left at `3` and has no effect in year mode.
+- Set `refDate: '1970-01-01'` so the calendar's month grouping always aligns quarter boundaries to January, April, July, and October. Without it, the three months would start with the current one.
+- Build a custom header with `renderCalendarHeader`, containing `CalendarNav`, a `SegmentedGroup` with five `Segmented` options (`q1` to `q4` and `year`), `CalendarPrev`, `CalendarToday`, and `CalendarNext`.
+- To center the segmented control, its wrapper has `flex: 1 0 auto` in CSS, and the control itself (`.mbsc-datepicker .quarter-year-header-picker .mbsc-segmented`, with the class of the wrapper) `max-width: 280px; margin: 0 auto`.
+- Switching to another option sets `calendarType` (`'month'` for a quarter, `'year'` for the year), and then calls the datepicker's `navigate(date)` method with a date of that quarter in the year that is shown, e.g. `new Date(year, 3, 1)` for Q2. For the year view, the demo uses a date of the month that is shown. `navigate` only turns the page, so the selected date stays as it is.
+- Keep the selected option in state, pass it as `value` to the `SegmentedGroup`, and compute `calendarType` from it. In `onChange` of the group, set the state from `event.target.value` and call `navigate(date)` on the `ref` of the datepicker: `calendarRef.current.navigate(date)`.
+- When the page of the calendar changes, read `firstDay` from the event's argument to determine which quarter or year is now visible, and keep it for the next switch. In the quarter view, select the option of that quarter (`'q' + (Math.floor(date.getMonth() / 3) + 1)`); in the year view, `Year` stays selected. The same expression gives the option for the current date at the start.
+- Handle it in `onPageChange`. The demo updates the state in a `setTimeout`.
+- The value starts with the current date: keep it in state, pass it as `value`, and update it in `onChange` from `event.value`.
 - Pass `showWeekNumbers: true` to display the week-number column alongside each month grid.
 
 ## What this demo shows
 
 - A date picker calendar with a segmented control for switching between quarter and year views.
 - **Header and segmented control:** The centered segmented control provides `Q1`, `Q2`, `Q3`, `Q4`, and `Year` options. It sits between the year quick navigation label on the left and the previous and next navigation arrows on the right.
-- **Quarter view:** The current quarter is selected by default, displaying its three months in a compact multi-month grid.
-- **Year view:** Selecting `Year` displays all 12 months of the current year in a single scrollable layout.
-- **Month calendars:** Each month has a fixed weekday header with abbreviated day names from Sunday through Saturday and a date grid below it. On the left side the week numbers are displayed for each row.
+- **Quarter view:** The current quarter is selected by default, displaying its three months in a compact multi-month grid. The arrows move by one quarter, and the segmented control follows.
+- **Year view:** Selecting `Year` displays all 12 months of the year in a single layout. The arrows then move by one year.
+- **Month calendars:** Each month has a fixed weekday header with the first letters of the day names from Sunday through Saturday and a date grid below it. On the left side the week numbers are displayed for each row.
 - **Day cell states** Hovering a day highlights the day number with a gray background. Selecting a day highlights the day number with a blue background. The current date is highlighted by default and remains blue when the user selects another date.
 
 ## Best for

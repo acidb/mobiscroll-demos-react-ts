@@ -10,18 +10,18 @@ To check whether the popup is opened or not, use the `isVisible` method.
 
 ## Implementation instructions
 
-- The popup is opened and closed with the `.open()` and `.close()` instance methods — there is no option that shows the popup on init; visibility is always driven by calling these methods.
-- `isVisible` (a method on the popup instance) returns whether the popup is currently open, for cases where code needs to check state rather than react to the `onOpen`/`onClose` events.
-- `display: 'center'` renders the popup as a centered modal (used in this demo); `showOverlay: false` removes the dimmed backdrop that normally sits behind the popup; `closeOnOverlayClick: false` prevents clicking outside the popup from dismissing it, so the `Close` button is the only way to dismiss it.
-- `focusOnOpen: false` prevents the popup from auto-focusing its first focusable element when it opens.
-- Opening/closing is imperative everywhere except React and Vue: JS captures the popup instance directly from the return value of `mobiscroll.popup(...)`; jQuery instead calls `.mobiscroll('getInst')` once to get it; either way, `.open()`/`.close()` is then called on it from the trigger/close buttons' click handlers. Angular keeps a template reference (`#popup`) resolved via `@ViewChild('popup') popup!: MbscPopup`, with component methods calling `this.popup.open()`/`this.popup.close()`.
-- React and Vue instead bind the popup's visibility declaratively: a boolean state (`isPopupOpen`) is passed as the `isOpen`/`:isOpen` prop, the trigger button's click handler sets it to `true`, and both the popup's `onClose`/`@close` callback and the in-popup Close button's click handler set it back to `false` — there is no direct `.open()`/`.close()` call in these two frameworks for this pattern.
-- Content placed inside the popup (image, heading, paragraph, Close button) is rendered as children of `<Popup>`/`<MbscPopup>`/`<mbsc-popup>` in React/Vue/Angular, or as the markup inside the target container element (`<div id="demo-popup">`) that `.popup()` is initialized on in JS/jQuery.
+- The popup's visibility is bound declaratively: a boolean state (`isPopupOpen`) is passed as the `isOpen` prop, the trigger button's click handler sets it to `true`, and both the popup's `onClose` callback and the in-popup Close button's click handler set it back to `false`. Without `onClose`, a click outside or the Escape key couldn't close the popup.
+- Content placed inside the popup (image, heading, paragraph, Close button) is rendered as children of `<Popup>`.
+- `isVisible()` (a method on the popup instance) returns whether the popup is currently open, for cases where code needs to check state rather than react to the open and close events. The demo doesn't use it.
+- Get the instance for it with a `ref` on the `Popup`: `popupRef.current.isVisible()`.
+- `display: 'center'` renders the popup as a centered modal (used in this demo).
+- Two more options that this demo doesn't set: `showOverlay: false` removes the dimmed backdrop that normally sits behind the popup, and `closeOnOverlayClick: false` prevents clicking outside the popup from dismissing it. The `Close` button and the Escape key still dismiss it then.
+- `focusOnOpen: false`, which the demo doesn't set either, prevents the popup from getting the focus when it opens.
 
 ## What this demo shows
 
 - This demo shows a popup which can be opened and closed with buttons.
-- **Opening and closing** Buttons programmatically open and close the popup.
+- **Opening and closing** Buttons programmatically open and close the popup. A click outside the popup or the Escape key closes it too.
 - **Modal layout** The popup appears as a centered modal with a custom layout and content.
 - **Custom content** The popup contains a custom image or logo, a heading, and descriptive text.
 - **Close action** A Close button dismisses the popup.

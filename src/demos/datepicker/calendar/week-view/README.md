@@ -16,17 +16,15 @@ You can dynamically change the number of weeks or switch between month and week 
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']`, `display: 'inline'`, `calendarType: 'week'`, and `calendarSize: 2` as the starting (two-week) view — a single instance, not three separate calendars.
-- `calendarSize` can be set to `1`, `2`, or `3` via `setOptions({ calendarSize })` to resize the same calendar dynamically without recreating the component.
+- Use `controls: ['calendar']`, `display: 'inline'`, and `calendarType: 'week'` for all three calendars, with `calendarSize: 1`, `calendarSize: 2`, and `calendarSize: 3`. They are three separate datepickers.
+- **Also possible, not in this demo: changing the number of weeks.** Change the `calendarSize` option to resize the same calendar dynamically without recreating the component.
 
 ## What this demo shows
 
-- This example demonstrate different ways to display one/two or three weeks of calendar for date selection.
-- **Week count switcher** A segmented control above the date picker switches between one-, two-, and three-week layouts and updates the calendar view dynamically.
-- **Dynamic view updates** The number of displayed weeks can change without recreating the date picker component.
-- **Header navigation** The month and year label in the top left opens a month and year picker. The blue previous and next arrow buttons on the right navigate between weeks.
-- **Week view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with the dates arranged in a grid below it.
-- **Week navigation** The week can be changed by clicking and dragging the calendar left or right.
+- This example demonstrates different ways to display one, two, or three weeks of calendar for date selection, in three inline calendars below each other.
+- **Header navigation** The month and year label in the top left opens a month and year picker. The blue previous and next arrow buttons on the right move by as many weeks as the calendar shows.
+- **Week view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with the dates arranged in a grid below it. The current week is the first one.
+- **Week navigation** The weeks can be changed by clicking and dragging the calendar left or right.
 - **Day cell states** Hovering a day highlights the day number with a gray background. Selecting a day highlights the day number with a blue background. The current date is highlighted by default and remains blue when the user selects another date.
 
 ## Best for

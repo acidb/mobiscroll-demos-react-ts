@@ -10,24 +10,24 @@ Grouping works for both single and multiple select pickers.
 
 ## Implementation instructions
 
-- Group headers come from a `group` field on each data item: `{ text: 'Atlanta', value: 'atl', group: 'US' }`. Items are grouped by that field's value and a non-selectable header row showing the group name is inserted above each cluster of matching items.
-- Markup-based JS/jQuery selects (native `<select>`) get the same grouping from `<optgroup label="US">...</optgroup>` wrapping the relevant `<option>` elements — the `group` field on `data` items is the equivalent for React/Angular/Vue and for JS/jQuery when using the `data` option instead of markup.
-- `showGroupWheel: true` adds a second, separate wheel to the left of the item list showing only the group names; selecting a group in that wheel scrolls/filters the item wheel to that group's options, while group headers remain in the item list itself.
-- `selectMultiple: true` switches the picker to multi-select: selected items are marked with a checkmark in the list and rendered as removable chips inside the bound input, each with a close icon; grouping (headers and, if enabled, the group wheel) works the same way as in single-select mode.
-- Per-framework binding for the grouped `data` array is the same as in data-sources: React `data={myData}` prop, Angular `[data]="myData"`, Vue `:data="myData"`, JS/jQuery `data: [...]` inside `.select({...})`; `showGroupWheel` and `selectMultiple` follow the same per-framework option/prop/binding convention (plain option in JS/jQuery, prop in React, `[showGroupWheel]`/`[selectMultiple]` in Angular, `:showGroupWheel`/`:selectMultiple` in Vue).
+- Group headers come from a `group` field on each data item: `{ text: 'Atlanta', group: 'US', value: 'atl' }`. Items are grouped by that field's value and a non-selectable header row showing the group name is inserted above each cluster of matching items.
+- `showGroupWheel: true` adds a second, separate wheel to the left of the item list showing only the group names; selecting a group in that wheel scrolls the item wheel to that group's options, while group headers remain in the item list itself.
+- `selectMultiple: true` switches the picker to multi-select: selected items are marked with a checkmark in the list and rendered as removable chips inside the input, each with a close icon; grouping (headers and, if enabled, the group wheel) works the same way as in single-select mode.
+- Pass the options as props: `data={singleData}`, `showGroupWheel={true}`, and `selectMultiple={true}` on `<Select>`.
 
 ## What this demo shows
 
 - Three select examples demonstrate different ways to group options.
-- **Select inputs** Each example opens the picker when the user focuses or clicks the input.
-- **Input behavior** The picker opens below the input and closes when the user clicks outside it.
+- **Select inputs** Each example opens the picker when the user clicks the input. On touch devices, focusing the input opens it too.
+- **Input behavior** With a mouse, the picker opens next to the input, below it if there is enough space. On touch devices it opens at the bottom of the screen over a darkened backdrop (in the iOS theme). It closes when the user clicks outside it.
 - **Group headers** The first example organizes the option list with group headers and allows a single selection.
-- **Group wheel** The second example adds a group wheel to the left of the option list, retains group headers, and allows a single selection.
+- **Group wheel** The second example adds a group wheel to the left of the option list, retains group headers, and allows a single selection. Selecting a group scrolls the option list to it.
 - **Multiple selection with group headers** The third example organizes the option list with group headers and allows multiple selections. Selected options appear as chips inside the input, and each selection can be removed using the close icon on its chip.
 - **Hover state** Hovering over an option highlights it in the picker.
-- **Selection** Selected options are marked with a checkmark to indicate the current value.
+- **Selection** With a mouse, selected options are marked with a checkmark to indicate the current value. On touch devices the options are wheels: in the first two examples the option in the middle, on a gray band, is the selected one, and scrolling or tapping brings an option there. The third example has checkmarks there too.
 - **Scrolling** The picker supports scrolling through the full list of options.
-- **Input value** Selecting an option updates the input with the selected value or values.
+- **Footer actions** On touch devices, a gray `Cancel` button discards the change, and a blue `Set` button confirms the selection. With a mouse there are no buttons: each selection goes into the input at once.
+- **Input value** The input shows the selected value or values.
 
 ## Best for
 

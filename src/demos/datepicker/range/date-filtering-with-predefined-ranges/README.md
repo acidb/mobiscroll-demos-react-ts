@@ -13,28 +13,37 @@ When building a date filtering UI a date range picker is essential. On top of be
 
 ## Implementation instructions
 
-- The custom popup wraps a `Popup` component containing an inline `Datepicker` set to `select: 'range'`, `display: 'inline'`, `showRangeLabels: false`, and `pages: 'auto'` so the calendar fills the available popup width.
-- The `Popup`'s `responsive` option defines a breakpoint-based layout: a `custom` breakpoint config anchors the popup to the input (`display: 'anchored'`, `anchor: <input element>`, `anchorAlign: 'start'`) with no buttons on wider screens, and an `xsmall` config switches to `display: 'bottom'`, `touchUi: true`, with `Apply`/`cancel` buttons for narrow screens.
-- Preset options are populated from a plain data array (`{ value, text }` pairs for Today/Yesterday/Last week/Last month/Last 7 days/Last 30 days/Custom) fed into a `Select` component; selecting a preset computes a `[start, end]` date pair and pushes it into the range picker's `value`.
-- `returnFormat: 'iso8601'` on the `Datepicker` makes the range value returned as ISO 8601 date strings, which the preset logic also produces so both sources stay in the same format.
-- Selecting `'Custom'` in the preset dropdown re-enables the Start/End inputs; any other preset disables them (they only display the computed range).
-- `startInput`/`endInput` bind the calendar's start/end values to separate Start and End inputs — in React/Vue these take input refs, in Angular template reference variables, and in JS/jQuery selector strings — enabling users to type a date instead of only picking it from the calendar.
-- `showOnClick: false` and `showOnFocus: false` on the inline `Datepicker` prevent it from also trying to open as its own anchored popup, since the surrounding custom `Popup` already controls visibility.
-- The picker's `onChange` handler resets the preset selection back to `'custom'` whenever the user manually picks dates from the calendar, keeping the preset dropdown in sync with manual selection.
+- Build a custom popup: a popup component whose content is a select with the presets, a Start and an End input, an `Apply` and a `Cancel` button, and an inline datepicker.
+- The datepicker has `controls: ['calendar']`, `select: 'range'`, `display: 'inline'`, and `showRangeLabels: false`. With `pages: 'auto'`, the number of months follows the width of the calendar, which is one month in this popup.
+- The popup's `responsive` option defines two layouts. `xsmall` is for narrow screens: `display: 'bottom'`, `touchUi: true`, and the `buttons` of the popup, a custom one (`{ text: 'Apply', handler }`) and the predefined `'cancel'`.
+- The second layout, `custom`, has `breakpoint: 559`, so it is used on screens from 559px: `display: 'anchored'`, `anchorAlign: 'start'`, `touchUi: false`, `scrollLock: false`, `showArrow: false`, `maxWidth: 920`, and `buttons: []`, because the `Apply` and `Cancel` buttons in the content are used there. Hide those two with CSS below the same width.
+- Anchor the popup to the main input: `anchor` in the `custom` layout is its element, which the demo finds by its class, `document.querySelector('.date-filter-input')`.
+- Keep `isOpen` of the popup in state. The `onClick` of the main input sets it to `true`. `Apply`, `Cancel`, and the `onClose` of the popup set it back to `false`.
+- The select gets the presets as `data`, an array of `{ value, text }` objects, such as `{ value: 'last-week', text: 'Last week' }`. Keep its `value` in state too, `'custom'` at the start.
+- Keep the selected range in state, and pass it to the datepicker as `value`. In the `onChange` of the select, compute the `[start, end]` pair of the preset from `event.value`, and set this state.
+- In the `onChange` of the datepicker, save `ev.value`, set the select back to `'custom'`, and enable the Start and End inputs. It runs when the user selects or types a date, not when a preset sets the value.
+- Any preset other than `'custom'` disables the Start and End inputs (they only display the computed range): pass their `disabled` prop from state.
+- Bind the inputs to the datepicker with `startInput` and `endInput`, which enables typing a date instead of only picking it from the calendar. Keep each `Input` in state, with the state setter as its `ref`: `const [start, startRef] = useState(null)`, `<Input ref={startRef} />`, and `startInput={start}`.
+- The select also has a `responsive` option: `touchUi: true` for `xsmall`, and `touchUi: false` for `small`.
+- The demo also sets `showOnClick: false` and `showOnFocus: false` on the datepicker. An inline datepicker opens no popup of its own from the Start and End inputs, with or without these two, and the surrounding custom popup controls visibility.
+- The presets are computed from today: Today and Yesterday have the same day as the start and the end. Last week is from Monday to Sunday of the previous week, and Last month from its first to its last day. Last 7 days and Last 30 days start 6 and 29 days before today and end today.
+- `returnFormat: 'iso8601'` on the datepicker makes the range value returned as ISO 8601 date strings. Write your own dates in the same format and with a time, such as `'2027-03-10T00:00'`: the initial range, and the start and the end of every preset. `new Date()` reads such a string in local time, but a string with only a date as midnight in UTC, which can be the day before.
+- `Apply` writes the range into the main input as text: `formatDate('MM/DD/YYYY', new Date(start))`, a dash, and the end in the same way. When only the start is selected, the end is `null`, so use the start for both. The whole value is `null` when the user empties both inputs, so check it first.
+- The main input has a text from the start too: write the initial range into it in the same way, once, in `useEffect`.
 
 ## What this demo shows
 
-- Shows a clickable input which opens a custom range picker with preset options.
-- **Popup behavior** The range picker opens below the input and closes when the user clicks outside it.
+- Shows a clickable input which opens a custom range picker with preset options. At the start, the input shows the seven days from today.
+- **Popup behavior** The range picker opens below the input and closes when the user clicks outside it. On narrow screens it opens at the bottom of the screen.
 - **Month view** The popup contains an inline date picker for selecting start and end dates. A fixed weekday header displays abbreviated day names from Sunday through Saturday, with the dates arranged in a grid below.
 - **Header navigation** Clicking the month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right move between months.
 - **Swipe navigation** Dragging the calendar left or right moves between months.
-- **Day cell states** Hovering over a day displays a gray background behind its number. The first selected day becomes the range start, and the second becomes the range end. Selected dates appear in blue. The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one opens its corresponding month.
-- **Presets** The **Date range** dropdown beside the inline calendar provides **Custom**, **Today**, **Yesterday**, **Last week**, **Last month**, **Last 7 days**, and **Last 30 days** options. **Custom** is selected by default and allows free start and end date selection from the calendar.
-- **Start and end inputs** The **Start** and **End** inputs below the preset dropdown support date selection and manual date entry. They are enabled only when **Custom** is selected.
-- **Actions** The `Apply` button confirms the selected date range, while the gray `Cancel` button discards the change.
-- **Input value** After the user confirms the selection with `Apply`, the input displays the date range in month, day, and year format.
+- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Both are highlighted in blue, with a light blue band between them. The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
+- **Presets** The **Date range** dropdown beside the inline calendar (above it on narrow screens) provides **Custom**, **Today**, **Yesterday**, **Last week**, **Last month**, **Last 7 days**, and **Last 30 days** options. **Custom** is selected by default and allows free start and end date selection from the calendar. Selecting a day in the calendar sets the dropdown back to **Custom**.
+- **Start and end inputs** The **Start** and **End** inputs below the preset dropdown show the selected dates and support manual date entry. They are enabled only when **Custom** is selected.
+- **Actions** The `Apply` button puts the selected date range into the input and closes the popup, while the `Cancel` button closes the popup without changing the input.
+- **Input value** After the user confirms the selection with `Apply`, the input displays the date range in month, day, and year format, such as `12/15/2026 - 12/20/2026`.
 
 ## Best for
 

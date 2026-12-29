@@ -18,24 +18,31 @@ The date picker supports multiple calendar systems. You can control it with the 
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']`, `select: 'range'`, `display: 'inline'`, and `showRangeLabels: true` for the base range calendar.
-- Set `calendarSystem` to switch the calendar rendering: `gregorianCalendar` (default, no Farsi/Arabic pack needed), `jalaliCalendar` (Persian calendar, requires the Farsi language pack), or `hijriCalendar` (requires the Arabic language pack).
-- Pair each `calendarSystem` with the matching `locale`: `locale.fa` for Jalali, `locale.ar` for Hijri, `locale.en` (or omitted) for Gregorian — the calendar system and locale are set together, not independently.
-- Import paths differ per framework: JS/jQuery reference them off the global namespace (`mobiscroll.jalaliCalendar`, `mobiscroll.locale.fa`); React/Angular/Vue import `jalaliCalendar`/`hijriCalendar`/`gregorianCalendar` and `localeFa`/`localeAr`/`localeEn` as named exports from `@mobiscroll/<framework>` and pass them as `calendarSystem`/`locale` values (React: `calendarSystem={jalaliCalendar}`; Angular: `[calendarSystem]="jalaliCalendar"`; Vue: `:calendarSystem="jalaliCalendar"`).
-- Both `calendarSystem` and `locale` can be swapped at runtime via `.setOptions({ calendarSystem, locale })` on the picker instance without recreating the component.
-- The selected start/end dates are set with `.setVal([startDate, endDate], true)`; the stored value is unaffected by which calendar system is used to display it.
+- Create three pickers with `controls: ['calendar']`, `select: 'range'`, and `display: 'inline'`. They differ only in `calendarSystem` and `locale`.
+- The fields for the start and the end above the calendar are there by default (`showRangeLabels`).
+- The value of a range is an array with the start and the end, `[start, end]`.
+- **Gregorian:** the default. The first picker needs no `calendarSystem`, and English is the default language.
+- **Jalali:** set `calendarSystem: jalaliCalendar` and `locale: localeFa`. The Farsi locale already contains the Jalali calendar, so `locale: localeFa` alone shows it too.
+- **Hijri:** set `calendarSystem: hijriCalendar` and `locale: localeAr`. The Arabic locale alone stays with the Gregorian calendar, so here `calendarSystem` is needed.
+- Import `jalaliCalendar`, `hijriCalendar`, `localeFa`, and `localeAr` from `@mobiscroll/react`, and pass them as the `calendarSystem` and `locale` props.
+- The `calendarSystem` supplies the rules of the dates. The `locale` supplies the names of the months and the days, the texts, the first day of the week, the date format, and the right-to-left layout.
+- The value of the picker doesn't depend on the calendar system. By default the start and the end are native `Date` objects in all three pickers.
+- **Also possible, not in this demo: one picker that switches between the systems.** Keep the two options in state and change them together. For Gregorian, set `calendarSystem` to `undefined` and `locale` to `localeEn`.
 
 ## What this demo shows
 
-- Shows a date range picker example for selecting a start and end date from a monthly calendar.
-- **Calendar system picker** The left side of the calendar shows a "Pick a calendar system" label with three options, where Gregorian is selected by default and choosing another option (Jalali or Hijri) updates the calendar system.
-- **Inline date range picker** This example embeds the date range picker directly in the page without an input by using inline display mode.
-- **Start and end inputs** Clickable inputs appear above the calendar header. The active input has a white background, while the inactive input has a gray background. A clear button appears after a range is selected.
-- **Header navigation** The month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.
-- **Month view** A fixed weekday header shows abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
-- **Month navigation** Drag the calendar left or right to move between months.
-- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Selected days are highlighted in blue. The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
+- Three inline date range pickers below each other, each one with a different calendar system.
+- **Gregorian calendar** The first picker is in English, with a left-to-right layout.
+- **Jalali calendar** The second picker is in Farsi, with a right-to-left layout.
+- **Hijri calendar** The third picker is in Arabic, with a right-to-left layout.
+- **Current date** Each picker highlights the current date in its own calendar system, so the day, the month, and the year differ between them.
+- **Inline date range picker** The date range picker is directly in the page without an input, by using inline display mode.
+- **Start and end fields** Clickable fields for the start and the end appear above the calendar header. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value. Their labels are in the language of the picker.
+- **Header navigation** Clicking the month and year label opens the month and year picker, and the previous and next arrow buttons navigate between months. In the Gregorian picker the label is on the left and the arrows are on the right. In the other two it is the other way around.
+- **Month view** A fixed weekday header displays abbreviated day names, with dates arranged in a grid below. The week starts on Sunday in the Gregorian and the Hijri picker, and on Saturday in the Jalali picker.
+- **Month navigation** Dragging the calendar left or right moves between months.
+- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Both are highlighted in blue, with a light blue band between them. The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
 
 ## Best for
 

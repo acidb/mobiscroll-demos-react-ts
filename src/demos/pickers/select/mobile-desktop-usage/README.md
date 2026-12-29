@@ -19,25 +19,29 @@ When linked to an input, the component will be shown on focus or when someone cl
 
 ## Implementation instructions
 
-- `touchUi` (boolean) is the option that switches all four examples between touch-optimized mobile layout (`true`) and pointer-optimized desktop layout (`false`); it does not change which display mode is used, only how the picker is rendered/positioned within it.
-- `data` is an array of `{ text, value }` objects (e.g. `{ text: 'Atlanta', value: 'atl' }`); JS/jQuery and Angular instead source the same options from a native `<select>`'s `<option value="...">Text</option>` children (Angular can alternatively use `<mbsc-select-option value="...">`).
-- The first example binds the picker to a plain input: React/Vue pass `inputComponent="input"` on `<Select>`/`<MbscSelect>` so the component renders its own bound `<input>`; Angular passes `[inputElement]="myinput"` pointing at a template-referenced `<input #myinput>`; JS/jQuery pass `inputElement: document.getElementById('my-input')`. Focusing or clicking that input opens the picker by default.
-- The second example disables the default open triggers with `showOnClick={false}` / `:showOnClick="false"` / `[showOnClick]="false"` / `showOnClick: false` and `showOnFocus` (same pattern) so the picker only opens from a separate `Show picker` button.
-- Opening on the button click is declarative in React/Vue: a boolean state (`openPicker`/`isPickerOpen`) drives the `isOpen`/`:isOpen` prop, the button's click handler sets it `true`, and the `onClose`/`@close` handler resets it to `false`. It is imperative in Angular and JS/jQuery: Angular keeps a `@ViewChild('picker', { static: false })` reference to the select and calls `pickerInst.open()`; JS/jQuery call `.mobiscroll('getInst')` (jQuery) or capture the return value of `mobiscroll.select(...)` (JS) once to get the instance, then call `.open()` from the button's click handler.
-- The third example binds the picker to a Mobiscroll-styled input instead of a plain one: the trigger input carries the `mbsc-input` attribute/directive (JS/jQuery/Angular) so it renders with Mobiscroll's label/box styling; React/Vue use the same `data`/`touchUi` props without `inputComponent`, since `<Select>`/`<MbscSelect>` renders a Mobiscroll input by default.
-- The fourth example sets `display="inline"` (React/Vue prop, Angular attribute) or `display: 'inline'` (JS/jQuery option) to embed the option list directly on the page with no input and no modal.
-- `.setVal(value, fireChange)` (JS/jQuery instance method) programmatically preselects a value on the picker instance after creation, e.g. `buttonSelect.setVal('atl', true)` on the button-triggered example; the second argument controls whether the picker's `onChange` handling fires for that programmatic update.
+- `data` is an array of `{ text, value }` objects (e.g. `{ text: 'Atlanta', value: 'atl' }`) that defines the option list. All four selects have the same four cities.
+- **Bind to a plain input**: set `inputComponent="input"`, with `className` and `placeholder` in `inputProps`, so the select renders a plain `<input>` instead of its own Mobiscroll input.
+- The picker opens when the input is clicked, and on touch devices also when it gets the focus. This is the default, it needs no option.
+- **Trigger-button only**: set `showOnClick: false` and `showOnFocus: false` so the input no longer opens the picker on its own, and stays editable. A button next to the input opens it.
+- Keep the open state in `useState` and pass it as `isOpen`. Set it to `true` in the `onClick` of the button, and back to `false` in `onClose`.
+- Keep the value in `useState`, starting with `'atl'`. Pass it as `value`, and set it to `ev.value` in `onChange`.
+- **Mobiscroll input**: leave out `inputComponent`, and the select renders its own Mobiscroll input. The demo sets `className`, `inputStyle: 'outline'`, and `placeholder` for it in `inputProps`.
+- **Inline, no input**: set `display: 'inline'` to embed the option list directly on the page with no input and no modal.
+- `touchUi: true` on the third select uses the touch-optimized layout with the wheel everywhere. On the others it isn't set, so its default, `'auto'`, applies: the touch-optimized layout on touch devices, and the pointer-optimized list with a mouse. Where the picker opens and which buttons it has follow it too.
 
 ## What this demo shows
 
-- Shows four single-value select examples in touch and desktop layouts.
-- **Select inputs** The first example opens the picker when the user focuses or clicks a standard input. The second opens it only from the `Show picker` button next to the input. The third uses a Mobiscroll input as the trigger.
-- **Input behavior** In the three input-based examples, the picker opens below the input and closes when the user clicks outside it.
+- Shows four single-value selects with four cities: on a standard input, opened from a button, on a Mobiscroll input, and inline.
+- **Select inputs** The first example opens the picker when the user clicks a standard input, and on touch devices also when the input gets the focus. The second opens it only from the `Show picker` button next to the input. The third uses a Mobiscroll input as the trigger.
+- **Initial value** The input next to the `Show picker` button starts with `Atlanta`. The others start without a value.
+- **Editable input** The input next to the `Show picker` button can be edited too. Typing the exact text of an option selects that option when the input loses the focus.
+- **Input behavior** In the first two examples, the picker opens next to the input with a mouse. On touch devices it opens at the bottom of the screen over a darkened backdrop (in the iOS theme), and in the third example with a mouse too. Clicking outside the picker closes it.
 - **Inline select** The fourth example embeds the picker directly in the page without an input by using inline display mode.
-- **Picker content** The input-based examples show a predefined list of options in a dropdown-style popup. Inline mode displays the options directly on the page.
-- **Hover state** Hovering over an option highlights it in the picker.
-- **Selection** Selecting an option marks it with a checkmark to indicate the current value.
-- **Input value** In the input-based examples, selecting an option updates the associated input with that value.
+- **Picker content** With a mouse, the options are a list. On touch devices, and in the third example on every device, they are a wheel: the option in the middle, on a gray band, is the selected one, and the others are muted.
+- **Hover state** Hovering over an option of a list highlights it with a blue background.
+- **Selection** Selecting an option of a list marks it with a checkmark to indicate the current value. In a popup, it closes the picker too.
+- **Footer actions** A picker with a wheel has a gray `Cancel` button, which discards the change, and a blue `Set` button, which confirms the selection. A list in a popup has no buttons: a selection goes into the input at once.
+- **Input value** In the input-based examples, the input shows the text of the selected option.
 
 ## Best for
 

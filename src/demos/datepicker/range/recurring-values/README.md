@@ -16,29 +16,34 @@ Use the configurator to experiment, build strings and objects that you can grab 
 
 ## Implementation instructions
 
-- A recurring rule is an object with `repeat` (`'daily'`, `'weekly'`, `'monthly'`, or `'yearly'`), an `interval` (repeat every N days/weeks/months/years), and an optional `from`/`until` date range or `count` (number of occurrences); leaving both `until` and `count` out repeats indefinitely.
-- For `'weekly'`, add `weekDays` as a comma-separated string of `'SU','MO','TU','WE','TH','FR','SA'`.
-- For `'monthly'`/`'yearly'`, add `day` for a fixed day-of-month (negative counts back from month end); for `'yearly'` also add `month`. For "nth weekday of the month/year" recurrences, add `weekDays` together with `pos` (the nth occurrence, negative for "from the end").
-- Rules can also be written as an RRULE string (e.g. `'FREQ=WEEKLY;BYDAY=SA;INTERVAL=2'`) instead of the object form.
-- The built rule is passed as `{ recurring: {...} }` entries inside the `invalid` (or `marked`/`colors`/`labels`) array option of the range `Datepicker` (`select="range"`), e.g. `invalid={[{ recurring: { repeat: 'monthly', day: 15, count: 12 } }]}`.
-- Exceptions to a recurring rule are added on the same entry: `recurringException` takes an array of exact dates (strings or Date objects) to skip, and `recurringExceptionRule` takes another recurring-rule object (same shape as above) describing which occurrences to skip.
+- Use `controls: ['calendar']`, `select: 'range'`, and `display: 'inline'`. Pass four entries in the `invalid` array, each one with a `recurring` object instead of a fixed date.
+- **Every day, with exceptions:** `{ recurring: { repeat: 'daily', from, until }, recurringException: [today, tomorrow], recurringExceptionRule: { repeat: 'monthly', day: 10 } }`. `from` is the first day of the current month, and `until` is the last day of the next month. All four dates are calculated from the current date.
+- **Every second Saturday:** `{ recurring: { repeat: 'weekly', weekDays: 'SA', interval: 2 } }`.
+- **The 15th of the month, 12 times:** `{ recurring: { repeat: 'monthly', day: 15, count: 12 } }`.
+- **January 1 of every year:** `{ recurring: { repeat: 'yearly', day: 1, month: 1 } }`.
+- `recurring` supports `repeat` (`'daily'`, `'weekly'`, `'monthly'`, or `'yearly'`), plus: `interval` (repeat every N days/weeks/months/years); `weekDays` (comma-separated day codes `'SU','MO','TU','WE','TH','FR','SA'`, for weekly rules, and together with `pos` for monthly and yearly ones); `weekStart` (the day code of the first day of the week, `'MO'` by default: with an `interval`, it decides which weeks are counted); `day`/`month` (fixed day-of-month / month-of-year, monthly/yearly rules; a negative `day` counts back from the end of the month); `pos` (the nth occurrence of the `weekDays` in the month, negative to count from the end, for "the second Tuesday of every month"-style rules); `count` (stop after N occurrences); `from`/`until` (bound the rule to a date range).
+- Leaving out both `until` and `count` repeats a rule indefinitely. Without `from`, a rule with an `interval` or a `count` starts from the current date.
+- To exclude specific dates from an otherwise-recurring set, add a sibling `recurringException` array of exact dates, as date strings or `Date` objects. The demo uses one of each.
+- To exclude an entire recurring pattern of dates (rather than individual ones), add a sibling `recurringExceptionRule` object with the same shape as `recurring` — any date matching that rule is skipped.
+- A rule and its exceptions live on the same array item, as in the first entry above.
+- `recurring` (and `recurringExceptionRule`) can alternatively be passed as an RRULE string instead of an object, e.g. `'FREQ=WEEKLY;BYDAY=SA;INTERVAL=2'` — `repeat`/`interval`/`weekDays`/`weekStart`/`day`/`month`/`pos`/`count`/`from`/`until` map to `FREQ`/`INTERVAL`/`BYDAY`/`WKST`/`BYMONTHDAY`/`BYMONTH`/`BYSETPOS`/`COUNT`/`DTSTART`/`UNTIL`.
+- By default a range cannot contain a disabled date: after the start is selected, the end can only be selected before the next one. With `inRangeInvalid: true` (not in this demo) the dates in between can be disabled.
+- **Also possible, not in this demo: `marked`, `colors`, and `labels`.** Their entries take the same `recurring`, `recurringException`, and `recurringExceptionRule` properties, to mark, color, or label the days instead of disabling them.
 
 ## What this demo shows
 
-- Shows an interactive recurrence configurator with three selectable sections for defining recurrence rules, excluded dates, and recurring exclusions.
-- **Recurring rule** Displays a selectable row with an input that reflects the currently selected recurrence settings and a dark blue `Edit` button.
-- **Recurring rule popup** Clicking the input or the `Edit` button opens a popup below the input.
-- **Recurrence type** The top of the popup contains a segmented control with `Daily`, `Weekly`, `Monthly`, and `Yearly` options, where the selected option defines the recurrence type.
-- **Repeat interval** Below the segmented control, the popup shows a `Repeat every [input] days` field with helper text explaining that the date repeats every day or every `x` days based on the entered value.
-- **Stop condition** The bottom part of the popup contains a `Stop condition` section with three options for ending the recurrence.
-- **Never stop** Shows an option that repeats the date indefinitely.
-- **Run until date** Shows an option with a date input that opens a date picker and repeats the date until a specific date.
-- **Run until occurrences** Shows an option with a numeric input that repeats the date until it reaches a specified number of occurrences.
-- **Code preview** Next to the recurrence rule configurator, a code snippet updates to show the selected values and how the recurring rule should be configured.
-- **Exclude specific dates** Shows a selectable section for excluding dates from recurring dates with an `Exclude [input] from recurring events` field.
-- **Date exclusion picker** Clicking the exclude input opens a date picker where multiple dates can be selected.
-- **Recurring exclusions** Shows a third selectable section for defining a specific recurring rule for the days to exclude.
-- **Recurring exclusions code preview** Next to this section, a code snippet shows the selected exclusion values and how that recurring rule should be configured.
+- An inline date range picker. Four recurring rules disable some of its dates.
+- **Daily rule with exceptions** Every day from the first day of the current month to the last day of the next month is disabled, except today, tomorrow, and the 10th of each month.
+- **Weekly rule** Every second Saturday is disabled, counted from the current week (it starts on Monday, unless `weekStart` says otherwise).
+- **Monthly rule** The 15th of the month is disabled, for the next 12 times.
+- **Yearly rule** January 1 is disabled in every year.
+- **Disabled values** Disabled dates are pale. They cannot be the start or the end of a range, and a range cannot contain one. The dates of the weekly and the monthly rule stand out from the month after the next one, where the daily rule has ended.
+- **Start and end inputs** Clickable `Start` and `End` fields appear above the calendar header. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value.
+- **Header navigation** The month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.
+- **Month view** A fixed weekday header shows abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
+- **Month navigation** Drag the calendar left or right to move between months.
+- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Both are highlighted in blue, with a light blue band between them. The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. Those that are not disabled can be selected too.
 
 ## Best for
 

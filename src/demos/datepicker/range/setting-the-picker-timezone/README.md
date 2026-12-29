@@ -15,30 +15,34 @@ There are two angles regarding timezones:
 
 ## Implementation instructions
 
-- Timezone conversion requires a `timezonePlugin` backed by one of three external libraries: Day.js (`dayjsTimezone`), Luxon, or Moment Timezone — extend the chosen library with its UTC/timezone plugin(s) first (e.g. `dayjs.extend(utc); dayjs.extend(timezone);`), then set `dayjsTimezone.dayjs = dayjs` (or the Luxon/Moment equivalent) before it's used.
-- Set `dataTimezone` (the timezone the range value is read from/returned in, e.g. `'utc'`) and `displayTimezone` (the timezone the calendar renders in, e.g. `'local'` or an IANA zone name like `'America/New_York'`) on the range `Datepicker` (`select: 'range'`, `controls: ['calendar', 'time']`) along with `timezonePlugin`. Both default to `'local'` when omitted.
-- React imports `dayjsTimezone` from `@mobiscroll/react` and passes `dataTimezone`, `displayTimezone`, and `timezonePlugin` as props; Vue imports it from `@mobiscroll/vue` and binds them with `dataTimezone`/`displayTimezone` (plain strings) plus `:timezonePlugin="dayjsTimezone"`; Angular imports it from `@mobiscroll/angular`, exposes it as a component field, and binds with `dataTimezone`/`displayTimezone` (plain attributes) plus `[timezonePlugin]="myDayjsTimezone"`; JS/jQuery import `mobiscroll.dayjsTimezone` and set `mobiscroll.dayjsTimezone.dayjs = dayjs` before passing `timezonePlugin: mobiscroll.dayjsTimezone` in the options object.
-- `displayTimezone` can be changed at runtime via `.setOptions({ displayTimezone: newZone })` (JS/jQuery) or by updating the bound prop/state — the calendar and its selected range redraw in the new display zone while the underlying `dataTimezone` values are unchanged.
-- Reading the current value with `.getVal()` returns the range's `[start, end]` in `dataTimezone`; the `onChange` handler receives the same timezone-converted values.
-- `invalid`, `marked`, `colors`, and `labels` date-times with no explicit timezone info are interpreted in `dataTimezone` and shown to the user in `displayTimezone`.
+- Use an input-based datepicker with `controls: ['calendar', 'time']` and `select: 'range'`.
+- The timezone conversion needs an external library. The demo uses Day.js: install `dayjs`, and import it with its two plugins, `dayjs/plugin/utc` and `dayjs/plugin/timezone`. Call `dayjs.extend(utc)` and `dayjs.extend(timezone)` before the picker is created.
+- Import `dayjsTimezone` from `@mobiscroll/react`, connect it to the library with `dayjsTimezone.dayjs = dayjs`, and pass it as the `timezonePlugin` prop.
+- Set `dataTimezone: 'utc'`. It is the timezone in which the picker reads and returns the range.
+- Set `displayTimezone: 'local'`. It is the timezone in which the picker shows the dates and times to the user.
+- Both options take `'local'`, `'utc'`, or an IANA timezone name such as `'America/New_York'`. The picker converts between the two by itself.
+- Set both. `displayTimezone` is `'local'` by default, but `dataTimezone` defaults to the `displayTimezone`. With only a `displayTimezone`, dates and times without timezone information are therefore shown as they are, without a conversion.
+- `dataTimezone` stays fixed for the app's storage contract, while `displayTimezone` can be different for each user or session.
+- The value of the range is an array with the start and the end, `[start, end]`. Both are in the `dataTimezone`. The end is `null` while only the start is selected.
+- With a timezone plugin, the picker always returns ISO 8601 strings, whatever the `returnFormat` option says.
+- Keep the range in state (`useState`). Pass it as `value`, and update it in `onChange` from `ev.value`, which is in the `dataTimezone`.
+- **Also possible, not in this demo: changing the display timezone later.** Keep `displayTimezone` in state and pass it as a prop. The picker follows the state. The input and the picker show the same moment in the new timezone, and the returned value doesn't change.
+- **Also possible, not in this demo: another library.** Use Luxon with `luxonTimezone.luxon = luxon`, or Moment Timezone with `momentTimezone.moment = moment`, and pass that object as the `timezonePlugin`.
+- **Also possible, not in this demo: dates in other options.** In `invalid`, `marked`, `colors`, and `labels`, an item with a `start` and an `end` is converted too, unless it has `allDay: true`: without timezone information, both are read in the `dataTimezone` and shown in the `displayTimezone`. A single date (a plain date in `invalid`, `date` in the others) stands for a whole day and isn't converted.
 
 ## What this demo shows
 
-- Configure the timezone used for date and time range selection and display.
-- **Date anf time range picker with inputs** This example opens the range picker when the user focuses or clicks the input.
-- **Input behavior** The range picker opens below the input over a darkened backdrop. Clicking outside the picker closes it. 
-- **Start and end inputs** Clickable inputs appear above the calendar header. The active input has a white background, while the inactive input has a gray background. A clear button appears after a range is selected.
-- **Header navigation** The month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.
-- **Month view** A fixed weekday header shows abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
-- **Month navigation** Drag the calendar left or right to move between months.
-- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Selected days are highlighted in blue. The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
-- **Time selection** Separate scrollable time picker with wheels for hour, minute, and AM/PM is displayed next to the calendar.
-- **Footer actions** The gray `Cancel` button discards the change, while the blue `Set` button confirms the selected date range. Until a range is selected, the `Set` button remains inactive.
-- **Input value** Confirming a date with `Set` displays the selected range in the input using a month, day, and year format.
-- **Data timezone** View the calendar's data timezone, shown as UTC in a non-editable field labeled `Date timezone is:` next to the calendar on the left.
-- **Display timezone** Use the selectable field labeled `Display timezone is:` below the data timezone field to open a timezone picker.
-- **Timezone conversion** Select a different display timezone to update the date and time shown by the picker.
+- An input-based date and time range picker. It shows the dates and times in the local timezone and returns them in UTC.
+- **Input behavior** Clicking the input opens the picker in a popup next to it. Clicking outside the popup closes it.
+- **Start and end fields** Clickable `Start` and `End` fields appear above the calendar header. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value. Clicking the `End` field switches to the end of the range.
+- **Header navigation** Clicking the month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.
+- **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
+- **Month navigation** Dragging the calendar left or right moves between months.
+- **Day cell states** Hovering over a day highlights its number with a gray background. Clicking a day sets the start or the end of the range, depending on which field is active. The start and the end are highlighted in blue, with a light blue band between them. The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
+- **Scroller time picker** Select an exact time from the scroller next to the single-month calendar. Its three columns contain hours from 1 to 12, minutes from 0 to 59, and AM/PM options.
+- **Footer actions** On touch devices the picker opens at the bottom of the screen over a darkened backdrop (in the iOS theme). A gray `Cancel` button discards the change, and a blue `Set` button confirms it. Until a start and an end are selected, the `Set` button remains inactive. With a mouse there are no buttons, because a selection goes into the input at once.
+- **Input value** The selected start and end appear in the input in the local timezone, using a month, day, year, and time format such as `12/10/2026 12:47 AM`.
 
 ## Best for
 

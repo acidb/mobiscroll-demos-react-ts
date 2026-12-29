@@ -16,27 +16,35 @@ While users interact with the UI events like `onChange`, `onSet`, `onInit` ... w
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']` with `select: 'range'` on an input-triggered `Datepicker` (`display: 'anchored'` by default), and set `showRangeLabels: true` to show the clickable start/end labels above the calendar header.
-- Wire the lifecycle hooks: `onActiveDateChange`, `onCancel`, `onCellClick`, `onCellHoverIn`, `onCellHoverOut`, `onChange`, `onClose`, `onDestroy`, `onInit`, `onLabelClick`, `onOpen`, `onPageChange`, `onPageLoaded`, `onPageLoading`, `onTempChange`. React/JS/jQuery handlers receive `(event, inst)`; Angular binds via `(onX)="onX($event)"` receiving `$event`; Vue binds via kebab-case `@active-date-change`, `@cancel`, `@cell-click`, `@cell-hover-in`, `@cell-hover-out`, `@change`, `@close`, `@destroy`, `@init`, `@label-click`, `@open`, `@page-change`, `@page-loaded`, `@page-loading`, `@temp-change`.
-- `onCellClick`/`onCellHoverIn`/`onCellHoverOut`/`onLabelClick` fire because this is a calendar-grid (month view) range picker, unlike a scroller-only view with no day cells to hover/click.
-- Each hook handler fires with the described event name; the firing order and frequency reflect which user interactions (hovering, clicking, dragging between months) and API calls trigger which hook.
-- Calling `.setVal(null)` programmatically fires `onChange` and clears the selected range; calling `.open()` programmatically fires `onOpen`.
-- Confirming a range selection displays the start and end dates in the input using the picker's default date format.
+- Use an input-based datepicker with `controls: ['calendar']`, the default, and `select: 'range'`.
+- No `display` is set: with a mouse the picker opens in a popup next to the input, on touch devices at the bottom of the screen (in the iOS theme).
+- The clickable start and end fields above the calendar header are there by default (`showRangeLabels`).
+- Give the picker a stacked label and a box-style input: `label: 'Range'`, `labelStyle: 'stacked'`, `inputStyle: 'box'`, and a `placeholder`.
+- Wire the lifecycle hooks as props: `onActiveDateChange`, `onCancel`, `onCellClick`, `onCellHoverIn`, `onCellHoverOut`, `onChange`, `onClose`, `onDestroy`, `onInit`, `onLabelClick`, `onOpen`, `onPageChange`, `onPageLoaded`, `onPageLoading`, and `onTempChange`. Each handler receives `(args, inst)`: the data of the event, and the instance of the picker.
+- `onInit` fires when the picker is created, and `onDestroy` when it is removed. `onOpen` fires when it opens, and `onClose` when it closes. `onCancel` fires too when it is closed with the `Cancel` button or by a click outside.
+- Note the distinction between `onChange` (the value changes) and `onTempChange` (the selection in the picker changes). With a `Set` button, the default on touch devices, `onTempChange` fires at each selection, and `onChange` only when `Set` confirms it. With a mouse there is no `Set` button, so both fire at each selection.
+- With a mouse, `onChange` therefore fires after the start is selected, and again after the end. The value is an array, `[start, end]`, and the end is `null` until it is selected.
+- `onActiveDateChange` fires when the picker changes between selecting the start and the end, also when it is created.
+- `onCellClick`, `onCellHoverIn`, and `onCellHoverOut` fire for the days of the calendar. The hover events need a mouse. They are there because this is a calendar-grid (month view) range picker, unlike a scroller-only view with no day cells.
+- `onPageLoading` and `onPageLoaded` fire when the calendar opens and each time the month changes. `onPageChange` fires only when the month changes.
+- `onLabelClick` fires only when the calendar has `labels`. This demo has none.
+- **Also possible, not in this demo: opening the picker from code.** Set `isOpen: true`. It fires `onOpen`, the same as a click on the input. Set `isOpen` back to `false` in `onClose`. Closing it with `isOpen: false` from code fires neither `onClose` nor `onCancel`. While `isOpen` is set, also to `false`, a click on the input doesn't open the picker by itself. A value that is set from code doesn't fire `onChange`. A new range fires `onTempChange` instead.
+- The selected start and end appear in the input in the picker's default date format, `MM/DD/YYYY`.
 
 ## What this demo shows
 
-- Shows a date range picker example for selecting a start and end date from a monthly calendar.
-- **Date range picker with inputs** This example opens the range picker when the user focuses or clicks a standard input. Below the input there is a Clear and a Show button, the first clears the selected range and the second button opens the range picker.
-- **Input behavior** The range picker opens at the bottom of the container over a darkened backdrop. Clicking outside the picker closes it. 
-- **Start and end inputs** Clickable inputs appear above the calendar header. The active input has a white background, while the inactive input has a gray background. A clear button appears after a range is selected.
+- Shows a date range picker example for selecting a start and end date from a monthly calendar, with a handler for each of its lifecycle events.
+- **Event handlers** The demo has a handler for each event, as a place for your own code. The handlers are empty, so nothing is displayed when an event fires.
+- **Date range picker with inputs** This example opens the range picker when the user clicks a standard input. The label of the input is `Range`.
+- **Input behavior** The range picker opens in a popup next to the input. With a mouse, selecting the end of the range closes the popup. Clicking outside the popup closes it too.
+- **Start and end inputs** Clickable `Start` and `End` fields appear above the calendar header. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value.
 - **Header navigation** The month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.
 - **Month view** A fixed weekday header shows abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
 - **Month navigation** Drag the calendar left or right to move between months.
-- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Selected days are highlighted in blue. The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
-- **Footer actions** In the input-based examples, the gray `Cancel` button discards the change, while the blue `Set` button confirms the selected date range. Until a range is selected, the `Set` button remains inactive.
-- **Input value** In the input-based examples, confirming a date with `Set` displays the selected range in the input using a month, day, and year format.
-- **Event log** An Event log panel is shown on the left and lists the lifecycle events fired during interactions such as event creation, hover, drag, and similar actions.
+- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Both are highlighted in blue, with a light blue band between them. The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
+- **Footer actions** On touch devices the picker opens at the bottom of the screen over a darkened backdrop (in the iOS theme). A gray `Cancel` button discards the change, and a blue `Set` button confirms the selected date range. Until a range is selected, the `Set` button remains inactive. With a mouse there are no buttons, because a selection goes into the input at once.
+- **Input value** The selected range appears in the input in a month, day, and year format, such as `01/12/2027 - 01/15/2027`.
 
 ## Best for
 

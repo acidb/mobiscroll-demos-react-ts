@@ -15,24 +15,27 @@ There are two angles regarding timezones:
 
 ## Implementation instructions
 
-- Load Day.js with its `utc` and `timezone` plugins, call `dayjs.extend(utc)` and `dayjs.extend(timezone)`, then set `dayjsTimezone.dayjs = dayjs` before initializing the picker. In React/Angular/Vue, `dayjsTimezone` is imported directly from the framework package (e.g. `@mobiscroll/react`); in JS/jQuery it's `mobiscroll.dayjsTimezone`, referencing the plugins via `window.dayjs_plugin_utc`/`window.dayjs_plugin_timezone`.
-- Use `controls: ['datetime']` with `timezonePlugin` set to that `dayjsTimezone` object (`timezonePlugin={dayjsTimezone}` in React/Vue, `[timezonePlugin]="myDayjsTimezone"` in Angular, `timezonePlugin: mobiscroll.dayjsTimezone` in JS/jQuery), plus `dataTimezone` (the timezone the underlying value is stored/returned in, e.g. `'utc'`) and `displayTimezone` (the timezone the picker UI shows dates/times in, e.g. `'local'` or an IANA zone string like `'America/New_York'`).
-- `dataTimezone` stays fixed for the app's storage contract while `displayTimezone` can be changed per user/session.
-- `displayTimezone` can be changed at runtime via `setOptions({ displayTimezone })` — accepting `'local'` or an IANA zone string (e.g. `'America/New_York'`, `'utc'`, `'Europe/London'`) — to re-render the picker's wheels in the newly selected zone without touching `dataTimezone`.
-- Read the underlying (data-timezone) value from the change event: React binds `value`/`onChange` and reads `ev.value`; Angular/Vue bind via `[(ngModel)]`/`v-model`; JS/jQuery call `inst.getVal()` inside the `onChange` callback. The picker handles the conversion between the data and display timezones transparently.
+- Use an input-based datepicker with `controls: ['datetime']`.
+- The timezone conversion needs an external library. The demo uses Day.js: install `dayjs`, and import it with its two plugins, `dayjs/plugin/utc` and `dayjs/plugin/timezone`. Call `dayjs.extend(utc)` and `dayjs.extend(timezone)` before the picker is created.
+- Import `dayjsTimezone` from `@mobiscroll/react`, connect it to the library with `dayjsTimezone.dayjs = dayjs`, and pass it as the `timezonePlugin` prop.
+- Set `dataTimezone: 'utc'`. It is the timezone in which the picker reads and returns the value.
+- Set `displayTimezone: 'local'`. It is the timezone in which the picker shows the dates and times to the user.
+- Both options take `'local'`, `'utc'`, or an IANA timezone name such as `'America/New_York'`. The picker converts between the two by itself.
+- Set both. `displayTimezone` is `'local'` by default, but `dataTimezone` defaults to the `displayTimezone`. With only a `displayTimezone`, dates and times without timezone information are therefore shown as they are, without a conversion.
+- `dataTimezone` stays fixed for the app's storage contract, while `displayTimezone` can be different for each user or session.
+- With a timezone plugin, the picker always returns ISO 8601 strings, whatever the `returnFormat` option says.
+- Keep the value in state (`useState`). Pass it as `value`, and update it in `onChange` from `ev.value`, which is in the `dataTimezone`.
+- **Also possible, not in this demo: changing the display timezone later.** Keep `displayTimezone` in state and pass it as a prop. The picker follows the state. The input and the picker show the same moment in the new timezone, and the returned value doesn't change.
+- **Also possible, not in this demo: another library.** Use Luxon with `luxonTimezone.luxon = luxon`, or Moment Timezone with `momentTimezone.moment = moment`, and pass that object as the `timezonePlugin`.
 
 ## What this demo shows
 
-- Configure the timezone used for date and time selection and display.
-- **Date and time picker** The example opens the picker when the user focuses or clicks the input.
-- **Input behavior** The picker opens at the bottom of the container over a darkened backdrop. Clicking outside the picker closes it.
+- An input-based date and time picker. It shows the dates and times in the local timezone and returns them in UTC.
+- **Input behavior** Clicking the input opens the picker in a popup next to it. Clicking outside the popup closes it.
 - **Date and time selection** Separate scrollable wheels for the date, hour, minute, and AM/PM. The current date is labeled `Today`, while other dates use an abbreviated day, month, and date format.
 - **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
-- **Footer actions** In the input-based examples, the gray `Cancel` button discards the change, while the blue `Set` button confirms the selected date.
-- **Input value** In the input-based examples, confirming a date with `Set` displays the selected value in the input using a month, day, and year format.
-- **Data timezone** View the calendar's data timezone, shown as UTC in a non-editable field labeled `Date timezone is:` next to the calendar on the left.
-- **Display timezone** Use the selectable field labeled `Display timezone is:` below the data timezone field to open a timezone picker.
-- **Timezone conversion** Select a different display timezone to update the date and time shown by the picker.
+- **Footer actions** On touch devices the picker opens at the bottom of the screen over a darkened backdrop (in the iOS theme). A gray `Cancel` button discards the change, and a blue `Set` button confirms it. With a mouse there are no buttons, because a selection goes into the input at once.
+- **Input value** The selected date and time appear in the input in the local timezone, using a month, day, year, and time format such as `12/10/2026 12:47 AM`.
 
 ## Best for
 

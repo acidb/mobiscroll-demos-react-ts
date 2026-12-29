@@ -19,23 +19,29 @@ When linked to an input, the component will be shown on focus or when someone cl
 
 ## Implementation instructions
 
-- Four separate `Datepicker` instances, all using `controls: ['date']` (wheel-style, not the month-grid `calendar` control).
-- The first attaches to a plain input and opens on focus/click by default (no extra options beyond `controls`).
-- Setting `showOnClick: false` and `showOnFocus: false` prevents the picker from opening via the input; it can then only be opened programmatically: React drives it with an `isOpen` prop plus `onClose` handler, Angular binds `[isOpen]` and resets it in `(onClose)`, Vue binds `:isOpen` and resets it in `@close`, and JavaScript and jQuery call `open()` on the instance. An initial value can be seeded without opening the picker via `onInit: (event, inst) => inst.setVal(new Date(), true)`.
-- The third attaches to an `mbsc-input`-styled input (`inputComponent="input"` in React) and opens on focus/click like the first, just with the styled input treatment.
-- The fourth embeds the picker directly with `display: 'inline'` and no associated input.
-- `touchUi` (true by default on touch devices) determines whether the picker renders as scroller wheels (`true`) or dropdowns/desktop rendering (`false`).
+- Four separate date pickers, all with `controls: ['date']` (wheel-style, not the month-grid `calendar` control).
+- Put a short, muted caption above each example that says how its picker is used.
+- **Bind to a plain input**: set `inputComponent="input"`, with `className` and `placeholder` in `inputProps`, so the picker renders a plain `<input>` instead of its own Mobiscroll input.
+- The picker opens when the input is clicked, and on touch devices also when it gets the focus. This is the default, it needs no option.
+- **Trigger-button only**: set `showOnClick: false` and `showOnFocus: false` so the input no longer opens the picker on its own. A button next to the input opens it.
+- Keep the open state in `useState` and pass it as `isOpen`. Set it to `true` in the `onClick` of the button, and back to `false` in `onClose`.
+- This picker starts without a value. To start with one, set `defaultValue`, for example to `new Date()`.
+- **Mobiscroll-styled input**: leave out `inputComponent`, and the picker renders its own Mobiscroll input. The demo sets `className`, `inputStyle: 'box'`, and `placeholder` for it in `inputProps`.
+- **Inline, no input**: set `display: 'inline'` to embed the wheels directly in the page.
+- `touchUi` isn't set in the demo, so its default, `'auto'`, applies: the touch-optimized layout on touch devices, and the pointer-optimized layout with a mouse. Set it to `true` or `false` to use one of them everywhere. The date is on wheels in both. In the iOS theme, the touch-optimized wheels are rounded, with faded neighboring values. The pointer-optimized ones are flat lists.
 
 ## What this demo shows
 
-- Shows four wheel-style date picker configurations for selecting a single date in touch and desktop layouts.
-- **Date picker with inputs** The first example opens the picker when the user focuses or clicks a standard input. The second opens it only from the `Show picker` button next to the input. The third uses a Mobiscroll input.
-- **Input behavior** In the three input-based examples, the picker opens at the bottom of the container over a darkened backdrop. Clicking outside the picker closes it.
+- Four wheel-style date picker configurations for selecting a single date: on a standard input, opened from a button, on a Mobiscroll input, and inline.
+- **Captions** A short, muted caption above each example says how its picker is used.
+- **Date picker with inputs** The first example opens the picker when the user clicks a standard input, and on touch devices also when the input gets the focus. The second opens it only from the `Show picker` button next to the input. The third uses a Mobiscroll input.
+- **Initial value** All four pickers start without a value.
+- **Input behavior** In the three input-based examples, the picker opens in a popup next to the input with a mouse. On touch devices it opens at the bottom of the screen over a darkened backdrop (in the iOS theme). Clicking outside the picker closes it.
 - **Inline date picker** The fourth example embeds the picker directly in the page without an input by using inline display mode.
-- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, while neighboring values remain visually subdued.
+- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, with the neighboring values above and below them.
 - **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
-- **Footer actions** In the input-based examples, the gray `Cancel` button discards the change, while the blue `Set` button confirms the selected date.
-- **Input value** In the input-based examples, confirming a date with `Set` displays the selected value in the input using a month, day, and year format.
+- **Footer actions** On touch devices, the input-based pickers have a gray `Cancel` button, which discards the change, and a blue `Set` button, which confirms the selected date. With a mouse there are no buttons: a selection goes into the input at once, and clicking outside the picker closes the picker.
+- **Input value** In the input-based examples, the selected date appears in the input in a month, day, and year format.
 - **Selection pattern** The wheel interface provides an alternative to selecting a date from a calendar grid.
 
 ## Best for

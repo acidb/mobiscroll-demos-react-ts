@@ -25,29 +25,28 @@ The passed date-times can also contain timezone data which requires a `timezoneP
 
 ## Implementation instructions
 
-- `controls` can be set to `['calendar']` (Date), `['time']` (Time), or `['calendar', 'time']` (Date & time) to switch the single `Datepicker` instance between three modes.
-- Only one of `invalid` (disables the listed dates/times, everything else stays selectable) or `valid` (only the listed dates/times are selectable) is set at a time — the other is passed as `undefined` via `setOptions`.
-- Specific days can be added to `invalid`/`valid` as an array of `'YYYY-MM-DD'` date strings.
-- Recurring rules can be added to `invalid`/`valid`, e.g. weekends (`{ recurring: { repeat: 'weekly', weekDays: 'SA,SU' } }`), weekdays (`{ recurring: { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' } }`), holidays as yearly rules (`{ recurring: { repeat: 'yearly', day: 24, month: 12 } }`, `{ recurring: { repeat: 'yearly', day: 31, month: 12 } }`), and first/last of month (`{ recurring: { repeat: 'monthly', day: 1 } }`, `{ recurring: { repeat: 'monthly', day: -1 } }` — a negative `day` counts back from the end of the month).
-- A `{ start, end }` range (formatted as `'YYYY-MM-DD'` strings, via `select: 'range'`) can also be added to `invalid`/`valid`.
-- Exact times can be added to `invalid`/`valid` as `{ start: time, end: time, recurring: { repeat: 'daily' } }` entries.
-- Time ranges can be added to `invalid`/`valid` as `{ start, end, recurring: { repeat: 'daily' } }` entries.
-- In date & time mode, full ISO 8601 datetime strings and `start - end` datetime pairs produce `{ start, end }` objects with no `recurring` (or `{ start: time, end: time, recurring: { repeat: 'daily' } }` when only a time-of-day is given).
-- Changes are applied by calling `.setOptions({ invalid: [...] })` or `.setOptions({ valid: [...] })` on the calendar instance.
-- Dates/times covered by `invalid` render disabled and cannot be selected; when `valid` is set, only the listed dates/times remain selectable.
+- Use a datepicker with `controls: ['calendar']` and `display: 'inline'`.
+- List the dates that cannot be selected in the `invalid` option. Everything else stays selectable. The demo uses `invalid` only, with all of the following entries in one array.
+- **Two single days:** two days before and two days after today, as `'YYYY-MM-DD'` date strings.
+- **Weekends:** a recurring rule, `{ recurring: { repeat: 'weekly', weekDays: 'SA,SU' } }`.
+- **Holidays:** December 24 and December 31 as yearly rules, `{ recurring: { repeat: 'yearly', day: 24, month: 12 } }` and `{ recurring: { repeat: 'yearly', day: 31, month: 12 } }`.
+- **First and last day of every month:** `{ recurring: { repeat: 'monthly', day: 1 } }` and `{ recurring: { repeat: 'monthly', day: -1 } }` — a negative `day` counts back from the end of the month.
+- **Two date ranges:** `{ start, end }` objects with `'YYYY-MM-DD'` strings, from 12 to 6 days before today and from 6 to 12 days after today.
+- Dates covered by `invalid` render disabled and cannot be selected.
+- To change the dates later, change the `invalid` option: set it to a new array.
+- **Also possible, not in this demo: `valid`.** It takes the same entries as `invalid`, but only the listed dates/times are selectable, e.g. weekdays (`{ recurring: { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' } }`). Set only one of `invalid` and `valid` at a time. If you change from one to the other later, set the other to `undefined`.
+- **Also possible, not in this demo: times.** Set `controls` to `['time']` (Time) or `['calendar', 'time']` (Date & time). Add exact times to `invalid`/`valid` as `{ start: time, end: time, recurring: { repeat: 'daily' } }` entries, with the same time (such as `'11:30'`) for both, and time ranges as `{ start, end, recurring: { repeat: 'daily' } }` entries.
+- **Also possible, not in this demo: dates with times.** In date & time mode, use full ISO 8601 datetime strings (such as `'2027-03-10T09:00'`) in `{ start, end }` objects with no `recurring`: the same string twice for one exact time, two different ones for a range.
 
 ## What this demo shows
 
-- A segmented control switches between a date picker, selected by default, a time picker, and a date and time picker. Each mode demonstrates how to disable values relevant to that picker.
+- A calendar is displayed directly on the page, with one month at a time. It shows several ways to disable dates together.
 - **Header navigation** The month and year label in the upper-left corner opens month and year selection controls. The previous and next arrow buttons on the right move between months.
 - **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
 - **Month navigation** Users can also change the displayed month by dragging the calendar left or right.
 - **Day cell states** Hovering over a day gives its number a gray background. Selecting a day gives its number a blue background. The current date is highlighted by default and remains blue when another date is selected.
-- **Disabled values** Disabled dates cannot be selected in the date picker or the date and time picker. Disabled times cannot be selected in the time pickers.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to the corresponding month.
-- **Date and time picker** In date and time mode, a scroller-based time picker appears beside the single-month calendar. Separate wheels provide hours from 1 to 12, minutes from 0 to 59, and AM/PM selection.
-- **Time picker** In time picker mode, separate scroller wheels provide hours from 1 to 12, minutes from 0 to 59, and AM/PM selection.
-- **Control panel** Below the picker-mode segmented control, users can switch between defining invalid values, selected by default, and setting valid rules. They can configure exact dates, recurring dates such as weekends or holidays, and one or more date ranges.
+- **Disabled values** Disabled dates are pale and cannot be selected. They are two single days (two days before and two days after today), the weekends, December 24 and 31, the first and last day of every month, and two date ranges (from 12 to 6 days before today, and from 6 to 12 days after today).
+- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one that is not disabled navigates to the corresponding month.
 
 ## Best for
 

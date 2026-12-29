@@ -24,8 +24,10 @@ For a time grid use the `controls: ['timegrid']` instead of `'time'`.
 
 ## Implementation instructions
 
+- Use two independent datepickers, one for each example.
 - **Scroller time picker**: set `controls: ['calendar', 'time']` and `display: 'inline'` to pair the calendar with a scrollable time list (hours, minutes, AM/PM wheels).
-- **Time grid picker**: set `controls: ['calendar', 'timegrid']` and `display: 'inline'` to pair the calendar with a fixed-interval time grid instead of the scroller.
+- **Time grid picker**: set `controls: ['calendar', 'timegrid']` and `display: 'inline'` to pair the calendar with a fixed-interval time grid instead of the scroller. Without any other option, the slots are 30 minutes apart.
+- **Also possible, not in this demo: another interval.** `stepMinute` sets the minutes between the slots of the time grid, e.g. `stepMinute: 15`.
 
 ## What this demo shows
 
@@ -35,8 +37,9 @@ For a time grid use the `controls: ['timegrid']` instead of `'time'`.
 - **Month navigation** The month can be changed by clicking and dragging the calendar left or right.
 - **Day cell states** Hovering a day highlights the day number with a gray background. Selecting a day highlights the day number with a blue background. The current date is highlighted by default and remains blue when the user selects another date.
 - **Adjacent months** Dates from the previous and next months appear with a muted style. Selecting one navigates the calendar to the corresponding month. 
-- **Scroller time picker** The first example places a scroller-based time picker next to the single-month calendar. Its three rows contain hours from 1 to 12, minutes from 0 to 59, and AM/PM options. Users scroll each row to select an exact time.
-- **Time grid picker** The second example places a time grid next to the single-month calendar. It presents 30-minute time slots from 12:00 AM through 12:00 PM.
+- **Scroller time picker** The first example places a scroller-based time picker next to the single-month calendar. Its three wheels contain hours from 1 to 12, minutes from 00 to 59, and AM/PM options. Users scroll each wheel to select an exact time.
+- **Time grid picker** The second example places a time grid next to the single-month calendar. It presents 30-minute time slots from 12:00 AM through 11:30 PM.
+- **Narrow screens** On a phone, the time picker and the time grid are below the calendar.
 
 ## Best for
 

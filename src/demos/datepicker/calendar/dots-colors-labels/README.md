@@ -22,23 +22,29 @@ Use the `onPageLoading` lifecycle event to load the data runtime. You can [learn
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']` and `display: 'inline'`.
-- **Marked days**: pass an array to `marked`, each entry with `date` (or a `recurring` rule) and `color` — renders as one or more small colored dots below the date. Multiple entries can share the same `date` to show several dots.
-- **Cell backgrounds / highlighted days**: pass an array to `colors`, each entry with `date` (or `recurring`) and either `background` (rectangular cell background color) or `highlight` (circular highlight around the day number) — an entry can set both on the same date.
-- **Labels**: pass an array to `labels`, each entry with `date` (or `recurring`), `title`, and `color`/`textColor` — renders a colored text label below the date.
-- `marked`, `colors`, and `labels` can each be set/cleared independently via `setOptions`. `marked` and `labels` both render below the day number and would visually compete for space if combined, though nothing prevents setting both directly via the API.
+- Use `controls: ['calendar']` and `display: 'inline'` for all three calendars. Each of them sets one of the options `marked`, `colors` and `labels`.
+- **Marked days**: pass an array to `marked`, each entry with `date` (or a `recurring` rule) and `color` — renders as one or more small colored dots below the date. Multiple entries can share the same `date` to show several dots. Without `color`, the dot has the default color of the theme.
+- **Cell backgrounds**: pass an array to `colors`, each entry with `date` (or `recurring`) and `background` (rectangular cell background color).
+- **Also possible, not in this demo:** `highlight` instead of `background` gives a circular highlight around the day number. An entry can also set both.
+- **Labels**: pass an array to `labels`, each entry with `date` (or `recurring`), `title`, and `color` — renders a colored text label below the date.
+- **Also possible, not in this demo:** `textColor` sets the color of the label's text.
+- `marked` and `labels` are mutually exclusive — set one or the other, since both render in the same place below the date number. When both are set, only the labels are shown. `colors` can be combined with either.
 - All three options (`marked`, `colors`, `labels`) accept a `recurring` object instead of a fixed `date` for repeating entries, e.g. `{ recurring: { repeat: 'yearly', month: 5, day: 1 } }`.
+- For several days in a row, use `start` and `end` instead of `date`, as the demo does from the 15th to the 18th of the next month. The last day is included.
+- **Also possible, not in this demo: changes at runtime.** Set the `marked`, `colors`, or `labels` option to a new array. Each option can be set independently, and `null` clears it.
 
 ## What this demo shows
 
-- This inline examples demonstrate different ways how to hilight or mark dates on the date picker calendar. 
+- These inline examples demonstrate different ways to highlight or mark dates on the date picker calendar. The three calendars are next to each other, or below each other on a narrow screen.
 - **Header navigation** The month and year label in the top left opens a month and year picker. The blue previous and next arrow buttons on the right navigate between months.
 - **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with the dates arranged in a grid below it.
 - **Month navigation** The month can be changed by clicking and dragging the calendar left or right.
 - **Day cell states** Hovering a day highlights the day number with a gray background. Selecting a day highlights the day number with a blue background. The current date is highlighted by default and remains blue when the user selects another date.
-- **Adjacent months** Dates from the previous and next months appear with a muted style. Selecting one navigates the calendar to the corresponding month. 
-- **Background and highlight settings** The `Set the background & highlight specific or recurring dates` panel contains two switches, both disabled by default. `Show cell backgrounds` adds rectangular background colors to configured dates, while `Show highlighted days` adds circular background colors.
-- **Marked days and label settings** The `Marked days & labels are mutually exclusive` panel provides three options. `Show marked days` is selected by default and displays one or more colored dots below configured dates. `Show labels` displays colored labels below configured dates. `Don't show marked days and labels` hides both dots and labels.
+- **Adjacent months** Dates from the previous and next months appear with a muted style. Selecting one navigates the calendar to the corresponding month.
+- **Marked days** The `Marked days` calendar displays one or more colored dots below configured dates, for example four dots on the 13th of the current month.
+- **Colored days** The `Colored days` calendar adds rectangular background colors to configured dates, filling the whole cell.
+- **Labels** The `Labels` calendar displays colored labels with a short text below configured dates, such as `Concert` on the 3rd of the current month.
+- **Ranges and recurring dates** Each calendar also has an entry for four days in a row, from the 15th to the 18th of the next month (`Conference` in the `Labels` calendar), and entries that repeat every year, such as December 25.
 
 ## Best for
 

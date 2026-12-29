@@ -14,22 +14,25 @@ Dynamically switching between single, multiple or range select can be done with 
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']`, `display: 'inline'`, and `selectMultiple: true` to allow selecting more than one date.
-- Options below can be updated at runtime via `setOptions` on a single instance.
-- Set `defaultSelection` to an array of `Date` objects to pre-select dates on load (this demo pre-selects the 4th, 15th, and 27th of the current month).
-- `selectMax` can be set to a number (e.g. `10`) to cap how many dates can be selected at once — once the cap is reached, further clicks stop adding new dates until one is deselected. Unset by default (no cap).
-- `selectCounter: true` shows a "N selected" style counter in the calendar header.
-- `headerText` can be set to a custom string (e.g. `'Pick up to 5 days'`) to show fixed instructional text in the header instead of a live counter.
-- `selectCounter` and `headerText` both occupy the same header area, so typically only one is set at a time.
+- Use `controls: ['calendar']`, `display: 'inline'`, and `selectMultiple: true` to allow selecting more than one date. The demo has three separate calendars.
+- The first calendar sets nothing else, so the number of dates has no limit.
+- The second calendar sets `selectMax: 5` to cap how many dates can be selected at once — once the cap is reached, further clicks stop adding new dates until one is deselected. Unset by default (no cap).
+- The second calendar also sets `headerText: 'Pick up to 5 days'` to show a fixed instructional text in the header.
+- The third calendar sets `selectCounter: true` to show a live "N selected" style counter in the header.
+- `selectCounter` and `headerText` both occupy the same header area, so set only one at a time. If both are set, the counter is shown.
+- **Also possible, not in this demo: preselected dates.** Set `defaultSelection` to an array of dates to show them as selected when the calendar has no value yet. It is only a preselection, it does not set the value.
+- **Also possible, not in this demo: changing the options later.** `selectMultiple`, `selectMax`, `selectCounter`, and `headerText` can change while the calendar is on the page. The calendar follows the new values.
 
 ## What this demo shows
 
-- **Multiple date selection** The `selectMultiple` option lets users select more than one date in a single session.
-- **Any number of dates** Without a selection limit, users can select as many dates as needed.
-- **Maximum selection limit** The `selectMax` option limits the number of selected dates. Once the limit is reached, additional taps are ignored.
-- **Selection counter** The `selectCounter` option displays a localized selection count, such as "3 dates selected," in the header and updates it as dates are selected.
-- **Custom header text** The `headerText` option replaces the default header content with custom text, such as "Pick up to 5 days."
-- **Selection without a header count** When neither `selectCounter` nor `headerText` is set, highlighted dates in the calendar grid indicate the current selection.
+- Three inline monthly calendars demonstrate selecting several dates: without a limit, with a limit, and with a counter.
+- **Layout** The calendars are below each other.
+- **Multiple date selection** The `selectMultiple` option lets users select more than one date. Selecting a date again removes it from the selection.
+- **Any number of dates** The first calendar has no selection limit, so users can select as many dates as needed.
+- **Maximum selection limit** In the second calendar, the `selectMax` option limits the number of selected dates to 5. Once the limit is reached, additional taps are ignored until a date is deselected.
+- **Selection counter** In the third calendar, the `selectCounter` option displays a localized selection count, such as `3 selected`, in the header and updates it as dates are selected or deselected.
+- **Custom header text** In the second calendar, the `headerText` option shows a custom text in the header: `Pick up to 5 days`.
+- **Selection without a header count** The first calendar sets neither `selectCounter` nor `headerText`, so only the highlighted dates in the calendar grid indicate the current selection.
 
 ## Best for
 

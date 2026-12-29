@@ -21,25 +21,25 @@ Having invalids set up correctly not just enhances the UX, but improves performa
 
 ## Implementation instructions
 
-- **Picker mode** The single `Datepicker` instance's `controls` value can be changed at runtime between `['date']`, `['time']`, `['timegrid']`, and `['datetime']` via `setOptions`.
-- **Invalid vs. valid** `invalid` disables listed dates/times (everything else stays selectable); `valid` restricts selection to only the listed dates/times. Only one of `invalid`/`valid` is set at a time — the other is passed as `undefined` via `setOptions`.
-- **Exact dates** Individual dates for `invalid`/`valid` are passed as `'YYYY-MM-DD'` strings (formattable via `mobiscroll.formatDate`).
-- **Recurring dates** Recurring rule entries can be combined in the `invalid`/`valid` array, e.g. weekends `{ recurring: { repeat: 'weekly', weekDays: 'SA,SU' } }`, weekdays `{ recurring: { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' } }`, holidays as two yearly rules `{ recurring: { repeat: 'yearly', day: 24, month: 12 } }` / `{ recurring: { repeat: 'yearly', day: 31, month: 12 } }`, and first/last of month `{ recurring: { repeat: 'monthly', day: 1 } }` / `{ recurring: { repeat: 'monthly', day: -1 } }` (a negative `day` counts back from the end of the month).
-- **Date ranges** A range entry is passed as a `{ start, end }` pair (e.g. formatted `'YYYY-MM-DD'`) merged into the `invalid`/`valid` array.
-- **Exact times** In time-list mode, individual times (e.g. `'11:30'`, `'18:00'`) each become `{ start: time, end: time, recurring: { repeat: 'daily' } }` entries.
-- **Time ranges** `start - end` time-of-day pairs (e.g. `'13:00 - 14:00'`) become `{ start, end, recurring: { repeat: 'daily' } }` entries; the same exact-time/time-range entry shapes apply independently for time-grid mode (`timegrid`).
-- **Exact datetimes and datetime ranges** In date & time mode, full ISO 8601 datetime strings (e.g. `'2022-04-28T09:00'`) and `start - end` datetime pairs produce `{ start, end }` objects, or, when only a time-of-day is given, `{ start: time, end: time, recurring: { repeat: 'daily' } }`.
-- The `invalid`/`valid` array (and `controls`, when switching mode) can be updated at runtime via `.setOptions({ invalid: [...] })`, `.setOptions({ valid: [...] })`, and `.setOptions({ controls: [...] })` on the datepicker instance.
-- Dates/times covered by `invalid` render disabled and cannot be selected; when `valid` is set, only the listed dates/times remain selectable.
+- Use a datepicker with `controls: ['date']` and `display: 'inline'`. `['date']` shows a month, a day, and a year wheel.
+- List the dates that cannot be selected in the `invalid` option. Everything else stays selectable. The demo uses `invalid` only, with all of the following entries in one array.
+- **Two single days:** two days before and two days after today, as `'YYYY-MM-DD'` date strings.
+- **Weekends:** a recurring rule, `{ recurring: { repeat: 'weekly', weekDays: 'SA,SU' } }`.
+- **Holidays:** December 24 and December 31 as yearly rules, `{ recurring: { repeat: 'yearly', day: 24, month: 12 } }` and `{ recurring: { repeat: 'yearly', day: 31, month: 12 } }`.
+- **First and last day of every month:** `{ recurring: { repeat: 'monthly', day: 1 } }` and `{ recurring: { repeat: 'monthly', day: -1 } }` — a negative `day` counts back from the end of the month.
+- **Two date ranges:** `{ start, end }` objects with `'YYYY-MM-DD'` strings, from 12 to 6 days before today and from 6 to 12 days after today.
+- Dates covered by `invalid` render disabled and cannot be selected.
+- To change the dates later, change the `invalid` option: set it to a new array.
+- **Also possible, not in this demo: `valid`.** It takes the same entries as `invalid`, but only the listed dates/times are selectable, e.g. weekdays (`{ recurring: { repeat: 'weekly', weekDays: 'MO,TU,WE,TH,FR' } }`). Set only one of `invalid` and `valid` at a time. If you change from one to the other later, set the other to `undefined`.
+- **Also possible, not in this demo: times.** Set `controls` to `['time']` (time wheels) or `['timegrid']` (a grid of times). Add exact times to `invalid`/`valid` as `{ start: time, end: time, recurring: { repeat: 'daily' } }` entries, with the same time (such as `'11:30'`) for both, and time ranges as `{ start, end, recurring: { repeat: 'daily' } }` entries, such as from `'13:00'` to `'14:00'`.
+- **Also possible, not in this demo: dates with times.** Set `controls` to `['datetime']`, and use full ISO 8601 datetime strings (such as `'2027-03-10T09:00'`) in `{ start, end }` objects with no `recurring`: the same string twice for one exact time, two different ones for a range. The daily times above work here too.
 
 ## What this demo shows
 
-- Shows a wheel-style inline date picker with disabled values.
-- **Display mode** A segmented control on the left side of the picker switches between a date, time list, time grid and date and time picker layout. The date picker is selected by default.
-- **Control panel** Below the picker-mode segmented control, users can switch between defining invalid values, selected by default, and setting valid rules. They can configure exact dates, recurring dates such as weekends or holidays, and one or more date ranges.
+- Shows a wheel-style inline date picker with disabled values. It shows several ways to disable dates together.
 - **Inline date picker** The example embeds the picker directly in the page without an input by using inline display mode.
-- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, while neighboring values remain visually subdued.
-- **Disabled values** Disabled dates cannot be selected in the picker or from the date and time picker. Disabled times cannot be selected in the time pickers.
+- **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, with the neighboring values above and below them.
+- **Disabled values** Disabled dates are pale on the day wheel and cannot be selected: when a wheel stops on one, the picker moves on to a date that can be selected. They are two single days (two days before and two days after today), the weekends, December 24 and 31, the first and last day of every month, and two date ranges (from 12 to 6 days before today, and from 6 to 12 days after today).
 - **Scrolling behavior** Users can scroll vertically through neighboring values to move between dates, including dates in other months or years.
 
 ## Best for

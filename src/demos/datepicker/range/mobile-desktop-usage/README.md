@@ -19,26 +19,34 @@ When linked to an input, the component will be shown on focus or when someone cl
 
 ## Implementation instructions
 
-- Use `select: 'range'` with `showRangeLabels: true` and `touchUi: true`/`false` to switch the range picker between touch and pointer rendering.
-- Any standard input can trigger the picker by default (`display` unset defaults to opening on focus/click); a Mobiscroll-styled input works the same way by adding the `mbsc-input` directive/component to the input element — no extra picker option is needed.
-- Set `showOnClick: false` and `showOnFocus: false` to stop the picker opening from the input itself, then open it from a separate button: JavaScript and jQuery call `open()` on the instance; React tracks open state with `isOpen`/`onClose` props; Angular binds `[isOpen]` and resets it in `(onClose)`; Vue tracks `isOpen` in a ref and toggles it, binding `@close` to reset it.
-- `display: 'inline'` embeds the range picker directly in the page markup with no trigger input at all.
-- In React, `inputComponent="input"` plus `inputProps={{ placeholder: ... }}` render a plain native `<input>` instead of the default Mobiscroll input; other frameworks configure the native/Mobiscroll input directly in markup.
+- Four separate pickers, all with `controls: ['calendar']` and `select: 'range'`.
+- Put a short, muted caption above each example that says how its picker is used.
+- `showRangeLabels` is `true` by default. It shows the `Start` and `End` fields above the calendar.
+- **Bind to a plain input**: set `inputComponent="input"`, with `className` and `placeholder` in `inputProps`, so the picker renders a plain `<input>` instead of its own Mobiscroll input.
+- The picker opens when the input is clicked, and on touch devices also when it gets the focus. This is the default, it needs no option.
+- **Trigger-button only**: set `showOnClick: false` and `showOnFocus: false` so the input no longer opens the picker on its own. A button next to the input opens it.
+- Keep the open state in `useState` and pass it as `isOpen`. Set it to `true` in the `onClick` of the button, and back to `false` in `onClose`.
+- This picker starts without a value. To start with one, set `defaultValue` to an array with the start and the end.
+- **Mobiscroll-styled input**: leave out `inputComponent`, and the picker renders its own Mobiscroll input. The demo sets `className`, `inputStyle: 'box'`, and `placeholder` for it in `inputProps`.
+- **Inline, no input**: set `display: 'inline'` to embed the range picker directly in the page.
+- `touchUi` isn't set in the demo, so its default, `'auto'`, applies: the touch-optimized layout on touch devices, and the pointer-optimized layout with a mouse. Set it to `true` or `false` to use one of them everywhere.
 
 ## What this demo shows
 
-- Shows four date range picker examples for selecting a start and end date from a monthly calendar.
-- **Date range picker with inputs** The first example opens the range picker when the user focuses or clicks a standard input. The second opens it only from the `Show picker` button next to the input. The third uses a Mobiscroll input. 
-- **Input behavior** In the three input-based examples, the range picker opens at the bottom of the container over a darkened backdrop. Clicking outside the picker closes it. 
+- Four date range picker examples for selecting a start and end date from a monthly calendar: on a standard input, opened from a button, on a Mobiscroll input, and inline.
+- **Captions** A short, muted caption above each example says how its picker is used.
+- **Date range picker with inputs** The first example opens the range picker when the user clicks a standard input, and on touch devices also when the input gets the focus. The second opens it only from the `Show picker` button next to the input. The third uses a Mobiscroll input.
+- **Initial value** All four pickers start without a value.
+- **Input behavior** In the three input-based examples, the range picker opens in a popup next to the input with a mouse. On touch devices it opens at the bottom of the screen over a darkened backdrop (in the iOS theme). Clicking outside the picker closes it.
 - **Inline date range picker** The fourth example embeds the date range picker directly in the page without an input by using inline display mode.
-- **Start and end inputs** Clickable inputs appear above the calendar header. The active input has a white background, while the inactive input has a gray background. A clear button appears after a range is selected.
+- **Start and end fields** Clickable `Start` and `End` fields appear above the calendar header. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value.
 - **Header navigation** The month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.
 - **Month view** A fixed weekday header shows abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
 - **Month navigation** Drag the calendar left or right to move between months.
-- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Selected days are highlighted in blue. The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
-- **Footer actions** In the input-based examples, the gray `Cancel` button discards the change, while the blue `Set` button confirms the selected date range. Until a range is selected, the `Set` button remains inactive.
-- **Input value** In the input-based examples, confirming a date with `Set` displays the selected range in the input using a month, day, and year format.
+- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Both are highlighted in blue, with a light blue band between them. The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
+- **Footer actions** On touch devices, the input-based pickers have a gray `Cancel` button, which discards the change, and a blue `Set` button, which confirms the selected date range. Until a start and an end are selected, the `Set` button remains inactive. With a mouse there are no buttons: a selection goes into the input at once, and selecting the end closes the picker.
+- **Input value** In the input-based examples, the selected range appears in the input, with the start and the end in a month, day, and year format.
 
 ## Best for
 

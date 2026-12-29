@@ -14,22 +14,23 @@ RTL support is built in and can be explicitly controlled through the `rtl` optio
 
 ## Implementation instructions
 
-- Set `rtl: true`/`false` on the range `Datepicker` (`select: 'range'`, `display: 'inline'`, `controls: ['calendar']`) to explicitly force right-to-left or left-to-right rendering.
-- When `rtl` is not set, it is inherited from the `locale` option instead — pick an RTL locale (e.g. Arabic, Hebrew) to get RTL layout without setting `rtl` directly.
-- React passes it as a prop (`<Datepicker rtl={true} />`); Angular binds it with `[rtl]="true"`; Vue binds it with `:rtl="true"`; JS/jQuery pass `rtl: true` in the options object.
-- `rtl` can be changed at runtime on an existing instance via `.setOptions({ rtl: checked })` (JS/jQuery) or by updating the bound prop/state in React/Angular/Vue — the calendar's header arrows, weekday order, and grid direction flip accordingly.
+- Use a datepicker with `controls: ['calendar']`, `select: 'range'`, and `display: 'inline'`.
+- Set `rtl: true` to mirror the whole calendar: the header, the weekday names, the day grid, and the navigation arrows, and the fields for the start and the end. Without it, the layout is left-to-right.
+- `rtl` sets only the direction of the layout. It doesn't translate the day and month names.
+- For a right-to-left language, set its `locale` (such as `localeAr`, `localeHe`, or `localeFa`) instead. It translates the texts and brings the right-to-left layout with it, so `rtl` isn't needed. When `rtl` is not set, it is inherited from the `locale`.
+- **Also possible, not in this demo: changing the direction later.** Keep `rtl` in state and pass it as a prop. The picker follows the state.
 
 ## What this demo shows
 
-- Shows a date range picker example for selecting a start and end date from a monthly calendar.
-- **RTL control** A side panel next to the date range picker calendar includes an `Enable Right-To-Left rendering` switch, which is enabled by default.
-- **Inline date range picker** This example embeds the date range picker directly in the page without an input by using inline display mode.
-- **Start and end inputs** Clickable inputs appear above the calendar header. The active input has a white background, while the inactive input has a gray background. A clear button appears after a range is selected.
-- **Header navigation** The month and year label in the upper-right corner opens the month and year picker. The previous and next arrow buttons on the left navigate between months.
-- **Month view** A fixed weekday header shows abbreviated day names from Sunday through Saturday, with dates arranged in a grid below.
-- **Month navigation** Drag the calendar left or right to move between months.
-- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Selected days are highlighted in blue. The current date is highlighted by default and remains blue when another date is selected.
-- **Adjacent months** Dates from the previous and next months use a muted style. Selecting one navigates to its corresponding month.
+- An inline date range picker with a right-to-left layout, for selecting a start and an end date from a monthly calendar.
+- **RTL layout** The header, the weekday names, and the days are mirrored. The texts stay English, because the demo sets no `locale`.
+- **Inline date range picker** The date range picker is directly in the page without an input, by using inline display mode.
+- **Start and end fields** Clickable `Start` and `End` fields appear above the calendar header, with `Start` on the right. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value.
+- **Header navigation** Clicking the month and year label in the upper-right corner opens the month and year picker. The previous and next arrow buttons on the left navigate between months.
+- **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, from right to left, with dates arranged in a grid below.
+- **Month navigation** Dragging the calendar left or right moves between months.
+- **Day cell states** Hovering over a day highlights its number with a gray background. The first selected day becomes the range start, and the second becomes the range end. Both are highlighted in blue, with a light blue band between them. The number of the current date is blue.
+- **Adjacent months** Dates from the previous and next months use a muted style. They can be selected too.
 
 ## Best for
 

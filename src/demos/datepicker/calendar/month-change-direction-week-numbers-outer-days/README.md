@@ -13,19 +13,20 @@ The calendar view can be customized with a couple of different parameters:
 
 ## Implementation instructions
 
-- `calendarScroll`, `firstDay`, `showWeekNumbers`, and `showOuterDays` can all be updated at runtime via option updates on a single instance.
+- Use `controls: ['calendar']` and `display: 'inline'`, with `calendarScroll: 'horizontal'`, `showWeekNumbers: true`, and `showOuterDays: true`.
 - `calendarScroll` controls the month-change direction; accepts `'vertical'` or `'horizontal'` (defaults to `'horizontal'`).
-- `firstDay` can be set to `0` (Sunday) or `1` (Monday), or left unset (default) so the locale decides.
+- **Also possible, not in this demo:** `firstDay` sets the first day of the week, `0` for Sunday, `1` for Monday, and so on. Left unset (default), the locale decides.
 - `showWeekNumbers` toggles the week-number column; off by default.
-- `showOuterDays` toggles display of the outer (previous/next month) days; on by default. The default value of `showOuterDays` differs by `calendarScroll` direction (hidden for vertical, visible for horizontal).
+- `showOuterDays` toggles display of the outer (previous/next month) days. Its default value depends on other options: visible with horizontal scrolling and one month, hidden with vertical scrolling or with several months.
+- `calendarScroll`, `firstDay`, `showWeekNumbers`, and `showOuterDays` can all be updated at runtime by changing the option.
 
 ## What this demo shows
 
-- The demo presents independently configurable calendar view options for the date picker.
-- **Scrolling direction** The `calendarScroll` option controls whether users move between months horizontally, which is the default, or vertically.
-- **First day of the week** The `firstDay` option sets which day appears in the first column of the calendar grid. When it is not set, the calendar follows the locale default, such as Sunday for `en-US` or Monday for `de-DE`.
-- **Week numbers** The `showWeekNumbers` option toggles a week counter column on the left side of the grid. Week numbers are hidden by default.
-- **Outer days** The calendar can display days from the previous and next months at the edges of the grid. They are shown by default with horizontal scrolling and hidden by default with vertical scrolling. The `showOuterDays` option explicitly overrides either default.
+- The demo presents independently configurable calendar view options for the date picker. It is an inline month calendar with horizontal scrolling, week numbers, and the days of the previous and next months.
+- **Scrolling direction** The `calendarScroll` option controls whether users move between months horizontally, which is the default and what the demo uses, or vertically.
+- **First day of the week** The `firstDay` option sets which day appears in the first column of the calendar grid. When it is not set, as in the demo, the calendar follows the locale default, such as Sunday for `en-US` or Monday for `de-DE`.
+- **Week numbers** The `showWeekNumbers` option toggles a week counter column on the left side of the grid. Week numbers are hidden by default, and the demo shows them.
+- **Outer days** The calendar can display days from the previous and next months at the edges of the grid, as the demo does. They are shown by default with horizontal scrolling and one month, and hidden by default with vertical scrolling or with several months. The `showOuterDays` option explicitly overrides either default.
 
 ## Best for
 

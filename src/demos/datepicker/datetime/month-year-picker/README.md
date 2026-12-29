@@ -16,20 +16,21 @@ This and even more can be done with the `dateWheels` setting.
 
 ## Implementation instructions
 
-- A single `Datepicker` (`controls: ['date']`) is anchored to the "Expiration" input inside a plain credit-card form (`Name`, `Card`, `Expiration`, `Security` inputs); the other three inputs are plain/`mbsc-input` fields with no picker attached.
-- `dateFormat: 'MM/YYYY'` controls how the confirmed value is written back into the input; `dateWheels: 'MMMM YYYY'` independently controls the format shown on the wheels themselves (full month name + year) while scrolling — the two formats are set separately and don't need to match.
-- `min` is set to the current date (`now`) and `max` to ten years out, computed as `new Date(now.getFullYear() + 10, now.getMonth())` — both are dynamically calculated, not fixed dates.
-- The input has no initial value: it shows the `Required` placeholder until a month and year are confirmed.
-- The raw JS/jQuery init also sets `minWidth: 100` on the picker for layout sizing; this option is omitted from the per-framework code snippets shown to visitors but is present in the actual demo config.
-- `touchUi` (true by default on touch devices) determines whether the picker renders as scroller wheels (`true`) or dropdowns/desktop rendering (`false`).
+- Use a single datepicker (`controls: ['date']`) for the "Expiration" input inside a plain credit-card form (`Name`, `Card`, `Expiration`, `Security` inputs); the other three inputs are plain text inputs with no picker attached.
+- The picker renders the "Expiration" input itself, with `label: 'Expiration'` and `placeholder: 'Required'`.
+- `dateFormat: 'MM/YYYY'` controls how the selected value is written into the input; `dateWheels: 'MMMM YYYY'` independently controls the format shown on the wheels themselves (full month name + year) — the two formats are set separately and don't need to match.
+- `min` is set to the current date (`now`, a `new Date()`) and `max` to ten years out, computed as `new Date(now.getFullYear() + 10, now.getMonth())` — both are dynamically calculated, not fixed dates.
+- The input has no initial value: it shows the `Required` placeholder until a month and year are selected.
+- `touchUi` isn't set in this demo, so its default, `'auto'`, applies: on touch devices the picker is a scroller in a popup with `Cancel` and `Set` buttons, and with a mouse it is a dropdown next to the input, without buttons. Set `touchUi: true` or `touchUi: false` to get one of the two on every device.
 
 ## What this demo shows
 
-- Shows a form with fields for the cardholder name, card number, expiration date, and three-digit CVV.
-- **Expiration picker** Clicking the expiration field opens a wheel-style month and year picker with separate scrollable wheels for selecting the month and year. The selected values appear in the central selection area, while neighboring values are visually subdued.
+- Shows a form with the title `Add a new credit card` and fields for the cardholder name, card number, expiration date, and three-digit CVV.
+- **Expiration picker** Clicking the expiration field opens a wheel-style month and year picker with separate scrollable wheels for selecting the month and year. The selected values appear in the central selection area, with the neighboring values above and below them. Clicking outside the picker closes it.
 - **Scrolling behavior** Users can scroll vertically through the month and year values to change the expiration date.
-- **Footer actions** `Cancel` discards the change, while `Set` confirms the selected expiration date.
-- **Input value** Confirming the selection displays the expiration date in the input using a `month/year` format.
+- **Allowed values** The expiration date can be from the current month until the same month ten years later.
+- **Footer actions** On touch devices the picker opens at the bottom of the screen over a darkened backdrop (in the iOS theme). A gray `Cancel` button discards the change, and a blue `Set` button confirms it. With a mouse there are no buttons, because a selection goes into the input at once.
+- **Input value** The selected expiration date appears in the input in a `month/year` format, such as `11/2028`.
 
 ## Best for
 

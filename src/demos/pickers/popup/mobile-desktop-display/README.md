@@ -25,27 +25,29 @@ The defaults change on a theme-to-theme basis. it defaults to `bottom` for the i
 
 ## Implementation instructions
 
-- `display` accepts six values: `'top'` (slides down from the top edge), `'bottom'` (slides up from the bottom edge), `'left'` and `'right'` (full-height side panels that slide in from that edge, from 6.4.0), `'center'` (pops up centered with a scale/fade animation), and `'anchored'` (positions relative to a DOM element rather than the viewport).
-- A `'left'` or `'right'` panel takes its width from its content, or from `width`, capped by `maxWidth` and the viewport, so on a narrow screen it takes the full width; `height` and `maxHeight` don't apply. It shows on top of the page and doesn't push the content aside.
-- Default `display` is theme-dependent: `'bottom'` for the iOS theme, `'center'` for Material/Windows and other themes — set `display` explicitly to override the theme default.
-- `display: 'anchored'` requires an `anchor` value (a DOM element) to position against; without a valid `anchor` the popup has nothing to attach to. In JS/jQuery, `anchor` is set as a plain DOM element reference in the options object (JS: `anchor: document.getElementById('trigger-btn')`; jQuery: `anchor: $('#trigger-btn')[0]`); React/Vue instead track the anchor element in state (captured from a `ref`, e.g. via `buttonRef.current.nativeElement`) and bind it as the `anchor`/`:anchor` prop.
-- `touchUi` (shown per-mode in this demo) controls whether the popup renders touch-optimized (mobile-style) or desktop-style controls independent of `display`; it can be combined with any of the `display` modes.
-- Framework binding for `display`/`touchUi`: React passes them as `display`/`touchUi` props on `<Popup>`; Vue as `display`/`:touchUi` on `<MbscPopup>`; Angular as a plain `display="..."` attribute plus `[touchUi]="..."` binding on `<mbsc-popup>`; JS/jQuery pass both inside the `.popup({ display: '...', touchUi: ... })` options object.
-- Opening each mode is imperative in JS/jQuery: each display mode is a separate popup instance — JS captures it directly from the return value of `mobiscroll.popup('#id', {...})`, jQuery instead calls `$('#id').mobiscroll().popup({...}).mobiscroll('getInst')` — and its trigger button's click handler calls that instance's `.open()`. React binds each mode's visibility to its own boolean state variable through the `isOpen` prop, set to `true` by the corresponding trigger button's `onClick` and reset to `false` in `onClose`.
-- `buttons: ['ok', 'cancel']` renders the predefined confirm/dismiss buttons in the popup footer for every display mode in this demo.
+- The demo has six separate popups, one for each `display` value: `'top'` (slides down from the top edge), `'bottom'` (slides up from the bottom edge), `'left'` and `'right'` (full-height side panels that slide in from that edge, from 6.4.0), `'center'` (pops up centered with a scale/fade animation), and `'anchored'` (positions relative to a DOM element rather than the viewport).
+- A `'left'` or `'right'` panel takes its width from its content, or from `width`, capped by `maxWidth` (600px if it isn't set) and the viewport. On a screen narrower than its width it takes the full width. `height` and `maxHeight` don't apply. It shows on top of the page and doesn't push the content aside.
+- Set `display` on each popup, as the demo does. Without it, a popup opens in the center.
+- Put the content (the logo, the heading, and the text) between the tags of the `Popup` component.
+- `display: 'anchored'` requires an `anchor` (a DOM element) to position against. Without it, the popup has nothing to attach to. The other modes need none.
+- `anchor` is the DOM element of the button. Keep it in state: get the button with a `ref`, and set the state to `buttonRef.current.nativeElement` in its `onClick`, before the popup opens.
+- Each popup has its own open state in `useState`, passed as `isOpen`. The `onClick` of its button sets it to `true`, and `onClose` sets it back to `false`: a popup doesn't close by itself while `isOpen` is `true`.
+- **Also possible, not in this demo: buttons.** `buttons: ['ok', 'cancel']` shows two predefined buttons at the bottom. Without `buttons`, the popup has none.
+- `touchUi` chooses between the touch-optimized (`true`) and the pointer-optimized (`false`) look, independent of `display`. With `touchUi: true`, the anchored popup darkens the page too, and the top and bottom popups are closer to the edge. The default, `'auto'`, follows the device.
+- The demo doesn't set `touchUi`, so the default applies.
+- **Also possible, not in this demo: `display: 'inline'`.** It shows the content of the popup directly on the page. It isn't opened or closed.
 
 ## What this demo shows
 
-- Six popup examples demonstrate the supported display modes.
-- **Anchored popup** Opens from a button and positions the popup below to that button or another DOM element.
+- Six popups demonstrate the display modes, each opened by its own button: `Try anchored display mode`, `Try top display mode`, and so on, under the title `Try different display modes`.
+- **Anchored popup** Opens next to its button, below it if there is enough space, with an arrow that points at the button.
 - **Top popup** Opens as a modal that slides down from the top of the viewport.
 - **Center popup** Opens in the middle of the viewport with a pop animation.
 - **Bottom popup** Opens as a modal that slides up from the bottom of the viewport.
 - **Left and right popups** Open as full-height side panels that slide in from the left or right edge of the viewport, on top of the page content.
-- **Modal layout** Each popup uses a custom layout and content.
-- **Custom content** Each popup contains a custom image or logo, a heading, and descriptive text.
-- **Button actions** The Cancel button dismisses the popup, while the blue Ok button confirms it.
-- **Visual separation** A modal overlay and shadow separate the popup from the underlying content.
+- **Custom content** Each popup contains a logo, the heading `Welcome to our website!`, and a line of text.
+- **Closing** The popups have no buttons. A click outside and the Esc key close them.
+- **Visual separation** A shadow and a modal overlay, which darkens the page, separate the popup from the underlying content. With a mouse, the anchored popup doesn't darken the page.
 
 ## Best for
 
