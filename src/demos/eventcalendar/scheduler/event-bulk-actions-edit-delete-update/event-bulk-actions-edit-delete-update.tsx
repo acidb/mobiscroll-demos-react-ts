@@ -50,7 +50,6 @@ function App() {
   const [eventsToDelete, setEventsToDelete] = useState<MbscCalendarEvent[]>([]);
   const [isToastOpen, setIsToastOpen] = useState<boolean>(false);
   const [toastText, setToastText] = useState<string>('');
-  const toastContext = useMemo(() => '.md-bulk-operations-border', []);
   const myView = useMemo<MbscEventcalendarView>(() => ({ scheduler: { type: 'week' } }), []);
   const calRef = useRef<Eventcalendar>(null);
 
@@ -271,7 +270,7 @@ function App() {
               onEventRightClick={handleEventRightClick}
             />
             <Select
-              type="hidden"
+              inputProps={{ type: 'hidden' }}
               display="anchored"
               touchUi={false}
               anchor={menuAnchor}
@@ -308,7 +307,7 @@ function App() {
         okText="Delete"
         onClose={handleConfirmClose}
       />
-      <Toast message={toastText} context={toastContext} isOpen={isToastOpen} onClose={handleCloseToast} />
+      <Toast message={toastText} isOpen={isToastOpen} onClose={handleCloseToast} />
     </Page>
   );
 }

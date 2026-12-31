@@ -19,7 +19,7 @@ import {
   SegmentedGroup,
   Select,
   setOptions,
-  Toast,
+  Toast /* localeImport */,
 } from '@mobiscroll/react';
 import { ChangeEvent, FC, useCallback, useMemo, useRef, useState } from 'react';
 import { dyndatetime } from '../../../../dyndatetime';
@@ -2417,13 +2417,18 @@ const App: FC = () => {
 
       Object.keys(groups).forEach((groupKey) => {
         const groupData = groups[groupKey];
-        const periodEvents = [...groupData.events].sort((a, b) => (a.start! < b.start! ? -1 : a.start! > b.start! ? 1 : 0));
+        const periodEvents = [...groupData.events].sort(
+          (a, b) => new Date(a.start as string | Date).getTime() - new Date(b.start as string | Date).getTime(),
+        );
 
         const resourceList = groupBy === 'assignee' ? assigneeResources : typeResources;
         const color = resourceList.find((r) => r.id === groupData.resource)?.color;
         const eventIds = periodEvents.map((e) => e.id).join('-');
         const earliestStart = periodEvents[0].start;
-        const latestEnd = periodEvents.reduce((latest, e) => (e.end! > latest! ? e.end : latest), periodEvents[0].end);
+        const latestEnd = periodEvents.reduce(
+          (latest, e) => (new Date(e.end as string | Date).getTime() > new Date(latest as string | Date).getTime() ? e.end : latest),
+          periodEvents[0].end,
+        );
         const newId = `group-${groupKey}-${eventIds}`;
         const stateKey = `${groupData.resource}-${groupData.clientGroup}-${groupData.year}-${groupData.period}`;
 

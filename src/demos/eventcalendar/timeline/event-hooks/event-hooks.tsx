@@ -166,6 +166,12 @@ const App: FC = () => {
         onEventDoubleClick={() => {
           // Logic for event double click
         }}
+        onEventDragStart={() => {
+          // Logic for event drag start
+        }}
+        onEventDragEnd={() => {
+          // Logic for event drag end
+        }}
         onEventDragEnter={() => {
           // Logic for event drag enter
         }}
