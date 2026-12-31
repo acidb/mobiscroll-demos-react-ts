@@ -19,7 +19,7 @@ import {
   SegmentedGroup,
   setOptions,
   Snackbar,
-  Textarea,
+  Textarea /* localeImport */,
 } from '@mobiscroll/react';
 import { ChangeEvent, FC, useCallback, useEffect, useMemo, useState } from 'react';
 import './meal-planner.css';

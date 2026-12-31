@@ -16,7 +16,7 @@ import {
   Page,
   setOptions,
   Switch,
-  Toast,
+  Toast /* localeImport */,
 } from '@mobiscroll/react';
 import { ChangeEvent, FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './sync-events-google-calendar.css';
@@ -48,8 +48,8 @@ const App: FC = () => {
 
   const view = useMemo<MbscEventcalendarView>(() => ({ calendar: { labels: true } }), []);
 
-  const handleError = useCallback((resp: { error?: string; result: { error: { message: string } } }) => {
-    setToastMessage(resp.error ? resp.error : resp.result.error.message);
+  const handleError = useCallback((resp?: string | { error?: string; result?: { error?: { message?: string } } }) => {
+    setToastMessage(typeof resp === 'string' ? resp : resp?.error || resp?.result?.error?.message || 'An error occurred');
     setToastOpen(true);
   }, []);
 
@@ -267,6 +267,7 @@ const App: FC = () => {
     };
     const onSignedOut = () => {
       setIsLoggedIn(false);
+      setEditable(false);
       setCalendars([]);
       setCalendarIds([]);
       setCalendarData({});

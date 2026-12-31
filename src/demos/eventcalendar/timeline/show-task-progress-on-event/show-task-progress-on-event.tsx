@@ -389,7 +389,7 @@ function App() {
   return (
     <div onMouseDownCapture={handleProgressArrowMouseDown}>
       <Eventcalendar
-        class="mds-progress-calendar"
+        cssClass="mds-progress-calendar"
         view={myView}
         data={myEvents}
         resources={myResources}

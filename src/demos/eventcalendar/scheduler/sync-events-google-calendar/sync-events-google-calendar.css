@@ -1,4 +1,5 @@
 .md-sync-events-google-cont.mbsc-page {
+  position: relative;
   display: flex;
   height: 600px;
 }

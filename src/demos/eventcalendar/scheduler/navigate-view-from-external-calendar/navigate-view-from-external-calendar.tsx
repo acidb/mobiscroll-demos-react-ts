@@ -7,7 +7,7 @@ import {
   MbscDateType,
   MbscEventcalendarView,
   MbscSelectedDateChangeEvent,
-  setOptions,
+  setOptions /* localeImport */,
 } from '@mobiscroll/react';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';

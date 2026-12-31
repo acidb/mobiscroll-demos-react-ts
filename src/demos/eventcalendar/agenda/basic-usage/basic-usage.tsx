@@ -5,8 +5,8 @@ import {
   MbscEventcalendarView,
   MbscEventClickEvent,
   setOptions,
-  Toast,
-} from /* localeImport */ '@mobiscroll/react';
+  Toast /* localeImport */,
+} from '@mobiscroll/react';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 
 setOptions({

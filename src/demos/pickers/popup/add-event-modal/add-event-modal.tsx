@@ -123,7 +123,7 @@ function App() {
   }, []);
 
   return (
-    <Page class="mds-full-height">
+    <Page className="mds-full-height">
       <div className="mds-full-height mbsc-flex-col">
         <div className="mbsc-button-group-block">
           <Button onClick={openPopup}>Add new event</Button>
@@ -194,7 +194,7 @@ function App() {
             </div>
           </div>
         </Popup>
-        <Eventcalendar class="mbsc-flex-1-1" data={myEvents} selectedDate={mySelectedDate}></Eventcalendar>
+        <Eventcalendar cssClass="mbsc-flex-1-1" data={myEvents} selectedDate={mySelectedDate}></Eventcalendar>
         <Toast message={toastMessage} isOpen={isToastOpen} onClose={handleCloseToast} />
       </div>
     </Page>

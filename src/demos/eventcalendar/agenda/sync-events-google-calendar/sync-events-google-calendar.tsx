@@ -42,8 +42,8 @@ const App: FC = () => {
 
   const view = useMemo<MbscEventcalendarView>(() => ({ agenda: { type: 'month' } }), []);
 
-  const handleError = useCallback((resp: { error?: string; result: { error: { message: string } } }) => {
-    setToastMessage(resp.error ? resp.error : resp.result.error.message);
+  const handleError = useCallback((resp?: string | { error?: string; result?: { error?: { message?: string } } }) => {
+    setToastMessage(typeof resp === 'string' ? resp : resp?.error || resp?.result?.error?.message || 'An error occurred');
     setToastOpen(true);
   }, []);
 

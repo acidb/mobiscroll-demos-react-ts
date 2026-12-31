@@ -16,7 +16,7 @@ import {
   Page,
   setOptions,
   Switch,
-  Toast,
+  Toast /* localeImport */,
 } from '@mobiscroll/react';
 import { ChangeEvent, FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './sync-events-outlook-calendar.css';
@@ -95,6 +95,7 @@ const App: FC = () => {
 
     const onSignedOut = () => {
       setIsLoggedIn(false);
+      setEditable(false);
       setCalendars([]);
       setCalendarIds([]);
       setCalendarData({});

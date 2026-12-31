@@ -1,4 +1,5 @@
 .md-sync-events-outlook-cont.mbsc-page {
+  position: relative;
   display: flex;
   height: 600px;
 }

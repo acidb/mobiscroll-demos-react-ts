@@ -33,7 +33,7 @@ import {
   Textarea,
   updateRecurringEvent /* localeImport */,
 } from '@mobiscroll/react';
-import { ChangeEvent, FC, useCallback, useMemo, useState } from 'react';
+import { ChangeEvent, FC, useCallback, useMemo, useRef, useState } from 'react';
 import { dyndatetime } from '../../../../dyndatetime';
 import './recurring-event-add-edit-dialog.css';
 
@@ -142,6 +142,13 @@ function getWeekDayNum(date: Date): number {
   return Math.ceil(date.getDate() / 7);
 }
 
+// Returns the last day of a series, an end before the event's time leaves that day out
+function getLastDay(until: string | Date, start: Date) {
+  const d = new Date(until);
+  d.setHours(d.getHours() - start.getHours(), d.getMinutes() - start.getMinutes(), d.getSeconds() - start.getSeconds());
+  return d;
+}
+
 function getMonthDays(month: number) {
   const day30 = [2, 4, 6, 9, 11];
   const newValues = [];
@@ -154,6 +161,7 @@ function getMonthDays(month: number) {
 }
 
 const App: FC = () => {
+  const calRef = useRef<Eventcalendar>(null);
   const [myEvents, setMyEvents] = useState<MbscCalendarEvent[]>(defaultEvents);
   const [tempEvent, setTempEvent] = useState<MbscCalendarEvent>();
   const [isOpen, setOpen] = useState<boolean>(false);
@@ -219,9 +227,9 @@ const App: FC = () => {
     setRepeatData(repeatData.filter((item) => item.value !== 'custom-value'));
   }, [repeatData]);
 
-  const navigateTo = useCallback(() => {
-    const rec = tempEvent!.recurring;
-    const d = new Date(tempEvent!.start as string);
+  const navigateTo = useCallback((event: MbscCalendarEvent) => {
+    const rec = event.recurring;
+    const d = new Date(event.start as string);
     let nextYear = 0;
 
     // Navigate the calendar to the correct view
@@ -233,10 +241,24 @@ const App: FC = () => {
     } else {
       setSelectedDate(d);
     }
-  }, [tempEvent]);
+  }, []);
+
+  // Without an earlier event, this and the following events are the whole series
+  const isWholeSeries = useCallback(() => {
+    const seriesStart = new Date(originalRecurringEvent!.start as string);
+    const start = new Date(eventOccurrence!.start as string);
+    return (
+      recurringEditMode === 'following' &&
+      // A series without a start date has earlier events too
+      seriesStart <= start &&
+      !calRef
+        .current!.getEvents(seriesStart, start)
+        .some((event) => event.id === originalRecurringEvent!.id && new Date(event.start as string) < start)
+    );
+  }, [eventOccurrence, originalRecurringEvent, recurringEditMode]);
 
   const deleteRecurringEvent = useCallback(() => {
-    switch (recurringEditMode) {
+    switch (isWholeSeries() ? 'all' : recurringEditMode) {
       case 'following': {
         const newE = { ...originalRecurringEvent };
         // The end date is included, so end the series right before the deleted event
@@ -267,7 +289,7 @@ const App: FC = () => {
     }
     setOpen(false);
     setRecurringEditOpen(false);
-  }, [myEvents, originalRecurringEvent, recurringEditMode, tempEvent]);
+  }, [isWholeSeries, myEvents, originalRecurringEvent, recurringEditMode, tempEvent]);
 
   const getCustomRule = useCallback(() => {
     let recurringRule: MbscRecurrenceRule | undefined;
@@ -322,7 +344,8 @@ const App: FC = () => {
 
         switch (condition) {
           case 'until':
-            recurringRule.until = untilDate;
+            // The last day is included
+            recurringRule.until = untilDate && untilDate + 'T23:59:59';
             break;
           case 'count':
             recurringRule.count = occurrences;
@@ -364,7 +387,7 @@ const App: FC = () => {
     }
 
     // Navigate the calendar
-    navigateTo();
+    navigateTo(newEv);
     // Close the popup
     setOpen(false);
   }, [
@@ -500,8 +523,9 @@ const App: FC = () => {
           }
 
           if (rec.until) {
-            setUntilDate(rec.until as string);
-            customText += ' until ' + formatDate('MMMM D, YYYY', new Date(rec.until as string));
+            const lastDay = getLastDay(rec.until as string, d);
+            setUntilDate(formatDate('YYYY-MM-DD', lastDay));
+            customText += ' until ' + formatDate('MMMM D, YYYY', lastDay);
           } else if (rec.count) {
             customText += ', ' + rec.count + ' times';
           }
@@ -808,7 +832,11 @@ const App: FC = () => {
             // Update event
             let newEventList = [...myEvents];
             const index = newEventList.findIndex((x) => x.id === events.updatedEvent.id);
-            newEventList[index] = events.updatedEvent;
+            if (isWholeSeries()) {
+              newEventList.splice(index, 1);
+            } else {
+              newEventList[index] = events.updatedEvent;
+            }
 
             // Add new event
             if (events.newEvent) {
@@ -834,6 +862,7 @@ const App: FC = () => {
       editFromPopup,
       eventOccurrence,
       getCustomRule,
+      isWholeSeries,
       myEvents,
       newEvent,
       originalRecurringEvent,
@@ -860,6 +889,7 @@ const App: FC = () => {
   return (
     <>
       <Eventcalendar
+        ref={calRef}
         view={myView}
         data={myEvents}
         clickToCreate="double"

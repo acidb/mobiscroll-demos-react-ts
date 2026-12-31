@@ -8,7 +8,7 @@ import {
   MbscEventcalendarView,
   MbscResource,
   MbscSelectedDateChangeEvent,
-  setOptions,
+  setOptions /* localeImport */,
 } from '@mobiscroll/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import './navigate-view-from-external-calendar.css';

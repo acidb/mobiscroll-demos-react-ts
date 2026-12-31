@@ -3,7 +3,7 @@ import {
   getJson,
   MbscCalendarEvent,
   MbscEventcalendarView,
-  MbscEventClickEvent /* localeImport */,
+  MbscEventClickEvent,
   setOptions,
   Toast /* localeImport */,
 } from '@mobiscroll/react';

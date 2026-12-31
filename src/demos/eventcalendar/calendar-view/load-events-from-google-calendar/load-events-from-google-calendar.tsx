@@ -36,23 +36,25 @@ const App: FC = () => {
   const firstDay = useRef<Date>(null);
   const lastDay = useRef<Date>(null);
 
-  const onError = useCallback((resp: { error?: string; result: { error: { message: string } } }) => {
-    setToastMessage(resp.error ? resp.error : resp.result.error.message);
+  const onError = useCallback((resp?: string | { error?: string; result?: { error?: { message?: string } } }) => {
+    setToastMessage(typeof resp === 'string' ? resp : resp?.error || resp?.result?.error?.message || 'An error occurred');
     setToastOpen(true);
   }, []);
 
   const loadEvents = useCallback(() => {
-    setLoading(true);
-    googleCalendarSync
-      .getEvents(CALENDAR_ID, firstDay.current!, lastDay.current!)
-      .then((resp) => {
-        setLoading(false);
-        setEvents(resp);
-      })
-      .catch((error) => {
-        setLoading(false);
-        onError(error);
-      });
+    setTimeout(() => {
+      setLoading(true);
+      googleCalendarSync
+        .getEvents(CALENDAR_ID, firstDay.current!, lastDay.current!)
+        .then((resp) => {
+          setLoading(false);
+          setEvents(resp);
+        })
+        .catch((error) => {
+          setLoading(false);
+          onError(error);
+        });
+    });
   }, [firstDay, lastDay, onError]);
 
   const handlePageLoading = useCallback(
@@ -111,36 +113,39 @@ const App: FC = () => {
     setCalView(calView);
   }, []);
 
-  const customWithNavButtons = useCallback(() => {
-    <>
-      <CalendarNav className="google-cal-header-nav" />
-      <div className="md-spinner">
-        <div className="md-spinner-blade"></div>
-        <div className="md-spinner-blade"></div>
-        <div className="md-spinner-blade"></div>
-        <div className="md-spinner-blade"></div>
-        <div className="md-spinner-blade"></div>
-        <div className="md-spinner-blade"></div>
-        <div className="md-spinner-blade"></div>
-        <div className="md-spinner-blade"></div>
-        <div className="md-spinner-blade"></div>
-        <div className="md-spinner-blade"></div>
-        <div className="md-spinner-blade"></div>
-        <div className="md-spinner-blade"></div>
-      </div>
-      <div className="google-cal-header-picker">
-        <SegmentedGroup value={view} onChange={changeView}>
-          <Segmented value="month">Month</Segmented>
-          <Segmented value="week">Week</Segmented>
-          <Segmented value="day">Day</Segmented>
-          <Segmented value="agenda">Agenda</Segmented>
-        </SegmentedGroup>
-      </div>
-      <CalendarPrev className="google-cal-header-prev" />
-      <CalendarToday className="google-cal-header-today" />
-      <CalendarNext className="google-cal-header-next" />
-    </>;
-  }, [changeView, view]);
+  const customWithNavButtons = useCallback(
+    () => (
+      <>
+        <CalendarNav className="google-cal-header-nav" />
+        <div className="md-spinner">
+          <div className="md-spinner-blade"></div>
+          <div className="md-spinner-blade"></div>
+          <div className="md-spinner-blade"></div>
+          <div className="md-spinner-blade"></div>
+          <div className="md-spinner-blade"></div>
+          <div className="md-spinner-blade"></div>
+          <div className="md-spinner-blade"></div>
+          <div className="md-spinner-blade"></div>
+          <div className="md-spinner-blade"></div>
+          <div className="md-spinner-blade"></div>
+          <div className="md-spinner-blade"></div>
+          <div className="md-spinner-blade"></div>
+        </div>
+        <div className="google-cal-header-picker">
+          <SegmentedGroup value={view} onChange={changeView}>
+            <Segmented value="month">Month</Segmented>
+            <Segmented value="week">Week</Segmented>
+            <Segmented value="day">Day</Segmented>
+            <Segmented value="agenda">Agenda</Segmented>
+          </SegmentedGroup>
+        </div>
+        <CalendarPrev className="google-cal-header-prev" />
+        <CalendarToday className="google-cal-header-today" />
+        <CalendarNext className="google-cal-header-next" />
+      </>
+    ),
+    [changeView, view],
+  );
 
   useEffect(() => {
     googleCalendarSync.init({

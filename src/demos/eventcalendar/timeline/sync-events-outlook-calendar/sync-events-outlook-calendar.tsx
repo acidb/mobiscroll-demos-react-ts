@@ -13,11 +13,12 @@ import {
   MbscEventUpdateEvent,
   MbscPageLoadingEvent,
   MbscResource,
+  MbscSelectedDateChangeEvent,
   Page,
   Popup,
   setOptions,
   Switch,
-  Toast,
+  Toast /* localeImport */,
 } from '@mobiscroll/react';
 import { ChangeEvent, FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './sync-events-outlook-calendar.css';
@@ -71,6 +72,10 @@ const App: FC = () => {
 
   const navigate = useCallback(() => {
     setSelectedDate(new Date());
+  }, []);
+
+  const handleSelectedDateChange = useCallback((event: MbscSelectedDateChangeEvent) => {
+    setSelectedDate(new Date(event.date as string));
   }, []);
 
   const signIn = useCallback(() => {
@@ -325,6 +330,7 @@ const App: FC = () => {
 
     const onSignedOut = () => {
       setIsLoggedIn(false);
+      setEditable(false);
       setCalendars([]);
       setCalendarIds([]);
       setCalendarData({});
@@ -352,6 +358,7 @@ const App: FC = () => {
         dragToCreate={editable}
         dragToMove={editable}
         dragToResize={editable}
+        dragBetweenResources={false}
         resources={myResources}
         invalid={myInvalids}
         selectedDate={mySelectedDate}
@@ -360,6 +367,7 @@ const App: FC = () => {
         onEventCreate={onEventCreate}
         onEventUpdate={onEventUpdate}
         onEventDelete={onEventDelete}
+        onSelectedDateChange={handleSelectedDateChange}
       ></Eventcalendar>
       <Popup
         isOpen={isPopupOpen}

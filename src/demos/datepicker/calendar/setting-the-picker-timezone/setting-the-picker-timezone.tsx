@@ -1,4 +1,4 @@
-import { Datepicker, dayjsTimezone, MbscDatepickerChangeEvent, setOptions } from '@mobiscroll/react';
+import { Datepicker, dayjsTimezone, MbscDatepickerChangeEvent, setOptions /* localeImport */ } from '@mobiscroll/react';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';

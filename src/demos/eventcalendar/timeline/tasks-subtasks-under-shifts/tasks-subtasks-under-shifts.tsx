@@ -103,7 +103,6 @@ const App: FC = () => {
       order: 2,
       cssClass: 'mds-task-subtask',
     },
-    //<hidden>
     {
       id: 2,
       start: dyndatetime('y,m,d,11'),
