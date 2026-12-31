@@ -33,7 +33,7 @@ Dragging and dropping events between two scheduler instances can be enabled by t
 - **Message on drop** A toast at the bottom center of the receiving calendar says `Event dropped to Calendar 1` or `Event dropped to Calendar 2`.
 - **Event deletion** The selected event can be deleted with the Delete or Backspace key.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A line across the time grid marks the current time, which stands in blue at its left end. A small blue dot on the line marks the current day.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label. A small blue dot on the line marks the current day.
 - **Hover feedback** Hovering over the time grid shows the time at the pointer, in 15-minute increments.
 - **Event interaction** Hovering over events highlights them.
 - **Event selection** Clicking an event selects and highlights it.

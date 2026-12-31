@@ -47,7 +47,7 @@ Whenever there is more information to be captured, like detailed task notes, cus
 - **Event movement** A scheduled task can be dragged to another time. Dragged onto a restricted time, it goes back to its place, and a `Can't add event on this date` toast appears.
 - **Timed events** Events are displayed as colored cards with the event title, and the exact start and end time below it. The iOS theme adds a colored stripe on the left side of the card and shows the title in bold.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A line across the time grid marks the current time, which stands in blue at its left end. A small blue dot on the line marks the current day.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label. A small blue dot on the line marks the current day.
 - **Hover feedback** Hovering over the time grid shows the time at the pointer, in 15-minute increments.
 - **Event interaction** Hovering over events highlights them.
 - **Event selection** Clicking an event selects and highlights it.

@@ -33,7 +33,7 @@ Resources can be dynamically turned on and off. This will show or hide the resou
 - **Synchronized multi-resource updates** Dragging or resizing a multi-resource event updates the corresponding event instance for the other assigned resources.
 - **Repeated event examples** The demo includes multi-resource events such as General orientation for Ryan, Kate, and John, Product team mtg. for Kate and John, and Innovation mtg. for Ryan and Kate.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A line across the time grid marks the current time, which stands in blue at its left end.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label.
 - **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
 - **Event interaction** Hovering over an event highlights it and shows resize handles for changing its duration. It can be dragged to another time, day, or resource.
 - **Event selection** Clicking an event selects and highlights it.

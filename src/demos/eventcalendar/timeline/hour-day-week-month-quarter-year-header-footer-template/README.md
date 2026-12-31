@@ -68,7 +68,7 @@ Add summaries, statistics or simply color the background depending on the number
 - **Date positioning** Events are positioned by their assigned resource and exact date and time range.
 - **Event interaction** Events highlight on hover.
 - **Event selection** Clicking an event selects and highlights it.
-- **Scrolling** The timelines with hours and days are wider than the screen and scroll horizontally. The page scrolls vertically through the six timelines.
+- **Scrolling** On a laptop screen, the timelines with hours and days are wider than the screen and scroll horizontally. The page scrolls vertically through the six timelines.
 
 ## Best for
 

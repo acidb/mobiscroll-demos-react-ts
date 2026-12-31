@@ -39,7 +39,7 @@ Events can be [shared](https://demo.mobiscroll.com/react/scheduler/shared-events
 - **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with the event title, and the exact start and end time below it. The iOS and Windows themes add a colored stripe on the left side of the card, and the iOS theme shows the title in bold.
 - **Event colors** Each event has the color of its resource.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A line across the time grid marks the current time, which stands in blue at its left end.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label.
 - **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
 

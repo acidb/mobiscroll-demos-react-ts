@@ -54,7 +54,7 @@ Events can be marked as fixed by setting their `editable` property to false. Thi
 - **Read-only events** The gray events with the title `Fixed event` remain visible but cannot be moved, resized, or deleted.
 - **Snapping** Events snap to steps of 15 minutes while they are created, moved or resized.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A line across the time grid marks the current time, which stands in blue at its left end. A small blue dot on the line marks the current day.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label. A small blue dot on the line marks the current day.
 - **Hover feedback** Hovering over the time grid shows the time at the pointer, in 15-minute increments.
 - **Event interaction** Hovering over events highlights them and shows resize handles for changing the duration.
 - **Event selection** Clicking an event selects and highlights it.

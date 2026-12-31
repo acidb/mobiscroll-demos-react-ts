@@ -33,7 +33,7 @@ To control this on a `resource` an event basis, use [the appropriate properties]
 - A desktop daily timeline where hours are arranged horizontally and resources are listed as rows on the left.
 - **Header navigation** The month and year label opens date navigation, while the previous and next arrows move between days and the Today button returns to the current date.
 - **Day view** The strip below the header shows the selected day, with the current date highlighted. The timeline displays 24 hourly columns, from 12 AM to 11 PM, and opens at the current time.
-- **Current time** A vertical line marks the current time, with the time in blue at its top.
+- **Current time** A vertical line marks the current time, which stands at its top: in blue, and in the iOS theme in white on a blue label.
 - **Hover feedback** Hovering over the time grid shows the time at the pointer, in 15-minute increments.
 - **Resources** Six resources are displayed: `Resource A`, `Resource B`, `Resource C`, `Resource D (Events cannot be moved in time)`, `Resource E (Events cannot be moved between resources)` and `Resource F (Events cannot be resized)`.
 - **Event-level restrictions** Resource A, Resource B, and Resource C have no resource-level restrictions, but their events use per-event interaction rules.

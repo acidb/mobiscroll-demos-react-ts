@@ -37,7 +37,7 @@ A couple of examples:
 - **Timed events** Timed events are displayed in the scheduler grid as colored cards with the event title, and the exact start and end time below it. The iOS and Windows themes add a colored stripe on the left side of the card, and the iOS theme shows the title in bold.
 - **Events over several days** A timed event over several days shows only its start time on the first day, `All-day` on the days between, and only its end time on the last day.
 - **Event overlapping** Overlapping events are displayed side by side so every event remains visible.
-- **Current time** A line across the time grid marks the current time, which stands in blue at its left end.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label.
 - **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
 

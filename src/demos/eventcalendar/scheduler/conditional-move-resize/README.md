@@ -41,7 +41,7 @@ To control this on a `resource` an event basis, use [the appropriate properties]
 - **Resource E** Events on Resource E, such as `Event 8`, cannot be moved between resources.
 - **Resource F** Events on Resource F, such as `Event 9`, cannot be resized.
 - **Time grid** The scheduler grid scrolls vertically through the hours of the selected day.
-- **Current time** A line across the time grid marks the current time, which stands in blue at its left end.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label.
 - **Hover feedback** Hovering over the time grid shows the time at the pointer, in 15-minute increments.
 - **Timed events** Events are displayed as colored cards with the event title, and the exact start and end time below it. The iOS theme adds a colored stripe on the left side of the card and shows the title in bold.
 - **Event interaction** Hovering over events highlights them and shows resize handles when the event allows resizing.

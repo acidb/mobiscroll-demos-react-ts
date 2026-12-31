@@ -86,7 +86,7 @@ For details, and option lists see the [Third-party dragging support](https://mob
 - **Header navigation** The month and year label opens date navigation, while the previous and next arrows move between days and the Today button returns to the current date.
 - **Day view** The strip below the header shows the selected day, with the current date highlighted. The timeline displays 24 hourly columns, from 12 AM to 11 PM, and opens at the current time. It starts with no events.
 - **Resources** Five resources, `Resource A` to `Resource E`, are shown as separate timeline rows.
-- **Current time** A vertical line marks the current time, with the time in blue at its top.
+- **Current time** A vertical line marks the current time, which stands at its top: in blue, and in the iOS theme in white on a blue label.
 - **Hover feedback** Hovering over the time grid shows the time at the pointer, in 15-minute increments.
 - **External lists** A scrollable panel on the left contains three lists of events: `Mobiscroll draggable` with four red items, `SortableJS (externally sortable)` with four orange items, and `Dragula (externally sortable)` with four green items. Beside each of them stands a list with four gray resources, `Resource 1` to `Resource 12`. Each event shows its title, `Task 1` to `Task 12`, and its length in hours.
 - **Scheduling from lists** Any event from the external lists can be dragged onto the timeline to create and schedule that event on the target time and resource. A resource can be dropped onto the resource column, where it becomes a new row.

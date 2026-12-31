@@ -21,6 +21,7 @@ For the image & text rendering use a [custom item template](https://demo.mobiscr
 - The flag image per option is rendered through a custom item template, not a `data` field: the template builds each flag's URL from `item.data.value` (the ISO country code) against a fixed `https://img.mobiscroll.com/demos/flags/<value>.png` pattern, and renders `item.display` (the resolved label) next to it.
 - Pass the custom item markup as a `renderItem` function prop returning JSX, for `(item: MbscSelectItemData)`.
 - `itemHeight` must be set to match the custom template's rendered row height (`40` here) so the scrollable list measures rows correctly.
+- The custom row needs CSS, too: without it, the flag is higher than in the demo and pushes the name down. In the demo the row has `position: relative; padding: 10px 0 10px 40px; line-height: 20px`. The flag stands in the room on its left, with `position: absolute; left: 0; height: 20px`.
 - `inputStyle` (`'outline'`), `labelStyle` (`'stacked'`), and `placeholder` are cosmetic input-decoration options, not select-specific behavior.
 - For production use, the flags and country list should be hosted in the consuming app rather than loaded from the demo's `img.mobiscroll.com`/`node.mobiscroll.com/trial` endpoints.
 

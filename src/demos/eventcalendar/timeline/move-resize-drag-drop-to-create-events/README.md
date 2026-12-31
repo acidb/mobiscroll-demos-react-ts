@@ -46,7 +46,7 @@ Events can be marked as fixed by setting their `editable` property to false. Thi
 - **Header navigation** The month and year label opens date navigation, while the previous and next arrows move between days and the Today button returns to the current date.
 - **Day view** The strip below the header shows the selected day, with the current date highlighted. The timeline displays 24 hourly columns, from 12 AM to 11 PM, and opens at the current time.
 - **Resources** Five resources, `Resource A` to `Resource E`, are shown as separate timeline rows.
-- **Current time** A vertical line marks the current time, with the time in blue at its top.
+- **Current time** A vertical line marks the current time, which stands at its top: in blue, and in the iOS theme in white on a blue label.
 - **Hover feedback** Hovering over the time grid shows the time at the pointer, in 15-minute increments.
 - **Drag-create interactions** Clicking and dragging across empty space on the time grid creates a new event.
 - **Move interactions** Existing events can be dragged to a different time or resource.

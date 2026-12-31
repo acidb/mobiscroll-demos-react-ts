@@ -13,6 +13,7 @@ An image & text value picker can be easily implemented by building a [custom ite
 - The avatar image isn't a built-in option — a custom item template builds its URL from `item.data.avatar` against a fixed `https://img.mobiscroll.com/demos/<avatar>.png` pattern and renders `item.display` (the resolved label) next to it.
 - Pass the custom item markup as a `renderItem` function prop returning JSX, for `(item: MbscSelectItemData)`.
 - `itemHeight: 50` must match the custom template's rendered row height so the scrollable list measures rows correctly.
+- A row takes `itemHeight` as its line height, and the picture has its own size, so the custom row needs CSS: without it, no name can be read. In the demo the row has `position: relative; padding: 15px 0 15px 50px; text-align: left; line-height: normal`. The picture stands in the room on its left, with `position: absolute; left: 0; top: 5px; width: 40px; height: 40px`.
 - Control the select with `value` and `onChange`: the change event's `.value` is the full array of selected values, used to update local state. The state starts with two selected values, `useState(['42976', '47883'])`.
 - Selected items render as removable chips inside the input; clicking a chip's close icon removes that value from the array (equivalent to unchecking the matching option in the picker) — this chip rendering is built into multi-select mode, not custom markup.
 - `inputStyle`/`labelStyle`/`placeholder` are cosmetic input-decoration options and unrelated to the multi-select or templating behavior.

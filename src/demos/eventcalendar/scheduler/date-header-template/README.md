@@ -34,7 +34,7 @@ Customize the date headers of the scheduler by adding relevant content, labels o
 - **Time grid** The scheduler shows a 9-hour range from 8 AM to 5 PM and can be scrolled vertically. With three resources for each of the five days, it also scrolls horizontally when the page is not wide enough.
 - **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with the event title, and the exact start and end time below it. The iOS and Windows themes add a colored stripe on the left side of the card, and the iOS theme shows the title in bold. The cards have the color of their resource.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A line across the time grid marks the current time, which stands in blue at its left end.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label.
 - **Event interaction** Hovering an event highlights it, and clicking it selects it.
 
 ## Best for

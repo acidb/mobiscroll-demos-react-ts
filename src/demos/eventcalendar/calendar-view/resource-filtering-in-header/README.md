@@ -9,10 +9,10 @@ The header of the agenda is a canvas and an opportunity for customization. You c
 
 Such an example would be a custom filter block created with the help of a segmented control and placed between the standard UI components, which are:
 
-- **Navigation component** - `&lt;CalendarNav /&gt;`. Use the `.md-header-filter-controls` CSS class for custom overrides.
-- **Today button** - `&lt;CalendarToday /&gt;`. Use the `.md-header-filter-today` CSS class for custom overrides.
-- **Previous month button** - `&lt;CalendarPrev /&gt;`. Use the `.md-header-filter-prev` CSS class for custom overrides.
-- **Next month button** - `&lt;CalendarNext /&gt;`. Use the `.md-header-filter-next` CSS class for custom overrides.
+- **Navigation component** - `<CalendarNav />`. Use the `.md-header-filter-controls` CSS class for custom overrides.
+- **Today button** - `<CalendarToday />`. Use the `.md-header-filter-today` CSS class for custom overrides.
+- **Previous month button** - `<CalendarPrev />`. Use the `.md-header-filter-prev` CSS class for custom overrides.
+- **Next month button** - `<CalendarNext />`. Use the `.md-header-filter-next` CSS class for custom overrides.
 
 For changing the order the controls are laid out, you only need to set up the `renderHeader`.
 

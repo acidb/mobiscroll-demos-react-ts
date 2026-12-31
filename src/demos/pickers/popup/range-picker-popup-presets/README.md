@@ -18,6 +18,9 @@ to predefined ranges that people are usually interested in.
 ## Implementation instructions
 
 - Build a custom popup: a popup component whose content is a select with the presets, a Start and an End input, an `Apply` and a `Cancel` button, and an inline datepicker.
+- Lay the content out with the grid classes: an element with `mbsc-grid mbsc-no-padding`, in it one with `mbsc-row`, and in that two columns. The first one, `mbsc-col-sm-4 mbsc-push-sm-8`, has the select, the two inputs and the two buttons, the second one, `mbsc-col-sm-8 mbsc-pull-sm-4`, the datepicker. From 576px the calendar stands on the left, and the fields and buttons on the right. On narrower screens the fields stand above the calendar.
+- In CSS, the first column is a flex column (`display: flex; flex-direction: column`), and the element around its fields has `flex: 1`, so that the two buttons stand at the bottom.
+- At the start, the range is today and the six days after it, with the preset `custom`.
 - The datepicker has `controls: ['calendar']`, `select: 'range'`, `display: 'inline'`, and `showRangeLabels: false`. With `pages: 'auto'`, the number of months follows the width of the calendar, which is one month in this popup.
 - The popup's `responsive` option defines two layouts. `xsmall` is for narrow screens: `display: 'bottom'`, `touchUi: true`, and the `buttons` of the popup, a custom one (`{ text: 'Apply', handler }`) and the predefined `'cancel'`.
 - The second layout, `custom`, has `breakpoint: 576`, so it is used on screens from 576px: `display: 'anchored'`, `anchorAlign: 'start'`, `touchUi: false`, `scrollLock: false`, `showArrow: false`, `maxWidth: 920`, and `buttons: []`, because the `Apply` and `Cancel` buttons in the content are used there. Hide those two with CSS while the popup is at the bottom, with a class on the element around them: `.mbsc-popup-bottom .demo-date-filtering-desktop-buttons { display: none; }`.

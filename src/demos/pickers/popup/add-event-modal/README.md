@@ -28,9 +28,11 @@ Use  [Mobiscroll form elements](https://demo.mobiscroll.com/react/forms/#) or an
 - Keep the form values in state. The fields get their `value` (`checked` for the `Switch`) from the state, and update it in `onChange`: `ev.target.value` and `ev.target.checked`, and `args.value` for the range of the date picker.
 - Opening the popup is declarative: bind its `isOpen` prop to state. The click handler of the trigger button resets the form values (the title to `'New Event'`, the description to an empty string, the dates to `[new Date(), new Date()]`, All-day off, and the status to `'busy'`) and sets this state to `true`. The `onClose` callback of the popup and the `handler` of the custom Add button set it back to `false`.
 - The `data` of the `Eventcalendar` (a month view, which is the default) is updated in the `handler` of the Add button, by spreading in the new event object: `setMyEvents([...myEvents, newEvent])`. `selectedDate` is then set to the new event's `start` so the calendar navigates to it.
-- Show the toast with a `Toast` component. Its `message` and `isOpen` come from state, and `onClose` sets `isOpen` back to `false`.
+- Show the toast with a `Toast` component. Its `message`, "Event added", and `isOpen` come from state, and `onClose` sets `isOpen` back to `false`.
 - The end is `null` when the user picks a start after the previous end, and sets it without a new end: use the start for both then.
 - The new event has `title`, `description`, `allDay`, `start`, `end`, and the busy or free status in `status` (`'busy'` or `'free'`).
+- The calendar starts with four events: "Lunch @ Butcher's" on the 8th of the month, 13:00 to 13:45, `#009788`; "Conference" today, 15:00 to 16:00, `#ff9900`; "Site Visit" yesterday, 18:00 to 22:00, `#3f51b5`; "Stakeholder mtg." tomorrow, 10:30 to 11:30, `#f44437`.
+- The text of the button above the calendar is "Add new event".
 
 ## What this demo shows
 

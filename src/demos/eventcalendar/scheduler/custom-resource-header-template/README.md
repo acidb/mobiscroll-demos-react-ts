@@ -40,7 +40,7 @@ Use the `renderResource` option for rendering a custom resource header. Customiz
 - **Multi-resource events** Events assigned to more than one resource appear in each involved resource column for the same day.
 - **Repeated event examples** The demo includes multi-resource events such as Impact Training for Kate and John on two days, General orientation for Ryan, Kate, and John on the current day, and Product team mtg. for Kate and John on the next day.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A line across the time grid marks the current time, which stands in blue at its left end.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label.
 - **Event interaction** Hovering an event highlights it, and clicking it selects it.
 
 ## Best for

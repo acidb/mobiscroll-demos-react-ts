@@ -16,14 +16,17 @@ The `resources`, representing individual aircraft (tail numbers), are organized 
 
 ## Implementation instructions
 
-- Use `type: 'day'` with dynamically computed `startTime` and `endTime` to create a 36-hour rolling window that starts at the current UTC hour. The window is computed once, when the page loads.
+- Use `view: { timeline: { type: 'day', startTime, endTime } }` with dynamically computed `startTime` and `endTime` to create a 36-hour rolling window that starts at the current UTC hour. The window is computed once, when the page loads.
 - Compute both in `useMemo` with empty deps.
 - Compute `startTime` as `dayjs.utc().format('HH:00')`. Compute `endTime` by adding 36 hours to `dayjs.utc().startOf('hour')`, then appending a `'+N'` day-offset suffix when the window extends into a later calendar day — subtract 1 minute from the end before comparing dates to avoid counting exact midnight as the next day.
-- Set `dataTimezone` and `displayTimezone` both to `'utc'` and pass the `dayjsTimezone` plugin to `timezonePlugin` so all timestamps are interpreted and displayed in UTC. The plugin needs Day.js: extend it with its `utc` and `timezone` plugins and set `dayjsTimezone.dayjs = dayjs`.
+- Set `dataTimezone` and `displayTimezone` both to `'utc'`, so that all timestamps are interpreted and displayed in UTC. This needs a timezone plugin: the demo uses Day.js. Extend it with its `utc` and `timezone` plugins.
+- Import `dayjsTimezone` from `@mobiscroll/react`, connect it to the library with `dayjsTimezone.dayjs = dayjs`, and pass it as the `timezonePlugin` prop.
 - Set `showControls: false` — the window starts at the hour when the page loads and needs no date navigation.
 - Define resources as a two-level tree: parent nodes encode aircraft model and home base (e.g., `"A350-900 / HND"`) with `eventCreation: false`, and child leaf nodes carry the individual aircraft, with the tail number as `name`.
 - Label each event with IATA airport codes in `"ORIG → DEST"` format and assign a `color` per aircraft.
 - Use `renderResourceHeader` to render a static `"TIMES SHOWN IN UTC"` label in the resource column header.
+- In CSS, `.my-rolling-calendar .mbsc-timeline-parent { height: 32px; }` makes the rows of the aircraft models lower than they are by default.
+- The class `my-rolling-calendar` comes from the `cssClass` option of the calendar.
 
 ## What this demo shows
 
