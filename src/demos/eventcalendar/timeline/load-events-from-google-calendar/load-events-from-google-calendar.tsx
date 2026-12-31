@@ -21,6 +21,7 @@ const App: FC = () => {
   const [toastMessage, setToastMessage] = useState<string>('');
   const firstDay = useRef<Date>(null);
   const lastDay = useRef<Date>(null);
+  const lastRequest = useRef(0);
 
   const calView = useMemo<MbscEventcalendarView>(
     () => ({
@@ -53,15 +54,26 @@ const App: FC = () => {
   }, []);
 
   const loadEvents = useCallback(() => {
+    const request = ++lastRequest.current;
+
     googleCalendarSync
       .getEvents(calendarIds, firstDay.current!, lastDay.current!)
       .then((resp) => {
+        // Skip outdated answers: only the last request counts
+        if (request !== lastRequest.current) {
+          return;
+        }
+
         resp.forEach((event: MbscCalendarEvent) => {
           event.resource = event.googleCalendarId;
         });
         setEvents(resp);
       })
-      .catch(onError);
+      .catch((error) => {
+        if (request === lastRequest.current) {
+          onError(error);
+        }
+      });
   }, [calendarIds, firstDay, lastDay, onError]);
 
   const handlePageLoading = useCallback(

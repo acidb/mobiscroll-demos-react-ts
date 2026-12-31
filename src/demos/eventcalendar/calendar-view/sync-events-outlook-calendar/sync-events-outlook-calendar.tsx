@@ -29,7 +29,6 @@ setOptions({
 const App: FC = () => {
   const [myEvents, setEvents] = useState<MbscCalendarEvent[]>([]);
   const [myCalendars, setCalendars] = useState<Array<{ name: string; id: number }>>([]);
-  const [calendarIds, setCalendarIds] = useState<string[]>([]);
   const [calendarData, setCalendarData] = useState<{ [key: string]: { checked: boolean; color: string; name: string } }>({});
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
   const [editable, setEditable] = useState<boolean>(false);
@@ -45,6 +44,9 @@ const App: FC = () => {
   const debounce = useRef<ReturnType<typeof setTimeout>>(undefined);
   const startDate = useRef<Date>(null);
   const endDate = useRef<Date>(null);
+  const calendarIds = useRef<string[]>([]);
+  const lastRequest = useRef(0);
+  const lastSession = useRef(0);
 
   const view = useMemo<MbscEventcalendarView>(() => ({ calendar: { labels: true } }), []);
 
@@ -52,6 +54,31 @@ const App: FC = () => {
     setToastMessage(resp.message);
     setToastOpen(true);
   }, []);
+
+  const loadEvents = useCallback(() => {
+    const request = ++lastRequest.current;
+
+    setLoading(true);
+    // An error that getEvents() throws at once goes to the same catch
+    Promise.resolve()
+      .then(() => outlookCalendarSync.getEvents(calendarIds.current, startDate.current!, endDate.current!))
+      .then((events: MbscCalendarEvent[]) => {
+        // Skip outdated answers: only the last request counts
+        if (request !== lastRequest.current) {
+          return;
+        }
+
+        setLoading(false);
+        // Leave out the calendars that were switched off in the meantime
+        setEvents(events.filter((event) => calendarIds.current.includes(event.outlookCalendarId)));
+      })
+      .catch((error) => {
+        if (request === lastRequest.current) {
+          setLoading(false);
+          onError(error);
+        }
+      });
+  }, [onError]);
 
   const extendDefaultEvent = useCallback(
     () => ({
@@ -62,10 +89,17 @@ const App: FC = () => {
 
   useEffect(() => {
     const onSignedIn = () => {
+      const session = ++lastSession.current;
+
       setIsLoggedIn(true);
       outlookCalendarSync
         .getCalendars()
         .then((calendars) => {
+          // Skip the answer after a log-out
+          if (session !== lastSession.current) {
+            return;
+          }
+
           calendars.sort((c: { isDefaultCalendar: boolean }) => (c.isDefaultCalendar ? -1 : 1));
 
           const calData: { [key: string]: { name: string; color: string; checked: boolean } } = {};
@@ -75,29 +109,29 @@ const App: FC = () => {
             calData[c.id] = { name: c.name, color: c.hexColor, checked: c.id === primaryCalId };
           }
 
-          setCalendarIds([primaryCalId]);
+          calendarIds.current = [primaryCalId];
           setPrimaryCalendarId(primaryCalId);
           setCalendarData(calData);
           setCalendars(calendars);
-          setLoading(true);
 
-          return outlookCalendarSync.getEvents([primaryCalId], startDate.current!, endDate.current!);
-        })
-        .then((events) => {
-          setEvents(events);
-          setLoading(false);
+          loadEvents();
         })
         .catch((error) => {
-          setLoading(false);
-          onError(error);
+          if (session === lastSession.current) {
+            onError(error);
+          }
         });
     };
 
     const onSignedOut = () => {
+      // The answers of running requests are outdated too
+      ++lastRequest.current;
+      ++lastSession.current;
+      setLoading(false);
       setIsLoggedIn(false);
       setEditable(false);
       setCalendars([]);
-      setCalendarIds([]);
+      calendarIds.current = [];
       setCalendarData({});
       setEvents([]);
     };
@@ -109,7 +143,7 @@ const App: FC = () => {
       onSignedIn: onSignedIn,
       onSignedOut: onSignedOut,
     });
-  }, [onError]);
+  }, [onError, loadEvents]);
 
   const signIn = useCallback(() => {
     outlookCalendarSync.signIn().catch(onError);
@@ -130,24 +164,14 @@ const App: FC = () => {
       const updatedCalendarData = { ...calendarData, [calendarId]: { ...calendarData[calendarId], checked } };
       setCalendarData(updatedCalendarData);
       if (checked) {
-        setLoading(true);
-        setCalendarIds((calIds) => [...calIds, calendarId]);
-        outlookCalendarSync
-          .getEvents([calendarId], startDate.current!, endDate.current!)
-          .then((events) => {
-            setLoading(false);
-            setEvents((oldEvents) => [...oldEvents, ...events]);
-          })
-          .catch((error) => {
-            setLoading(false);
-            onError(error);
-          });
+        calendarIds.current = [...calendarIds.current, calendarId];
+        loadEvents();
       } else {
-        setCalendarIds((calIds) => calIds.filter((item) => item !== calendarId));
+        calendarIds.current = calendarIds.current.filter((item) => item !== calendarId);
         setEvents((oldEvents) => oldEvents.filter((item) => item.outlookCalendarId !== calendarId));
       }
     },
-    [calendarData, onError],
+    [calendarData, loadEvents],
   );
 
   const renderMyHeader = useCallback(
@@ -184,31 +208,27 @@ const App: FC = () => {
       startDate.current = args.viewStart;
       endDate.current = args.viewEnd;
       debounce.current = setTimeout(() => {
-        if (outlookCalendarSync.isSignedIn()) {
-          setLoading(true);
-          outlookCalendarSync
-            .getEvents(calendarIds, startDate.current!, endDate.current!)
-            .then((events) => {
-              setLoading(false);
-              setEvents(events);
-            })
-            .catch((error) => {
-              setLoading(false);
-              onError(error);
-            });
+        if (calendarIds.current.length) {
+          loadEvents();
         }
       }, 200);
     },
-    [calendarIds, onError],
+    [loadEvents],
   );
 
   const onEventCreate = useCallback(
     (args: MbscEventCreateEvent) => {
       if (outlookCalendarSync.isSignedIn()) {
         const event = args.event;
+        const session = lastSession.current;
         outlookCalendarSync
           .addEvent(primaryCalendarId, event)
           .then((newEvent) => {
+            // Skip the answer after a log-out
+            if (session !== lastSession.current) {
+              return;
+            }
+
             newEvent.color = event.color;
             setEvents((oldEvents) => [...oldEvents, newEvent]);
             setToastMessage('Event created in "' + calendarData[primaryCalendarId].name + '" calendar');
@@ -243,14 +263,20 @@ const App: FC = () => {
     (result: boolean) => {
       if (result) {
         const calendarId = confirmEvent!.outlookCalendarId;
+        const session = lastSession.current;
         outlookCalendarSync
           .updateEvent(calendarId, confirmEvent!)
           .then(() => {
+            // Skip the answer after a log-out
+            if (session !== lastSession.current) {
+              return;
+            }
+
             setToastMessage('Event updated on "' + calendarData[calendarId].name + '" calendar');
             setToastOpen(true);
           })
           .catch((error) => {
-            setEvents((oldEvents) => [...oldEvents.filter((item) => item.id !== confirmEvent!.id), confirmOldEvent!]);
+            setEvents((oldEvents) => oldEvents.map((item) => (item.id === confirmEvent!.id ? confirmOldEvent! : item)));
             onError(error);
           });
       } else {
@@ -265,9 +291,15 @@ const App: FC = () => {
     (result: boolean) => {
       if (result) {
         const calendarId = confirmEvent!.outlookCalendarId;
+        const session = lastSession.current;
         outlookCalendarSync
           .deleteEvent(calendarId, confirmEvent!)
           .then(() => {
+            // Skip the answer after a log-out
+            if (session !== lastSession.current) {
+              return;
+            }
+
             setEvents((oldEvents) => oldEvents.filter((item) => item.id !== confirmEvent!.id));
             setToastMessage('Event deleted from "' + calendarData[calendarId].name + '" calendar');
             setToastOpen(true);
