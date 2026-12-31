@@ -23,19 +23,23 @@ Use presets with pre-defined colors on top of the theme colors. Every theme ship
 
 ## Implementation instructions
 
-- `color` (React/Vue/Angular `color` prop, JS/jQuery `data-color` attribute) accepts all eight presets on `Button`/`mbsc-button`: `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light`, `dark`.
-- The same `color` option applies to `SegmentedGroup`/`mbsc-segmented-group` and each `Segmented`/`mbsc-segmented` child, and to `Stepper`/`mbsc-stepper` — but only six presets are used there: `primary`, `secondary`, `success`, `danger`, `warning`, `info` (no `light`/`dark` variant for segmented or stepper controls).
-- Segmented items share a `name` to group them into one control; each item takes an `icon`/`data-icon` plus `defaultChecked` (React), `[checked]` (Angular), `:defaultChecked` (Vue), or the `checked` attribute (JS/jQuery) to mark the initially selected option.
-- `Stepper`/`mbsc-stepper` also takes `min`, `max`, `step`, and `label`/`data-label`; this demo sets `min={-500}`, `max={500}`, `step={100}` with an initial value of `100`.
-- Framework differences: React `<Button color="primary">`, `<SegmentedGroup name="..." color="primary"><Segmented value="..." icon="..." defaultChecked={true}>...</Segmented></SegmentedGroup>`, `<Stepper color="primary" defaultValue={100} min={-500} max={500} step={100} />`; Angular `<mbsc-button color="primary">`, `<mbsc-segmented-group color="primary"><mbsc-segmented [checked]="true">...</mbsc-segmented></mbsc-segmented-group>`, `<mbsc-stepper color="primary" [(ngModel)]="value" [min]="-500" [max]="500" [step]="100">`; Vue `<MbscButton color="primary">`, `<MbscSegmentedGroup color="primary"><MbscSegmented :defaultChecked="true">...</MbscSegmented></MbscSegmentedGroup>`, `<MbscStepper color="primary" v-model="value" :min="-500" :max="500" :step="100" />`; JS/jQuery plain markup attributes — `data-color`, `data-icon`, the `checked` attribute, and numeric `min`/`step`/`max`/`value` attributes on `input[mbsc-stepper]`/`input[mbsc-segmented]`.
+- `color` accepts eight presets on a button: `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light`, `dark`.
+- The same `color` option applies to segmented controls and to steppers. They accept the same eight presets; the demo shows six of them there: `primary`, `secondary`, `success`, `danger`, `warning`, `info`.
+- The three segments of each segmented control have an icon before their text: `home` for "Desktop" (selected at the start), `mobile` for "Mobile", and `cloud-upload` for "Cloud".
+- The steppers also take `label`, `min`, `max`, and `step`; this demo sets `min: -500`, `max: 500`, `step: 100` with an initial value of `100`. The label is the name of the color ("Primary").
+- The three groups are elements with the `mbsc-form-group` class, each with a title in an element with the `mbsc-form-group-title` class. Put the buttons in an element with the `mbsc-button-group` class: it gives them the margin that lines them up with the title.
+- Buttons: `<Button color="primary">Primary</Button>`.
+- Segmented controls: `<SegmentedGroup name="groupPrimary" color="primary"><Segmented value="desktop" icon="home" defaultChecked={true}>Desktop</Segmented> ... </SegmentedGroup>`. The color is set once, on the group; `defaultChecked` marks the initially selected segment. Each group has its own `name`.
+- Steppers: `<Stepper label="Primary" color="primary" defaultValue={100} min={-500} max={500} step={100} />`.
+- Put the three form groups inside a `Page` component: it gives them and their titles the look of the theme.
 
 ## What this demo shows
 
-- This example demonstrates the available preset colors (primary, secondary, success, danger, warning, info, light, and dark).
-- **Buttons** Shows each preset color applied to buttons.
-- **Segmented controls** Applies the same preset colors to segmented controls with text and icons.
-- **Selection** Keeps the selected segment visually distinct in every color variant.
-- **Steppers** Demonstrates primary, secondary, success, danger, warning, and info color variants for steppers.
+- This example demonstrates the available preset colors (primary, secondary, success, danger, warning, info, light, and dark) in three groups: "Button colors", "Segmented colors", and "Stepper colors".
+- **Buttons** Shows each of the eight preset colors applied to a button that has the name of its color as its text.
+- **Segmented controls** Applies six of the preset colors, all but light and dark, to segmented controls with text and icons: "Desktop", "Mobile", and "Cloud" in each.
+- **Selection** Keeps the selected segment visually distinct in every color variant: in the Material and Windows themes it has the color, in the iOS theme it is white and the rest of the control has the color. "Desktop" is selected at the start.
+- **Steppers** Demonstrates primary, secondary, success, danger, warning, and info color variants for steppers. The color is on the two buttons and on the border; each stepper starts at 100.
 - **Consistent styling** Shows how preset colors provide consistent styling across buttons, segmented controls, and steppers.
 
 ## Best for

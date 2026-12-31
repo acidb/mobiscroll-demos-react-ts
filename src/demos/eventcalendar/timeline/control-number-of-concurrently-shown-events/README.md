@@ -13,29 +13,30 @@ property of the `view.timeline` option.
 
 ## Implementation instructions
 
-- Set `timeline: { type: 'week', resolutionHorizontal: 'day', eventDisplay: 'fill', maxEventStack: 2 }` under the `view` option. `maxEventStack: 2` caps the number of concurrent events shown per resource row to 2; any additional overlapping events are hidden (Mobiscroll shows a "+N more" indicator). Remove or increase the value to allow more stacked rows.
-- Define 4 people resources without a `color` property — event colors are set per-event instead.
-- Build the event dataset so that concurrent overlaps are visible: assign multiple overlapping timed events to the same resource on the same day (e.g. 08:00–16:00 and 08:00–18:00 on Resource 1; four overlapping events on Resource 4 on today's date). This makes the `maxEventStack` cap immediately visible.
-- Use recurring events (RRULE string in the `recurring` field, e.g. `'FREQ=WEEKLY;BYDAY=MO'`) without a `resource` field to create week-spanning background events that appear on all resource rows.
+- Set `view: { timeline: { type: 'week', resolutionHorizontal: 'day', eventDisplay: 'fill', maxEventStack: 2 } }`. With `resolutionHorizontal: 'day'` each day is one column, and with `eventDisplay: 'fill'` each event fills it.
+- `maxEventStack: 2` caps the number of concurrent events shown per resource row to 2; any additional overlapping events are hidden, and an "N more" button opens a popover with them. The calendar does both by itself. Increase the value to allow more stacked events, or leave it out to show all of them (`'all'` is the default).
+- Define 4 people resources in the `resources` option, with `id` (1 to 4) and `name`, without a `color` property — event colors are set per-event instead.
+- Build the event dataset so that concurrent overlaps are visible: assign multiple overlapping timed events to the same resource on the same day (e.g. tomorrow 08:00–16:00 and 08:00–18:00 on resource 1, next to the conference; five overlapping events on resource 4 on today's date). This makes the `maxEventStack` cap immediately visible.
+- Use recurring events (RRULE string in the `recurring` field, e.g. `'FREQ=WEEKLY;BYDAY=MO'`, with times such as `start: '10:00'` and `end: '14:00'`) without a `resource` field to create events that appear on all resource rows.
 - Assign an event to multiple resources simultaneously by setting `resource` to an array of IDs (e.g. `resource: [1, 2]`). The event appears as a separate block in each listed resource row.
 - Use JavaScript `Date` offsets relative to today (`new Date(year, month, day - 1, ...)`) so overlapping events always fall around the current date and remain visible on load.
+- The timeline fills the height that it gets, and its rows share it. When the rows don't fit, they scroll inside it, and the header stays in place. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page (`html` and `body`). Without a height, the timeline is only as high as its rows.
 
 ## What this demo shows
 
-- A desktop weekly timeline layout with days arranged horizontally and resources listed vertically on the left.
-- **Daily summary option** A configuration panel next to the timeline lets users enable or disable daily event summaries. The option is enabled by default.
-- **Label count options** The configuration panel includes label display options for showing all events or limiting the number of visible labels.
-- **Default label behavior** The demo uses the limited label option by default, with the maximum number of visible labels set to `2`.
-- **Header navigation** The month and year label opens date navigation, while the previous and next arrows and the Today button move between weeks or return to the current day.
-- **Week view** A fixed strip below the header shows the selected week using the `DD DDD MMM YYYY` date format, with the current date highlighted.
-- **Resources** The left side of the timeline shows four resources.
-- **Events** Events appear as colored labels with the job name shown in bold.
-- **Event positioning** Events are placed by assigned resource and by start and end date.
-- **Event interaction** Events highlight on hover and expose drag and resize handles for moving events or changing their duration.
+- A desktop weekly timeline layout with days arranged horizontally and resources listed vertically on the left. Each day is one column, without hours.
+- **Limited events** At most two overlapping events are shown in a row. The rest are collapsed behind a button.
+- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows on the right move between weeks, and the Today button between them jumps back to the current date. The arrows are blue in the iOS theme.
+- **Week view** A fixed strip below the header shows the selected week, Sunday to Saturday, with dates such as `30 Wed Dec 2026`. The current date is highlighted.
+- **Resources** The left side of the timeline shows four resources: Jude Chester, Natalie Racquel, Jon Drake and Meredith Chantelle.
+- **Events** Events appear as colored labels with the job name, without a time. Each label fills the width of its day.
+- **Event positioning** Events are placed by assigned resource and by day.
+- **Shared events** The three weekly events, such as `Pizza Night` on Friday, stand in the row of every resource. The conferences stand in the rows of two.
+- **Event interaction** Hovering over an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
-- **More events indicator** When the visible label count is limited, hidden events are collapsed behind an `X more` label, where `X` is the number of hidden events.
-- **More events popover** Clicking the `X more` label opens a popover that lists the hidden events.
-- **Scrolling** The timeline supports both vertical and horizontal scrolling for navigating the timeline view.
+- **More events indicator** The events above the limit are collapsed behind an `X more` label, where `X` is the number of hidden events. Meredith Chantelle has at least five overlapping events on the current day, so two are shown, and `3 more` or `4 more` stands below them.
+- **More events popover** Clicking the `X more` label opens a popover that lists the hidden events, with their start and end times.
+- **Scrolling** The timeline scrolls horizontally and vertically when the days or the rows don't fit.
 
 ## Best for
 

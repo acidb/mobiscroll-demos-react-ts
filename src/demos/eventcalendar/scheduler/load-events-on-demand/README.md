@@ -18,28 +18,30 @@ Use the `onPageLoading` lifecycle event to load the data at runtime. You can [le
 
 ## Implementation instructions
 
-- Use `view: { scheduler: { type: 'day' } }`.
-- **On-demand loading** is driven by `onPageLoading`, which fires on every page navigation. Inside the handler, read the year, month, and day from the event args — React/Vue use `args.month`; Angular/JS/jQuery use `args.firstDay` — then build `https://node.mobiscroll.com/trial/weeklyevents/?year=YYYY&month=M&day=D`.
-- Fetch as JSON: React/Vue call `getJson(url, callback)`; JS calls `mobiscroll.getJson(url, callback)`; jQuery calls `$.getJSON(url, callback)`; Angular uses `HttpClient.get()`. React/Angular/JS/jQuery map each returned item to `{ start, end: item.end || '', allDay, title, color }` before setting events; Vue sets the raw response directly. JavaScript and jQuery: call `inst.setEvents(events)` in the callback. Show a `Toast` with `"New events loaded"` after each load.
+- Use `view: { scheduler: { type: 'day' } }`. The week strip above the day is part of this view.
+- **On-demand loading** is driven by `onPageLoading`, which fires on the initial load and on every page navigation. Inside the handler, read the year, the month and the day from `args.firstDay`, the shown day: `args.firstDay.getFullYear()`, `args.firstDay.getMonth()`, `args.firstDay.getDate()`.
+- Build the address from them: `https://node.mobiscroll.com/trial/weeklyevents/?year=YYYY&month=M&day=D`. The month is zero-based, as `getMonth()` returns it: `11` is December. The answer is a JSON array.
+- Fetch it as JSON with `getJson(url, callback)`. In the callback, map each returned item to `{ start, end: item.end || '', allDay, title, color }`, set the events state to the new array and show a toast with `New events loaded`. Pass the state to the `data` option.
+- The toast is the `Toast` component with `message` and `isOpen`. Set the state behind `isOpen` to `true` when the events are there, and back to `false` in `onClose`, or the next load shows no toast.
+- The calendar fills the height that it gets and scrolls inside it.
+- Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.
 
 ## What this demo shows
 
-- A mobile daily scheduler view with a fixed week strip at the top, a fixed all-day row below it, and a scrollable time grid for the selected day.
-- **Loading events on demand** On the initial load or month change, a `New events loaded` toast appears at the bottom center of the Scheduler. This indicates that the events were loaded real time.
+- A desktop daily scheduler view with a fixed week strip at the top, a fixed all-day row below it, and a scrollable time grid for the selected day.
+- **Loading events on demand** On the initial load and each time another day is opened, a `New events loaded` toast appears at the bottom center of the page. This indicates that the events were loaded in real time.
 - **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between dates and jump back to the current day.
 - **Week view** The fixed week strip below the header shows the surrounding dates for quick day switching. Dates highlight on hover, and the selected day is marked with a blue circle.
 - **All-day events** All-day events are displayed in a dedicated row that stays fixed above the time grid.
 - **Time grid** The scheduler below the all-day row scrolls vertically through the hours of the selected day.
-- **Hover feedback** Hovering the time grid shows a time indicator that follows the pointer in 15-minute increments.
-- **Event rendering** Events appear as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
+- **Event rendering** Timed events appear as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed below the title. The events in the all-day row show only their title.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Event interactions** Hovering an event highlights it and shows resize and drag handles, indicating that events can be resized or repositioned.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
+- **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
 - **Current time** A blue line across the scheduler indicates the current time.
 
 ## Best for
 
-- **On-demand event loading** Explaining how to load scheduler events as the user navigates between months.
+- **On-demand event loading** Explaining how to load scheduler events as the user navigates between days.
 - **Performance-sensitive calendars** Reducing the initial data load by fetching only the events needed for the currently visible date range.
 - **Live data scenarios** Showing the most recent event data by requesting it when the scheduler view changes.

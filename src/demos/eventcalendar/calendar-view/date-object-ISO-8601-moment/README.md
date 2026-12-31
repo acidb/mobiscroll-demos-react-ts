@@ -10,22 +10,30 @@ The event calendar can work with **Javascript date objects, ISO strings** and **
 
 ## Implementation instructions
 
-- Set `view: { calendar: { type: 'month', popover: true, count: true } }`. `count: true` collapses overflow events into a count badge; `popover: true` opens a popover when that badge is clicked. Render three separate `Eventcalendar` instances side by side, one for each supported date format.
-- The three formats Mobiscroll accepts for `start`, `end`, and any date-valued field (including `marked`, `colors`, and `labels`) are: a JavaScript `Date` object (e.g. `new Date(2020, 4, 19, 7)`), an ISO 8601 string (e.g. `'2020-05-20T07:00:00'`), and a Moment.js object (e.g. `moment([2020, 4, 21, 7])`). Initialize each calendar's `data` with one event using the format that calendar demonstrates.
-- Set `selectedDate` on each calendar to the initial event's date (in the same format) so the calendar opens on the correct month. To add an event programmatically: append a new event in the same format and update `selectedDate` to navigate to it, or, in JavaScript and jQuery, call `calendar.addEvent(newEvent)` then `calendar.navigate(date)`.
+- Put a `Page` around a grid: a `div` with the class `mbsc-grid`, in it one with `mbsc-row`, and in that three with `mbsc-col-sm-12 mbsc-col-md-4`. Each column holds a `div` with the class `mbsc-form-group` with the title (`mbsc-form-group-title`), a `Button` in a `div` with `mbsc-button-group-block`, and an `Eventcalendar` of its own.
+- Set `view: { calendar: { type: 'month', popover: true, count: true } }` for all three calendars. `count: true` shows the number of events on the days with events, in place of their titles. `popover: true` opens a popover with the events of the day when a day with events is clicked.
+- The three formats that Mobiscroll accepts for `start`, `end` and any other date (also in `marked`, `colors` and `labels`) are a JavaScript `Date` object, an ISO 8601 string and a Moment.js object. In the `Date` object and in the array of Moment.js, the months count from 0: `4` is May.
+- **JavaScript `Date` object**: pre-load `General orientation` from `new Date(2020, 4, 19, 7)` to `new Date(2020, 4, 19, 8)` with the color `#35bb5a`. The button adds an event from `new Date(2020, 4, 19, 10, 45)` to `new Date(2020, 4, 19, 11, 45)`. The date to open is `new Date(2020, 4, 19)`.
+- **ISO 8601 string**: pre-load `Clever Conference` from `'2020-05-20T07:00:00'` to `'2020-05-20T08:00:00'` with the color `#a71111`. The button adds an event from `'2020-05-20T12:30:00'` to `'2020-05-20T13:00:00'`. The date to open is `'2020-05-20'`.
+- **Moment.js object**: import `moment`, and pre-load `Product team mtg.` from `moment([2020, 4, 21, 7])` to `moment([2020, 4, 21, 8])` with the color `#913aa7`. The button adds an event from `moment([2020, 4, 21, 11])` to `moment([2020, 4, 21, 14])`. The date to open is `moment([2020, 4, 21])`. The calendar needs no other option for Moment.js objects.
+- **Navigation**: keep the selected date of each calendar in state, in the format of its column. Pass it to `selectedDate`, and set it to `args.date` in `onSelectedDateChange`, so that it follows the user. Without that, setting the same ISO string again would change nothing, and the button would not bring the user back.
+- **Adding an event**: keep the events of each calendar in state and pass them to `data`. In the click handler of the button, set a new array with the new event at its end, and set the selected date to the date of the column.
+- The added events have the title `New Event` and no `color`, so they get the default blue.
+- The three formats are interchangeable in `start`, `end` and `selectedDate`. Each calendar of this demo uses one format throughout, to show that each of them works from end to end.
 
 ## What this demo shows
 
-- A desktop month-view event calendar is shown with an empty month grid by default, so no events appear until one is added from the examples.
-- **Example panel** Three code snippets are displayed to the left of the calendar, each showing a supported event date format.
-- **Supported formats** The examples cover `JS date object`, `ISO date string` and `Moment.js object`.
-- **Add event actions** Each code example has a button that adds a new event to the calendar using that format.
-- **Button labels**: The buttons are labeled `Add event with JS date object`, `Add event with ISO string` and `Add event with moment.js object`.
-- **Button interaction** Hovering a button highlights it, and clicking it inserts a new event into the month view.
-- **Day cell states** Hovering a day cell highlights the day number with a gray background, while clicking the empty part of the cell selects the day and highlights the day number with a blue background.
+- Shows three month-view event calendars, each with one event at the start, and with a button that adds another event.
+- **Example columns** On a screen of at least 768px, three columns stand side by side; on a narrower one they are below each other. Each has a title, a button and a calendar, and each uses one of the supported date formats: `Date object`, `ISO 8601 date string` and `Moment.js object`.
+- **Loaded events** Each calendar opens on the day of its first event: `General orientation` on May 19, `Clever Conference` on May 20 and `Product team mtg.` on May 21, 2020, all from 7:00 AM to 8:00 AM.
+- **Button labels** The text of each button is the code of the event it adds: `start: new Date(2020, 4, 19, 10, 45)` and `end: new Date(2020, 4, 19, 11, 45)`, `start: '2020-05-20T12:30:00'` and `end: '2020-05-20T13:00:00'`, and `start: moment([2020, 4, 21, 11])` and `end: moment([2020, 4, 21, 14])`.
+- **Button interaction** Hovering a button highlights it. Clicking it adds `New Event` to the calendar below it, in the format of its column, and brings that calendar back to the day of the event. Each click adds one more.
+- **Event count** A day with events shows a label with their number: `1 event` at the start, `2 events` after a click on the button.
+- **Day popover** Clicking a day with events, or its label, opens a popover that lists the events with their start and end times.
+- **Day cell states** Hovering a day cell highlights the day number with a gray background, while clicking the cell selects the day and highlights the day number with a blue background.
 - **Month navigation** The calendar supports swipe or drag navigation between months by clicking and dragging the calendar left or right.
-- **Calendar header** The header shows the current month and year on the left, and blue month navigation arrows with a `Today` button between them on the right.
+- **Calendar header** The header of each calendar shows the month and year on the left, and blue month navigation arrows with a `Today` button between them on the right. The month and year label opens date navigation.
 
 ## Best for
 
-- **Supported date inputs** Explaining which date formats the Eventcalendar accepts for event-related data.
+- **Supported date inputs** Explaining which date formats the event calendar accepts for event-related data.

@@ -8,22 +8,25 @@ Use the alert, confirm and prompt messages to pop a message box in the middle of
 
 ## Implementation instructions
 
-- `title` and `message` are the common options shared by `Alert`, `Confirm`, and `Prompt`.
-- `Confirm` adds `okText` and `cancelText` to relabel its two action buttons (defaults are generic Ok/Cancel text).
-- `Prompt` adds `placeholder` (helper text shown in the empty input) and `inputType` (e.g. `'password'` to mask the entered value).
-- Overlay-click dismissal is disabled by default on all three dialog types, so the required action stays in focus until an explicit button is pressed.
-- Invocation differs by framework: JS/jQuery call the imperative functions `mobiscroll.alert({...})`, `mobiscroll.confirm({...})`, `mobiscroll.prompt({...})` directly from a click handler, and the dialog opens immediately; Angular injects the `Notifications` service (`constructor(public notify: Notifications) {}`) and calls `this.notify.alert({...})`, `this.notify.confirm({...})`, `this.notify.prompt({...})` the same way.
-- React and Vue render the dialogs as declarative components instead — `<Alert>`, `<Confirm>`, `<Prompt>` in React and `<MbscAlert>`, `<MbscConfirm>`, `<MbscPrompt>` in Vue — each controlled by an `isOpen` boolean prop; a button's `onClick`/`@click` sets `isOpen` to `true`, and the dialog's `onClose`/`@close` callback sets it back to `false`.
-- `Prompt`'s close callback receives the entered value as its argument (`null` if the dialog was cancelled), e.g. `closePrompt = (value: string | null) => {...}` in React.
+- `title` and `message` are the common options shared by all three dialogs.
+- The alert has the title `Cellular Data is Turned Off for "Safari"` and the message "You can turn on cellular data for this app in Settings."
+- The confirm dialog has the title "Use location service?" and the message "Help apps determine location. This means sending anonymous location data, even when no apps are running."
+- The prompt has the title "Sign in to iTunes Store" and the message `Enter the Apple ID password for "hello@mobiscroll.com".`
+- `okText` and `cancelText` relabel the action buttons (the defaults are "OK" and "Cancel"). The demo sets them on the confirm dialog: `okText: 'Agree'` and `cancelText: 'Disagree'`.
+- The prompt dialog adds `placeholder` (helper text shown in the empty input, such as "Password") and `inputType` (`inputType: 'password'` masks the entered value).
+- A click on the overlay never closes any of the three dialogs, there is nothing to set for it. The dialog stays open until a button, Enter, or Escape closes it.
+- Render the dialogs as components, `<Alert>`, `<Confirm>`, and `<Prompt>`, each controlled by an `isOpen` boolean prop with a state of its own, `false` at the start: `<Alert title="..." message="..." isOpen={isAlertOpen} onClose={closeAlert} />`.
+- Three `Button` components inside a `Page` open them: the `onClick` of a button sets the state to `true`, and the `onClose` callback of the dialog sets it back to `false`. Without that the dialog can't be opened a second time.
+- The `onClose` callback of the prompt receives the entered value as its argument (`null` if the dialog was cancelled): `closePrompt = (value) => { setPromptOpen(false); console.log('The password is: ' + value); }`. The one of the confirm dialog receives `true` for "Agree" and `false` for "Disagree"; the demo doesn't use it.
 
 ## What this demo shows
 
-- This demo shows three common dialog types: Alert, Confirm, and Prompt.
-- **Alert** Displays a title, message, and confirmation button.
-- **Confirm** Presents separate actions with customizable button text.
-- **Prompt** Collects user input directly within the dialog.
-- **Input types** Configures the Prompt with different input types, including a password field.
-- **Modal behavior** Opens each dialog as a modal overlay and prevents dismissal by clicking the overlay, keeping the required action in focus.
+- This demo shows three common dialog types: Alert, Confirm, and Prompt. Three buttons with the same names open them.
+- **Alert** Displays a title, message, and confirmation button ("OK"). It tells that cellular data is turned off for Safari.
+- **Confirm** Presents separate actions with customizable button text: "Disagree" and "Agree" in place of "Cancel" and "OK". It asks "Use location service?".
+- **Prompt** Collects user input directly within the dialog, in a field above the "Cancel" and "OK" buttons. Its title is "Sign in to iTunes Store", and the field has the focus when the dialog opens.
+- **Input types** Configures the Prompt with an input type, here a password field: the typed text is masked.
+- **Modal behavior** Opens each dialog as a modal overlay in the middle of the screen and prevents dismissal by clicking the overlay, keeping the required action in focus. The buttons close it, and from the keyboard Enter, which works as "OK", and Escape, which works as "Cancel".
 
 ## Best for
 

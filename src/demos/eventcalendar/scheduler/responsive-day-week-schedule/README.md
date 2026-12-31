@@ -12,34 +12,34 @@ The `responsive` option is equipped with five breakpoints - `xsmall`, `small`, `
 
 ## Implementation instructions
 
-- Use the `responsive` option instead of `view` to define breakpoint-specific view configurations:
-  - `xsmall`: `scheduler: { type: 'day' }` — day scheduler on the smallest screens
-  - `custom` with `breakpoint: 600`: `scheduler: { type: 'week' }` — week scheduler at 600px and above
-- The five built-in breakpoint keys are `xsmall`, `small`, `medium`, `large`, `xlarge`. Custom numeric breakpoints can be added under any key using the `breakpoint` property.
-- Since `xsmall` starts at 0px, every container width is covered and no top-level `view` is needed. Each breakpoint entry can override any `Eventcalendar` option, not just `view`.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
+- Use the `responsive` option instead of `view` to define breakpoint-specific view configurations. Each key is the name of a breakpoint with its own options: `responsive: { xsmall: { view: ... }, custom: { breakpoint: 600, view: ... } }`.
+- **`xsmall`** uses `view: { scheduler: { type: 'day' } }` — a day scheduler on the smallest screens. As the demo has no `small`, it stays in use up to 599px.
+- **`custom`** uses `breakpoint: 600` and `view: { scheduler: { type: 'week' } }` — a week scheduler at 600px and above.
+- The five built-in breakpoint keys are `xsmall` (from 0px), `small` (from 576px), `medium` (from 768px), `large` (from 992px), and `xlarge` (from 1200px). Custom numeric breakpoints can be added under any other key using the `breakpoint` property.
+- The width that counts is the width of the calendar's container, not of the browser window as in CSS media queries.
+- Since `xsmall` starts at 0px, every container width is covered and no top-level `view` is needed. Each breakpoint entry can override any option of the calendar, not just `view`.
+- Load the events once, from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
+- The calendar fills the height that it gets and scrolls inside it. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page (`html` and `body`). Without a height, the calendar is as high as its 24 hours, and the header scrolls away with the page.
 
 ## What this demo shows
 
-- A responsive scheduler setup that changes layout based on the selected viewport size.
-- **Viewport switcher** A segmented control above the scheduler lets you switch between viewport presets in the demo.
-- **Small screen layout** On `375px` and `576px` viewports, a daily scheduler is displayed.
-- **Week view on small screen layout** The fixed week strip below the header shows the surrounding dates for quick day switching. Dates highlight on hover, and the selected day is marked with a blue circle.
-- **Larger screen layout** On `768px`, `992px`, and `1200px` viewports, the layout switches to a weekly scheduler. 
-- **Week view on larger screen layout** The fixed week strip below the header shows the days of the week, with the current date highlighted by a blue circle.
-- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between dates and jump back to the current day.
+- A responsive scheduler setup that changes its layout with the width of the calendar's container.
+- **Small screen layout** When less than 600px are available, a daily scheduler is displayed.
+- **Week view on small screen layout** The fixed week strip below the header shows the days of the week for quick day switching. Dates highlight on hover, and clicking one shows that day. The selected day is marked with a blue circle in the iOS and Material themes, and with a blue line above it in the Windows theme.
+- **Larger screen layout** From 600px, the layout switches to a weekly scheduler.
+- **Week view on larger screen layout** The fixed week strip below the header shows the days of the week, with the current date highlighted in the same way.
+- **Header navigation** The month and year label in the top left opens a small calendar for picking another date. The previous and next arrows on the right move between days or weeks, depending on the layout, and the Today button between them jumps back to the current day. The arrows are blue in the iOS theme.
 - **All-day events** All-day events are displayed in a dedicated row that stays fixed above the time grid.
-- **Time grid** The scheduler below the all-day row scrolls vertically through the hours of the selected day/ week depending on the selected viewport.
-- **Hover feedback** Hovering the time grid shows a time indicator that follows the pointer in 15-minute increments.
-- **Event rendering** Events appear as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
+- **Time grid** The scheduler below the all-day row shows the 24 hours of the selected day or week, depending on the width, and scrolls vertically. It opens at the current time.
+- **Timed events** Timed events are displayed in the time grid as colored cards with the event title, and the exact start and end time below it. The iOS and Windows themes add a colored stripe on the left side of the card, and the iOS theme shows the title in bold.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Event interactions** Hovering an event highlights it and shows resize and drag handles, indicating that events can be resized or repositioned.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
-- **Event selection** Clicking an event highlights it.
-- **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date in case of week view.
+- **Event interaction** Hovering an event highlights it.
+- **Event selection** Clicking an event selects and highlights it.
+- **Current time** A line across the time grid marks the current time, which stands in blue at its left end. In the week view, a small blue dot on the line marks the current date.
 
 ## Best for
 
 - **Responsive event planning UIs** Interfaces that need to present scheduler data clearly across mobile, tablet, and desktop screen sizes.
 - **Adaptive embedded views** Product areas where the scheduler needs to work well inside containers, panels, or sections of a larger page.
-- **Breakpoint-based calendar setups** Use cases where different scheduler views should be shown at different viewports.
+- **Breakpoint-based calendar setups** Use cases where different scheduler views should be shown at different widths.

@@ -16,12 +16,15 @@ While users interact with the UI events like `onEventClick`, `onInit`, `onSelect
 
 ## Implementation instructions
 
-- Use `view: { agenda: { type: 'month' } }`. Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
-- Wire all lifecycle hooks on the `Eventcalendar` component. Each handler receives an `args` object (except `onInit` and `onDestroy`). Group the hooks by purpose:
-  - **Initialization**: `onInit` — fires once when the component initialises; `onDestroy` — fires on teardown.
-  - **Event interaction**: `onEventClick`, `onEventDoubleClick`, `onEventHoverIn`, `onEventHoverOut`, `onEventRightClick` — each receives `args` with the event data and DOM event.
-  - **Page lifecycle**: `onPageChange` — fires when the calendar navigates to a new page; `onPageLoading` — use this to load data on demand; `onPageLoaded` — use this to inject custom markup or attach DOM listeners after rendering.
-  - **Date tracking**: `onSelectedDateChange` — fires when the selected date changes; use it to keep external state in sync.
+- Use `view: { agenda: { type: 'month' } }`.
+- Load the events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5` with `getJson(url, callback)` in a `useEffect`, and put them into the state that `data` gets.
+- Register a handler for each of the hooks below. A handler gets an `args` object; the demo doesn't use it for the first two, initialization and teardown.
+- **Initialization and teardown**: `onInit`, `onDestroy` — the first fires once when the component initialises, the second when it is removed.
+- **Event interaction**: `onEventClick`, `onEventDoubleClick`, `onEventHoverIn`, `onEventHoverOut`, `onEventRightClick` — each receives `args` with the event data and the DOM event.
+- **Page change**: `onPageChange` — fires when the calendar navigates to a new page.
+- **Page loading**: `onPageLoading` — use this to load data on demand.
+- **Page loaded**: `onPageLoaded` — fires at the start and after each navigation. `args` has the first day of the page (`firstDay`) and the day after its last one (`lastDay`); use them to update what stands outside of the agenda, such as a heading.
+- **Date tracking**: `onSelectedDateChange` — fires when the selected date changes; use it to keep external state in sync.
 - In this demo all handlers log to the console as a reference implementation. Replace each handler body with the application-specific logic needed.
 
 ## What this demo shows
@@ -33,7 +36,7 @@ While users interact with the UI events like `onEventClick`, `onInit`, `onSelect
 - **Events** Events appear as agenda cards with a colored strip on the left and the event title next to it. Start and end times are stacked on the right side of timed events. All-day events show the all-day label on the right.
 - **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event log** An Event log panel is shown at the left and lists the lifecycle events fired during interactions such as event creation, hover, drag, and similar actions.
+- **Hooks in the console** Each hook that the code registers writes its name to the browser console when it runs, most of them with their argument: when the component starts and is removed, when an event is clicked, double-clicked, right-clicked or hovered, when a page loads or changes, and when the selected date changes.
 
 ## Best for
 

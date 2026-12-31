@@ -14,25 +14,27 @@ Besides printing, PDF export is possible through the print dialog of the browser
 
 ## Implementation instructions
 
-- Install `@mobiscroll/print` as a separate npm package (not included in the trial). Import `print` from it and pass it to the `modules` prop on the `Eventcalendar` component (Angular: `modules` input).
-- Capture the calendar instance via a ref (Angular: use `@ViewChild`) and call `inst.print()`.
-- Calling `inst.print()` extracts the calendar markup into a temporary page and invokes the browser's print function — only the timeline is printed, not the surrounding page.
-- Configure `timeline: { type: 'week', startDay: 1, endDay: 5, eventDisplay: 'fill' }` so the printed view shows a compact Monday–Friday work week with events filling the full height of their cell.
-- Define room or venue resources with `id`, `name`, and `color`. Load events from a remote endpoint using `getJson` and pass them to `data`.
-- PDF export requires no extra configuration — users can choose "Save as PDF" from the browser's print dialog.
+- Use `view: { timeline: { type: 'week', startDay: 1, endDay: 5, eventDisplay: 'fill' } }`, so that the printed view shows a compact Monday to Friday work week, with events that fill the full width of their day.
+- Define six rooms and venues as resources with `id`, `name`, and `color`: `1` Flatiron Room (`#fdf500`), `2` The Capital City (`#ff0101`), `3` Heroes Square (`#01adff`), `4` Thunderdome (`#ff4600`), `5` King’s Landing (`#239a21`), and `6` Gathering Field (`#8f1ed6`).
+- The print module is a separate package, `@mobiscroll/print`, which is not included in the trial. Install it next to the full package from npm, and load its stylesheet, `@mobiscroll/print/dist/css/mobiscroll.min.css`. In a package from the download page, choose the print module there: then it is part of that package, and its styles are in the same file as the others.
+- Import `print` from `@mobiscroll/print`. Pass `[print]` to the `modules` option of the `Eventcalendar`, as a constant outside of the component. Get the instance with `ref`, and call `print()` on it in the `onClick` of a `Button` with the text `Print timeline`.
+- `print()` opens a new window with only the calendar in it, copies the styles of the page there, and starts the print function of the browser. A popup blocker can stop this window. When the user prints the page itself, the print styles of the calendar work as well.
+- PDF export requires no extra configuration: users can choose "Save as PDF" in the print dialog of the browser.
+- The demo loads its events once, as JSON, from `https://node.mobiscroll.com/trial/daily-weekly-events/`. The answer is an array of events, which can be passed on as it is. The `resource` of an event is the id of its resource.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
+- The calendar fills the height that it gets: the rows stretch, or scroll inside it when there are more than fit. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page. Without a height, the calendar is as tall as its rows.
 
 ## What this demo shows
 
 - A desktop weekly timeline for Monday through Friday, with days arranged horizontally and resources arranged vertically on the left.
-- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
-- **Week view** The fixed strip below the header shows the selected work week from Monday to Friday, with the current date highlighted.
-- **Resources** Shows multiple resources vertically on the left side of the timeline as individual rows.
-- **Event labels** Renders events as colored labels inside the day cells with event title shown in bold.
-- **Date positioning** Positions events according to both their assigned resource and exact date range.
-- **Event interaction** Highlights events on hover and shows drag and resize handles for repositioning or changing duration.
+- **Header navigation** The month and year label in the top left opens date navigation, while the previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
+- **Week view** The strip below the header shows the selected work week from Monday to Friday, with the current date highlighted.
+- **Resources** Shows six rooms and venues vertically on the left side of the timeline as individual rows.
+- **Event labels** Renders events as labels in the color of their resource inside the day cells, with the event title.
+- **Date positioning** Positions events according to both their assigned resource and their days. Each event fills the full width of its day, also when it takes only a few hours.
+- **Event interaction** Highlights events on hover.
 - **Event selection** Selects and highlights an event when it is clicked.
-- **Event creation** Creates a new event by double-clicking the timeline or by clicking and dragging on it.
-- **Printing** A `Print the calendar` button is displayed next to the timeline view on the left side and opens the browser print dialog, applying print styling so the timeline can be printed or exported to PDF.
+- **Printing** A `Print timeline` button at the top left, above the timeline, prints only the timeline, with its own print styling, and not the page around it. The print dialog of the browser can also save it as a PDF.
 
 ## Best for
 

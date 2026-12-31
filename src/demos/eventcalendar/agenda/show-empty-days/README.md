@@ -16,19 +16,21 @@ In such cases, you can use the `showEmptyDays` property under the `view.agenda` 
 
 ## Implementation instructions
 
-- Use `view: { agenda: { type: 'month', showEmptyDays: true } }`. The `showEmptyDays` option inside `view.agenda` causes the agenda to render a day header for every day in the range, even when no events fall on that day (by default those days are hidden). Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
+- Use `view: { agenda: { type: 'month', showEmptyDays: true } }`. The `showEmptyDays` option inside `view.agenda` causes the agenda to render a day header for every day in the range, even when no events fall on that day (by default those days are hidden).
+- The demo loads its events as JSON from `https://node.mobiscroll.com/trial/timeline-events/`.
+- Load the events once, in `useEffect`, with `getJson(url, callback)`. Keep them in state, and pass them as `data`.
+- The calendar fills the height that it gets and scrolls inside it.
+- Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page. Without a height, the whole page scrolls, and the day headers don't stay in view.
 
 ## What this demo shows
 
 - Shows a month agenda view where events are listed below the header and grouped by date.
-- **Show empty days:** A control panel on the left lets users show or hide day headers for dates without events.
-- **Default state:** Empty day headers are shown when the demo loads, so days without events still appear in the agenda.
+- **Empty days:** Dates without events are rendered as day headers too, which makes every day of the month visible in the agenda. An empty day is a header with nothing below it.
 - **Header navigation:** The month and year label opens date navigation. The previous and next arrows move between months, and the Today button returns to the current date.
 - **Agenda list:** Events for the visible month appear below the header, grouped under their date headers.
-- **Empty days:** Dates without events can still render as day headers, which makes the full month visible in the agenda.
 - **Sticky day headers:** As the agenda scrolls vertically, the current day header stays visible while its events appear underneath.
 - **Events:** Events appear as agenda cards with a colored strip on the left and the event title beside it.
-- **Timed events:** Start and end times are shown on the right side of timed events.
+- **Timed events:** Start and end times are shown on the right side of timed events. All-day events show `All-day` there.
 - **Event hover:** Hovering over an event highlights it.
 - **Event selection:** Clicking an event selects it and applies a selected highlight.
 

@@ -8,7 +8,7 @@ The event data structure for the calendar is straightforward with a couple of ba
 
 - `id` - A unique ID for the event. If not specified a unique id will be generated
 - `title` - Defines the event text. This can be plaintext or HTML
-- `tooltip` - Defines the text for the tooltip which appears on mouse hover. If not specified, it will show the title and the start/end times of the event.
+- `tooltip` - Defines the text for the tooltip which appears on mouse hover. If not specified, it will show the title of the event.
 - `color` - Defines the event color
 - `start` - Sets the start date and time for the event. It can be a js date object, ISO date string or moment.js object. [Learn about date formats](https://demo.mobiscroll.com/react/eventcalendar/date-object-ISO-8601-moment#)
 - `end` - Sets the end date and time for the event. The same formats are supported as for `start`
@@ -16,7 +16,7 @@ The event data structure for the calendar is straightforward with a couple of ba
 - `recurring` - Configures the recurring rules for the event. [Learn about recurring events](https://demo.mobiscroll.com/react/eventcalendar/recurring-events#)
 - `recurringException` - Represents the exceptions of a recurring event, when specific dates need to be skipped from the rule.
 - `recurringExceptionRule` - Represents the exception rule of a recurring event, when recurring dates need to be skipped from the rule.
-- `resource` - Links the event to one or more resources. Expects a list of IDs part of the resources array.
+- `resource` - Links the event to one or more resources. Expects an ID or a list of IDs from the resources array.
 - `timezone` - The timezone where the event takes place. If specified, it takes precedence over the calendar's specified `dataTimezone`.
 - `dragInTime` - Specifies whether the event is movable in time. If set to `false` has precedence over the `dragInTime` option of the calendar.
 - `resize` - Specifies whether the event is resizable. If set to `false` has precedence over the `dragToResize` option of the calendar.
@@ -29,18 +29,22 @@ The event data structure for the calendar is straightforward with a couple of ba
 
 ## Implementation instructions
 
-- Set `view: { calendar: { labels: true } }`. Initialize `data` with one event for today's date to show the calendar populated on load.
-- An event object requires at minimum a `start` value; `title`, `color`, and `end` are the most commonly used display properties. Beyond the built-in properties, any custom field (e.g. `busy`, `description`, `location`) can be added to the event object — Mobiscroll passes custom fields through transparently so they remain accessible in event handlers and templates.
-- To add an event and jump to it: construct a new event object with base and custom properties, append it to `data`, then call `navigateToEvent(newEvent)` on the calendar instance to jump to the event's date. Vue: access the calendar instance via `calInst.value.instance`. Angular: use `@ViewChild` to access the `MbscEventcalendar` instance. JavaScript and jQuery: call `calendar.addEvent(newEvent)` then `calendar.navigateToEvent(newEvent)`.
+- Set `view: { calendar: { labels: true } }`. Initialize `data` with one event for today's date to show the calendar populated on load: `title: 'General orientation'`, `color: '#35bb5a'`, from 1 PM to 2 PM.
+- An event object needs a date: a `start` value, a `date` or a `recurring` rule; `title`, `color`, and `end` are the most commonly used display properties. Beyond the built-in properties, any custom field (e.g. `busy`, `description`, `location`) can be added to the event object — Mobiscroll passes custom fields through transparently so they remain accessible in event handlers and templates.
+- The new event combines base properties (`title: 'Product planning'`, `color: '#56ca70'`, `start`, `end`) with any custom fields of the application, here `busy: true`, `description: 'Weekly meeting with team'` and `location: 'Office'`.
+- Its `start` and `end` are on December 21, 2018, from 1 PM to 2 PM.
+- On a click on "Add event to calendar", append the new event to the events in the state, as a new array, then call `calInst.current.navigateToEvent(newEvent)`. `calInst` is a ref on the `Eventcalendar`.
+- Show the toast "Event added" with the `Toast` component (`message`, `isOpen`). Set `isOpen` back to `false` in `onClose`, or the next click shows no toast.
+- Layout: a page with `height: 100%`, and in it a column (class `mbsc-flex-col`, also `height: 100%`) with the button in a `mbsc-flex-none` row and the calendar below it. Without the heights the calendar doesn't fill the page.
+- The page is the `Page` component. Put the `Eventcalendar` into a `div` with the class `mbsc-flex-1-1` and `overflow: hidden`, so that it takes the rest of the height. The button is a `Button` with `startIcon="plus"` and `onClick`.
 
 ## What this demo shows
 
-- A desktop month view event calendar is displayed alongside a code example that explains the structure of an event object and its supported properties.
-- **Code example** The left-side code snippet shows an event definition with the event properties used by the calendar.
-- **Add event action** A button below the code snippet lets users add a new event to the calendar from the event data shown in the code example.
-- **Add event feedback** Hovering the button highlights it, and clicking it adds the event to the calendar and shows a confirmation toast at the bottom center of the calendar.
+- A desktop month view event calendar with a button above it that adds an event with built-in and custom properties.
+- **Add event action** An "Add event to calendar" button with a plus icon stands above the calendar. It adds the event "Product planning", on December 21, 2018, from 1 PM to 2 PM.
+- **Add event feedback** Hovering the button highlights it, and clicking it adds the event to the calendar, moves the calendar to it and shows the toast "Event added" at the bottom center.
 - **Event labels** Day cells that contain events render labels inside the month grid.
-- **Initial event state** The demo starts with a single event added to today's date.
+- **Initial event state** The demo starts with a single event added to today's date, "General orientation", from 1 PM to 2 PM.
 - **Event interaction** Hovering over or selecting an event label highlights it.
 - **Day cell states** Hovering a day cell highlights the day number with a gray background, while clicking the empty part of the cell selects the day and highlights the day number with a blue background.
 - **Month navigation** Months can be changed by clicking and dragging the calendar left or right.

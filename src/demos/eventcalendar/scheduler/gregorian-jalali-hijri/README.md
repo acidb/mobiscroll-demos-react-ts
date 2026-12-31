@@ -18,29 +18,39 @@ The scheduler supports multiple calendar systems. You can control it with the `c
 
 ## Implementation instructions
 
-- Render three separate `Eventcalendar` instances on one page in a responsive 3-column grid (`mbsc-col-sm-12 mbsc-col-md-4`), each inside an `mbsc-form-group` with an `mbsc-form-group-title`. Use `view: { scheduler: { type: 'day' } }` for all three. Wrap the page in a `Page` component.
-- **Gregorian instance** — no `calendarSystem` needed (Gregorian is the default). Angular and JS/jQuery also pass `locale: localeEn` explicitly; React and Vue omit it.
-- **Jalali instance** — pass `calendarSystem: jalaliCalendar` and `locale: localeFa`, both imported from the Mobiscroll package. JS/jQuery: access as `mobiscroll.jalaliCalendar` and `mobiscroll.locale.fa`.
-- **Hijri instance** — pass `calendarSystem: hijriCalendar` and `locale: localeAr`, both imported from the Mobiscroll package. JS/jQuery: access as `mobiscroll.hijriCalendar` and `mobiscroll.locale.ar`.
-- Load events once from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON. For state-based frameworks (React/Vue/Angular), share one reactive events array bound to all three instances. In JavaScript and jQuery, call `inst.setEvents(events)` on each of the three instances inside the callback.
+- Use `view: { scheduler: { type: 'day' } }`. All three calendars have the same view. They differ only in `calendarSystem` and `locale`.
+- **Gregorian:** the default. The first calendar needs no `calendarSystem`, and English is the default language.
+- **Jalali:** set `calendarSystem: jalaliCalendar` and `locale: localeFa`. The Farsi locale already contains the Jalali calendar, so `locale: localeFa` alone shows it too.
+- **Hijri:** set `calendarSystem: hijriCalendar` and `locale: localeAr`. The Arabic locale alone stays with the Gregorian calendar, so here `calendarSystem` is needed.
+- Import `jalaliCalendar`, `hijriCalendar`, `localeFa`, and `localeAr` from `@mobiscroll/react`, and pass them as the `calendarSystem` and `locale` props.
+- The `calendarSystem` supplies the rules of the dates. The `locale` supplies the names of the months and the days, the texts, the first day of the week, the date and time formats, and the right-to-left layout.
+- The events are the same array for all three calendars. Their `start` and `end` are normal dates and don't depend on the calendar system: each calendar shows them in its own one.
+- Load the events once, from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the same state to the `data` option of all three calendars.
+- Put the three calendars into a grid: an element with the class `mbsc-grid`, in it one with `mbsc-row`, and in that three columns with the classes `mbsc-col-sm-12 mbsc-col-md-4`. They stand side by side from a width of 768px, and below each other on narrower screens.
+- In each column, an element with the class `mbsc-form-group` holds the title and the calendar. The title is an element with the class `mbsc-form-group-title`: `Gregorian calendar`, `Jalali calendar`, and `Hijri calendar`.
+- Wrap everything in a `Page` component: the theme styles the form group classes only inside of it.
+- The demo sets no height, so each calendar is as high as its 24 hours. When the element around a calendar has a height, the calendar fills it and scrolls inside it.
 
 ## What this demo shows
 
-- A desktop weekly scheduler layout with a fixed week strip at the top, a fixed all-day row below it, and a scrollable scheduler time grid for the selected week.
-- **Calendar system picker** The left side of the scheduler shows a "Pick a calendar system" label with three options, where Gregorian is selected by default and choosing another option (Jalali or Hijri) updates the calendar system.
-- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
-- **Week view** The fixed strip below the header displays the days of the selected week, with the current date highlighted by a blue circle.
-- **All-day events** All-day events appear in a dedicated row that stays fixed above the time grid.
-- **Time grid** The scheduler grid scrolls vertically through the hours of the selected week.
-- **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
+- Three daily schedulers side by side, each one with a different calendar system. On narrow screens they stand below each other.
+- **Same events** All three calendars show the same events, on the dates of their own calendar system. The titles of the events stay English. Each calendar is navigated on its own.
+- **Gregorian calendar** The first calendar is in English, with a left-to-right layout and 12-hour times.
+- **Jalali calendar** The second calendar is in Farsi, with a right-to-left layout and 24-hour times.
+- **Hijri calendar** The third calendar is in Arabic, with a right-to-left layout and 12-hour times.
+- **Current date** Each calendar highlights the current date in its own calendar system, so the day, the month, and the year differ between them.
+- **Header navigation** The month and year label opens date navigation. The previous and next arrows move between days, and the button between them jumps back to the current date. In the Gregorian calendar the label is on the left and the buttons are on the right. In the other two it is the other way around.
+- **Week strip** The strip below the header shows the days of the week for quick day switching, and the selected day is marked with a blue circle. The week starts on Sunday in the Gregorian and the Hijri calendar, and on Saturday in the Jalali calendar.
+- **All-day events** All-day events appear in a dedicated row between the week strip and the time grid.
+- **Time grid** Each scheduler shows all 24 hours of the selected day. The demo sets no height, so the page scrolls through the hours, together with the header and the all-day row.
+- **Timed events** Timed events are displayed as colored cards with a colored stripe on the side, the event title in bold, and the exact start and end time displayed below the title. The Jalali and the Hijri calendar are mirrored: the hours are on the right.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event interaction** Hovering over events highlights them and shows drag and resize handles for repositioning or changing duration.
+- **Current time** A blue line across each scheduler indicates the current time.
+- **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
 
 ## Best for
 
 - **Regional user experiences** Products that need to present dates in the calendar system users already rely on, such as Gregorian for international audiences, Jalali for Persian-speaking users, or Hijri for Arabic-speaking users.
-- **Localized scheduling flows** Booking, planning, and event management interfaces where users need to browse months, review events, and select dates in a familiar calendar system.
+- **Localized scheduling flows** Booking, planning, and event management interfaces where users need to browse days, review events, and select dates in a familiar calendar system.

@@ -12,40 +12,42 @@ Use the `onResourceExpand` lifecycle event to load the data at runtime. You can 
 
 ## Implementation instructions
 
-- Use `timeline: { type: 'day' }` — a single-day view. Apply CSS class `md-load-resources-on-demand` to the calendar and add `.md-load-resources-on-demand .mbsc-timeline-parent { height: 34px }` to keep group header rows compact.
-- **Initial resource tree** (9 top-level entries):
-  - **Group 1** (id 1) — `collapsed: true`, `eventCreation: false`, 3 real children pre-loaded: Resource 1 (`#e20000`), Resource 2 (`#76e083`), Resource 3 (`#4981d6`)
-  - **Group 2** (id 2) — `collapsed: true`, `eventCreation: false`, one placeholder child: `{ id: 21, name: 'Loading...' }`
-  - **Group 3** (id 3) — same placeholder pattern: `{ id: 31, name: 'Loading...' }`
-  - **Group 4** (id 4) — same placeholder pattern: `{ id: 41, name: 'Loading...' }`
-  - **Group 5** (id 5) — `collapsed: true`, `eventCreation: false`, 3 real children pre-loaded: Resource 12 (`#af0000`), Resource 13 (`#446f1c`), Resource 14 (`#1dab2f`)
-  - Four standalone leaf resources: Resource 17 (id 6, `#167593`), Resource 18 (id 7, `#93166c`), Resource 19 (id 8, `#e5e923`), Resource 20 (id 9, `#935028`)
-  - Placeholder children (`Loading...`) are needed so the group shows an expand arrow before real children arrive.
-- Include 4 initial timed events today spread across the 4 standalone leaf resources.
-- **`onResourceExpand` handler** (`loadChildResources`):
-  1. Get `args.resourceObj` — the expanded group's resource object.
-  2. Guard with `if (!resource.loaded)` to prevent re-fetching an already-expanded group.
-  3. Fetch `https://node.mobiscroll.com/trial/load-resources/?res={args.resource}` (JSON, where `args.resource` is the group's id).
-  4. On response: mutate `resource.children = data.resources` and `resource.loaded = true`, then merge `data.events` into the existing events array.
-  5. Update both events and resources state with the merged arrays (spread to signal change), and show a Toast `"Resources loaded"`; in JavaScript and jQuery, call `inst.setOptions({ data: newEvents, resources: newResources })`.
+- Use `view: { timeline: { type: 'day' } }` — a single-day view.
+- Give the calendar a CSS class with `cssClass: 'md-load-resources-on-demand'`, and add `.md-load-resources-on-demand .mbsc-timeline-parent { height: 34px }` to keep group header rows compact.
+- **Initial resource tree** (9 top-level entries), passed to the `resources` option:
+- **Group 1** (id 1) — `collapsed: true`, `eventCreation: false`, 3 real children pre-loaded: Resource 1 (id 11, `#e20000`), Resource 2 (id 12, `#76e083`), Resource 3 (id 13, `#4981d6`)
+- **Group 2** (id 2) — `collapsed: true`, `eventCreation: false`, one placeholder child: `{ id: 21, name: 'Loading...' }`
+- **Group 3** (id 3) — same placeholder pattern: `{ id: 31, name: 'Loading...' }`
+- **Group 4** (id 4) — same placeholder pattern: `{ id: 41, name: 'Loading...' }`
+- **Group 5** (id 5) — `collapsed: true`, `eventCreation: false`, 3 real children pre-loaded: Resource 12 (id 51, `#af0000`), Resource 13 (id 52, `#446f1c`), Resource 14 (id 53, `#1dab2f`)
+- Four standalone leaf resources: Resource 17 (id 6, `#167593`), Resource 18 (id 7, `#93166c`), Resource 19 (id 8, `#e5e923`), Resource 20 (id 9, `#935028`)
+- Placeholder children (`Loading...`) are needed so the group shows an expand arrow before real children arrive.
+- Include 4 initial timed events today spread across the 4 standalone leaf resources: `Event 14` from 10:00 to 13:00 (resource 6), `Event 15` from 15:00 to 17:30 (resource 7), `Event 16` from 09:00 to 11:00 (resource 8), `Event 17` from 17:00 to 20:00 (resource 9).
+- Handle `onResourceExpand` with a function `loadChildResources(args)`:
+- Get `args.resourceObj` — the expanded group's resource object, named `resource` below.
+- Guard with `if (!resource.loaded)` to prevent re-fetching an already-expanded group. `loaded` is a property of the demo, not of Mobiscroll. No group has it at the start, also not Group 1 and Group 5: their children are there, but their events come with the first expanding. The answer also holds the children again, with the same ids.
+- Fetch `https://node.mobiscroll.com/trial/load-resources/?res=ID` as JSON with `getJson(url, callback)`, where `ID` is `args.resource`, the group's id.
+- On response: mutate `resource.children = data.resources` and `resource.loaded = true`, then merge `data.events` into the existing events in a new array. The children can be groups themselves, such as Group 6 in Group 2.
+- Set the events state to the merged array and the resources state to a copy of the resources array (spread to signal the change), and show a toast with `Resources loaded`. Pass the two states to the `data` and `resources` options.
+- The toast is the `Toast` component with `message` and `isOpen`. Set the state behind `isOpen` back to `false` in `onClose`, or the next group shows no toast.
+- The calendar fills the height that it gets and scrolls inside it.
+- Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.
 
 ## What this demo shows
 
 - A desktop timeline with hours arranged horizontally and a hierarchical resource tree arranged vertically on the left.
 - **Loading resources on demand** Expanding a resource group loads its child resources and events at runtime instead of loading the full hierarchy on initialization.
-- **Loading feedback** A `Resources loaded` toast appears at the bottom center of the timeline after child resources are loaded.
+- **Loading feedback** A `Resources loaded` toast appears at the bottom center of the page after child resources are loaded. Until then, Group 2, Group 3 and Group 4 show a `Loading...` row.
 - **Header navigation** The month and year label opens date navigation, the previous and next arrows move between days, and the Today button returns to the current date.
-- **Day view** The strip below the header shows the selected days, with the current date highlighted.
-- **Timeline grid** The timeline displays hourly columns from 12 AM to 12 PM.
+- **Day view** The strip below the header shows one day, highlighted when it is the current date.
+- **Timeline grid** The timeline displays 24 hourly columns, from 12 AM to 11 PM.
 - **Resources** The left side shows expandable and collapsible resource groups, including parent groups.
 - **Resource hierarchy** Nested resources are grouped under parent rows, such as Group 1 and Group 2, before listing individual resources.
 - **Current time** A vertical blue line with a time label marks the current time.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
 - **Event cards** Events appear as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed below the title.
 - **Date positioning** Events are positioned by their assigned resource and exact date range.
-- **Event interaction** Events highlight on hover and show drag and resize handles for repositioning or changing duration.
+- **Event interaction** Events highlight on hover.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event creation** New events can be created by double-clicking the timeline or by clicking and dragging across a time range.
 - **Scrolling** The timeline supports horizontal and vertical scrolling for navigating through time and resources.
 
 ## Best for

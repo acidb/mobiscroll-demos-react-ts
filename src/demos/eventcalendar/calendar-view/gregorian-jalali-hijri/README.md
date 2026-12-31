@@ -18,22 +18,35 @@ The event calendar supports multiple calendar systems. You can control it with t
 
 ## Implementation instructions
 
-- Render three separate `Eventcalendar` instances on one page in a responsive 3-column grid (`mbsc-col-sm-12 mbsc-col-md-4`), each inside an `mbsc-form-group` with an `mbsc-form-group-title`. Use `view: { calendar: { labels: true } }` for all three. Wrap the page in a `Page` component.
-- **Gregorian instance** — no `calendarSystem` needed (Gregorian is the default). Angular and JS/jQuery also pass `locale: localeEn` explicitly; React and Vue omit it.
-- **Jalali instance** — pass `calendarSystem: jalaliCalendar` and `locale: localeFa`, both imported from the Mobiscroll package. JS/jQuery: access as `mobiscroll.jalaliCalendar` and `mobiscroll.locale.fa`.
-- **Hijri instance** — pass `calendarSystem: hijriCalendar` and `locale: localeAr`, both imported from the Mobiscroll package. JS/jQuery: access as `mobiscroll.hijriCalendar` and `mobiscroll.locale.ar`.
-- Load events once from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()` instead. For state-based frameworks, share one reactive events array bound to all three instances. In JavaScript and jQuery, call `inst.setEvents(events)` on each of the three instances inside the callback.
+- Use the month view with event labels, `view: { calendar: { labels: true } }`. It is the default view, so the option can also be left out. All three calendars have the same view. They differ only in `calendarSystem` and `locale`.
+- **Gregorian:** the default. The first calendar needs no `calendarSystem`, and English is the default language.
+- **Jalali:** set `calendarSystem: jalaliCalendar` and `locale: localeFa`. The Farsi locale already contains the Jalali calendar, so `locale: localeFa` alone shows it too.
+- **Hijri:** set `calendarSystem: hijriCalendar` and `locale: localeAr`. The Arabic locale alone stays with the Gregorian calendar, so here `calendarSystem` is needed.
+- Import `jalaliCalendar`, `hijriCalendar`, `localeFa`, and `localeAr` from `@mobiscroll/react`, and pass them as the `calendarSystem` and `locale` props.
+- The `calendarSystem` supplies the rules of the dates. The `locale` supplies the names of the months and the days, the texts, the first day of the week, the date and time formats, and the right-to-left layout.
+- The events are the same array for all three calendars. Their `start` and `end` are normal dates and don't depend on the calendar system: each calendar shows them in its own one.
+- Load the events once, from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the same state to the `data` option of all three calendars.
+- Put the three calendars into a grid: an element with the class `mbsc-grid`, in it one with `mbsc-row`, and in that three columns with the classes `mbsc-col-sm-12 mbsc-col-md-4`. They stand side by side from a width of 768px, and below each other on narrower screens.
+- In each column, an element with the class `mbsc-form-group` holds the title and the calendar. The title is an element with the class `mbsc-form-group-title`: `Gregorian calendar`, `Jalali calendar`, and `Hijri calendar`.
+- Wrap everything in a `Page` component: the theme styles the form group classes only inside of it.
+- The demo sets no height, so the weeks keep their minimum height. When the element around a calendar has a height, the calendar fills it, and shows as many labels as fit.
 
 ## What this demo shows
 
-- A desktop month-view event calendar with a segmented control for switching between Gregorian, Jalali, and Hijri calendar systems.
-- **Calendar system picker** The left side of the calendar shows a "Pick a calendar system" label with three options, where Gregorian is selected by default and choosing another option (Jalali or Hijri) updates the calendar system.
-- **Calendar header** The header shows the current month and year on the left, and blue month navigation arrows with a `Today` button (for jumping back to the current date) between them on the right. 
-- **Event labels** Day cells render events as labels with different colors and styles to distinguish all-day, multi-day, and timed events.
-- **Overflow handling** The number of visible event labels depends on the available height in each day cell. Additional events are collapsed behind an `X more` link.
-- **Popover** Clicking the `X more` link opens a popover that shows the hidden events for that day.
-- **Label interaction** Hovering over or clicking an event label selects it and highlights the selected label.
-- **Day cell states for future days** Hovering a day cell highlights the day number with a gray background, while clicking the empty part of the cell selects the day and highlights the day number with a blue background.
+- Three month calendars with event labels side by side, each one with a different calendar system. On narrow screens they stand below each other.
+- **Same events** All three calendars show the same events, on the dates of their own calendar system. The titles of the events stay English. Each calendar is navigated on its own.
+- **Gregorian calendar** The first calendar is in English, with a left-to-right layout and 12-hour times.
+- **Jalali calendar** The second calendar is in Farsi, with a right-to-left layout and 24-hour times.
+- **Hijri calendar** The third calendar is in Arabic, with a right-to-left layout and 12-hour times.
+- **Current date** Each calendar highlights the current date in its own calendar system, so the day, the month, and the year differ between them.
+- **Header navigation** The month and year label opens date navigation. The previous and next arrows move between months, and the button between them jumps back to the current date. In the Gregorian calendar the label is on the left and the buttons are on the right. In the other two it is the other way around.
+- **Month view** Each calendar shows a month of its own calendar system, so the three months begin on different days. The week starts on Sunday in the Gregorian and the Hijri calendar, and on Saturday in the Jalali calendar.
+- **Event labels** Events use different label styles and colors to distinguish between all-day events, multi-day, and timed events.
+- **Overflow handling** The number of visible event labels depends on the available height in each day cell. The demo sets no height, so a day has room for only one to three rows, depending on the theme and the width. Additional events are collapsed behind an `X more` link, in the language of the calendar.
+- **Popover** Clicking the `X more` link opens a popover that shows all events of that day, also those that are visible in the cell.
+- **Label interaction** Hovering over or clicking an event label highlights it.
+- **Day cell states** Hovering a day cell highlights the day number with a gray background, while clicking the empty part of the cell selects the day and highlights the day number with a blue background.
 - **Month navigation** The month can be changed either with the header arrows or by clicking and dragging the calendar left or right.
 
 ## Best for

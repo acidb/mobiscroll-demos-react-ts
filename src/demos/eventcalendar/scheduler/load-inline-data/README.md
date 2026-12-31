@@ -6,9 +6,9 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 What is a scheduler without any events in it? To populate it with events all you have to do is pass the event array to the `data` option.
 
-In a real-world scenario you would probably [load the events from a remote resource](https://demo.mobiscroll.com/react/scheduler/load-events-from-remote-api#) or event better, [load them on demand](https://demo.mobiscroll.com/react/scheduler/load-events-on-demand#). However the point of this example is to understand how easy it is to add events to the scheduler.
+In a real-world scenario you would probably [load the events from a remote resource](https://demo.mobiscroll.com/react/scheduler/load-events-from-remote-api#) or, even better, [load them on demand](https://demo.mobiscroll.com/react/scheduler/load-events-on-demand#). However the point of this example is to understand how easy it is to add events to the scheduler.
 
-- **Do you want to learn about the event data sctructure?** [See how the event object is built &#8594;](https://demo.mobiscroll.com/react/scheduler/event-data-structure#)
+- **Do you want to learn about the event data structure?** [See how the event object is built &#8594;](https://demo.mobiscroll.com/react/scheduler/event-data-structure#)
 
 ## Related demos
 
@@ -17,12 +17,14 @@ In a real-world scenario you would probably [load the events from a remote resou
 ## Implementation instructions
 
 - Use a combined view: `view: { calendar: { type: 'week' }, scheduler: { type: 'day' } }` — a week calendar strip above and a day scheduler below.
-- Pass a static array directly to the `data` option. The dataset demonstrates the full range of event patterns:
-  - **Timed events** with `dyndatetime` offsets for relative dates
-  - **Multi-day events** spanning several days (e.g., conferences, vacations)
-  - **All-day events** via `allDay: true`
-  - **Recurring yearly events** using `recurring: { repeat: 'yearly', month: M, day: D }`
-  - **Recurring weekly events** using `recurring: { repeat: 'weekly', weekDays: 'WE' }`
+- Pass a static array directly to the `data` option. Each event has a `title` and a `color`. The dataset demonstrates the full range of event patterns:
+- **Timed events** with `start` and `end` calculated from the current date, so that the opened day always has events: for example today from 08:00 to 09:00 (`Product team mtg.`).
+- **Multi-day events** spanning several days: for example from today at 09:00 to three days later at 18:00 (`Business of Software Conference`), or the vacations (`Sam OFF`).
+- **All-day events** via `allDay: true`
+- **Recurring yearly events** using `recurring: { repeat: 'yearly', month: M, day: D }`, with `allDay: true` and without `start`/`end`. The `month` counts from 1: `12` is December.
+- **Recurring weekly events** using `recurring: { repeat: 'weekly', weekDays: 'WE' }`, with `allDay: true` and without `start`/`end`
+- The calendar fills the height that it gets and scrolls inside it.
+- Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.
 
 ## What this demo shows
 
@@ -31,11 +33,9 @@ In a real-world scenario you would probably [load the events from a remote resou
 - **Week view** The fixed week strip below the header shows the surrounding dates for quick day switching. Dates highlight on hover, and the selected day is marked with a blue circle.
 - **All-day events** All-day events are displayed in a dedicated row that stays fixed above the time grid.
 - **Time grid** The scheduler below the all-day row scrolls vertically through the hours of the selected day.
-- **Hover feedback** Hovering the time grid shows a time indicator that follows the pointer in 15-minute increments.
-- **Event rendering** Events appear as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
+- **Event rendering** Timed events appear as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed below the title. A timed event over several days shows only its start time on the first day, `All-day` on the days between, and only its end time on the last day. The events in the all-day row show only their title.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Event interactions** Hovering an event highlights it and shows resize and drag handles, indicating that events can be resized or repositioned.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
+- **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
 - **Current time** A blue line across the scheduler indicates the current time.
 

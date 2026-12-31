@@ -16,7 +16,7 @@ The event data structure for the scheduler is straightforward with a couple of b
 - `recurring` - Configures the recurring rules for the event. [Learn about recurring events](https://demo.mobiscroll.com/react/scheduler/recurring-events#)
 - `recurringException` - Represents the exceptions of a recurring event, when specific dates need to be skipped from the rule.
 - `recurringExceptionRule` - Represents the exception rule of a recurring event, when recurring dates need to be skipped from the rule.
-- `resource` - Links the event to one or more resources. Expects a list of IDs from the resources array
+- `resource` - Links the event to one or more resources. Expects an ID or a list of IDs from the resources array
 - `timezone` - The timezone where the event takes place. If specified, it takes precedence over the calendar's specified `dataTimezone`.
 - `dragBetweenResources` - Specifies whether the event is movable across resources. If set to `false` has precedence over `eventDragBetweenResources` property in `resources` and the `dragBetweenResources` option  of the calendar.
 - `dragInTime` - Specifies whether the event is movable in time. If set to `false` has precedence over `eventDragInTime` property in `resources` and the `dragInTime` option of the calendar.
@@ -31,29 +31,31 @@ The event data structure for the scheduler is straightforward with a couple of b
 ## Implementation instructions
 
 - Use `view: { scheduler: { type: 'day' } }`.
-- Pre-load one event with `bufferBefore: 20` and `bufferAfter: 30` (values in minutes). The buffer zones render as shaded areas before the event start and after the event end.
-- A new event can be built with base properties (`title`, `color`, `start`, `end`, `bufferBefore: 20`, `bufferAfter: 30`) and custom fields (`busy: true`, `description`, `location`), then added to the events array; in JavaScript and jQuery, call `inst.addEvent(newEvent)`. Call `inst.navigateToEvent(newEvent)` to scroll the view to the new event.
+- Pre-load one event in `data`, for today, from 1 PM to 2 PM (`title: 'General orientation'`, `color: '#35bb5a'`), with `bufferBefore: 20` and `bufferAfter: 30` (values in minutes). The buffer zones render as shaded areas before the event start and after the event end.
+- The new event combines base properties (`title: 'Product planning'`, `color: '#56ca70'`, `start`, `end`, `bufferBefore: 20`, `bufferAfter: 30`) with any custom fields of the application, here `busy: true`, `description: 'Weekly meeting with team'` and `location: 'Office'`.
+- Its `start` and `end` are on December 21, 2018, from 1 PM to 2 PM.
+- On a click on "Add event to calendar", append the new event to the events in the state, as a new array, then call `calInst.current.navigateToEvent(newEvent)`. `calInst` is a ref on the `Eventcalendar`.
+- Show the toast "Event added" with the `Toast` component (`message`, `isOpen`). Set `isOpen` back to `false` in `onClose`, or the next click shows no toast.
+- Layout: a page with `height: 100%`, and in it a column (class `mbsc-flex-col`, also `height: 100%`) with the button in a `mbsc-flex-none` row and the calendar below it. Without the heights the calendar doesn't fill the page.
+- The page is the `Page` component. Put the `Eventcalendar` into a `div` with the class `mbsc-flex-1-1` and `overflow: hidden`, so that it takes the rest of the height. The button is a `Button` with `startIcon="plus"` and `onClick`.
 
 ## What this demo shows
 
 - A desktop daily scheduler layout with a fixed week strip at the top, a fixed all-day event row below it, and a scrollable time grid for the selected day.
-- **Code example** The left-side code snippet shows an event definition with the event properties used by the scheduler.
-- **Add event action** A button below the code snippet lets users add a new event to the scheduler from the event data shown in the code example.
-- **Add event feedback** Hovering the button highlights it, and clicking it adds the event to the scheduler and shows a confirmation toast at the bottom center of the scheduler.
+- **Add event action** An "Add event to calendar" button with a plus icon stands above the scheduler. It adds the event "Product planning", on December 21, 2018, from 1 PM to 2 PM.
+- **Add event feedback** Hovering the button highlights it, and clicking it adds the event to the scheduler, moves the scheduler to it and shows the toast "Event added" at the bottom center.
 - **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between dates and jump back to the current day.
 - **Week view** The fixed week strip below the header shows the surrounding dates for quick day switching. Dates highlight on hover, and the selected day is marked with a blue circle.
-- **All-day events** All-day events are displayed in a dedicated row that stays fixed above the time grid.
+- **All-day row** The row for all-day events stays fixed above the time grid. The events of this demo all have a time, so it is empty.
 - **Time grid** The scheduler below the all-day row scrolls vertically through the hours of the selected day.
-- **Hover feedback** Hovering the time grid shows a time indicator that follows the pointer in 15-minute increments.
-- **Event rendering** Events appear as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title. Also shows buffer times before and after the event.
+- **Event rendering** Events appear as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed below the title. Also shows buffer times before and after the event. The demo starts with one event, "General orientation", today from 1 PM to 2 PM.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Event interactions** Hovering an event highlights it and shows resize and drag handles, indicating that events can be resized or repositioned.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
+- **Event interactions** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
 - **Current time** A blue line across the scheduler indicates the current time.
 
 ## Best for
 
-- **Daily team scheduling** Managing meetings, check-ins, and work blocks in a day-based scheduler with quick access to nearby dates.
-- **Workforce and shift planning** Viewing all-day and timed items together when teams need to coordinate daily schedules across a structured timeline.
-- **Event-dense planning interfaces** Helping users spot categories, overlaps, and gaps quickly through color-coded event blocks.
+- **Understanding event data** Showing how Mobiscroll event objects are structured, with built-in properties and custom fields.
+- **Daily team scheduling** Showing meetings, check-ins, and work blocks in a day-based scheduler with quick access to nearby dates.
+- **Schedules with preparation time** Showing the time needed before and after an event, such as travel, setup or cleaning, with the event itself.

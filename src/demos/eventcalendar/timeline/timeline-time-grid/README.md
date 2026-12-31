@@ -20,20 +20,29 @@ You can switch between the two modes by dynamically setting the event calendar o
 
 ## Implementation instructions
 
-- Use `timeline: { type: 'week' }` under the `view` option to render a weekly horizontal timeline with one column per day and one row per resource.
-- Define a `resources` array where each entry has an `id`, a `name`, and a `color`. The color tints all event blocks for that resource row.
-- Load events asynchronously using `getJson` from the Mobiscroll utility (or any equivalent fetch helper) and pass the result to the `data` prop. Each event needs a `resource` id, a `start`, an `end`, and a `title`.
-- To switch to a time-grid layout, replace `timeline: { type: 'week' }` with `schedule: { type: 'week' }` in the view config — resources switch from vertical rows to horizontal columns and time flows vertically. This can be toggled at runtime by updating the `view` prop/option.
+- Use `view: { timeline: { type: 'week' } }` to render a weekly horizontal timeline with one row per resource. Each day has one column per hour.
+- Define a `resources` array where each entry has an `id`, a `name`, and a `color`. The color tints all event blocks for that resource row. The demo has six: Ryan `#fdf500`, Kate `#ff4600`, John `#ff0101`, Mark `#239a21`, Sharon `#8f1ed6` and Ashley `#01adff`, with the ids 1 to 6.
+- The demo loads its events as JSON from `https://node.mobiscroll.com/trial/timeline-events/`. Each event needs a `resource` id, a `start`, an `end`, and a `title`. The dates are around the current day.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
+- Give every element around the calendar, up to the page, a height, for example `height: 100%`. The rows then stretch to fill it, or scroll inside the timeline when there are more than fit. Without a height, the calendar is as tall as its rows, and the page scrolls.
+- With these steps, the events can be hovered and selected, but not changed. If users should move, resize or create events, set `dragToMove: true`, `dragToResize: true`, `dragToCreate: true` and `clickToCreate: true` (a double click on an empty place creates an event).
+- To switch to a time-grid layout, replace `timeline: { type: 'week' }` with `scheduler: { type: 'week' }` in the `view` option: resources switch from vertical rows to horizontal columns, each with its seven days, and time flows vertically. This is not in the code of the demo.
+- To toggle it at runtime, keep the `view` object in state, and set the other one.
+- To show the time grid on small screens and the timeline on wide ones, give both to the `responsive` option in place of `view`, for example `responsive: { xsmall: { view: { scheduler: { type: 'day' } } }, medium: { view: { timeline: { type: 'week' } } } }`.
 
 ## What this demo shows
 
-- A side-by-side comparison of two scheduler layout modes — timeline and time grid — switchable via an external segmented control that dynamically updates the event calendar instance.
-- **Timeline view** — five resources listed vertically on the left, with time running horizontally. The view is horizontally scrollable, making it easy to scan across a wide time range for many resources at once.
-- **Time grid view** — the same five resources listed horizontally as columns across the top, with time running vertically on the left in hourly steps. Events are positioned within each resource column following their scheduled time.
-- Switching between the two modes is done outside the component via a segmented control/tab, demonstrating how to change the `view` option dynamically at runtime.
+- A desktop weekly timeline, one of the two layouts for resources over time: here time runs horizontally, and the resources are listed vertically.
+- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows move between weeks, and the Today button returns to the current day.
+- **Timeline view** Six people are listed vertically on the left, Ryan, Kate, John, Mark, Sharon and Ashley, with time running horizontally. The view is horizontally scrollable, making it easy to scan across a wide time range for many resources at once.
+- **Time grid of the week** Each day from Sunday to Saturday has 24 hourly columns, below labels such as `30 Wed Dec 2026`. The current date is highlighted, and the timeline opens scrolled to the current time.
+- **Current time** A vertical line with a time label marks the current time.
+- **Event cards** Events are shown as cards in the color of their resource, with the title and the start and end time below it, positioned by resource, day and time.
+- **Event interaction** Events highlight on hover, and a click selects an event.
+- The other layout, the time grid of the Scheduler, is not part of the code: the same resources and events are shown in it when the `view` option changes.
 
 ## Best for
 
-- **Time grid** — providing a familiar vertical calendar layout (similar to Google Calendar) for one or more resources, where events are stacked by time of day. Works well when the number of resources is small and time precision matters.
-- **Timeline** — providing a horizontal overview across a large number of resources, where the focus is on seeing resource utilization and event distribution across time rather than precise time-of-day positioning.
-- **Responsive or toggled layouts** — applications that need to offer both views and let users or the app switch between them depending on screen size, user preference, or context.
+- **Timeline** Providing a horizontal overview across a large number of resources, where the focus is on seeing resource utilization and event distribution across time.
+- **Team schedules** Comparing the week of several people, one row for each.
+- **Responsive or toggled layouts** Applications that also need a time grid, for example on small screens: the resources and the events stay the same, only the `view` option is another one (see the last steps).

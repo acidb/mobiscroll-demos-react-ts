@@ -19,28 +19,30 @@ Use the `agenda` object inside the `view` option to configure the agenda. `type`
 
 ## Implementation instructions
 
-- Render three Eventcalendar instances side by side inside a `Page` component using Mobiscroll's grid (`mbsc-grid` / `mbsc-row` / `mbsc-col`). Configure each with a different `view` type: `{ agenda: { type: 'day' } }`, `{ agenda: { type: 'week' } }`, and `{ agenda: { type: 'month' } }`.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)` and pass the same array to all three instances. Angular: use `HttpClient.get()`. In JavaScript and jQuery, call `inst.setEvents(events)` on each instance in the callback.
+- Create three Eventcalendar instances, each with a different `view`: `{ agenda: { type: 'day' } }`, `{ agenda: { type: 'week' } }`, and `{ agenda: { type: 'month' } }`.
+- Put the three instances into Mobiscroll's grid: `mbsc-grid`, in it `mbsc-row`, and in it three columns with the classes `mbsc-col-sm-12 mbsc-col-md-4`. In each column, a `mbsc-form-group` holds the title (`mbsc-form-group-title`) and the calendar below it.
+- Render the grid inside a `Page` component: it gives the titles the look of the theme.
+- For other ranges, add `size` to the `agenda` object to list several days, weeks or months, for example `view: { agenda: { type: 'day', size: 20 } }`, or use `type: 'year'`. The demo doesn't set them.
+- The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
+- Load the events once, in `useEffect`, with `getJson(url, callback)`. Keep them in state, and pass the same array as `data` to all three instances.
 
 ## What this demo shows
 
-- Shows an agenda view where events are listed below the header for the selected date range.
-- **View controls:** A control panel on the left lets users switch the agenda type between daily, weekly, monthly, and yearly views.
-- **Default view:** The daily agenda is selected by default.
-- **Range size:** Users can choose whether to show a single day, week, month, or year, or enter a number to display multiple days, weeks, months, or years.
-- **Agenda update:** Changing the agenda type or range size updates the visible agenda view.
-- **Header navigation:** The month, selected date, and year label in the top-left header opens date navigation.
-- **Date navigation:** The previous and next arrows move through the agenda range, while the Today button jumps back to the current date.
-- **Agenda list:** The area below the header lists events for the selected range.
+- Shows three agendas side by side: a daily, a weekly and a monthly one. In each, events are listed below the header for its date range.
+- **Layout:** The titles above the agendas are `Daily agenda`, `Weekly agenda` and `Monthly agenda`. The agendas stand side by side when the window is at least 768px wide, and below each other when it is narrower.
+- **Default range:** The agendas open at the current day, the current week and the current month.
+- **Header navigation:** The label in the top left of each header shows the range: a date such as `Dec 30, 2026`, the first and the last day of the week, or the month and the year. Clicking it opens date navigation.
+- **Date navigation:** The previous and next arrows move an agenda by its own range, a day, a week or a month, while the Today button jumps back to the current date. Each agenda is navigated on its own.
+- **Agenda list:** The area below each header lists events for the selected range, grouped by date.
 - **Events:** Events appear as agenda cards with a colored strip on the left and the event title beside it.
-- **Timed events:** Start and end times are stacked on the right side of timed event cards.
+- **Timed events:** Start and end times are stacked on the right side of timed event cards. All-day events show the all-day label there.
 - **Event interaction:** Hovering over an event highlights it.
 - **Event selection:** Clicking an event selects and highlights it.
 
 ## Best for
 
-- **Configurable agenda views:** Letting users switch between daily, weekly, monthly, and yearly event lists from the same interface.
-- **Variable planning ranges:** Showing a single period or multiple consecutive days, weeks, months, or years based on user input.
+- **Agendas for different ranges:** Listing the events of a single day, a week or a month, each in the same compact format.
+- **Side by side overviews:** Pages that show the events of today next to those of the week and the month.
 - **Schedule review:** Browsing upcoming events in a compact list format instead of a calendar grid.
-- **Longer-term overviews:** Reviewing events across larger ranges, such as multiple weeks, months, or a full year.
+- **Longer-term overviews:** Reviewing the events of a whole month in one list.
 - **Agenda-focused interfaces:** Building event list views where date navigation and event scanning are more important than grid-based scheduling.

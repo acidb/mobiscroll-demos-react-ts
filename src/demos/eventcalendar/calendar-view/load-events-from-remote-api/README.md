@@ -15,14 +15,17 @@ The calendar can be populated by passing an array to the `data` option, that you
 ## Implementation instructions
 
 - Set `view: { calendar: { labels: true } }`.
-- Use `getJson(url, callback)` to fetch events from a remote endpoint. In the callback, set the received array as the calendar's `data`. Angular: use `HttpClient.get()` instead of `getJson`. JS/jQuery: call `inst.setEvents(events)` on the calendar instance in the callback.
+- Load the events once, from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
+- The calendar fills the height that it gets. The height decides how many labels fit into a day cell before the `X more` link appears.
+- Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.
 
 ## What this demo shows
 
-- A mobile month view event calendar is shown inside a smartphone frame.
+- A month view event calendar with event labels in the day cells.
 - **Month grid** Days with events display event labels directly in the month cells with different visual styles based on the event type or event data.
 - **Overflow handling** The number of visible event labels depends on the available height in each day cell. Additional events are collapsed behind an `X more` link.
-- **Popover** Clicking the `X more` link opens a popover that shows the hidden events for that day.
+- **Popover** Clicking the `X more` link opens a popover that shows all events of that day, also those that are visible in the cell.
 - **Event interaction** Hovering over or selecting an event label highlights it.
 - **Day cell states** Hovering a day cell highlights the day number with a gray background, while clicking the empty part of the cell selects the day and highlights the day number with a blue background.
 - **Month navigation** You can move between months by clicking and dragging the calendar left or right.

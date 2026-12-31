@@ -13,26 +13,28 @@ The current hour is displayed so that upcoming events can be spotted easily.
 ## Implementation instructions
 
 - Use `view: { scheduler: { type: 'week' } }` — a full-week scheduler. The day-of-week header stays fixed at the top while the time grid scrolls vertically.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. React/Angular/Vue: assign the fetched array to the state/property bound to the `data` prop. JavaScript and jQuery: call `inst.setEvents(events)` in the callback.
-- Handle `onEventClick` to show a toast with `args.event.title`.
+- Load the events once, from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
+- Show a toast with the title of an event when it is clicked.
+- Keep the text of the toast and whether it is open in state. In `onEventClick`, set the text to `args.event.title` and open the toast. Render a `Toast` next to the calendar with `message`, `isOpen` and `onClose`. In `onClose`, set the open state back to `false`, so that the next click can open it again.
+- The calendar fills the height that it gets and scrolls inside it. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page (`html` and `body`). Without a height, the calendar is as high as its 24 hours, and the header scrolls away with the page.
 
 ## What this demo shows
 
 - A desktop weekly scheduler layout with a fixed week strip at the top, a fixed all-day row below it, and a scrollable scheduler time grid for the selected week.
-- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
-- **Week view** The fixed strip below the header displays the days of the selected week, with the current date highlighted by a blue circle.
+- **Header navigation** The month and year label in the top left opens a small calendar for picking another date. The previous and next arrows on the right move between weeks, and the Today button between them jumps back to the current day. The arrows are blue in the iOS theme.
+- **Week view** The fixed strip below the header displays the days of the selected week. The current date is highlighted with a blue circle in the iOS and Material themes, and with a blue line above it in the Windows theme.
 - **All-day events** All-day events appear in a dedicated row that stays fixed above the time grid.
-- **Time grid** The scheduler grid scrolls vertically through the hours of the selected week.
-- **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
+- **Time grid** The scheduler grid shows the 24 hours of the days of the selected week and scrolls vertically. It opens at the current time.
+- **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with the event title, and the exact start and end time below it. The iOS and Windows themes add a colored stripe on the left side of the card, and the iOS theme shows the title in bold.
+- **Events over several days** A timed event over several days shows only its start time on the first day, `All-day` on the days between, and only its end time on the last day.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event interaction** Hovering over events highlights them and shows drag and resize handles for repositioning or changing duration.
-- **Event selection** Clicking an event highlights it and displays a toast message with the event title at the bottom center of the scheduler.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
+- **Current time** A line across the time grid marks the current time, which stands in blue at its left end. A small blue dot on the line marks the current date.
+- **Event interaction** Hovering an event highlights it.
+- **Event selection** Clicking an event selects and highlights it, and displays a toast message with the event title at the bottom center of the screen.
 
 ## Best for
 
-- **Employee scheduling and availability management** Display team schedules, vacations, days off, and availability across multiple employees in a single weekly calendar view.
-- **Resource and shift planning** Organize shifts, assignments, and workload distribution while keeping meetings, tasks, and absences visible.
-- **Team operations and project coordination** Track recurring meetings, deadlines, field activities, and employee commitments alongside personal time-off information.
+- **Team calendars** Displaying the meetings, vacations, and days off of a team in a single weekly calendar view.
+- **Weekly planning** Organizing the meetings and tasks of a week while keeping absences and other all-day events visible.
+- **Team operations and project coordination** Following recurring meetings, deadlines, and field activities alongside personal time-off information.

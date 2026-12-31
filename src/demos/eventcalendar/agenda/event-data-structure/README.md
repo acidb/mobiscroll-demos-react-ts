@@ -16,7 +16,7 @@ The event data structure for the agenda is straightforward with a couple of base
 - `recurring` - Configures the recurring rules for the event. [Learn about recurring events](https://demo.mobiscroll.com/react/agenda/recurring-events#)
 - `recurringException` - Represents the exceptions of a recurring event, when specific dates need to be skipped from the rule.
 - `recurringExceptionRule` - Represents the exception rule of a recurring event, when recurring dates need to be skipped from the rule.
-- `resource` - Links the event to one or more resources. Expects a list of IDs part of the resources array.
+- `resource` - Links the event to one or more resources. Expects an ID or a list of IDs from the resources array.
 - `timezone` - The timezone where the event takes place. If specified, it takes precedence over the calendar's specified `dataTimezone`.
 - `editable` - Denotes if the event is editable. If set `false`, the event cannot be dragged, resized or deleted even if globally enabled
 - `cssClass` - A custom css class for the event. Useful for quick styling adjustments of the event container.
@@ -26,20 +26,24 @@ The event data structure for the agenda is straightforward with a couple of base
 
 ## Implementation instructions
 
-- Use `view: { agenda: { type: 'month' } }`. Pre-seed the calendar with one event for today using standard fields: `title`, `color`, `start`, `end`.
-- An event object combines base Mobiscroll fields (`title`, `color`, `start`, `end`) with any custom application fields (e.g. `busy`, `description`, `location`). To add an event and scroll to it: add the object to the events array (in JavaScript and jQuery, call `inst.addEvent(newEvent)`), then call `navigateToEvent(newEvent)` (or `inst.navigateToEvent(newEvent)`) to scroll the agenda to it.
+- Use `view: { agenda: { type: 'month' } }`. Pre-seed the calendar with one event for today using standard fields: `title: 'General orientation'`, `color: '#35bb5a'`, `start` (1 PM), `end` (2 PM).
+- The new event combines base properties (`title: 'Product planning'`, `color: '#56ca70'`, `start`, `end`) with any custom fields of the application, here `busy: true`, `description: 'Weekly meeting with team'` and `location: 'Office'`.
+- Its `start` and `end` are on December 21, 2018, from 1 PM to 2 PM.
+- On a click on "Add event to calendar", append the new event to the events in the state, as a new array, then call `calInst.current.navigateToEvent(newEvent)`. `calInst` is a ref on the `Eventcalendar`.
+- Show the toast "Event added" with the `Toast` component (`message`, `isOpen`). Set `isOpen` back to `false` in `onClose`, or the next click shows no toast.
+- Layout: a page with `height: 100%`, and in it a column (class `mbsc-flex-col`, also `height: 100%`) with the button in a `mbsc-flex-none` row and the calendar below it. Without the heights the calendar doesn't fill the page.
+- The page is the `Page` component. Put the `Eventcalendar` into a `div` with the class `mbsc-flex-1-1` and `overflow: hidden`, so that it takes the rest of the height. The button is a `Button` with `startIcon="plus"` and `onClick`.
 
 ## What this demo shows
 
-- Shows a daily agenda view with events listed.
-- **Code example** The left-side code snippet shows an event definition with the event properties used by the agenda.
-- **Add event action** A button below the code snippet lets users add a new event to the agenda from the event data shown in the code example.
-- **Add event feedback** Hovering the button highlights it, and clicking it adds the event to the agenda and shows a confirmation toast at the bottom center of the agenda.
-- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows and the Today button on the right move between days and jump back to the current date.
+- Shows a monthly agenda view with events listed. It opens on the current month with one event, "General orientation", today from 1 PM to 2 PM.
+- **Add event action** An "Add event to calendar" button with a plus icon stands above the agenda. It adds the event "Product planning", on December 21, 2018, from 1 PM to 2 PM.
+- **Add event feedback** Hovering the button highlights it, and clicking it adds the event to the agenda, moves the agenda to it and shows the toast "Event added" at the bottom center.
+- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows and the Today button on the right move between months and jump back to the current date.
 - **Agenda list** The area below the header lists events for the selected month. Events in the agenda are grouped by date.
 - **Events** Events are displayed as agenda cards with a colored strip on the left, the event title next to it, and the start and end time stacked on the right.
 - **Event interaction** Hovering an event highlights it.
-- **Event selection** Clicking an event selects and highlights it, then shows a toast message with the event title.
+- **Event selection** Clicking an event selects and highlights it.
 
 ## Best for
 

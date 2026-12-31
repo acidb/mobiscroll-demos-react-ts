@@ -14,7 +14,12 @@ The agenda can be populated by passing an array to the `data` option, that you c
 
 ## Implementation instructions
 
-- Use `view: { agenda: { type: 'month' } }`. Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback. Pass the returned array directly to the `data` option — no transformation needed as long as events use the standard Mobiscroll event structure (`title`, `start`, `end`, etc.).
+- Use `view: { agenda: { type: 'month' } }`.
+- Load the events once, from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON. The answer is an array of events.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
+- Pass the returned array directly — no transformation needed as long as events use the standard Mobiscroll event structure (`title`, `start`, `end`, etc.).
+- The calendar fills the height that it gets and scrolls inside it.
+- Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.
 
 ## What this demo shows
 
@@ -22,7 +27,7 @@ The agenda can be populated by passing an array to the `data` option, that you c
 - **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows and the Today button on the right move between months and jump back to the current date.
 - **Agenda list** The area below the header lists events for the selected month. Events in the agenda are grouped by date.
 - **Sticky day headers** As the agenda scrolls vertically, each day stays visible with a sticky date header while its events appear underneath.
-- **Events** Events appear as agenda cards with a colored strip on the left and the event title next to it. Start and end times are stacked on the right side of timed events. All-day events show the all-day label on the right.
+- **Events** Events appear as agenda cards with a colored strip on the left and the event title next to it. Start and end times are stacked on the right side of timed events. All-day events show the all-day label on the right. A timed event over two days shows its start time on the first day, and `End` with the end time on the second day.
 - **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
 

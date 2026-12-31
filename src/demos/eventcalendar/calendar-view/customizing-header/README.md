@@ -34,30 +34,35 @@ For a custom order on a theme to theme basis, you will need to use a little CSS.
 
 ## Implementation instructions
 
-- Define two view configs toggled by a state variable: calendar uses `{ calendar: { labels: true } }`; schedule uses `{ scheduler: { type: 'week' } }`.
-- Use `renderHeader` (Angular: `headerTemplate`, Vue: `header` slot) to build a fully custom header with three zones:
-  - Left: `CalendarNav` for the month/year title
-  - Center: two flat icon `Button` components (`material-arrow-back` and `material-arrow-forward`) flanking `CalendarToday` — these replace the built-in `CalendarPrev`/`CalendarNext`
-  - Right: an icon-only `SegmentedGroup` with a `calendar` icon and a `material-list` icon for switching between views
-- Track the currently displayed date in a `selectedDate` state variable, kept in sync via `onSelectedDateChange`. The custom prev/next buttons call a `navigatePage()` helper that computes the target date based on the active view: in calendar view, it adds or subtracts one month; in schedule view, it adds or subtracts one week. Update `selectedDate` with the result to drive navigation. JS/jQuery: call `inst.navigate(date)` instead of updating a bound prop.
-- Load events from a remote endpoint using `getJson` and assign them to `data`; in JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
+- Use two views, and start with the calendar: `view: { calendar: { labels: true } }`, and `view: { scheduler: { type: 'week' } }` for the schedule.
+- Replace the default header with your own. It has three sections: the month and year label, a centered `div` with the class `md-custom-header-controls` for the two arrow buttons with the `Today` button between them, and the segmented control. Its first item has the value `calendar` and the icon `calendar`, the second one the value `schedule` and the icon `material-list`.
+- Build the header in `renderHeader`: a `CalendarNav` with `className="md-custom-header-nav"`, the centered `div` with a flat `Button` (`icon="material-arrow-back"`), a `CalendarToday`, and a flat `Button` (`icon="material-arrow-forward"`), then a `div` with the class `md-custom-header-view` around a `SegmentedGroup` of two `Segmented` items, each with a `value` and an `icon`. Give both arrow buttons `className="md-custom-header-button"`.
+- Keep the selected value and the view in state. Pass the value as the `value` of the `SegmentedGroup`, and set both in its change event from `event.target.value`.
+- The arrow buttons are the demo's own: they compute a new date from the current one, and the calendar moves there. In the calendar view, the new date is the first day of the previous or next month (`d` is the current date): `new Date(d.getFullYear(), d.getMonth() - 1, 1)`, and with `+ 1` for the next one. In the scheduler view, it is the Sunday of the previous or next week: copy the current date with `date = new Date(d)`, and move the copy with `date.setDate(d.getDate() - d.getDay() - 7)`, or with `+ 7` for the next week. The copy keeps the time of the day. This matters, because the scheduler scrolls to the time of the date it gets: with a date at midnight, it would jump to 12 AM at every click. Keep the current date up to date also when the user moves the calendar in another way, for example with the `Today` button, otherwise the arrows continue from an old date.
+- Keep the current date in state, starting with `new Date()`. Pass it to `selectedDate`, set it from `args.date` in `onSelectedDateChange`, and set the new date in the `onClick` of the arrow buttons.
+- Give the calendar the class `md-custom-header` with the `cssClass` option. The CSS of the switch uses it.
+- The CSS of the three sections: `.md-custom-header-nav, .md-custom-header-view { width: 180px; }` for the left and the right one, and `.md-custom-header-controls { display: flex; flex: 1 0 auto; justify-content: center; align-items: center; }` for the `div` in the center, which has this class.
+- The CSS of the arrow buttons and of the switch: `.md-custom-header-button.mbsc-button { font-size: 20px; height: auto; padding: 0; margin: 0; }`, `.md-custom-header .mbsc-segmented { width: 110px; float: right; margin-top: 0; margin-bottom: 0; }`, and `.md-custom-header .mbsc-segmented .mbsc-segmented-button { font-size: 20px; height: 32px; padding: 0; }`. The Material and Windows themes need `.md-custom-header .mbsc-material.mbsc-segmented, .md-custom-header .mbsc-windows.mbsc-segmented { padding: 0; }` as well. Without the CSS, the header is higher, and its three sections stand next to each other on the left.
+- The demo loads its events once, as JSON, from `https://node.mobiscroll.com/trial/events/?vers=5`. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
+- The calendar fills the height that it gets. The height decides how many labels fit into a day cell before the `X more` label appears. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.
 
 ## What this demo shows
 
-- A desktop month-view event calendar is shown with a custom header and a view switcher that toggles between calendar and scheduler-style layouts.
-- **Header** The left side shows the currently displayed month and year. The center contains previous and next month navigation arrows with a blue `Today` button between them for jumping back to the current date. The right side contains a segmented control with a calendar icon selected by default and a list icon for switching views.
-- **Event labels** Days with events display labels directly inside the month cells. Labels use different styles and colors to distinguish all-day events, multi-day, and timed events.
-- **Overflow handling** The number of visible event labels depends on the available vertical space in the day cell. Additional events are moved into a popover and indicated by an `X more` label, where `X` represents the number of hidden events. Clicking it opens a popover that lists the remaining events for that day.
-- **Label interaction** Hovering over or clicking an event label selects it and highlights the selected label. This is tru in both views, event calendar month view and the scheduler week view.
+- A desktop month-view event calendar is shown with a custom header and a view switcher that toggles between calendar and scheduler layouts.
+- **Header** The left side shows the currently displayed month and year; clicking it opens date navigation. The center contains previous and next navigation arrows with a `Today` button between them for jumping back to the current date. The arrows move by a month in the calendar view and by a week in the scheduler view. The right side contains a segmented control with a calendar icon selected by default and a list icon for switching views.
+- **Event labels** Days with events display labels directly inside the month cells. Labels use different styles and colors to distinguish all-day, multi-day, and timed events.
+- **Overflow handling** The number of visible event labels depends on the available vertical space in the day cell. When there are more, an `X more` label appears, where `X` is the number of hidden events. Clicking it opens a popover that lists all events of that day, also those that are visible in the cell.
+- **Label interaction** Hovering over an event label highlights it, and clicking it selects it. This is true in both views, the event calendar month view and the scheduler week view.
 - **Day cell states** Hovering a day cell highlights the day number with a gray background, while clicking the empty part of the cell selects the day and highlights the day number with a blue background.
-- **Month navigation** The month can be changed by clicking and dragging the calendar left or right.
+- **Month navigation** The month can also be changed by clicking and dragging the calendar left or right.
 - **Scheduler view** Selecting the list option from the segmented control switches the layout to a weekly scheduler view.
-- **Scheduler view** The weekly scheduler shows the days of the week at the top, an all-day section for all-day events, and a 24-hour time grid for timed events.
-- **Scheduler view** The current time is marked with a blue line in the time grid.
-- **Scheduler view** The time grid can be scrolled vertically with the mouse wheel while the header stays sticky.
+- **Scheduler layout** The weekly scheduler shows the days of the week at the top, an all-day section for all-day events, and a 24-hour time grid for timed events.
+- **Current time** In the scheduler view, the current time is marked with a line in the time grid.
+- **Scrolling** When the height is limited, the time grid can be scrolled vertically with the mouse wheel while the header stays in place.
 
 ## Best for
 
 - **Calendar and schedule switching** Interfaces where users need to move between a month overview and a more detailed weekly schedule from the same header control.
 - **Desktop planning tools** Scheduling and planning screens designed for desktop use, where a full month grid and richer header controls fit naturally.
-- **Operational scheduling** Team, resource, booking, or internal planning tools where users switch between high-level monthly planning and time-precise weekly scheduling.
+- **Operational scheduling** Team, booking, or internal planning tools where users switch between high-level monthly planning and time-precise weekly scheduling.

@@ -8,20 +8,22 @@ Use checkboxes for multiple choice lists or properties or `true/false` propertie
 
 ## Implementation instructions
 
-- `label` sets the checkbox's primary text; `description` adds secondary supporting text below/beside it.
-- `disabled` (boolean prop/attribute) disables the checkbox in either its checked or unchecked state; it does not change the checked value.
-- `color` accepts six presets: `primary`, `secondary`, `success`, `danger`, `warning`, `info` (no `light`/`dark` variant for checkboxes).
-- Checked state handling differs by framework: React exposes `checked`/`defaultChecked` (controlled/uncontrolled); Vue two-way binds via `v-model` on a `ref<boolean>`, with no separate `defaultChecked` — the bound ref's initial value is the initial checked state; Angular two-way binds via `[(ngModel)]`; JS/jQuery uses the native `checked` attribute on `input[type="checkbox"][mbsc-checkbox]`.
-- Framework differences: React `<Checkbox label="..." description="..." defaultChecked={true} disabled={true} color="primary" />`; Vue `<MbscCheckbox v-model="option1" label="..." description="..." :disabled="true" color="primary" />`; Angular `<mbsc-checkbox label="..." description="..." [(ngModel)]="ch1" [disabled]="true" color="primary"></mbsc-checkbox>`; JS/jQuery `<label><input mbsc-checkbox type="checkbox" data-label="..." data-description="..." data-color="primary" checked disabled /></label>`.
+- Build two groups: elements with the `mbsc-form-group` class, each with a title in an element with the `mbsc-form-group-title` class ("Checkbox" and "Checkbox colors") and the checkboxes under it.
+- Put the groups inside a `Page` component: it gives the groups and their titles the look of the theme.
+- `label` sets the checkbox's primary text; `description` adds secondary supporting text below it. The checkboxes of the color group have only a label.
+- `disabled` (boolean) disables the checkbox in either its checked or unchecked state; it does not change the checked value.
+- `color` accepts a preset. The demo shows six: `primary`, `secondary`, `success`, `danger`, `warning`, `info`; `light` and `dark` are available too.
+- Set the initial state with `defaultChecked`, as the demo does: the checkbox then keeps its own state (uncontrolled). To keep the state in your component, use `checked` together with `onChange` (controlled).
+- Markup of a checkbox: `<Checkbox label="Option 4" description="Disabled and checked checkbox" disabled={true} defaultChecked={true} />`, and with a color: `<Checkbox label="Primary" color="primary" defaultChecked={true} />`.
 
 ## What this demo shows
 
-- This demo shows different examples for checkboxes.
-- **Checkbox states** Checkboxes in checked and unchecked states.
-- **Disabled states** Disabled checkboxes in both checked and unchecked states.
-- **Supporting content** Checkboxes with titles and descriptive text.
-- **Color presets** The primary, secondary, success, danger, warning, and info checkbox colors.
-- **Selection patterns** Checkboxes for selecting multiple options and setting `true/false` event properties.
+- This demo shows different examples for checkboxes, in two groups: "Checkbox" and "Checkbox colors".
+- **Checkbox states** Checkboxes in checked ("Option 1") and unchecked ("Option 2") states. A click on the checkbox or on its text changes the state.
+- **Disabled states** Disabled checkboxes in both unchecked ("Option 3") and checked ("Option 4") states. They look faded and a click doesn't change them.
+- **Supporting content** Checkboxes with titles, and in the first group with descriptive text under the title, such as "Checked checkbox".
+- **Color presets** The primary, secondary, success, danger, warning, and info checkbox colors, one checkbox for each. All six are checked at the start.
+- **Selection patterns** Every checkbox is independent, so any number of them can be checked at once: the pattern for selecting multiple options and for setting `true/false` event properties.
 
 ## Best for
 

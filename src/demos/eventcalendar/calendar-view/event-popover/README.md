@@ -17,18 +17,21 @@ The same popover is rendered when events are displayed as labels and not all fit
 
 ## Implementation instructions
 
-- Set `view: { calendar: { popover: true, count: true } }` to show a count indicator in each day cell that has events, and open a popover listing all events for that day when the indicator is clicked.
-- Load events from a remote endpoint using `getJson` and assign them to `data`; in JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
-- Handle `onEventClick` to show a `Toast` with `args.event.title`.
+- Set `count: true` in `view: { calendar: { ... } }` to show a count label in each day cell that has events. Clicking the label opens a popover listing all events for that day.
+- Use `view: { calendar: { popover: true, count: true } }`, as the TypeScript version of the demo. With `popover: true`, a click on the empty part of a day with events opens the popover too. The version without TypeScript has `labels: true` in place of `popover: true`: there, only the count label opens it.
+- The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
+- Load the events once, in `useEffect`, with `getJson(url, callback)`. Keep them in state, and pass them as `data`.
+- In `onEventClick`, keep `args.event.title` in state, and open a `Toast` with it as the `message`. Its `isOpen` is a state too, which `onClose` sets back to `false`.
 
 ## What this demo shows
 
 - A full month event calendar that keeps the month grid clean by showing daily summary indicators and opening a popover with the events for the selected day.
 - **Day cells** Days that have events display a light blue horizontal summary label with `X event` or `X events` text, where `X` represents the number of events, inside the day cell instead of listing every event directly in the month grid.
-- **Popover trigger** Clicking or hovering over the summary label highlights it; clicking the label opens a popover above the day cell while the rest of the calendar remains visible in the background.
-- **Event list** The popover lists the events for the selected day, and each event has a small colored vertical marker on the left to help distinguish categories.
+- **Popover trigger** Clicking or hovering over the summary label highlights it; clicking the label opens a popover next to the day cell while the rest of the calendar remains visible in the background.
+- **Event list** The popover lists the events for the selected day with their title and times, and each event has a small colored vertical marker on the left to help distinguish categories. A long list scrolls inside the popover.
+- **Event click** Clicking an event in the popover shows a toast with its title at the bottom center of the page, and closes the popover.
 - **Hover state** Hovering over a day cell highlights the day number in the top-right corner with a gray background.
-- **Selection** Clicking an empty part of a day cell selects the day and highlights the day number in blue.
+- **Selection** Clicking an empty part of a day cell selects the day and highlights the day number in blue. With `popover: true`, it also opens the popover when the day has events.
 - **Navigation** Users can move between months with the previous and next arrow buttons, the `Today` button in the header, or by clicking and dragging the calendar left or right.
 
 ## Best for

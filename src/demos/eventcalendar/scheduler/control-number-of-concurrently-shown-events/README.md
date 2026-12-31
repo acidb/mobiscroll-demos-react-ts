@@ -17,31 +17,28 @@ If not specified, it defaults to 50px;
 
 ## Implementation instructions
 
-- Use `view: { scheduler: { type: 'week', allDay: false, maxEventStack: 2 } }` — a weekly scheduler with the all-day row hidden. `maxEventStack: 2` limits visible concurrent events per time slot to 2; excess overlapping events are collapsed behind a "+N more" indicator.
-- `maxEventStack` accepts a number (hard cap) or `'auto'` (limit determined by available horizontal space). When using `'auto'`, set `minEventWidth` on the same `view.scheduler` object to control the minimum column width allocated per event; it defaults to 50 if omitted.
-- Define events as inline static data. Use `new Date(year, month, day ± N, hour)` offsets to anchor events relative to today, and RRULE strings (e.g., `recurring: 'FREQ=WEEKLY;BYDAY=MO,TH'`) for recurring events.
+- Use `view: { scheduler: { type: 'week', allDay: false, maxEventStack: 2 } }` — a weekly scheduler with the all-day row hidden. `maxEventStack: 2` limits visible concurrent events per time slot to 2; excess overlapping events are collapsed behind a "+N" button, and the calendar opens the popover with the hidden events by itself.
+- `maxEventStack` accepts a number (hard cap), `'all'` (the default, no limit) or `'auto'` (limit determined by available horizontal space). When using `'auto'`, set `minEventWidth` on the same `view.scheduler` object to control the minimum column width allocated per event, in pixels; it defaults to 50 if omitted.
+- Define events as inline static data in the `data` option. Use `new Date(year, month, day ± N, hour)` offsets to anchor events relative to today, and RRULE strings (e.g., `recurring: 'FREQ=WEEKLY;BYDAY=MO,TH'`) with times such as `start: '20:00'` and `end: '22:00'` for recurring events.
+- Make the overlaps visible with three or more events at the same time. The demo has "Webinar" 14–18, "Solution Brainstorm" 16–20 and "Pizza Night" 17–19 for yesterday, and "Status update meeting" 10–14, "Friends binge marathon" 10–16, "Mtg. with Martin" 11–14 and "Road-to-Success Workshop" 12–18 for today. Each event has its own `color`.
+- The calendar fills the height that it gets and scrolls inside it. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page (`html` and `body`). Without a height, the calendar is as high as its 24 hours, and the header scrolls away with the page.
 
 ## What this demo shows
 
-- A desktop weekly scheduler layout with a fixed week strip at the top and a scrollable scheduler time grid for the selected week.
-- **View selection** A configuration panel next to the scheduler lets users switch between `Day view` and `Week view`, with week view selected by default.
-- **Label count options** Below the segmented controls, an option list is shown from which users can choose between: `Show all event` (will display all concurrent events), `Show up to (a specified maximum number of) labels` (specify the maximum number of events shown), or `Events depending on available space` (showing as many events as fit).
-- **Default label behavior** `Show all event` is selected by default, so all concurrent events are displayed.
-- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
-- **Week view** The fixed strip below the header displays the days of the selected week, with the current date highlighted by a blue circle.
-- **Time grid** The scheduler grid scrolls vertically through the hours of the selected week.
-- **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
-- **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **More events popover** When the visible label count is limited, hidden events are collapsed behind a `+X` label, where `X` is the number of hidden events.
-- **Popover interaction** Clicking the `+X` label opens a popover that lists the hidden events for that time period.
-- **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event interaction** Hovering over events highlights them and shows drag and resize handles for repositioning or changing duration.
+- A desktop weekly scheduler layout with a fixed week strip at the top and a scrollable scheduler time grid for the selected week. It has no all-day row.
+- **Limited events** At most two overlapping events are shown side by side. The demo has overlapping events yesterday, today and tomorrow.
+- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows on the right move between weeks, and the Today button between them jumps back to the current date. The arrows are blue in the iOS theme.
+- **Week view** The fixed strip below the header displays the days of the selected week, Sunday to Saturday. The current date is highlighted with a blue circle in the iOS and Material themes, and with a blue line above it in the Windows theme.
+- **Time grid** The scheduler grid scrolls vertically through the 24 hours of the selected week. It opens at the current time.
+- **Timed events** Timed events are displayed as colored cards with the event title, and the exact start and end time below it. The iOS and Windows themes add a colored stripe on the left side of the card, and the iOS theme shows the title in bold.
+- **More events button** The events above the limit are collapsed into a narrow gray column with a `+X` label, where `X` is the number of hidden events. The column covers the time of the hidden events. Yesterday, for example, it says `+1`.
+- **Popover interaction** Clicking the `+X` label opens a popover that lists the hidden events, with their start and end times.
+- **Current time** A line across the time grid marks the current time. The time stands at its left end, and a small blue dot on the line marks the current date.
+- **Event interaction** Hovering over an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
 
 ## Best for
 
-- **Healthcare scheduling** Managing doctor appointments, consultations, and overlapping patient visits across multiple practitioners or rooms.
-- **Field service and maintenance planning** Coordinating technician schedules, service calls, and on-site appointments when multiple jobs can happen at the same time.
-- **Educational institutions** Organizing class schedules, office hours, tutoring sessions, and resource bookings throughout the week.
+- **Healthcare scheduling** Keeping a week of doctor appointments, consultations, and overlapping patient visits readable.
+- **Field service and maintenance planning** Showing service calls and on-site appointments when multiple jobs can happen at the same time.
+- **Educational institutions** Organizing class schedules, office hours, and tutoring sessions throughout the week.

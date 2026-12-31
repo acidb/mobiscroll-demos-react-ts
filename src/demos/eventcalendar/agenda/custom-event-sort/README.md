@@ -17,7 +17,8 @@ The `order` property of the event data can be used to override the default order
 ## Implementation instructions
 
 - Use `view: { agenda: { type: 'week' } }`.
-- Define a static inline event array — all events are all-day (`allDay: true`). Assign an `order` property to each event to control display sequence: `order: 1` for pending/proposed items (yellow, `#e7b300`), `order: 2` for approved items (green, `#00ca10`). Events with equal `order` fall back to default rules (all-day first, then by start time, then alphabetically by title). Count the dates from today, from two days before to two days after, so there are events in the week that opens on any day.
+- Define a static inline event array of 16 events with a `title`, such as "Kate OFF (PROPOSED)". All events are all-day (`allDay: true`). Assign an `order` property to each event to control display sequence: `order: 1` for pending/proposed items (yellow, `#e7b300`), `order: 2` for approved items (green, `#00ca10`). Events with equal `order` fall back to default rules (all-day first, then by start time, then alphabetically by title). Count the dates from today, from two days before to two days after, so there are events in the week that opens on any day.
+- The events also have a custom field, `accepted` (`true` or `false`). It has no effect on the order.
 
 ## What this demo shows
 
@@ -26,8 +27,8 @@ The `order` property of the event data can be used to override the default order
 - **Agenda list:** The area below the header lists the events for the selected week, grouped under their dates.
 - **Sticky day headers:** As the agenda scrolls vertically, each date header remains visible while its events appear underneath.
 - **Default event ordering:** Agenda events are normally ordered with all-day events first, followed by non-all-day events sorted by start time, then alphabetically by title when start times match.
-- **Custom event order:** This demo overrides the default ordering with a custom order value on the event data.
-- **Event states:** Events use different visual styles to distinguish states such as `PROPOSED` and `APPROVED`.
+- **Custom event order:** This demo overrides the default ordering with a custom order value on the event data: within each day the proposed events come first, then the approved ones, each group sorted by title.
+- **Event states:** Events use different colors to distinguish the states in their titles: yellow for `PROPOSED`, green for `APPROVED`.
 - **Event cards:** Events appear as agenda cards with a colored strip on the left and the event title next to it. All-day events show an all-day label on the right.
 - **Event interaction:** Hovering an event highlights it.
 - **Event selection:** Clicking an event selects and highlights it.

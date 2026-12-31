@@ -14,29 +14,30 @@ To display only part of the week, for example the work days from Monday to Frida
 
 ## Implementation instructions
 
-- Render three separate `Eventcalendar` instances side by side. Use `type: 'week'` in each `calendar` config, varying `size` to display 1, 2, or 3 weeks: `{ calendar: { type: 'week' } }`, `{ calendar: { type: 'week', size: 2 } }`, `{ calendar: { type: 'week', size: 3 } }`.
-- Load events from a remote endpoint using `getJson` and pass the same `data` array to all three instances; in JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
-- To hide weekdays, add `startDay` and `endDay` (new in 6.3.0) to the `calendar` config, e.g. `{ calendar: { type: 'month', startDay: 1, endDay: 5 } }` for Monday to Friday. Sunday is 0, Monday is 1, etc.; `startDay` defaults to `firstDay` and `endDay` to the day before `firstDay`. The interactive configurator on the demo page passes the selected values to both the month and week views; the three-instance demo code does not set them.
+- Create three separate Eventcalendar instances. Use `type: 'week'` in the `calendar` object of each `view`, varying `size` to display 1, 2, or 3 weeks: `view: { calendar: { type: 'week' } }`, `view: { calendar: { type: 'week', size: 2 } }`, `view: { calendar: { type: 'week', size: 3 } }`.
+- The week views show the events as labels by default, so the demo doesn't set `labels`.
+- Put the three instances into Mobiscroll's grid: `mbsc-grid`, in it `mbsc-row`, and in it three columns with the classes `mbsc-col-sm-12 mbsc-col-md-4`. In each column, a `mbsc-form-group` holds the title (`mbsc-form-group-title`) and the calendar below it.
+- Render the grid inside a `Page` component: it gives the titles the look of the theme.
+- The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
+- Load the events once, in `useEffect`, with `getJson(url, callback)`. Keep them in state, and pass the same array as `data` to all three instances.
+- To hide weekdays, add `startDay` and `endDay` (new in 6.3.0) to the `calendar` object, e.g. `view: { calendar: { type: 'week', startDay: 1, endDay: 5 } }` for Monday to Friday. Sunday is 0, Monday is 1, etc.; `startDay` defaults to `firstDay` and `endDay` to the day before `firstDay`. They work the same way with `type: 'month'`. The demo doesn't set them.
 
 ## What this demo shows
 
-- This demo shows an Event Calendar that can switch between a full month view and variable week views.
-- **Calendar layout** In week mode, the calendar can display one, two, or three weeks at a time. In month mode, it shows the full month grid.
+- Shows three event calendars side by side, which display one, two and three weeks.
+- **Layout** The titles above the calendars are `One week view`, `Two week view` and `Three week view`. The calendars stand side by side when the window is at least 768px wide, and below each other when it is narrower.
+- **Calendar layout** Each calendar opens with the current week in its first row, followed by the next one or two weeks in the second and the third calendar.
 - **Event labels** Days with events display labels inside the day cell. Label styling changes based on the event type, including all-day, multi-day, and timed events. Event labels use different colors to distinguish between events.
-- **Overflow handling** The number of visible event labels depends on the available vertical space in the day cell. Additional events are moved into a popover and indicated by an `X more` label where `X` represents the number of events inside the popover.
-- **Popover interaction** Clicking the `X more` indicator opens a popover that lists the hidden events for that day.
+- **Overflow handling** Each day has room for one label. When a day has more events, an `X more` label is shown, where `X` represents the number of events that aren't visible in the cell.
+- **Popover interaction** Clicking the `X more` indicator opens a popover that lists all the events of that day.
 - **Event selection** Hovering over or selecting an event label highlights that event.
-- **Cell hover and selection** Hovering over a day cell highlights the day number in the top-right corner with a gray background. Clicking the empty area of a day cell selects that day and highlights the day number with a blue background.
-- **Navigation** The calendar can be navigated by clicking and dragging left or right.
-- **Header controls** The header shows the current month and year on the left, with blue previous and next arrows plus a `Today` button on the right.
-- **View configuration panel** A side panel lets the user switch between `Month view` and `Week view`. In week view, a segmented control lets the user choose `One`, `Two`, or `Three` weeks.
-- **Week start panel** A second side panel lets the user set the first day of the week to `Auto (set by locale)`, `Sunday`, or `Monday`.
-- **Visible days panel** A `Display days from ... to ...` row with two dropdowns lets the user pick the first and last displayed weekday, from `Sunday` to `Saturday` (Sunday to Saturday by default). Days outside of the range are hidden in both the month and week views. The end day must come after the start day, so options that would break this are disabled in the other dropdown.
+- **Cell hover and selection** Hovering over a day cell highlights the day number above the label with a gray background. Clicking the empty area of a day cell selects that day and highlights the day number with a blue background.
+- **Navigation** Each calendar can be navigated on its own, by clicking and dragging left or right.
+- **Header controls** The header of each calendar shows the current month and year on the left, with blue previous and next arrows plus a `Today` button on the right.
 
 ## Best for
 
 - **Space-sensitive calendar layouts** Interfaces that need to show one, two, or three weeks instead of a full month to save space.
-- **Switchable overview depth** Experiences where users need to move between a compact weekly overview and a full month view.
-- **Locale-aware calendars** Setups where the first day of the week should follow locale defaults or be switched explicitly to Sunday or Monday.
-- **Work-week calendars** Month or week grids that show only the working days, e.g. Monday to Friday, and hide the weekend.
-- **Event-dense month and week grids** Calendars that need to show event labels in day cells while still handling overflow through a more popup.
+- **Compact weekly overviews** Pages where users need the current week, or also the next one or two weeks, at a glance.
+- **Small containers** Columns and panels of a page where a full month grid would be too tall.
+- **Event-dense week grids** Calendars that need to show event labels in day cells while still handling overflow through a popover.

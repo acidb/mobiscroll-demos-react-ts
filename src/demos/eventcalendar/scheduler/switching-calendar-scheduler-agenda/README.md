@@ -10,45 +10,48 @@ The example features a month view with events as labels, a weekly schedule view,
 
 ## Implementation instructions
 
-- Define five view configurations to switch between:
-  - **Year**: `{ calendar: { type: 'year' } }`
-  - **Month**: `{ calendar: { labels: true } }` (initial view)
-  - **Week**: `{ scheduler: { type: 'week' } }`
-  - **Day**: `{ scheduler: { type: 'day' } }`
-  - **Agenda**: `{ calendar: { type: 'week' }, agenda: { type: 'week' } }`
-- Use `renderHeader` (Angular: `headerTemplate`, Vue: `#header` slot) to render a `SegmentedGroup` in the custom header with one option per view. On selection, update the active view; in JavaScript and jQuery, call `inst.setOptions({ view: newViewConfig })`.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
+- Define the view configurations to switch between. The demo starts with the month.
+- **Year**: `{ calendar: { type: 'year' } }`. It shows a dot on the days with events; `labels: true` would show labels in place of the dots.
+- **Month**: `{ calendar: { labels: true } }` (initial view)
+- **Week**: `{ scheduler: { type: 'week' } }`
+- **Day**: `{ scheduler: { type: 'day' } }`
+- **Agenda**: `{ calendar: { type: 'week' }, agenda: { type: 'week' } }`
+- Build the header in `renderHeader`: a `CalendarNav`, a `div` with the class `cal-header-picker` around a `SegmentedGroup` with one `Segmented` item per view, then `CalendarPrev`, `CalendarToday` and `CalendarNext`. Give the four calendar parts the classes `cal-header-nav`, `cal-header-prev`, `cal-header-today` and `cal-header-next` with `className`.
+- Keep the selected option and the view in state. Pass the option as the `value` of the `SegmentedGroup`, and set both in the change event of the group from `event.target.value`.
+- Give the calendar the class `md-switching-view-cont` with `cssClass`, and a height with `height={750}`. The height decides how many labels fit into a day of the month view, and the time grid and the agenda scroll inside it.
+- CSS of the header: `.cal-header-nav { width: 200px; }` keeps the segmented control in place when the title changes, `.cal-header-picker { flex: 1 0 auto; }` gives the control the free space between the label and the buttons, and `.md-switching-view-cont .mbsc-segmented { max-width: 350px; margin: 0 auto; }` keeps the control narrow and in the middle.
+- CSS of the year view: `.md-switching-view-cont .mbsc-calendar-grid-item { height: 490px; box-sizing: border-box; }` makes the months higher than they are without it, so that each week has a higher row and each day more room.
+- The Material and Windows themes have their own order in the header, set with `order`. In Material: `.mbsc-material.cal-header-prev` 1, `.mbsc-material.cal-header-next` 2, `.mbsc-material.cal-header-nav` 3, `.mbsc-material .cal-header-picker` 4, and `.mbsc-material .cal-header-today` 5. In Windows: `.mbsc-windows.cal-header-nav` 1, `.mbsc-windows.cal-header-prev` 2, `.mbsc-windows.cal-header-next` 3, `.mbsc-windows .cal-header-picker` 4, and `.mbsc-windows .cal-header-today` 5. The iOS theme keeps the order of the markup.
+- Load the events once, from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
 
 ## What this demo shows
 
 - A desktop event calendar with a header segmented control for switching between year, month, week, day, and agenda views.
-- **Header and segmented control** A segemnted control with `Year`, `Month`, `Week`, `Day` and `Agenda` options is positioned in the center of the header, between the year navigation label (quick navigation picker) on the left and the blue prev/next arrows with a `Today` button on the right.
+- **Header and segmented control** A segmented control with `Year`, `Month`, `Week`, `Day` and `Agenda` options stands in the middle of the header.
+- **Header navigation** In the iOS theme, the month and year label stands on the left, and the blue previous and next arrows with a `Today` button between them on the right. In the Material theme, the arrows come first and the label next to them; in the Windows theme, the label comes first and the arrows next to it. In both, the `Today` button stands alone on the right. Clicking the label opens a panel for going to another date: in the month view, it shows the twelve months of the year; in the week, day, and agenda view, it is a small calendar with the days of the month.
 - **Month view** The demo opens with the `Month` option selected and displays a desktop month view with event labels.
 - **Event labels** Days with events show labels directly inside the month cells, with different colors and styles for all-day, multi-day, and timed events.
-- **Overflow handling** When a day cell cannot show all events, additional events are collapsed into an `X more` label. Clicking the label opens a popover with the remaining events for that day.
-- **Label interaction** Hovering or clicking an event label selects it and highlights the selected label.
-- **Day cell states** Hovering an empty day cell highlights the day number with a gray background. Clicking the empty part of a cell selects the day and highlights the day number with a blue background.
-- **Year view** Selecting `Year` shows all twelve months of the current year in a single scrollable layout.
-- **Year view events** Days with events show a small label below the date. When multiple events are scheduled, an `X more` label opens a popover above the day cell with the events for that date.
+- **Overflow handling** When a day cell cannot show all events, additional events are collapsed into an `X more` label. Clicking the label opens a popover with all events of that day.
+- **Label interaction** Hovering an event label highlights it, and clicking it selects it.
+- **Day cell states** Hovering an empty day cell highlights the day number with a gray background. Clicking the empty part of a cell selects the day and highlights the day number with a blue background. The week, the day, and the agenda view then open at this day.
+- **Year view** Selecting `Year` shows all twelve months of the year in a single scrollable layout. The label in the header then shows the year, and clicking it opens a list of years.
+- **Year view events** Days with events show a small dot below the date. Clicking such a day opens a popover with the events of that date.
 - **Week view** Selecting `Week` shows a desktop weekly scheduler layout with a fixed week strip, a fixed all-day row, and a scrollable time grid for the selected week.
-- **Week strip** The strip below the header shows the days of the selected week, with the current date highlighted by a blue circle.
-- **Week events** Timed events appear in the scheduler grid as colored cards with a left color stripe, bold event title, and exact start and end time above the title.
-- **Current time** A blue current-time line appears across the week time grid, with a small blue dot marking the current date.
-- **Time indicator** Hovering over the week time grid shows a time indicator that follows the cursor in 15-minute increments.
+- **Week strip** The strip below the header shows the days of the selected week. The current date is highlighted with a blue circle in the iOS and Material themes, and with a blue line above it in the Windows theme.
+- **Week events** Timed events appear in the scheduler grid as colored cards with the event title, and the exact start and end time below it. The iOS and Windows themes add a colored stripe on the left side of the card, and the iOS theme shows the title in bold.
+- **Current time** A line across the week time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label. A small blue dot on the line marks the current date.
 - **Day view** Selecting `Day` shows a desktop daily scheduler layout with a fixed week strip, a fixed all-day row, and a scrollable time grid for the selected day.
-- **Day navigation** The week strip shows surrounding dates for quick day switching. Dates highlight on hover, and the selected day is marked with a blue circle.
-- **Day events** Timed events appear in the daily scheduler grid as colored cards with a left color stripe, bold event title, and exact start and end time above the title.
-- **Day current time** A blue current-time line appears across the daily time grid.
-- **Day time indicator** Hovering over the daily time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Agenda view** Selecting `Agenda` shows a week calendar at the top and a daily agenda list below it.
-- **Agenda selection** The agenda list displays events for the selected date. Selecting a different date in the week calendar updates the agenda automatically.
+- **Day navigation** The week strip shows the days of the week for quick day switching. Dates highlight on hover, and the selected day is marked in the same way as the current date in the week view.
+- **Day events** Timed events appear in the daily scheduler grid as the same cards as in the week view.
+- **Day current time** The line of the current time appears across the daily time grid as well.
+- **Agenda view** Selecting `Agenda` shows a week calendar at the top and below it a list with all events of the week, grouped by day.
+- **Agenda selection** Selecting a different date in the week calendar scrolls the list to the events of that day. Scrolling the list moves the selection in the week calendar.
 - **Agenda event markers** Days with events display a small marker below the day in the week calendar.
-- **Event creation** Double-clicking or clicking and dragging in the event calendar or scheduler creates a new event.
 
 ## Best for
 
 - **Multi-level schedule browsing** Apps where users need to move between year, month, week, day, and agenda views without leaving the same calendar instance.
-- **Operational planning** Workflows that need both a broad overview of upcoming activity and detailed time-grid planning for a selected week or day.
+- **Operational planning** Workflows that need both a broad overview of upcoming activity and a detailed time grid for a selected week or day.
 - **Daily event review** Interfaces where users need to select a date and review that day's events in an agenda list.
-- **Dense calendars** Schedules where month and year views need to handle days with more events than can fit visibly in the cell.
-- **Interactive scheduling** Use cases where users create events directly from the calendar or scheduler grid.
+- **Dense calendars** Schedules where the month view needs to handle days with more events than can fit visibly in the cell.

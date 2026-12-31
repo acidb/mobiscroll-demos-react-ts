@@ -16,29 +16,37 @@ using a similar search box with an inline agenda instead of a dropdown.
 
 ## Implementation instructions
 
-- Use two Eventcalendar instances. The main calendar uses `view: { agenda: { type: 'month' } }` with `selectMultipleEvents: true`. The results list uses `view: { agenda: { type: 'year', size: 5 } }` with `showControls: false` — this renders as a flat scrollable event list with no calendar chrome.
-- Load main calendar events on `onPageLoading`: use `formatDate('YYYY-MM-DD', args.viewStart)` and `formatDate('YYYY-MM-DD', args.viewEnd)` to build the URL, then fetch as JSON from `https://node.mobiscroll.com/trial/searchevents/?start={start}&end={end}`. Angular: use `HttpClient.get()`. In JavaScript and jQuery, call `inst.setEvents()` in the callback.
-- Build a custom header via `renderHeader` (Angular: `headerTemplate`, Vue: `header` slot) with `CalendarNav` on the left, a Mobiscroll `Input` (`autoComplete: 'off'`, `inputStyle: 'box'`, `startIcon: 'material-search'`, `placeholder: 'Search events'`) in the center (`mbsc-flex-1-0`), and `CalendarPrev`/`CalendarToday`/`CalendarNext` on the right.
-- On input change: debounce 200ms. If the text is non-empty, fetch `https://node.mobiscroll.com/trial/searchevents/?text={searchText}`, load results into the results Eventcalendar, and open the Popup. If empty, close the Popup. On input focus: if the current value is non-empty, reopen the Popup.
-- Wrap the results Eventcalendar in a `Popup` anchored to the search input element: `display: 'anchored'`, `focusElm` = the input's native element, `focusOnOpen: false`, `focusOnClose: false`, `contentPadding: false`, `scrollLock: false`, `showArrow: false`, `showOverlay: false`, `width: 400`.
-- On event click in the results list: call `inst.navigateToEvent(args.event)` on the main calendar to scroll it into view, set `selectedEvents: [args.event]` to highlight it, and close the Popup. Angular: use `@ViewChild` to get both the main calendar instance and the popup instance (`popup.open()` / `popup.close()`).
+- Use two calendars. The **main agenda** has `view: { agenda: { type: 'month' } }` and `selectMultipleEvents: true`. The **search results** have `view: { agenda: { type: 'year', size: 5 } }` and `showControls: false`, which renders a flat event list for five years, starting with the current one, without a header.
+- **Page-level data loading**: handle `onPageLoading` on the main agenda. Format `args.viewStart` and `args.viewEnd` as `'YYYY-MM-DD'` with `formatDate`, then load the events of this range as JSON from `https://node.mobiscroll.com/trial/searchevents/?start=<start>&end=<end>`.
+- Call `getJson(url, callback)` in a `setTimeout` without a delay, so that the request starts after the calendar has rendered. Set the state that is passed as `data` in the callback.
+- Build a custom header. The header has the month and year label on the left, the search input in the center, in an element with `mbsc-flex-1-0`, which takes the free space, and the previous, today and next buttons on the right. The input has the `material-search` icon, the box style, the placeholder "Search events", and `autocomplete` turned off.
+- Pass the header as `renderHeader`: `CalendarNav`, an `Input` with `startIcon="material-search"`, `inputStyle="box"` and `autoComplete="off"`, `CalendarPrev`, `CalendarToday` and `CalendarNext`. Wrap the function in `useCallback`, so that the input isn't created anew while the user types.
+- CSS: the `.mbsc-textfield-wrapper` in the header has `max-width: 400px` and `margin: 8px auto`, which centers the input. In the dark iOS theme, the field has the background `#313131`. The `.mbsc-calendar-wrapper` of the results has `margin-top: -1px`, which hides the line above the first date.
+- **Debounced search**: on each input change, clear the pending timeout and start a new one of 200ms. When it fires and the text is not empty, load the matching events as JSON from `https://node.mobiscroll.com/trial/searchevents/?text=<searchText>`, pass them to the results, and open the popup. When the text is empty, close the popup without a request.
+- Handle `onChange` of the input, and keep the timer in a ref. Load with `getJson(url, callback)`. In the callback, set the `data` of the results and the `isOpen` state of the popup.
+- Wrap the results in a popup that stands under the search input: `display: 'anchored'`, with the element of the input as `anchor`. Set the same element as `focusElm`, and `focusOnOpen: false`, `focusOnClose: false` and `scrollLock: false`, so that the user can go on typing while the popup is open. `contentPadding: false`, `showArrow: false` and `showOverlay: false` make it look like a dropdown. It has `width: 400`.
+- Get the element of the input in a callback ref, `input.nativeElement`, and keep it in state. Open and close the popup with `isOpen`, and set it to `false` in `onClose`.
+- When the input gets the focus (`onFocus`) and is not empty, open the popup again.
+- **Navigating on result click**: handle `onEventClick` on the results. Call `navigateToEvent(args.event)` on the instance of the main agenda to jump to the date of the event, and set the event as the selection to highlight it. Then close the popup.
+- Get the instance with a ref: `calInst.current.navigateToEvent(args.event)`. Set the state that is passed as `selectedEvents` to `[args.event]`.
 
 ## What this demo shows
 
 - Shows a monthly agenda view with events listed and grouped by date.
-- **Header navigation** The month and year label in the top left opens date navigation. A centered search input and the previous and next arrows and the Today button on the right move between months and jump back to the current date.
+- **Header navigation** The month and year label in the top left opens date navigation. A search input stands in the center. The previous and next arrows on the right move between months, and the Today button between them jumps back to the current date.
 - **Search input** The search field includes a search icon and the `Search events` placeholder text.
 - **Search results popup** Typing into the search field opens a popup below the input with matching events in an agenda-style list.
-- **Agenda results** Search results are grouped by date, and each event row shows a colored marker, the event title, and the event type, such as all-day or timed.
-- **Result selection** Clicking an event in the agenda list closes the popup and navigates the month view to the date that contains the selected event.
+- **Agenda results** Search results are grouped by date, and each event row shows a colored marker, the event title, and the start and end time, or `All-day`. The popup is 400px wide and at most 500px high, and a longer list scrolls in it.
+- **Result selection** Clicking an event in the agenda list closes the popup, navigates the agenda to the date that contains the event, and selects the event there.
+- **Empty state** When the search returns no matches, a `No events` message is shown in the popup. When the search field is emptied, the popup closes.
 - **Agenda list:** The area below the header lists events for the selected month. Events in the agenda are grouped by date.
 - **Sticky day headers** As the agenda scrolls vertically, each day stays visible with a sticky date header while its events appear underneath.
 - **Events:** Events appear as agenda cards with a colored strip on the left and the event title next to it. Start and end times are stacked on the right side of timed events. All-day events show the all-day label on the right.
 - **Event interaction:** Hovering an event highlights it.
-- **Event selection:** Clicking an event selects and highlights it.
+- **Event selection** Clicking an event selects and highlights it. Several events can be selected with `CTRL`/`SHIFT`/`CMD` + click.
 
 ## Best for
 
-- **Search-heavy agendas** Interfaces where users need to quickly find events by person, keyword, event type, or absence period.
+- **Search-heavy agendas** Interfaces where users need to quickly find events by a word in their title, such as a person, a keyword, or an event type.
 - **Admin and operations tools** Admin dashboards, employee scheduling tools, and internal planning interfaces where users review and search event-heavy agendas.
 - **Enterprise planning** Multi-day planning scenarios where users need to move between agenda context and filtered event results without leaving the month view.

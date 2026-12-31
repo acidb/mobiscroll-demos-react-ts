@@ -10,26 +10,33 @@ The calendar header can be easily customized and a two-way synchronization needs
 
 ## Implementation instructions
 
-- Use `view: { scheduler: { type: 'day', size: 14 } }` — a multi-day scheduler where `size` is the number of days shown simultaneously. The initial value is 14; it is updated dynamically whenever the user selects a new range.
-- Render a custom header containing: a `Datepicker` in `select: 'range'` mode anchored to a button, a button displaying the formatted current date range, and `CalendarPrev`, `CalendarToday`, `CalendarNext` navigation controls.
-- Configure the `Datepicker` with `display: 'anchored'`, `showOverlay: false`, `touchUi: true`, and `buttons: []` (no footer buttons). Anchor it to the date-range button element so it opens positioned directly below it.
-- **Two-way sync**: On `onPageLoading` (React/Angular) or `onPageLoaded` (Vue/JS/jQuery), update the button text and datepicker range value to reflect the current calendar page. On datepicker `onClose`, calculate the number of days in the selected range, set `view.scheduler.size` to that count, and navigate the calendar to the range start date.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. React/Angular/Vue: assign the fetched array to the state/property bound to the `data` prop. JavaScript and jQuery: call `inst.setEvents(events)` in the callback.
+- Use `view: { scheduler: { type: 'day', size: 14 } }`, a multi-day scheduler where `size` is the number of days shown at the same time. The initial value is 14; it is updated whenever the user selects a new range.
+- The header has two parts: on the left the label of the visible range, which opens the range picker, and on the right a `div` with the class `md-custom-range-view-controls` around the previous button, the `Today` button, and the next button. Its CSS puts the three to the right end: `.md-custom-range-view-controls { display: flex; flex: 1 0 auto; justify-content: flex-end; align-items: center; }`.
+- The range picker is a date picker with `select: 'range'`, `display: 'anchored'`, `showOverlay: false`, `touchUi: true`, and `buttons: []`. Without buttons, it closes by itself when the end date is chosen.
+- The label has the look of the title of the calendar: a button with `variant: 'flat'` and the class `mbsc-calendar-button`, and in it a `span` with the class `mbsc-calendar-title`.
+- When the visible days change, `args.firstDay` is the first visible day, and `args.lastDay` is the day after the last visible one, so the end of the range is one day before it: `new Date(end.getFullYear(), end.getMonth(), end.getDate() - 1)`. Write both into the label and into the picker, which keeps the picker in sync when the user moves with the arrows.
+- Store the start and the end as the last complete range: each time the visible days change, and each time the user chooses a new range. Otherwise, closing the picker after an arrow click can bring back an older range.
+- The text of the label is `MMM D, YYYY` for one day, and two dates with ` - ` between them for several, such as `Dec 30, 2026 - Jan 12, 2027`.
+- When the picker closes with a start and an end, count the days: `Math.round(Math.abs((end.setHours(0) - start.setHours(0)) / (24 * 60 * 60 * 1000))) + 1`. Set the view to `{ scheduler: { type: 'day', size: ... } }` with this `size`, set `refDate` to the start, and navigate to the start. `refDate` makes the page begin on the chosen day. When the end is missing, put the last complete range back into the picker.
+- Build the header in `renderHeader`, with a `Datepicker` in a `div`, and the `CalendarPrev`, `CalendarToday`, and `CalendarNext` in the other. Set `inputComponent={Button}` on the `Datepicker`, and pass the look and the content of the label in `inputProps`: `variant`, `className`, and the `span` as `children`.
+- Keep the view, the `refDate`, the `selectedDate`, the label, and the `value` of the picker in state, and the stored start and end in refs. In `onChange` of the picker, set the `value` to `args.value`, and set the refs when it has a start and an end. In its `onClose`, set the view, the `refDate`, and the `selectedDate` from the refs, and the `value` to the start and the end in the refs.
+- Read the visible days in `onPageLoading`. Set the refs there too, and then, in a `setTimeout`, the label, the `value`, and the `selectedDate`, which gets the first visible day. Set the `selectedDate` also in `onSelectedDateChange`, from `args.date`. Format the dates with `formatDate('MMM D, YYYY', date)`.
+- The demo loads its events once, as JSON, from `https://node.mobiscroll.com/trial/events/?vers=5`. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
+- The calendar fills the height that it gets and scrolls inside it. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page. Without a height, the calendar is as tall as its content, and the page scrolls.
 
 ## What this demo shows
 
-- A desktop scheduler layout with a custom date range in the header, a fixed all-day row below it, and a vertically scrollable time grid for the selected range.
-- **Header** The header shows the selected custom date range on the left. Clicking the displayed range opens an anchored range picker where users can choose a custom scheduler range instead of using only fixed day, week, month, or year views.
-- **Header navigation** The previous and next controls and the Today button let users move through the scheduler range and return to the current day.
-- **Custom range view** The fixed strip below the header displays the days in the selected range, with the current date highlighted.
-- **All-day events** All-day events appear in a dedicated row that stays fixed above the time grid.
-- **Time grid** The scheduler grid scrolls vertically through the hours of the selected custom range.
-- **Timed events** Timed events appear as colored cards in the scheduler grid, showing the start and end time above the event title.
+- A desktop scheduler layout with a custom date range in the header, an all-day row below it, and a time grid for the selected range.
+- **Header** The header shows the visible date range on the left, at the start the 14 days from the current day, such as `Dec 30, 2026 - Jan 12, 2027`. Clicking it opens a range picker below it, where users choose a custom range instead of using only fixed day, week, month, or year views. The picker closes when the end date is chosen, and the scheduler shows exactly the chosen days. For a range of one day, the header shows one date.
+- **Header navigation** The previous and next arrows move the scheduler by the number of days in the range. The `Today` button between them goes back to the days around the current date, and keeps the length of the range.
+- **Custom range view** The strip below the header displays the days in the selected range, with the current date highlighted. For a range of one day, the strip shows the whole week around it, and the chosen day is highlighted.
+- **All-day events** All-day events appear in a dedicated row above the time grid.
+- **Time grid** The scheduler grid shows all hours of the days in the range. When the height of the scheduler is limited, the grid scrolls vertically, and the strip and the all-day row stay in place.
+- **Timed events** Timed events appear as colored cards in the scheduler grid, showing the start and end time below the event title. In the iOS and Windows themes, a card is a light shade of its color, with a stripe in the full color on the left. In the Material theme, the whole card has the full color. The title is bold only in the iOS theme.
 - **Event overlapping** Overlapping events are displayed side by side so every event remains visible.
 - **Current time** A current-time indicator appears across the scheduler grid.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event interaction** Hovering over events highlights them and displays drag and resize handles for editing.
-- **Event creation** Users can create events by double-clicking the grid or by clicking and dragging across a time range.
+- **Event interaction** Hovering over events highlights them, and clicking an event selects it.
 
 ## Best for
 

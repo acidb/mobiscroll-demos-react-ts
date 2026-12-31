@@ -19,32 +19,31 @@ A couple of examples:
 
 ## Implementation instructions
 
-- Use `view: { scheduler: { type: 'week', size: 2 } }` — a two-week rolling scheduler. The `size` property multiplies the base `type` unit: `type: 'day'` + `size: 14` = 14-day rolling view, `type: 'month'` + `size: 3` = rolling quarter view.
-- `refDate` sets the anchor point for navigation. It defaults to today, producing a "rolling" view that always starts relative to the current date. Set it to a fixed date (e.g., `'2024-01-01'`) to lock navigation to calendar boundaries such as a full quarter or year.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. React/Angular/Vue: assign the fetched array to the state/property bound to the `data` prop. JavaScript and jQuery: call `inst.setEvents(events)` in the callback.
+- Use `view: { scheduler: { type: 'week', size: 2 } }` — a two-week scheduler, which starts with the first day of the current week. The `size` property multiplies the base `type` unit: `type: 'day'` + `size: 14` = 14 days starting today, `type: 'month'` + `size: 3` = three months starting with the current month.
+- `refDate` sets the reference point from which the pages are calculated. The demo doesn't set it, so it is today: the first page is the one with the current date, and the arrows move from there in steps of the whole range. With `type: 'day'` the pages start exactly at the reference date, with `'week'` and `'month'` at the start of its week or month.
+- Set `refDate` to a fixed date to keep the pages on calendar boundaries. For example, `type: 'month'` + `size: 3` with `refDate: '2024-01-01'` always shows full quarters. The calendar still opens on the page with the current date: `refDate` doesn't navigate.
+- Load the events once, from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
+- The calendar fills the height that it gets and scrolls inside it. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page (`html` and `body`). Without a height, the calendar is as high as its 24 hours, and the header scrolls away with the page.
 
 ## What this demo shows
 
-- A desktop scheduler layout with a custom date range in the header, a fixed all-day row below it, and a vertically scrollable time grid for the selected range.
-- **Range controls** A configuration panel beside the scheduler lets users choose a numeric size from a select dropdown and switch between `Day`, `Week`, and `Month`, with `Day` selected by default.
-- **Range size** The controls define how many days, weeks, or months are shown in the scheduler.
-- **Initial view date** The first checkable option is titled `If unset, the initial view date is today`. When enabled, users can set the initial view date with the `Set the initial view date to` checkbox and date picker.
-- **Reference date** The second checkable option is titled `If unset, the reference date is today`. When enabled, users can set the date used for paging calculations with the `Paging is calculated from` checkbox and date picker.
-- **Header navigation** The custom date range on the left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
-- **Custom range view** The fixed strip below the header displays the days in the selected range, with the current date highlighted and weekends shown with grey backgrounds.
+- A desktop scheduler layout that shows two weeks at once: the current week and the next one, with their date range in the header, a fixed all-day row below the days, and a vertically scrollable time grid.
+- **Header navigation** The date range on the left, such as `Dec 27, 2026 - Jan 9, 2027`, opens a small calendar for picking another date. The previous and next arrows on the right move by two weeks, and the Today button between them jumps back to the current day. The arrows are blue in the iOS theme.
+- **Custom range view** The fixed strip below the header displays the 14 days of the range. The current date is highlighted with a blue circle in the iOS and Material themes, and with a blue line above it in the Windows theme.
+- **Horizontal scrolling** Where the 14 day columns don't fit, the scheduler scrolls horizontally as well. It opens with the current day in view.
 - **All-day events** All-day events appear in a dedicated row that stays fixed above the time grid.
-- **Time grid** The scheduler grid scrolls vertically through the hours of the selected custom range.
-- **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
+- **Time grid** The scheduler grid shows the 24 hours of the days and scrolls vertically. It opens at the current time.
+- **Timed events** Timed events are displayed in the scheduler grid as colored cards with the event title, and the exact start and end time below it. The iOS and Windows themes add a colored stripe on the left side of the card, and the iOS theme shows the title in bold.
+- **Events over several days** A timed event over several days shows only its start time on the first day, `All-day` on the days between, and only its end time on the last day.
 - **Event overlapping** Overlapping events are displayed side by side so every event remains visible.
-- **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event interaction** Hovering over events highlights them and displays drag and resize handles for editing.
+- **Current time** A line across the time grid marks the current time, which stands in blue at its left end.
+- **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event creation** Users can create events by double-clicking the grid or by clicking and dragging across a time range.
 
 ## Best for
 
-- **Event planning** — Planning projects, releases, or roadmaps that span multiple weeks or months.
-- **Team management** —  Managing teams that need visibility into schedules beyond a single week.
-- **Resource allocation** — Resource allocation and capacity planning across extended time periods.
-- **Workload distribution** — Comparing workload distribution and availability across larger date ranges.
+- **Event planning** Planning projects, releases, or roadmaps that span multiple weeks or months.
+- **Team management** Managing teams that need visibility into schedules beyond a single week.
+- **Planning ahead** Pages where the next week has to be seen together with the current one.
+- **Busy periods** Comparing how full the days are across a larger date range.

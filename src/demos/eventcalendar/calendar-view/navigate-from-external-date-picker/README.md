@@ -10,24 +10,27 @@ The Datepicker updates the `selectedDate` option of the Calendar in its `onChang
 
 ## Implementation instructions
 
-- Render an inline `Datepicker` (`display="inline"`) in a left pane and an `Eventcalendar` in a right pane side by side.
-- Keep both components in sync through a shared `selectedDate` state variable: in `Datepicker` `onChange`, update `selectedDate` from `args.value`; in `Eventcalendar` `onSelectedDateChange` (Vue: `@selected-date-change`), update `selectedDate` from `args.date`. Pass `selectedDate` to both components so navigating either one updates the other.
-- Angular: bind both components to the same value using `ngModel` on the `Datepicker` and `[selectedDate]` on the `Eventcalendar` — no explicit event handlers are needed since the shared binding keeps them in sync automatically.
-- JS/jQuery: in `Datepicker` `onChange`, call `calendarInst.navigate(args.value)` to move the calendar; in `Eventcalendar` `onSelectedDateChange`, call `datepickerInst.setVal(args.date)` to update the datepicker.
-- Load events from a remote endpoint using `getJson` and assign them to `data`; in JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
+- The event calendar needs no `view` option: its default is the month view with event labels, like `view: { calendar: { labels: true } }`.
+- Put two panes next to each other: a `div` with the class `mds-external-nav-calendar` and `mbsc-flex` around a `div` with the class `mds-external-nav-dp` for the date picker, and a `div` with the classes `mds-external-nav-ec` and `mbsc-flex-1-1` for the calendar. The date picker keeps its own width, about 280 pixels, and the calendar takes the rest.
+- The CSS of the layout: `.mds-external-nav-calendar { height: 100%; }`, `.mds-external-nav-dp .mbsc-datepicker-inline { height: auto; }`, and `.mds-external-nav-ec { border-left: 1px solid #ccc; }`. With `@media screen and (max-width: 700px) { .mds-external-nav-calendar { display: block; } }`, the panes stand below each other on small screens.
+- `height: 100%` works only when every element around the layout has a height, too. The height decides how many labels fit into a day cell before the `X more` label appears.
+- The date picker needs only `display: 'inline'`, which shows its calendar on the page, without an input. Both components work with the same selected date.
+- Keep the date in state, starting with `new Date()`. Pass it to the `value` of the `Datepicker` and to the `selectedDate` of the `Eventcalendar`. Set it from `args.value` in `onChange` of the date picker, when there is a value, and from `args.date` in `onSelectedDateChange` of the calendar.
+- The demo loads its events once, as JSON, from `https://node.mobiscroll.com/trial/events/?vers=5`. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
 
 ## What this demo shows
 
 - This demo shows external navigation between a date picker and a month view event calendar in a two-pane desktop layout.
-- **Layout** The date picker is displayed in a separate pane on the left, while the event calendar month view fills the right side.
-- **External navigation** Selecting a date in the date picker updates the visible date on the event calendar.
-- **Event labels** Days with events display labels directly inside the month cells. Labels use different styles and colors to distinguish all-day events, multi-day, and timed events.
-- **Overflow handling** The number of visible event labels depends on the available vertical space in the day cell. Additional events are moved into a popover and indicated by an `X more` label, where `X` represents the number of hidden events. Clicking it opens a popover that lists the remaining events for that day.
-- **Label interaction** Hovering over or clicking an event label selects it and highlights the selected label.
+- **Layout** The date picker is displayed in a separate pane on the left, while the event calendar month view fills the right side. On screens up to 700 pixels wide, the date picker stands above the event calendar.
+- **External navigation** Selecting a date in the date picker selects it on the event calendar, which moves to its month. Selecting a day or changing the month on the event calendar updates the date picker.
+- **Event labels** Days with events display labels directly inside the month cells. Labels use different styles and colors to distinguish all-day, multi-day, and timed events.
+- **Overflow handling** The number of visible event labels depends on the available vertical space in the day cell. When there are more, an `X more` label appears, where `X` is the number of hidden events. Clicking it opens a popover that lists all events of that day, also those that are visible in the cell.
+- **Label interaction** Hovering over an event label highlights it, and clicking it selects it.
 - **Day cell states** Hovering a day cell highlights the day number with a gray background, while clicking the empty part of the cell selects the day and highlights the day number with a blue background.
 - **Month navigation** The month can be changed by clicking and dragging the calendar left or right.
-- **Calendar header** The top-left side shows the current month and year, while the top-right side includes blue previous and next navigation arrows with a `Today` button between them.
-- **Date picker header** The date picker header shows the current month and year with previous and next navigation arrows.
+- **Calendar header** The top-left side shows the current month and year, while the top-right side includes previous and next navigation arrows with a `Today` button between them.
+- **Date picker header** The date picker header shows the current month and year with previous and next navigation arrows. They change only the month of the date picker.
 
 ## Best for
 

@@ -14,29 +14,31 @@ Besides printing, PDF export is possible through the print dialog of the browser
 
 ## Implementation instructions
 
-- Import `print` from `@mobiscroll/print` and pass it to the `modules` option as an array; JS/jQuery: assign `mobiscroll.print = print` first, then pass `modules: [mobiscroll.print]`. The print add-on is a separate package, not included in the trial.
-- Use `view: { scheduler: { type: 'week' } }`. JS uses `type: 'day'` instead.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback. jQuery: use `$.getJSON('https://node.mobiscroll.com/trial/events/?vers=5', callback)`. Vue: loads from `https://node.mobiscroll.com/trial/work-events/` instead.
-- Calling `inst.print()` extracts only the calendar markup, places it in a temporary page, and triggers the browser's print dialog. The same dialog supports PDF export.
+- Use `view: { scheduler: { type: 'week' } }`.
+- The print module is a separate package, `@mobiscroll/print`, which is not included in the trial. Install it next to the full package from npm, and load its stylesheet, `@mobiscroll/print/dist/css/mobiscroll.min.css`. In a package from the download page, choose the print module there: then it is part of that package, and its styles are in the same file as the others.
+- Import `print` from `@mobiscroll/print`. Pass `[print]` to the `modules` option of the `Eventcalendar`, as a constant outside of the component. Get the instance with `ref`, and call `print()` on it in the `onClick` of a `Button` with the text `Print scheduler`.
+- `print()` opens a new window with only the calendar in it, copies the styles of the page there, and starts the print function of the browser. A popup blocker can stop this window. When the user prints the page itself, the print styles of the calendar work as well.
+- PDF export requires no extra configuration: users can choose "Save as PDF" in the print dialog of the browser.
+- The demo loads its events once, as JSON, from `https://node.mobiscroll.com/trial/events/?vers=5`. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
+- The calendar fills the height that it gets and scrolls inside it. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page. Without a height, the calendar is as tall as its content, and the page scrolls.
 
 ## What this demo shows
 
-- A desktop weekly scheduler layout with a fixed week strip at the top, a fixed all-day row below it, and a scrollable scheduler time grid for the selected week.
-- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
-- **Week view** The fixed strip below the header displays the days of the selected week, with the current date highlighted by a blue circle.
-- **All-day events** All-day events appear in a dedicated row that stays fixed above the time grid.
-- **Time grid** The scheduler grid scrolls vertically through the hours of the selected week.
-- **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
+- A desktop weekly scheduler layout with a week strip at the top, an all-day row below it, and a scheduler time grid for the selected week.
+- **Header navigation** The month and year label in the top left opens date navigation, while the previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
+- **Week view** The strip below the header displays the days of the selected week, Sunday to Saturday, with the current date highlighted: by a blue circle in the iOS and Material themes, by a bold number and a blue line above the day in the Windows theme.
+- **All-day events** All-day events appear in a dedicated row above the time grid.
+- **Time grid** The scheduler grid shows all hours of the day. When the height of the scheduler is limited, the grid scrolls vertically, and the strip and the all-day row stay in place.
+- **Timed events** Timed events are displayed in the scheduler grid as colored cards with the event title and, below it, the exact start and end time. In the iOS and Windows themes, a card is a light shade of its color, with a stripe in the full color on the left. In the Material theme, the whole card has the full color. The title is bold only in the iOS theme.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event interaction** Hovering over events highlights them and shows drag and resize handles for repositioning or changing duration.
+- **Current time** A blue current-time line appears across the time grid, with a small blue dot at the start of the current day.
+- **Event interaction** Hovering over events highlights them.
 - **Event selection** Clicking an event highlights the selected event.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
-- **Printing** A `Print the calendar` button is displayed next to the month view on the left side and opens the browser print dialog, applying print styling so the calendar can be printed or exported to PDF.
+- **Printing** A `Print scheduler` button at the top left, above the scheduler, prints only the scheduler, with its own print styling, and not the page around it. The print dialog of the browser can also save it as a PDF.
 
 ## Best for
 
-- **Printable scheduler** Creating printable scheduler that can be shared or posted.
-- **Schedules and planning** Preparing printed schedules, planning overviews, and event-based scheduler for review or distribution.
+- **Printable schedulers** Creating a printable schedule that can be shared or posted.
+- **Schedules and planning** Preparing printed schedules and planning overviews for review or distribution.
 - **Archiving and reporting** Printing or exporting scheduler views for record-keeping, handouts, or browser-based PDF generation.

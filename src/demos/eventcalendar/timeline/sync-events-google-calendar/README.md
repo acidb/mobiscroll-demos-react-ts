@@ -14,71 +14,63 @@ Customizing the interaction, event workflows, whether the events are read-only i
 
 ## Implementation instructions
 
-- Use `timeline: { type: 'week', eventDisplay: 'fill' }` — a weekly view where events fill the width of their cell.
+- Use `view: { timeline: { type: 'week', eventDisplay: 'fill' } }` — a weekly view with one cell per day, where events fill the width of their cell.
 - No initial resources or events — both are loaded dynamically from the user's Google account after sign-in.
 - Set `exclusiveEndDates: true` on the calendar.
 - Import `googleCalendarSync` from `@mobiscroll/calendar-integration` (a separately installed package).
-- Call `googleCalendarSync.init()` on component mount with:
+- Call `googleCalendarSync.init()` once the page or component is ready, with:
   - `apiKey` — your Google API key
   - `clientId` — your Google OAuth client ID
   - `onSignedIn` callback — triggered when the user completes OAuth
   - `onSignedOut` callback — triggered when the user signs out
-- **`onSignedIn`**:
-  1. Call `googleCalendarSync.getCalendars()` to retrieve the user's calendar list.
-  2. Sort calendars so the primary calendar appears first (`c.primary ? -1 : 1`).
-  3. Build resources: `{ id: c.id, name: c.summary, color: c.backgroundColor }` — each calendar becomes a timeline row.
-  4. Build a `readonlyCalendars` list: calendars where `c.accessRole` is neither `'writer'` nor `'owner'`.
-  5. Set an `invalid` block to grey out all time slots on readonly rows: `[{ recurring: { repeat: 'daily', interval: 1 }, resource: readonlyCalendarIds }]`.
-  6. Call `googleCalendarSync.getEvents(calendarIds, startDate, endDate)` and map `event.resource = event.googleCalendarId` on each result.
-
-  > **Angular:** Uses `c.hexColor` instead of `c.backgroundColor` for the resource color (step 3). The demo app is zoneless: after updating component state inside Google API `.then()` callbacks, call `ChangeDetectorRef.markForCheck()` so the view refreshes after async operations.
-
-- **`onSignedOut`**: Clear all events, resources, calendarIds, and calendarData. Close the popup if open.
-- **`onPageLoading`**: Fires on every page navigation. Debounce by 200ms (clear the previous timeout, set a new one). Inside the timeout, if `googleCalendarSync.isSignedIn()`, call `googleCalendarSync.getEvents(calendarIds, args.viewStart, args.viewEnd)` and replace the events array. Store `args.viewStart` / `args.viewEnd` in variables — they are also needed by the toggle-calendar handler.
-
-  > **Vue:** Uses `@page-loading` event binding; all others use `onPageLoading`.
-
-- **Toggle calendar**: To enable a calendar, push its ID into `calendarIds`, call `getEvents([calendarId], startDate, endDate)`, add the new resource, and append the returned events. To disable, filter the resource, calendarId, and events out by `event.googleCalendarId !== calendarId`.
-- All four drag/create/move/resize options (`clickToCreate`, `dragToCreate`, `dragToMove`, `dragToResize`) are bound to the "Enable editing" Switch toggle — off by default, toggled by the user in the popup.
-- **`onEventCreate`**:
-  1. Check if `event.resource` is in `readonlyCalendars`. If so, show a "This calendar is readonly" toast and return.
-  2. Otherwise, call `googleCalendarSync.addEvent(calendarId, event)`. On success, replace the optimistic event with the returned Google event (`newEvent.resource = event.resource`). On failure, remove the optimistic event and show an error toast.
-- **`onEventUpdate`**:
-  1. Show a confirmation dialog: "Are you sure you want to update this event?" / "This action will affect your Google Calendar event." / OK: "Update".
-  2. If confirmed, call `googleCalendarSync.updateEvent(calendarId, event)`.
-  3. If cancelled or API call fails, restore `args.oldEvent`.
-- **`onEventDelete`**:
-  1. Return `false` to suppress default delete behavior.
-  2. Show a confirmation dialog: "Are you sure you want to delete this event?" / "This action will remove the event from your Google Calendar as well." / OK: "Delete".
-  3. If confirmed, call `googleCalendarSync.deleteEvent(calendarId, event)` and filter the event out on success.
-
-  In JavaScript and jQuery, use `inst.updateEvent()`, `inst.removeEvent()`, and `inst.addEvent()` to mutate the calendar directly instead of updating the events array.
-
-- **Custom header**: Replace the default header with `CalendarNav` (left-aligned), a loading spinner (visible while events load), and a button group (right-aligned): a "Sync my google calendars" button when not signed in, a "My Calendars" button when signed in, a "Today" button, and `CalendarPrev` / `CalendarNext`.
-- **Popup**: An anchored popup on the "My Calendars" button. Contains a note about sync behavior, an "Enable editing" Switch (controls all four drag/create options), a "My Calendars" section with one Switch per calendar (each toggles visibility and events), and a "Log out of my account" button → calls `googleCalendarSync.signOut()`.
+- **`onSignedIn`, the calendars**: call `googleCalendarSync.getCalendars()` to retrieve the user's calendar list. Sort it so the primary calendar appears first (`c.primary ? -1 : 1`).
+- **`onSignedIn`, the rows**: build the `resources`: `{ id: c.id, name: c.summary, color: c.backgroundColor }` — each calendar becomes a timeline row. Put all the IDs into `calendarIds`, and the name and the color of each calendar into a `calendarData` map keyed by `c.id`, for the toasts and the switches.
+- **`onSignedIn`, the readonly rows**: collect the IDs of the calendars where `c.accessRole` is neither `'writer'` nor `'owner'`. Set `invalid` to grey out all days of these rows: `[{ recurring: { repeat: 'daily' }, resource: [the collected IDs] }]`.
+- **`onSignedIn`, the events**: call `googleCalendarSync.getEvents(calendarIds, startDate, endDate)`, set `event.resource = event.googleCalendarId` on each result and show them. Do the same mapping each time you load events.
+- Keep the events, `resources`, `invalid`, `calendarIds`, `calendarData` (with `checked: true` for each calendar) and the calendar list in state.
+- **`onSignedOut`**: Clear all events, resources, `calendarIds`, `calendarData`, and the list of the calendars (the switches in the popup read `calendarData`, so the list and the map are emptied together). Show the sign-in button in the header again, in place of the "My Calendars" button. Close the popup if open. Turn the editing off: the "Enable editing" switch and the four options that follow it.
+- **`onPageLoading`**: Fires on every page navigation. Store `args.viewStart` / `args.viewEnd` in `startDate` / `endDate` — they are also needed by the toggle-calendar handler. Debounce by 200ms (clear the previous timeout, set a new one). Inside the timeout, if `googleCalendarSync.isSignedIn()`, call `googleCalendarSync.getEvents(calendarIds, startDate, endDate)` and replace all events.
+- **Toggle calendar**: To enable a calendar, add its ID to `calendarIds` and its row to `resources`. To disable it, take both out. If no calendar is left, clear the events. Otherwise call `getEvents(calendarIds, startDate, endDate)` with the full updated list and replace all events.
+- All four drag/create/move/resize options (`clickToCreate`, `dragToCreate`, `dragToMove`, `dragToResize`) follow the "Enable editing" switch of the popup — `false` by default.
+- Set `dragBetweenResources: false`, so that events can be dragged to another day, but not into the row of another calendar: `googleCalendarSync.updateEvent()` saves an event in the calendar it is in, it doesn't move it to another one.
+- **`onEventCreate`**: if `event.resource` is one of the readonly calendars, show a "This calendar is readonly" toast and return (the `invalid` range prevents the creation). Otherwise call `googleCalendarSync.addEvent(event.resource, event)`. On success, set the `resource` of the returned event to `event.resource`, set the state to a new array of the old events and the returned one (the event drawn by the user is not in your state, so it disappears), and show a toast. On failure, set the state to a copy of the old events, which removes the drawn event, and show an error toast.
+- **`onEventUpdate`**: show a confirm dialog: "Are you sure you want to update this event?" / "This action will affect your Google Calendar event." / OK: "Update". If confirmed, call `googleCalendarSync.updateEvent(event.googleCalendarId, event)` and show a toast. If cancelled or the API call fails, replace the event with `args.oldEvent` in a new array.
+- **`onEventDelete`**: return `false` to suppress default delete behavior. Show a confirm dialog: "Are you sure you want to delete this event?" / "This action will remove the event from your Google Calendar as well." / OK: "Delete". If confirmed, call `googleCalendarSync.deleteEvent(event.googleCalendarId, event)`, filter the event out on success and show a toast.
+- Messages: a `Toast` and two `Confirm` components, opened from state. The result (`true` or `false`) comes in `onClose` of `Confirm`, so keep the event and the old event in state until then.
+- **Custom header** (`renderHeader`): `CalendarNav` (left-aligned), a loading spinner (visible while events load), and a button group (right-aligned): a "Sync my google calendars" button when not signed in, a "My Calendars" button when signed in, a "Today" button, and `CalendarPrev` / `CalendarNext`. "Today" sets the state passed to `selectedDate` to `new Date()`; update that state in `onSelectedDateChange` too.
+- **Popup**: a `Popup` opened with `isOpen` from the "My Calendars" button. Pass the native element of that button (`nativeElement` of its ref) as `anchor`.
+- **Error toasts** (signing in, loading the events, creating, deleting): when the error is a string, show it. Otherwise the message is in `error.error`, or in `error.result.error.message` when there is no `error.error`. The error can also be `undefined`: without a message show "An error occurred". After a failed delete the event stays on the calendar.
+- After a failed update show the same error toast, besides restoring the original event.
+- Options of the popup: `display: 'anchored'`, `width: 400`, `touchUi: false`, `showOverlay: false`, `scrollLock: false`, `contentPadding: false`.
+- Content of the popup: the text "Editing events sync back to your calendar when enabled. You'll be asked for confirmation on every action.", the "Enable editing" switch, a section with a title (`mbsc-form-group-title`) and one switch per calendar (each toggles its row and events), and a "Log out of my account" button → calls `googleCalendarSync.signOut()`.
+- The title over the calendar switches is "My Calendars".
+- CSS of the header: the month and year have `justify-content: flex-start`, the button group `flex: 1 0 auto; display: flex; justify-content: flex-end; margin-right: 10px`. The sign-in, "My Calendars" and log-out buttons have `text-transform: capitalize`.
+- CSS of the spinner: a box of 20px × 20px with `position: relative; visibility: hidden` and 12 gray blade divs (`#8c8c8c`) in a circle, each turned 30 degrees further and fading one after the other in an endless animation of 1 second. A class that is set while `getEvents` runs makes it visible.
 
 ## What this demo shows
 
 - A desktop weekly timeline where days are arranged horizontally and Google calendars are listed as resource rows on the left.
 - **Header navigation** The month and year label opens date navigation, the previous and next arrows move between weeks, and the Today button returns to the current date.
 - **Signed-out state** No events are loaded by default. The `Sync My Google Calendars` button in the header prompts the user to sign in to Google Calendar.
-- **Authentication flow** Clicking the Google sign-in button opens a new browser tab where the user can authenticate with their Google account.
-- **Signed-in state** After sign-in, the header button changes to `My Calendars`. Clicking it opens an anchored popup with guidance about editing events and syncing changes back to Google Calendar.
-- **Editing toggle** The authenticated popup includes an `Enable editing` switch. It is off by default and controls whether event creation, moving, resizing, and updating are allowed.
+- **Authentication flow** Clicking the Google sign-in button opens a popup window where the user can authenticate with their Google account.
+- **Signed-in state** After sign-in, the header button changes to `My Calendars`. Clicking it opens an anchored popup with the text `Editing events sync back to your calendar when enabled. You'll be asked for confirmation on every action.`
+- **Loading spinner** A small gray spinner is visible in the header, next to the month and year, while the events are loading.
+- **Editing toggle** The authenticated popup includes an `Enable editing` switch. It is off by default and controls whether event creation, moving, resizing, and deleting are allowed.
 - **Update confirmation** When editing is enabled, updating an event opens a confirmation popup with the message `Are you sure you want to update this event? This action will affect your Google Calendar event.`
 - **Update actions** The confirmation popup includes `Cancel` and `Update` buttons. `Cancel` closes the popup and restores the original event, while `Update` applies the change in the Mobiscroll timeline and syncs it back to Google Calendar.
-- **Sync feedback** Creating, updating, or deleting an event shows a bottom-centered toast confirming the change in the selected Google Calendar.
-- **Calendar list** The `My Calendars` popup shows multiple calendar switches, such as the user's personal calendar and country-specific holiday calendars.
-- **Sign-out** The bottom of the popup includes a `Log out of my account` button for disconnecting the Google Calendar account.
-- **Week view** The strip below the header shows the selected week from Sunday to Saturday, with the current date highlighted.
-- **Resources** After sign-in, Google calendars appear as timeline resources, with each calendar shown as a separate row.
-- **Readonly calendars** Calendars without write access are treated as readonly rows and are greyed out.
-- **Event labels** Events appear as colored labels with the event title shown in bold.
-- **Date positioning** Events are positioned by their assigned calendar resource and exact date range.
-- **Event interaction** Events highlight on hover and show drag and resize handles when editing is enabled.
+- **Delete confirmation** When editing is enabled, pressing Delete or Backspace on a selected event asks `Are you sure you want to delete this event? This action will remove the event from your Google Calendar as well.`, with the buttons `Cancel` and `Delete`.
+- **Sync feedback** Creating, updating, or deleting an event shows a bottom-centered toast with the name of the calendar: `Event created in "[calendar name]" calendar`, `Event updated on "[calendar name]" calendar` or `Event deleted from "[calendar name]" calendar`.
+- **Calendar list** The `My Calendars` popup shows multiple calendar switches, such as the user's personal calendar and country-specific holiday calendars. All of them are on after the sign-in. A switch adds or removes the row of its calendar with its events.
+- **Sign-out** The bottom of the popup includes a `Log Out Of My Account` button for disconnecting the Google Calendar account.
+- **Week view** The strip below the header shows the selected week from Sunday to Saturday, with the current date highlighted. Each day is one cell, without hours.
+- **Resources** After sign-in, Google calendars appear as timeline resources, with each calendar shown as a separate row, the primary calendar first.
+- **Readonly calendars** Calendars without write access are treated as readonly rows and are greyed out. Trying to create an event there shows a toast: `This calendar is readonly`.
+- **Event labels** Events appear as colored labels with the event title shown in bold, without the time.
+- **Date positioning** Events are positioned in the row of their calendar and cover the full cells of the days they take place on.
+- **Event interaction** Events highlight on hover and show resize handles when editing is enabled. They can then be dragged to another day.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event creation** New events can be created by double-clicking the timeline or by clicking and dragging across a time range when editing is enabled.
-- **Scrolling** The timeline supports horizontal and vertical scrolling for navigating through dates and calendar resources.
+- **Event creation** New events can be created by double-clicking a day in the row of a calendar or by clicking and dragging across several days when editing is enabled. The event is saved to the calendar of that row, without a confirmation.
+- **Scrolling** The timeline scrolls vertically when there are more calendars than fit, and horizontally when the days don't fit.
 
 ## Best for
 

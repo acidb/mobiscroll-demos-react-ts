@@ -9,7 +9,7 @@ You can choose to render an agenda below the calendar broken up into days ordere
 
 You can use the calendar and agenda together or separately. For more ways to use the agenda [learn about how to configure it](https://demo.mobiscroll.com/react/agenda/#).
 
-- **Interested to see how the event calendar looks on largers screens with labels?** [Check out the next demo &#8594;](https://demo.mobiscroll.com/react/eventcalendar/desktop-month-view#)
+- **Interested to see how the event calendar looks on larger screens with labels?** [Check out the next demo &#8594;](https://demo.mobiscroll.com/react/eventcalendar/desktop-month-view#)
 
 ## Related demos
 
@@ -17,9 +17,11 @@ You can use the calendar and agenda together or separately. For more ways to use
 
 ## Implementation instructions
 
-- Set `view: { calendar: { type: 'month' }, agenda: { type: 'month' } }` to render a month grid on top and a scrollable agenda list below on the same `Eventcalendar` instance. The calendar selection and agenda scroll position stay synchronized automatically.
-- Load events from a remote endpoint using `getJson` and assign them to `data`; in JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
-- Handle `onEventClick` to show a `Toast` with `args.event.title`.
+- Set `view: { calendar: { type: 'month' }, agenda: { type: 'month' } }` to render a month grid on top and a scrollable agenda list below in the same calendar instance. The calendar selection and agenda scroll position stay synchronized automatically.
+- Put the calendar into a container that has a height, for example `height: 100%` when all of its parents have a height too. The agenda then scrolls below the calendar, and the selected day and the list follow each other. Without a height, the calendar grows with the list, the whole page scrolls, and the two don't follow each other.
+- The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
+- Load the events once, in `useEffect`, with `getJson(url, callback)`. Keep them in state, and pass them as `data`.
+- In `onEventClick`, keep `args.event.title` in state, and open a `Toast` with it as the `message`. Its `isOpen` is a state too, which `onClose` sets back to `false`.
 
 ## What this demo shows
 

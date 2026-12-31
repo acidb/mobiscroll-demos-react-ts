@@ -16,31 +16,34 @@ To disable past event creation and manipulation, a couple of things need to be h
 
 ## Implementation instructions
 
-- Use `timeline: { type: 'month' }` — a monthly view.
-- Define 6 resources (A–F) with `id`, `name`, and `color`.
-- Enable all four interaction modes: `clickToCreate: true`, `dragToCreate: true`, `dragToMove: true`, `dragToResize: true`.
-- Compute three date references at module level: `now = new Date()` (the current time), `today = new Date(now.getFullYear(), now.getMonth(), now.getDate())` (midnight today), `yesterday` (midnight yesterday).
-- Pass an `invalid` array with two entries to block past dates: `{ recurring: { repeat: 'daily', until: yesterday } }` (blocks all days before today) and `{ start: today, end: now }` (blocks the already-elapsed portion of today). Together these prevent creating or dropping events at any time in the past.
-- Load events asynchronously from `https://node.mobiscroll.com/trial/multiday-events/` as JSON. After loading: convert `event.start` and `event.end` string values to `Date` objects, then set `event.editable = event.start && now < event.start` — only future events are editable; past events get `editable: false`, which locks them against drag/resize/delete.
-- Apply CSS: `.md-disallow-past-event-creation .mbsc-readonly-event { opacity: 0.6 }` — Mobiscroll automatically adds the `mbsc-readonly-event` class to events with `editable: false`, giving past events a faded appearance.
-- **`onEventCreateFailed`** — fires when a new event creation is blocked by `invalid`. Only show the toast ("Can't create event in the past") when `args.originEvent` is absent — this guards against false positives when a recurring event's past occurrence triggers the handler.
-- **`onEventUpdateFailed`** — fires when a move or resize is blocked by `invalid`. Only show the toast ("Can't move event in the past") when `args.oldEventOccurrence` is absent — this avoids duplicate toasts for recurring occurrence failures.
-- **`onEventCreate`** — handles the recurring event edge case: a past occurrence of a recurring event can be dragged and will trigger `onEventCreate` (not `onEventUpdateFailed`) because the occurrence is treated as a new event. Read `args.originEvent.start`; if it is before `now`, show a toast ("Can't move past event") and `return false` to cancel.
-- **`onEventUpdate`** — handles recurring events being moved from the past. Check `args.oldEvent.start < now` (master event started in the past) OR `args.oldEventOccurrence.start < now` (a specific past occurrence is being moved). If either is true, `return false` to cancel.
+- Use `view: { timeline: { type: 'month' } }`. Enable all four interaction modes: `clickToCreate: true`, `dragToCreate: true`, `dragToMove: true`, `dragToResize: true`.
+- Define 6 resources for the `resources` option, each with `id` (1 to 6), `name` and `color`: Resource A (`#e20000`), B (`#76e083`), C (`#4981d6`), D (`#e25dd2`), E (`#1dab2f`), F (`#d6d145`).
+- Compute three dates once: `now = new Date()` (the current time), `today = new Date(now.getFullYear(), now.getMonth(), now.getDate())` (midnight today), and `yesterday` (midnight at the start of the previous day).
+- Pass an `invalid` array with two entries: `{ recurring: { repeat: 'daily', until: yesterday } }` (blocks all days before today) and `{ start: today, end: now }` (blocks the part of today that is over). Together these prevent creating or dropping events at any time in the past.
+- Load the events as JSON from `https://node.mobiscroll.com/trial/multiday-events/`. After loading, convert the `start` and `end` of each event to `Date` objects (`new Date(event.start)`), and set `event.editable = event.start && now < event.start`. An event that has already started gets `editable: false`, which locks it against moving, resizing and deleting. A recurring event without a `start` stays editable: its past occurrences are handled in the events below.
+- Call `getJson(url, callback)` in `useEffect`, and set the state that is passed as `data` in the callback.
+- CSS: `.md-disallow-past-event-creation .mbsc-readonly-event { opacity: 0.6; }`. Mobiscroll adds the class `mbsc-readonly-event` to events with `editable: false`, so past events look faded.
+- The class `md-disallow-past-event-creation` comes from the `cssClass` option of the calendar.
+- **`onEventCreateFailed`** — fires when `invalid` blocks a new event. Show the toast "Can't create event in the past", but only when `args.originEvent` is absent: it is there when an occurrence of a recurring event was moved, and that is no creation for the user.
+- **`onEventUpdateFailed`** — fires when `invalid` blocks a move or a resize. Show the toast "Can't move event in the past", but only when `args.oldEventOccurrence` is absent, so that a recurring event doesn't cause a second message.
+- **`onEventCreate`** — handles an edge case of recurring events: a past occurrence can be dragged, and the calendar creates a new event for it. When `args.originEvent` has a `start` before `now`, show the toast "Can't move past event", and return `false` to cancel.
+- **`onEventUpdate`** — handles recurring events that are moved from the past. When the `start` of `args.oldEvent` (the whole series) or of `args.oldEventOccurrence` (the moved occurrence) is before `now`, return `false` to cancel. Both can be missing, so check them first.
+- In these last two handlers, returning `false` is enough: the array that is bound to `data` didn't change.
+- The toast is the `Toast` component with `isOpen` and `message`. Set `isOpen` back to `false` in `onClose`, or the next message doesn't show.
 
 ## What this demo shows
 
 - A desktop monthly resource timeline that blocks event creation and event editing in the past.
-- **Header navigation** The month and year label opens date navigation, the previous and next arrows move between months, and the Today button returns to the current date.
+- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows on the right move between months, and the Today button between them jumps back to the current date.
 - **Month view** Days are arranged horizontally across the selected month, with the current date highlighted.
-- **Past dates** Dates before today are disabled and rendered with a gray background.
+- **Past dates** Dates before today and the part of today that is over are disabled and rendered with a gray background.
 - **Disabled past days** Disabled past dates block event creation, drag-to-move, and drag-to-resize interactions.
-- **Past events** Events on past dates remain visible, but they cannot be moved, resized, or repositioned.
-- **Failed past updates** When creating or moving an event is blocked by a past date, a toast appears at the bottom center with feedback explaining why the action was not allowed.
-- **Resources** Multiple resources are listed as separate timeline rows on the left.
+- **Past events** Events that have already started remain visible, but they are faded, and they cannot be moved or resized.
+- **Failed past updates** When creating an event is blocked by a past date, a toast appears at the bottom center with the message `Can't create event in the past`. When moving an event is blocked, the message is `Can't move event in the past`.
+- **Resources** Six resources, Resource A to Resource F, are listed as separate timeline rows on the left.
 - **Event cards** Events appear as colored cards with a colored stripe on the left, a bold event title, and the exact start and end time below the title.
 - **Date positioning** Events are positioned by their assigned resource and exact date range.
-- **Event interaction** Editable events highlight on hover and show drag and resize handles for moving or changing duration.
+- **Event interaction** Events that have not started yet highlight on hover and show resize handles for changing their duration. They can be dragged to another date or resource.
 - **Event selection** Clicking an event selects and highlights it.
 - **Event creation** New events can be created by double-clicking the timeline or by clicking and dragging across a valid time range.
 - **Scrolling** The timeline supports horizontal and vertical scrolling for navigating through days and resources.

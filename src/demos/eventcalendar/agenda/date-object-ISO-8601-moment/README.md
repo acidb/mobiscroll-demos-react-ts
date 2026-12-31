@@ -10,21 +10,28 @@ The agenda can work with **Javascript date objects, ISO strings** and **Moment.j
 
 ## Implementation instructions
 
-- Use `view: { agenda: { type: 'month' } }`. Render three Eventcalendar instances side by side in a `Page` + grid layout, each demonstrating a different date format: JavaScript `Date` object (e.g. `new Date(2020, 4, 19, 7)`), ISO 8601 string (e.g. `'2020-05-20T07:00:00'`), and Moment.js object (e.g. `moment([2020, 4, 21, 7])`). Each instance is pre-seeded with one event using its respective format and navigated to its date on init.
-- Adding an event programmatically: call `addEvent(event)` (or update the `data` array) with the event in the target date format, then navigate to it via `navigate(date)` (or update `selectedDate`).
+- Put a `Page` around a grid: a `div` with the class `mbsc-grid`, in it one with `mbsc-row`, and in that three with `mbsc-col-sm-12 mbsc-col-md-4`. Each column holds a `div` with the class `mbsc-form-group` with the title (`mbsc-form-group-title`), a `Button` in a `div` with `mbsc-button-group-block`, and an `Eventcalendar` of its own.
+- Use `view: { agenda: { type: 'month' } }` for all three calendars.
+- The three formats that Mobiscroll accepts for `start`, `end` and any other date (also in `marked`, `colors` and `labels`) are a JavaScript `Date` object, an ISO 8601 string and a Moment.js object. In the `Date` object and in the array of Moment.js, the months count from 0: `4` is May.
+- **JavaScript `Date` object**: pre-load `General orientation` from `new Date(2020, 4, 19, 7)` to `new Date(2020, 4, 19, 8)` with the color `#35bb5a`. The button adds an event from `new Date(2020, 4, 19, 10, 45)` to `new Date(2020, 4, 19, 11, 45)`. The date to open is `new Date(2020, 4, 19)`.
+- **ISO 8601 string**: pre-load `Clever Conference` from `'2020-05-20T07:00:00'` to `'2020-05-20T08:00:00'` with the color `#a71111`. The button adds an event from `'2020-05-20T12:30:00'` to `'2020-05-20T13:00:00'`. The date to open is `'2020-05-20'`.
+- **Moment.js object**: import `moment`, and pre-load `Product team mtg.` from `moment([2020, 4, 21, 7])` to `moment([2020, 4, 21, 8])` with the color `#913aa7`. The button adds an event from `moment([2020, 4, 21, 11])` to `moment([2020, 4, 21, 14])`. The date to open is `moment([2020, 4, 21])`. The calendar needs no other option for Moment.js objects.
+- **Navigation**: keep the selected date of each calendar in state, in the format of its column. Pass it to `selectedDate`, and set it to `args.date` in `onSelectedDateChange`, so that it follows the user. Without that, setting the same ISO string again would change nothing, and the button would not bring the user back.
+- **Adding an event**: keep the events of each calendar in state and pass them to `data`. In the click handler of the button, set a new array with the new event at its end, and set the selected date to the date of the column.
+- The added events have the title `New Event` and no `color`, so they get the default blue.
+- The three formats are interchangeable in `start`, `end` and `selectedDate`. Each calendar of this demo uses one format throughout, to show that each of them works from end to end.
 
 ## What this demo shows
 
-- Shows a monthly agenda view with an empty agenda list by default, so no events appear until one is added from the examples.
-- **Example panel** Three code snippets are displayed to the left of the agenda, each showing a supported event date format.
-- **Supported formats** The examples cover `JS date object`, `ISO date string` and `Moment.js object`.
-- **Add event actions** Each code example has a button that adds a new event to the agenda using that format.
-- **Button labels**: The buttons are labeled `Add event with JS date object`, `Add event with ISO string` and `Add event with moment.js object`.
-- **Button interaction** Hovering a button highlights it, and clicking it inserts a new event into the month view.
-- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows and the Today button on the right move between months and jump back to the current date.
-- **Agenda list** The area below the header lists events for the selected month. Events in the agenda are grouped by date.
-- **Sticky day headers** As the agenda scrolls vertically, each day stays visible with a sticky date header while its events appear underneath.
-- **Events** Events appear as agenda cards with a colored strip on the left and the event title next to it. Start and end times are stacked on the right side of timed events. All-day events show the all-day label on the right.
+- Shows three monthly agendas, each with one event at the start, and with a button that adds another event.
+- **Example columns** On a screen of at least 768px, three columns stand side by side; on a narrower one they are below each other. Each has a title, a button and an agenda, and each uses one of the supported date formats: `Date object`, `ISO 8601 date string` and `Moment.js object`.
+- **Loaded events** Each agenda opens on the day of its first event: `General orientation` on May 19, `Clever Conference` on May 20 and `Product team mtg.` on May 21, 2020, all from 7:00 AM to 8:00 AM.
+- **Button labels** The text of each button is the code of the event it adds: `start: new Date(2020, 4, 19, 10, 45)` and `end: new Date(2020, 4, 19, 11, 45)`, `start: '2020-05-20T12:30:00'` and `end: '2020-05-20T13:00:00'`, and `start: moment([2020, 4, 21, 11])` and `end: moment([2020, 4, 21, 14])`.
+- **Button interaction** Hovering a button highlights it. Clicking it adds `New Event` to the agenda below it, in the format of its column, and brings that agenda back to the day of the event. Each click adds one more.
+- **Header navigation** The month and year label in the top left of each calendar opens date navigation. The previous and next arrows on the right move between months, and the Today button between them jumps to the current date.
+- **Agenda list** The area below the header lists the events of the selected month, grouped by date. In a month without events it is empty.
+- **Day headers** Each day with events has a header, such as `19 Tue May 2020`. In a longer agenda that scrolls, the header stays visible while the events of its day pass underneath.
+- **Events** Events appear as rows with a colored strip on the left and the event title next to it. The start and end times are stacked on the right side.
 - **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
 

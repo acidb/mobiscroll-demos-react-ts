@@ -8,22 +8,23 @@ Use the switch for turning options and setting fields on/off. Different color pr
 
 ## Implementation instructions
 
-- The on/off state is controlled by `checked`/`defaultChecked` (React `defaultChecked={true}`; JS/jQuery `checked` attribute on `<input type="checkbox" mbsc-switch>`; Angular/Vue bind it through two-way binding — see below).
-- `label` sets the switch's title text (JS/jQuery: `data-label` attribute).
-- `description` sets secondary helper text shown under the label (JS/jQuery: `data-description` attribute).
-- `disabled` renders the switch non-interactive in either the on or off state; combine with `checked`/`defaultChecked` to show a disabled-on switch.
-- `color` applies a preset accent color to the track/thumb when on: `'primary'`, `'secondary'`, `'success'`, `'danger'`, `'warning'`, or `'info'`.
-- Framework state binding differs: JS/jQuery both read/write state imperatively via the shared `mobiscroll.getInst(element).checked` helper; jQuery additionally offers the chained form `$(element).mobiscroll('setVal', ...)` (not available in plain JS); React uses `defaultChecked`/`checked` + `onChange`; Angular binds via `[(ngModel)]="value"` for two-way sync; Vue binds via `v-model="value"`.
-- Framework markup differences: JS/jQuery wraps a plain `<input type="checkbox" mbsc-switch>` in a `<label>` with `data-*` attributes for `label`/`description`/`color`; React uses `<Switch label="..." description="..." color="primary" disabled={true} defaultChecked={true} />`; Angular uses `<mbsc-switch label="..." color="primary" [(ngModel)]="value" [disabled]="true">`; Vue uses `<MbscSwitch v-model="value" label="..." color="primary" />` (with `disabled` set separately per switch since it isn't part of the `v-model` binding).
-- Grouping switches under a shared `mbsc-form-group` with an `mbsc-form-group-title` is a layout convention for the demo, not a switch option — each switch instance is independently configured.
+- `label` sets the switch's title text.
+- `description` sets secondary helper text shown under the label.
+- `disabled` renders the switch non-interactive in either the on or off state.
+- `color` applies a preset accent color to the track when the switch is on. The demo shows six: `primary`, `secondary`, `success`, `danger`, `warning`, and `info`; `light` and `dark` are available too.
+- Set the initial on/off state with `defaultChecked`, as the demo does: the switch then keeps its own state (uncontrolled). To keep the state in your component, use `checked` together with `onChange` (controlled).
+- Combine `disabled` with `defaultChecked` to show a disabled-on switch.
+- Markup of a switch: `<Switch label="Switch On" description="This is description for Switch 2" defaultChecked={true} />`, disabled and on: `<Switch label="Disabled Switch On" disabled={true} defaultChecked={true} />`, and with a color: `<Switch label="Primary" color="primary" defaultChecked={true} />`.
+- Grouping switches under a shared `mbsc-form-group` with an `mbsc-form-group-title` (CSS classes; the titles are "Switch" and "Switch colors") is a layout convention for the demo, not a switch option — each switch instance is independently configured.
+- Put the groups inside a `Page` component: it gives the groups and their titles the look of the theme.
 
 ## What this demo shows
 
-- This demo shows examples for the switch component.
-- **Switch states** Switch controls displayed in both on and off states.
-- **Labels and descriptions** Switches paired with titles and descriptive text.
-- **Disabled states** Disabled switches displayed in both on and off states.
-- **Color presets** Switches using the primary, secondary, success, danger, warning, and info color presets.
+- This demo shows examples for the switch component, in two groups: "Switch", with "Switch Off", "Switch On", "Disabled Switch Off", and "Disabled Switch On" in this order, and "Switch colors".
+- **Switch states** Switch controls displayed in both on ("Switch On") and off ("Switch Off") states. A click on the switch or on its text turns it on or off.
+- **Labels and descriptions** Switches paired with titles, the first two also with descriptive text under the title: "This is description for Switch" and "This is description for Switch 2".
+- **Disabled states** Disabled switches displayed in both on ("Disabled Switch On") and off ("Disabled Switch Off") states. They look faded and a click doesn't change them.
+- **Color presets** Switches using the primary, secondary, success, danger, warning, and info color presets, one switch for each. All six are on at the start.
 
 ## Best for
 

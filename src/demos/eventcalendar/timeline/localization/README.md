@@ -16,31 +16,34 @@ You can see each example in another language by changing the `locale` option.
 
 ## Implementation instructions
 
-- Use `timeline: { type: 'day' }` — a single-day timeline view.
-- Define 6 resources with `id`, `name`, and `color`.
-- Load events from `https://node.mobiscroll.com/trial/timeline-events/` as JSON using `getJson(url, callback)`. React/Angular/Vue: assign the fetched array to the state/property bound to the `data` prop. Call `inst.setEvents(events)` in JavaScript and jQuery.
-- **Locale switcher** — render a single `Dropdown` (Mobiscroll's `Dropdown` component) above the calendar. Populate it with ~35 language options (Arabic, Bulgarian, Catala, Cestina, Dansk, Deutsch, Greek, English, English-UK, Espanol, Farsi, Suomi, Français, Hebrew, Hindi, Croatian, Magyar, Italiano, Japanese, Korean, Lietuvių, Nederlands, Norsk, Polski, Português Brasileiro, Português Europeu, Română, Russian UA, Russian, Slovencina, Serbian, Svenska, Thai, Türkçe, Ukrainian, Vietnamese, Chinese). Default to `'en'`.
-- Pass `locale={locale[localeStr]}` to the `Eventcalendar`, where `locale` is the map object imported from Mobiscroll and `localeStr` is the currently selected language code. Changing the dropdown immediately re-renders the calendar in the new language including date formats, button labels, and RTL layout.
-- In JavaScript and jQuery, attach a `change` listener to the select element and call `calendar.setOptions({ locale: mobiscroll.locale[value] })` on each change.
-- Wrap the page in a Mobiscroll `Page` component. Use a Mobiscroll grid with a single `mbsc-col-sm-8` column (centered with `margin: 0 auto`) for the dropdown, and a `mbsc-flex-1-1` container for the calendar to fill the remaining height.
-- Add `.mds-full-height { height: 100%; }` and `.mds-locale-cont .mbsc-col-sm-8 { margin: 0 auto; }` CSS rules.
+- Use `view: { timeline: { type: 'day' } }` — a single-day view.
+- Define 6 named resources with the ids 1 to 6: Ryan (yellow `#fdf500`), Kate (orange `#ff4600`), John (red `#ff0101`), Mark (green `#239a21`), Sharon (purple `#8f1ed6`), Ashley (blue `#01adff`). Pass them to the `resources` option.
+- Import `locale` from `@mobiscroll/react`. It is a map of all languages: the key is the code, the value is the locale object.
+- The 37 languages in the order of the dropdown, each with the text of its option and its code: Arabic `ar`, Bulgarian `bg`, Catala `ca`, Cestina `cs`, Dansk `da`, Deutsch `de`, Greek `el`, English `en`, English-UK `en-GB`, Espanol `es`, Farsi `fa`, Suomi `fi`, Français `fr`, Hebrew `he`, Hindi `hi`, Croatian `hr`, Magyar `hu`, Italiano `it`, Japanese `ja`, Korean `ko`, Lietuvių `lt`, Nederlands `nl`, Norsk `no`, Polski `pl`, Português Brasileiro `pt-BR`, Português Europeu `pt-PT`, Română `ro`, Russian UA `ru-UA`, Russian `ru`, Slovencina `sk`, Serbian `sr`, Svenska `sv`, Thai `th`, Türkçe `tr`, Ukrainian `ua`, Vietnamese `vi`, and Chinese `zh`.
+- With a code that isn't in the map, the calendar is in English.
+- Render a `Dropdown` with `label="Locale"`, `inputStyle="box"`, and `labelStyle="stacked"`, and with one `option` for each language: its `value` is the code. Keep the chosen code in state, starting with `'en'`, and pass it as `value`. In `onChange`, set the state to `event.target.value`.
+- Pass the locale object of the chosen code to the calendar: `locale={locale[localeStr]}`, where `localeStr` is the state. The calendar follows it.
+- The `locale` changes the names of the months and days, the date and time formats, the texts of the buttons and labels, the first day of the week, and the direction of the layout together. Farsi also brings its own calendar system, the Jalali calendar. The titles of the events stay as they are in the data.
+- Put everything into a `Page` component, and in it into a flex column, an element with the class `mbsc-flex-col`. Both get `height: 100%`, and so does every element around them, up to the page (`html` and `body`). The demo does it with a class: `.mds-full-height { height: 100%; }`, set on the `Page` with `className`.
+- First in the flex column comes the dropdown, in a grid with one column: an element with the class `mbsc-grid`, in it `mbsc-row`, and in that `mbsc-col-sm-8`. From a width of 576px, the column takes two thirds of the width. Center it with `margin: 0 auto`.
+- Below it in the flex column, put the calendar into an element with the class `mbsc-flex-1-1`, so that it fills the rest of the height. This element needs `overflow: hidden` too. Without it, it can grow with its content, beyond the height of the page.
+- Load the events once, from `https://node.mobiscroll.com/trial/timeline-events/` as JSON. The answer is an array of events, which can be passed on as it is. The `resource` of an event is the id of its resource.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
 
 ## What this demo shows
 
-- A desktop daily timeline where hours are arranged horizontally and a hierarchical resource tree arranged vertically on the left.
-- **Locale selector** Clicking the `Locale` dropdown opens a list of available locales that updates the timeline localization.
-- **Localization behavior** The localized setup affects date and time formatting, button labels, RTL layout support, and other built-in UI text and behaviors.
-- **Header navigation** The month and year label opens date navigation, while the previous and next arrows move between days and the Today button returns to the current date.
-- **Day view** The strip below the header shows the selected days, with the current date highlighted. The timeline displays hourly columns from 12 AM to 12 PM.
-- **Resources** Multiple resources are shown as separate timeline rows.
+- A desktop daily timeline where hours are arranged horizontally and resources arranged vertically on the left, and a dropdown above it that changes the language.
+- **Locale selector** Clicking the `Locale` dropdown opens a list of 37 languages, many of them in their own language, such as `Deutsch` or `Magyar`. English is selected at the start. Choosing another one changes the language of the calendar.
+- **Localization behavior** The language affects the names of the months and days, the date and time formats, the button labels, the first day of the week, and the layout, which is right-to-left in Arabic, Farsi, and Hebrew. In Farsi, the calendar also changes to the Jalali calendar system. The dropdown and the titles of the events stay as they are.
+- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows and the Today button on the right move between days and jump back to the current date.
+- **Day view** The strip below the header shows one day, highlighted when it is the current date. The timeline displays 24 hourly columns, from 12 AM to 11 PM, and opens at the current time.
+- **Resources** Six people are shown as separate timeline rows. In a right-to-left language their names move to the right, and the time runs from right to left.
 - **Current time** A vertical blue line with a time label marks the current time.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event cards** Events are shown as colored cards with a left color stripe, a bold title, a description, and a bold time range.
+- **Event cards** Events are shown as colored cards with a colored stripe on the side, a bold title, and the exact start and end time displayed below the title.
 - **Date positioning** Events are positioned by their assigned resource and exact date and time range.
-- **Event interaction** Events highlight on hover and show drag and resize handles for repositioning or changing duration.
+- **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event creation** New events can be created by double-clicking the timeline or by clicking and dragging across a time range.
-- **Scrolling** The timeline supports horizontal and vertical scrolling for navigating through time and resources.
+- **Scrolling** The timeline scrolls horizontally for navigating through time. It scrolls vertically too when the resources need more height than there is.
 
 ## Best for
 

@@ -18,14 +18,19 @@ Use the `onPageLoading` lifecycle event to load the data at runtime. You can [le
 
 ## Implementation instructions
 
-- Use `view: { agenda: { type: 'month' } }`. Wire the `onPageLoading` event to fetch events for the newly visible page. In the handler, extract the year and month from `args.firstDay` (or `args.month` depending on framework) and build the request URL: `https://node.mobiscroll.com/trial/monthlyevents/?year={year}&month={month}&vers=5`.
-- Fetch the data as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()`. jQuery: `$.getJSON(url, callback)`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback. Replace the entire events array on each page change — do not accumulate.
-- Show a Toast with "New events loaded" after each successful fetch to confirm the data refresh.
+- Use `view: { agenda: { type: 'month' } }`.
+- Wire the `onPageLoading` event to fetch the events of the newly visible page. It fires on the initial load and on every page change. In the handler, extract the year and month from `args.firstDay`, the first day of the shown month, with `getFullYear()` and `getMonth()`.
+- Build the address from them: `https://node.mobiscroll.com/trial/monthlyevents/?year=YYYY&month=M&vers=5`. The month is zero-based, as `getMonth()` returns it: `11` is December.
+- Fetch it as JSON with `getJson(url, callback)`. In the callback, set the events state to the returned array and show a toast with `New events loaded`. Pass the state to the `data` option.
+- Replace the entire events array on each page change — do not accumulate.
+- The toast is the `Toast` component with `message` and `isOpen`. Set the state behind `isOpen` to `true` when the events are there, and back to `false` in `onClose`, or the next load shows no toast.
+- The calendar fills the height that it gets and scrolls inside it.
+- Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.
 
 ## What this demo shows
 
 - Shows a monthly agenda view with events listed and grouped by date.
-- **Loading events on demand** On the initial load or day change, a `New events loaded` toast appears at the bottom center of the timeline. This indicates that the events were loaded real time.
+- **Loading events on demand** On the initial load and on every month change, a `New events loaded` toast appears at the bottom center of the page. This indicates that the events were loaded in real time.
 - **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows and the Today button on the right move between months and jump back to the current date.
 - **Agenda list** The area below the header lists events for the selected month. Events in the agenda are grouped by date.
 - **Sticky day headers** As the agenda scrolls vertically, each day stays visible with a sticky date header while its events appear underneath.

@@ -16,31 +16,31 @@ These areas can help you visualize delays or added minutes for tasks. Here are s
 
 ## Implementation instructions
 
-- Use `view: { scheduler: { type: 'week' } }` and set `showEventBuffer: true` on the Eventcalendar. Without this prop buffer zones are not displayed even if events carry buffer data.
-- Add `bufferBefore` and/or `bufferAfter` to individual event objects (values in minutes). Both are independent — an event can have only before, only after, or both. The buffer zone renders as a distinct shaded area adjacent to the event block.
-- Define events inline using today's date with time offsets so events always appear on the current week. Include a variety of buffer combinations: `bufferAfter` only, `bufferBefore` + `bufferAfter`, and small symmetric buffers on both sides.
+- Use `view: { scheduler: { type: 'week' } }` and set `showEventBuffer: true` on the calendar. This is also the default: with `showEventBuffer: false`, buffer zones are not displayed even if events carry buffer data.
+- Add `bufferBefore` and/or `bufferAfter` to individual event objects (values in minutes). Both are independent — an event can have only before, only after, or both. The buffer zone renders as a lighter area adjacent to the event block.
+- Define events inline in the `data` option, using today's date with day and time offsets so events always appear around the current day. Include a variety of buffer combinations: `bufferAfter` only, `bufferBefore` + `bufferAfter`, and small symmetric buffers on both sides. Each event has its own `color`, which its buffers take over.
+- The events of the demo: "Morning routine", today 6:00–8:00 (after 30); "Product team mtg.", today 9:30–12:00 (before 45); "Friends binge marathon", today 16:00–20:00 (before 30, after 120); "Mastering CSS class", tomorrow 13:00–21:00 (before 30, after 120); "Product team mtg.", yesterday 8:00–10:00 (before 15, after 10); "Cinema afternoon", in 2 days 16:30–19:30 (before 30, after 20); "Quick mtg. with Martin", 2 days ago 8:30–10:00 (before 10, after 10).
+- The calendar fills the height that it gets and scrolls inside it. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page (`html` and `body`). Without a height, the calendar is as high as its 24 hours, and the header scrolls away with the page.
 
 ## What this demo shows
 
 - A desktop weekly scheduler layout with a fixed week strip at the top, a fixed all-day row below it, and a scrollable scheduler time grid for the selected week.
-- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
-- **Week view** The fixed strip below the header displays the days of the selected week, with the current date highlighted by a blue circle.
-- **All-day events** All-day events appear in a dedicated row that stays fixed above the time grid.
-- **Time grid** The scheduler grid scrolls vertically through the hours of the selected week.
-- **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title. 
-- **Event buffers** When event buffer display is enabled, buffer time renders before and/or after the event block to show added time around the scheduled event.
-- **Event buffer controls** A `Control the event buffer display globally` label appears on the upper left side, next to the week view, and under that a switchable button lets users turn event buffer display on or off. By default it's enabled. 
+- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows on the right move between weeks, and the Today button between them jumps back to the current date. The arrows are blue in the iOS theme.
+- **Week view** The fixed strip below the header displays the days of the selected week, Sunday to Saturday. The current date is highlighted with a blue circle in the iOS and Material themes, and with a blue line above it in the Windows theme.
+- **All-day row** The dedicated row for all-day events stays fixed above the time grid. The demo has no all-day events, so it is empty.
+- **Time grid** The scheduler grid scrolls vertically through the 24 hours of the selected week. It opens at the current time.
+- **Timed events** Timed events are displayed as colored cards with the event title, and the exact start and end time below it. The iOS and Windows themes add a colored stripe on the left side of the card, and the iOS theme shows the title in bold.
+- **Event buffers** Buffer time renders before and/or after the event block to show added time around the scheduled event, in a lighter shade of the event's color. The times on the card are those of the event, without its buffers.
+- **Buffer examples** The seven events stand between two days before and two days after today. `Morning routine` has a buffer only after it, the `Product team mtg.` of today only before it, and the others on both sides, such as `Friends binge marathon` with 30 minutes before and 2 hours after.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event interaction** Hovering over events highlights them and shows drag and resize handles for repositioning or changing duration.
+- **Current time** A line across the time grid marks the current time. The time stands at its left end, and a small blue dot on the line marks the current date.
+- **Event interaction** Hovering over an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
 
 ## Best for
 
 - **Travel time** Showing travel time before or after meetings, appointments, and work orders.
 - **Check-in and check-out windows** Visualizing time around flights, bookings, or scheduled appointments.
 - **Loading and unloading time** Planning additional time around bus, truck, delivery, or transport work.
-- **Preparation and cleanup work** Displaying cleaning, inspection, maintenance, or other recurring work that happens before or after the main scheduled event.
+- **Preparation and cleanup work** Displaying cleaning, inspection, maintenance, or other work that happens before or after the main scheduled event.
 - **Delay visibility** Making added minutes or expected delays visible directly in the scheduler grid.

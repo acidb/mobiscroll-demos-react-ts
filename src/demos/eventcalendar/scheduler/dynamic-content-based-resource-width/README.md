@@ -11,27 +11,36 @@ This approach lets you adapt the layout dynamically and ensure each resource col
 
 ## Implementation instructions
 
-- Use `view: { scheduler: { type: 'week', allDay: false, startDay: 1, endDay: 5, startTime: '08:00', endTime: '19:00' } }` — Mon–Fri, 8am–7pm, no all-day row. Set `groupBy: 'date'`.
-- Define 4 resources. Each resource has `id`, `name`, `color`, plus three boolean status flags (`inOffice`, `vacation`, `available`) and a `role` string (`'developer'`, `'designer'`, `'support'`). Assign a `cssClass` to each resource (`mds-variable-res-col-small`, `mds-variable-res-col-medium`, or `mds-variable-res-col-large`) based on how many status icons that resource will display. Define matching CSS rules that set the column width for each class.
-- Define a large set of inline events (90+) with relative today dates, each assigned to a single resource.
-- Pass a custom resource renderer to `renderResource` (Angular: `resourceTemplate`, Vue: `#resource` slot). The renderer builds an icon list from the resource's properties: always include the role icon; add an office icon if `inOffice` is true; add a vacation icon if `vacation` is true; add an unavailable icon if `available` is false. Render the resource name and the assembled icon list.
+- Use `view: { scheduler: { type: 'week', allDay: false, startDay: 1, endDay: 5, startTime: '08:00', endTime: '19:00' } }` — Mon–Fri, 8am–7pm, no all-day row. Set `groupBy: 'date'`, so that each day has the four resources as its columns.
+- Define 4 resources. Each resource has `id`, `name`, `color`, plus three boolean status flags (`inOffice`, `vacation`, `available`) and a `role` string (`'developer'`, `'designer'`, `'support'`). Assign a `cssClass` to each resource (`mds-variable-res-col-small`, `mds-variable-res-col-medium`, or `mds-variable-res-col-large`) based on how many status icons that resource will display.
+- 1, Adam Johnson: `#328e39`, a developer, in the office, not available, `mds-variable-res-col-large`.
+- 2, Hannah Williams: `#00aabb`, a designer, on vacation, available, `mds-variable-res-col-medium`.
+- 3, Charlie Smith: `#28B372`, a developer, in the office, available, `mds-variable-res-col-medium`.
+- 4, Ethan Roberts: `#ff5733`, in support, available, `mds-variable-res-col-small`.
+- Define matching CSS rules that set the column width for each class: `.mds-variable-res-col-small { width: 70px; }`, `.mds-variable-res-col-medium { width: 100px; }`, and `.mds-variable-res-col-large { width: 130px; }`.
+- Define a large set of inline events (90+) with dates relative to today, from 8 days before to 7 days after it, each assigned to a single resource. Hannah Williams, who is on vacation, has none. The events have no `color` of their own, so they get the color of their resource.
+- Define the six icons once, each with a `title` and an `svg` string that is 20px wide: the three roles, office, vacation, and unavailable.
+- For each resource, build an icon list from its properties: always include the role icon; add the office icon if `inOffice` is true; add the vacation icon if `vacation` is true; add the unavailable icon if `available` is false.
+- Pass a custom resource renderer to `renderResource`. The function receives the `resource`, and returns the name and below it the assembled icon list. Each icon is a `div` with its `title`, and with the `svg` string in `dangerouslySetInnerHTML`.
+- Give the name the classes `mds-variable-res-col-name mbsc-flex mbsc-align-items-center mbsc-justify-content-center`, with the CSS `.mds-variable-res-col-name { height: 40px; font-size: 14px; }`: a long name then breaks into two lines, and the icons of all resources stand at the same height.
+- CSS of the icons: `.mds-variable-res-col-icons { padding-top: 8px; }` for the list, and `.mds-variable-res-col-icon { display: inline-block; vertical-align: middle; margin: 0 8px; fill: currentColor; }` for each icon.
+- The calendar fills the height that it gets and scrolls inside it. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page (`html` and `body`). Without a height, the calendar is as high as its 11 hours, and the header scrolls away with the page.
 
 ## What this demo shows
 
 - A desktop weekly scheduler from Monday to Friday, with a fixed week strip, repeated resources for each day, and a vertically scrollable time grid running from 8 AM to 7 PM.
-- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
-- **Week strip**: The fixed strip below the header displays the days in the selected week, with the current date highlighted by a blue circle.
+- **Header navigation** The month and year label in the top left opens a small calendar for picking another date. The previous and next arrows on the right move between weeks, and the Today button between them jumps back to the current day. The arrows are blue in the iOS theme.
+- **Week strip**: The fixed strip below the header displays the days in the selected week. The current date is highlighted with a blue circle in the iOS and Material themes, and with a blue line above it in the Windows theme.
 - **Resources**: Each day repeats the same four resources: Adam Johnson, Hannah Williams, Charlie Smith, and Ethan Roberts.
-- **Resource details**: Each resource shows the resource name and a set of icons based on the resource data, such as role, office, vacation, or availability indicators.
-- **Resource columns**: Each resource column can use a different CSS-based width, so columns can adapt to the amount of content shown in the resource header.
-- **Time grid** The scheduler shows 11-hours range from 8 AM to 7 PM and can be scrolled vertically.
-- **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
+- **Resource details**: Each resource shows the resource name and a set of icons below it, based on the resource data, such as role, office, vacation, or availability indicators. Hovering an icon shows its meaning as a tooltip: `Developer`, `Designer`, `Support`, `In office`, `On holiday`, or `Not available`.
+- **Resource columns**: Each resource column can use a different CSS-based width, so columns can adapt to the amount of content shown in the resource header: 130px for Adam Johnson with three icons, 100px for Hannah Williams and Charlie Smith with two, and 70px for Ethan Roberts with one.
+- **Horizontal scrolling**: Where the columns of the five days don't fit, the scheduler scrolls horizontally. It opens at the current day.
+- **Time grid** The scheduler shows an 11-hour range from 8 AM to 7 PM and can be scrolled vertically. It has no all-day row.
+- **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with the event title, and the exact start and end time below it. The iOS and Windows themes add a colored stripe on the left side of the card, and the iOS theme shows the title in bold.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A blue current-time line appears across the time grid.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event interaction** Hovering over events highlights them and shows drag and resize handles for repositioning or changing duration.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label.
+- **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
 
 ## Best for
 

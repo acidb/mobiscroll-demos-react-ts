@@ -9,7 +9,7 @@ Through the integration plugin
 you can easily show events that are available in a public calendar.
 The integration plugin needs to be added to the download package or installed separately from a dedicated NPM package.
 
-You will just need the `CALENDAR_ID` and an `apiKey` from google and you should be ready to roll.
+You will just need the IDs of the calendars and an `apiKey` from google and you should be ready to roll.
 
 In this example you can see how multiple public holiday calendars are loaded as separate resources into the timeline.
 
@@ -20,7 +20,7 @@ to connect to and load events from Google Calendar and it is not available in th
 
 ## Implementation instructions
 
-- Use `timeline: { type: 'month', eventDisplay: 'fill' }` — a monthly view where events fill the width of their date cell.
+- Use `view: { timeline: { type: 'month', eventDisplay: 'fill' } }` — a monthly view where events fill the width of their date cell.
 - Set `clickToCreate: false`, `dragToCreate: false`, `exclusiveEndDates: true` — the calendar is read-only.
 - No user sign-in required. Public Google Calendars are accessed with an API key only.
 - Import `googleCalendarSync` from `@mobiscroll/calendar-integration` (a separately installed package).
@@ -39,26 +39,28 @@ to connect to and load events from Google Calendar and it is not available in th
 
   Pass this array as both `resources` on the calendar and the source for `calendarIds` (extracted with `.map(cal => cal.id)`).
 
-- Call `googleCalendarSync.init()` on component mount with:
+- Call `googleCalendarSync.init()` once the page or component is ready, with:
   - `apiKey` — your Google API key (no `clientId` or `redirectUri` needed for public calendars)
   - `onInit` — callback fired when the integration is ready; call `loadEvents()` from here
-- **`loadEvents`**: call `googleCalendarSync.getEvents(calendarIds, firstDay, lastDay)`. On success, map each returned event: `event.resource = event.googleCalendarId`, then replace the events array.
-- **`onPageLoading`**: uses `args.firstDay` / `args.lastDay` (month view navigation args). Pre-loads one extra month in each direction to avoid visible loading gaps on navigation:
+- **`loadEvents`**: call `googleCalendarSync.getEvents(calendarIds, firstDay, lastDay)`. On success, set the row of each returned event: `event.resource = event.googleCalendarId`, then replace all events. On failure show the message of the error in a toast: when the error is a string, show it. Otherwise it is in `error.error`, or in `error.result.error.message` when there is no `error.error`. Without a message show "An error occurred".
+- Keep the events in state, passed to `data`, and `firstDay` and `lastDay` in refs (`useRef`). Show the error with the `Toast` component.
+- **`onPageLoading`**: uses `args.firstDay` / `args.lastDay` (the range of the displayed month) as `start` and `end`, sets the date variables below, then calls `loadEvents()`.
+- Pre-load one extra month in each direction to avoid visible loading gaps on navigation:
   ```js
   firstDay = new Date(start.getFullYear(), start.getMonth() - 1, start.getDate())
   lastDay  = new Date(end.getFullYear(),   end.getMonth() + 1,   end.getDate())
   ```
-  After updating the date variables, call `loadEvents()`.
+- CSS: give the calendar a class of its own, such as `md-google-calendar`, and set `.md-google-calendar .mbsc-timeline-day { min-width: 150px; }`, so the days are wide enough for the names of the holidays and the month scrolls sideways.
 
 ## What this demo shows
 
 - A desktop monthly timeline that loads events from multiple public Google Calendars.
 - **Header navigation** The month and year label opens date navigation, while the previous and next arrows move between months and the Today button returns to the current date.
-- **Month timeline** Days are arranged horizontally across the selected month, with the current date highlighted.
+- **Month timeline** Days are arranged horizontally across the selected month, each at least 150px wide, with the current date highlighted.
 - **Resources** Public Google holiday calendars are shown as separate resource rows on the left.
-- **Holiday calendars** The demo includes public holiday calendars for multiple countries.
-- **Event labels** Holidays appear as colored labels with the event title.
-- **Date positioning** Events are placed in the row of their assigned Google Calendar resource and across their matching date range.
+- **Holiday calendars** The demo includes the public holiday calendars of seven countries: France, Germany, Hungary, India, Romania, the United Kingdom and the United States.
+- **Event labels** Holidays appear as colored labels with the event title, in the color of their calendar.
+- **Date positioning** Events are placed in the row of their assigned Google Calendar resource and cover the full cells of their days.
 - **Read-only behavior** Public Google Calendar events can be browsed in the timeline but are not edited in this demo.
 - **Scrolling** The timeline supports horizontal and vertical scrolling for navigating through dates and resources.
 

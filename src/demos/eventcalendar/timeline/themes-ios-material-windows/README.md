@@ -15,34 +15,38 @@ You can also see every example in another theme by changing the `theme` and `the
 
 ## Implementation instructions
 
-- Use `timeline: { type: 'day' }` — a single-day timeline view.
-- Define 6 resources, each with `id`, `name`, and `color`.
-- Load events from `https://node.mobiscroll.com/trial/timeline-events/` as JSON using `getJson(url, callback)`. In the callback, call `inst.setEvents(events)` in JavaScript and jQuery.
-- Pass `theme` and `themeVariant` as props to the `Eventcalendar`. Both default to `'auto'` — `theme: 'auto'` lets Mobiscroll pick the theme based on the platform, and `themeVariant: 'auto'` follows the OS light/dark preference.
-- `theme` accepts `'auto'`, `'ios'`, `'material'`, or `'windows'`; `themeVariant` accepts `'auto'`, `'light'`, or `'dark'`. Both can be changed at runtime: declaratively by updating the `theme`/`themeVariant` prop, or, in JavaScript and jQuery, with `inst.setOptions({ theme: value })` / `inst.setOptions({ themeVariant: value })`.
-- Wrap the whole page in a Mobiscroll `Page` component. Use a flex column layout (`mbsc-flex-col`) so the dropdowns sit above the calendar and the calendar fills the remaining height (`mbsc-flex-1-1`).
-- Add a `.mds-full-height { height: 100%; }` CSS rule to make the page and calendar fill the available viewport height.
+- Use `view: { timeline: { type: 'day' } }` — a single-day timeline view.
+- Define 6 named resources with the ids 1 to 6: Ryan (yellow `#fdf500`), Kate (orange `#ff4600`), John (red `#ff0101`), Mark (green `#239a21`), Sharon (purple `#8f1ed6`), Ashley (blue `#01adff`). Pass them to the `resources` option.
+- `theme` picks the base theme: `'ios'`, `'material'`, `'windows'`, or `'auto'`, which chooses it based on the platform. `themeVariant` picks its variant: `'light'`, `'dark'`, or `'auto'`, which follows the light or dark setting of the system. Both work as `'auto'` when they are not set.
+- The two dropdowns have these values as their options. The texts are `Auto`, `iOS`, `Material`, and `Windows` for the theme, and `Auto`, `Light`, and `Dark` for the variant.
+- Render two `Dropdown` components with `label="Theme"` and `label="Theme variant"`, both with `inputStyle="box"` and `labelStyle="stacked"`. Keep the two chosen values in state, and set them in `onChange` from `ev.target.value`.
+- Pass the two states to the calendar as `theme` and `themeVariant`. The calendar follows them.
+- The options are set on the calendar only, so the dropdowns and the page around it keep their own theme.
+- Put everything into a `Page` component, and in it into a flex column, an element with the class `mbsc-flex-col`. Both get `height: 100%`, and so does every element around them, up to the page (`html` and `body`). The demo does it with a class: `.mds-full-height { height: 100%; }`, set on the `Page` with `className`.
+- First in the flex column come the two dropdowns, in a grid with two columns: an element with the class `mbsc-grid`, in it `mbsc-row`, and in that two elements with the class `mbsc-col-sm-6`. They stand side by side from a width of 576px, and below each other on narrower screens.
+- Below it in the flex column, put the calendar into an element with the class `mbsc-flex-1-1`, so that it fills the rest of the height. This element needs `overflow: hidden` too. Without it, it can grow with its content, beyond the height of the page.
+- Load the events once, from `https://node.mobiscroll.com/trial/timeline-events/` as JSON. The answer is an array of events, which can be passed on as it is. The `resource` of an event is the id of its resource.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
 
 ## What this demo shows
 
-- A desktop daily timeline where hours are arranged horizontally and resources arranged vertically on the left.
-- **Theme controls** A segmented picker lets you switch between the `iOS`, `Material`, and `Windows` base themes, with `iOS` selected by default.
-- **Theme variant** A dark-theme switch is enabled by default, showing how the same timeline can be previewed in a dark variant.
-- **Custom theme option** A separate switch for theme builder or Sass-based customization is present but turned off by default.
-- **Header navigation** The month and year label opens date navigation, while the previous and next arrows move between days and the Today button returns to the current date.
-- **Day view** The strip below the header shows the selected days, with the current date highlighted. The timeline displays hourly columns from 12 AM to 12 PM.
-- **Resources** Multiple resources are shown as separate timeline rows.
-- **Current time** A vertical blue line with a time label marks the current time.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event cards** Events are shown as colored cards with a left color stripe, a bold title, a description, and a bold time range.
-- **Date positioning** Events are positioned by their assigned resource and exact date range.
-- **Event interaction** Events highlight on hover and show drag and resize handles for repositioning or changing duration.
+- A desktop daily timeline where hours are arranged horizontally and resources arranged vertically on the left, and two dropdowns above it that change its look.
+- **Theme dropdown** The first dropdown changes the theme of the calendar: `Auto`, `iOS`, `Material`, or `Windows`. `Auto` chooses the theme based on the platform.
+- **Theme variant dropdown** The second dropdown changes the variant of the theme: `Auto`, `Light`, or `Dark`. `Auto` follows the light or dark setting of the system.
+- **First look** Both dropdowns are set to `Auto` at the start.
+- **What changes** Only the calendar follows the dropdowns. The dropdowns themselves and the page around the calendar keep their look.
+- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows and the Today button on the right move between days and jump back to the current date.
+- **Day view** The strip below the header shows one day, highlighted when it is the current date. The timeline displays 24 hourly columns, from 12 AM to 11 PM, and opens at the current time.
+- **Resources** Six people are shown as separate timeline rows.
+- **Current time** A vertical line with a time label marks the current time.
+- **Event cards** Events are shown as colored cards with the event title, and the exact start and end time displayed below the title.
+- **Date positioning** Events are positioned by their assigned resource and exact date and time range.
+- **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event creation** New events can be created by double-clicking the timeline or by clicking and dragging across a time range.
-- **Scrolling** The timeline supports horizontal and vertical scrolling for navigating through time and resources.
+- **Scrolling** The timeline scrolls horizontally for navigating through time. It scrolls vertically too when the resources need more height than there is.
 
 ## Best for
 
 - **Theme comparison** Evaluating how the timeline looks with the `iOS`, `Material`, and `Windows` base themes.
 - **Light and dark mode previewing** Checking how a timeline setup behaves across light and dark theme variants.
-- **Branded calendar experiences** Exploring how a base theme can be extended with theme builder, Sass, or custom CSS to match a product's visual style.
+- **Branded calendar experiences** Choosing the base theme and the variant that come closest to a product's visual style.

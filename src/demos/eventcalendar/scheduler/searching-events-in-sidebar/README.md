@@ -15,32 +15,36 @@ Alternatively, search can be implemented in the header using a similar search bo
 
 ## Implementation instructions
 
-- Use a two-panel layout: a left sidebar with the search input and results, and a right panel with the main scheduler.
-- Configure the **search results** `Eventcalendar` with `view: { agenda: { type: 'year', size: 5 } }` and `showControls: false`. Show it only when there are results (React/Vue/Angular: conditional render; JS: `element.style.visibility`; jQuery: `$el.show()`/`$el.hide()`).
-- Configure the **main scheduler** `Eventcalendar` with `view: { scheduler: { type: 'week' } }`, all drag/create options off, and `selectMultipleEvents: true`.
-- **Debounced search**: on each input change, clear any pending timeout and set a 200ms timer. When it fires with non-empty text, fetch from `https://node.mobiscroll.com/trial/searchevents/?text=<searchText>` as JSON: React/Vue call `getJson(url, callback)`; JS calls `mobiscroll.getJson(url, callback)`; jQuery calls `$.getJSON(url, callback)`; Angular uses `HttpClient.get()`. JavaScript and jQuery: call `list.setEvents(data)` in the callback.
-- **Page-level data loading**: handle `onPageLoading` on the main calendar. Format `args.viewStart` and `args.viewEnd` as `'YYYY-MM-DD'` with `formatDate`, then fetch from `https://node.mobiscroll.com/trial/searchevents/?start=<start>&end=<end>` as JSON. React/Vue/Angular: wrap the fetch call in a no-delay `setTimeout` to defer past the current rendering cycle. JavaScript and jQuery: call `calendar.setEvents(data)` in the callback.
-- **Navigating on result click**: handle `onEventClick` on the search results agenda. Call `navigateToEvent(args.event)` on the main calendar instance to jump to that event's date. Then highlight it: set `selectedEvents` to `[args.event]`; in JavaScript and jQuery, call `calendar.setSelectedEvents([args.event])`.
+- Use a two-panel layout in a Mobiscroll page, which gives the sidebar the background of the theme: a sidebar on the left with the search input and the results, and a panel on the right with the main scheduler, which fills the remaining width.
+- The page is the `Page` component.
+- CSS: the page and the `mbsc-flex` element in it have `height: 100%`. The sidebar (`mbsc-flex-col mbsc-flex-none`) has `width: 350px`. The panel (`mbsc-flex-1-1`) has `border-left: 1px solid #ccc` and `overflow: hidden`. Margins above and below the input align it with the header of the calendar: 27px and 26px in the iOS theme, 26px in Material, 35px in Windows (40px from a page width of 1135px).
+- Use two calendars. The **main scheduler** has `view: { scheduler: { type: 'week' } }` and `selectMultipleEvents: true`, and `clickToCreate`, `dragToCreate`, `dragToMove` and `dragToResize` set to `false`. The **search results** have `view: { agenda: { type: 'year', size: 5 } }` and `showControls: false`, which renders a flat event list for five years, starting with the current one, without a header.
+- **Page-level data loading**: handle `onPageLoading` on the main scheduler. Format `args.viewStart` and `args.viewEnd` as `'YYYY-MM-DD'` with `formatDate`, then load the events of this range as JSON from `https://node.mobiscroll.com/trial/searchevents/?start=<start>&end=<end>`.
+- Call `getJson(url, callback)` in a `setTimeout` without a delay, so that the request starts after the calendar has rendered. Set the state that is passed as `data` in the callback.
+- The search input at the top of the sidebar has the `material-search` icon, the outline style, the placeholder "Search events", and `autocomplete` turned off.
+- It is an `Input` with `startIcon="material-search"`, `inputStyle="outline"` and `autoComplete="off"`.
+- **Debounced search**: on each input change, clear the pending timeout and start a new one of 200ms. When it fires and the text is not empty, load the matching events as JSON from `https://node.mobiscroll.com/trial/searchevents/?text=<searchText>`, pass them to the results, and show the results. When the text is empty, hide the results without a request.
+- Handle `onChange` of the input, and keep the timer in a ref. Load with `getJson(url, callback)`. In the callback, set the `data` of the results and a flag in state. Render the results only while the flag is `true`.
+- **Navigating on result click**: handle `onEventClick` on the results. Call `navigateToEvent(args.event)` on the instance of the main scheduler to jump to the date of the event, and set the event as the selection to highlight it.
+- Get the instance with a ref: `calInst.current.navigateToEvent(args.event)`. Set the state that is passed as `selectedEvents` to `[args.event]`.
 
 ## What this demo shows
 
-- A desktop weekly scheduler layout with a fixed week strip at the top, a fixed all-day row below it, a scrollable scheduler time grid for the selected week and a search sidebar placed next to it.
-- **Search sidebar** The left sidebar contains a search field with a search icon and the `Search events` placeholder text.
+- A desktop weekly scheduler layout with a fixed week strip at the top, a fixed all-day row below it, a scrollable scheduler time grid for the selected week and a search sidebar on the left of it.
+- **Search sidebar** The left sidebar is 350px wide. It contains a search field with a search icon and the `Search events` placeholder text.
 - **Search results** Typing in the search field displays matching events in an agenda-style list below the input.
-- **Agenda results** Search results are grouped by date, and each event row shows a colored marker, the event title, and the event type, such as all-day or timed.
-- **Result selection** Clicking an event in the agenda list navigates the scheduler to the date and hour that contain the selected event.
-- **Empty state** When the search returns no matches, a `No events` message appears below the search box.
-- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
+- **Agenda results** Search results are grouped by date, and each event row shows a colored marker, the event title, and the start and end time, or `All-day`.
+- **Result selection** Clicking an event in the agenda list navigates the scheduler to the date and hour of the event, and selects the event there.
+- **Empty state** When the search returns no matches, a `No events` message is shown below the search box. When the search field is emptied, the results disappear.
+- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows on the right move between weeks, and the Today button between them jumps back to the current date.
 - **Week view** The fixed strip below the header displays the days of the selected week, with the current date highlighted by a blue circle.
 - **All-day events** All-day events appear in a dedicated row that stays fixed above the time grid.
 - **Time grid** The scheduler grid scrolls vertically through the hours of the selected week.
-- **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
+- **Timed events** Timed events are displayed in the weekly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed below the title.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
 - **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date.
-- **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event interaction** Hovering over events highlights them and shows drag and resize handles for repositioning or changing duration.
-- **Event selection** Clicking an event selects and highlights it.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
+- **Event interaction** Hovering over an event highlights it.
+- **Event selection** Clicking an event selects and highlights it. Several events can be selected with `CTRL`/`SHIFT`/`CMD` + click, or with the mouse: dragging the mouse from an empty cell draws an area and selects every event it touches.
 
 ## Best for
 

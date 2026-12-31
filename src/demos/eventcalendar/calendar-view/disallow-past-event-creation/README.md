@@ -16,26 +16,31 @@ To disable past event creation and manipulation, a couple of things need to be h
 ## Implementation instructions
 
 - Use `view: { calendar: { labels: true } }`. Enable all four interaction modes: `clickToCreate: true`, `dragToCreate: true`, `dragToMove: true`, `dragToResize: true`.
-- Compute `today = new Date()` at module level. Pass `invalid: [{ recurring: { repeat: 'daily', until: today } }]` — this single entry blocks all dates up to and including today, preventing event creation and drop on past day cells.
-- Load events via `getJson`. After loading, convert `event.start` and `event.end` to `Date` objects, then set `event.editable = event.start && today < event.start` — only future events are editable; past events get `editable: false`, which locks them against drag/resize/delete. JS/jQuery: call `inst.setEvents(events)`.
-- **`onEventCreateFailed`** — show a toast (`"Can't create event in the past"`) only when `args.originEvent` is absent (guards against false positives from recurring events).
-- **`onEventUpdateFailed`** — show a toast (`"Can't move event in the past"`) only when `args.oldEventOccurrence` is absent.
-- **`onEventCreate`** — handles the recurring event edge case: if `args.originEvent?.start < today`, show a toast (`"Can't move past event"`) and `return false`. JS/jQuery: also call `inst.updateEvent(args.originEvent)` before returning false to restore the event.
-- **`onEventUpdate`** — if `args.oldEvent.start < today` or `args.oldEventOccurrence?.start < today`, `return false`. JS/jQuery: also call `inst.updateEvent(args.oldEvent)` before returning false.
+- Compute `today = new Date()` once. Pass `invalid: [{ recurring: { repeat: 'daily', until: today } }]`: this single entry blocks all days up to and including today, which prevents creating events there and dropping them there.
+- Load the events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`. After loading, convert the `start` and `end` of each event to `Date` objects (`new Date(event.start)`), and set `event.editable = event.start && today < event.start`. An event that has already started gets `editable: false`, which locks it against moving, resizing and deleting. A recurring event without a `start` stays editable: its past occurrences are handled in the events below.
+- Call `getJson(url, callback)` in `useEffect`, and set the state that is passed as `data` in the callback.
+- CSS: `.md-disallow-past-event-creation .mbsc-readonly-event { opacity: 0.6; }`. Mobiscroll adds the class `mbsc-readonly-event` to events with `editable: false`, so past events look faded.
+- The class `md-disallow-past-event-creation` comes from the `cssClass` option of the calendar.
+- **`onEventCreateFailed`** — fires when `invalid` blocks a new event. Show the toast "Can't create event in the past", but only when `args.originEvent` is absent: it is there when an occurrence of a recurring event was moved, and that is no creation for the user.
+- **`onEventUpdateFailed`** — fires when `invalid` blocks a move or a resize. Show the toast "Can't move event in the past", but only when `args.oldEventOccurrence` is absent, so that a recurring event doesn't cause a second message.
+- **`onEventCreate`** — handles an edge case of recurring events: a past occurrence can be dragged, and the calendar creates a new event for it. When `args.originEvent` has a `start` before `today`, show the toast "Can't move past event", and return `false` to cancel.
+- **`onEventUpdate`** — handles recurring events that are moved from the past. When the `start` of `args.oldEvent` (the whole series) or of `args.oldEventOccurrence` (the moved occurrence) is before `today`, return `false` to cancel. Both can be missing, so check them first.
+- In these last two handlers, returning `false` is enough: the array that is bound to `data` didn't change.
+- The toast is the `Toast` component with `isOpen` and `message`. Set `isOpen` back to `false` in `onClose`, or the next message doesn't show.
 
 ## What this demo shows
 
 - A desktop month view event calendar with multiple events displayed directly in the month grid.
 - **Calendar header** The header shows the current month and year on the left, and blue month navigation arrows with a `Today` button (for jumping back to the current date) between them on the right. 
-- **Past dates** Day cells before today are disabled and rendered with a gray background.
+- **Past dates** The cells of today and of the days before it are disabled and rendered with a gray background.
 - **Disabled past days** Disabled past dates block event creation and drag and drop interactions on those cells.
-- **Past events** Events on past dates remain visible, but they cannot be moved or repositioned.
-- **Failed past updates** If a user tries to move a past recurring event, a toast appears at the bottom center with the message `Can't move past events.`
+- **Past events** Events that have already started remain visible, but they are faded, and they cannot be moved or resized. The past days of a recurring event, such as `Employment (Semi-weekly)`, are not faded.
+- **Failed past updates** When a user drags a past occurrence of a recurring event, it stays where it was, and a toast appears at the bottom center with the message `Can't move past event`. When an event is dropped on a past date, the message is `Can't move event in the past`.
 - **Overflow handling** The number of visible event labels depends on the available height in each day cell. Additional events are collapsed behind an `X more` link.
-- **Popover** Clicking the `X more` link opens a popover that shows the hidden events for that day.
-- **Label interaction** Hovering over or clicking an event label selects it and highlights the selected label.
-- **Event creation** Users can create events on future dates by clicking and dragging across calendar cells or by double-clicking a day cell.
-- **Hover on past days** Hovering a disabled past day shows a disabled icon.
+- **Popover** Clicking the `X more` link opens a popover that lists all events of that day, also the ones that are visible in the cell.
+- **Label interaction** Hovering over an event label highlights it, and clicking it selects it.
+- **Event creation** Users can create events from tomorrow on by clicking and dragging across calendar cells or by double-clicking a day cell.
+- **Hover on past days** Over a disabled day, the mouse cursor is a "not allowed" sign.
 - **Day cell states for future days** Hovering a day cell highlights the day number with a gray background, while clicking the empty part of the cell selects the day and highlights the day number with a blue background.
 - **Future dates** Future day cells remain interactive and support new event creation.
 

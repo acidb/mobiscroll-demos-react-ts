@@ -15,31 +15,35 @@ Alternatively, search can be implemented in the header using a similar search bo
 
 ## Implementation instructions
 
-- Use a two-panel layout: a left sidebar containing the search input and the results list, and a right panel containing the main timeline calendar.
-- The sidebar holds two elements: a Mobiscroll `Input` with `startIcon="material-search"`, `inputStyle="outline"`, `autoComplete="off"`, `placeholder="Search events"`; and a second `Eventcalendar` instance (the search results list) that is only shown when there are results.
-- Configure the **search results** `Eventcalendar` with `view: { agenda: { type: 'year', size: 5 } }`, `showControls={false}`, and the same 6 resources as the main calendar. Show it only when there are results to display.
-- Configure the **main timeline** `Eventcalendar` with `view: { timeline: { type: 'month', eventDisplay: 'fill' } }`, `clickToCreate={false}`, `dragToCreate={false}`, `dragToMove={false}`, `dragToResize={false}`, and `selectMultipleEvents={true}`.
-- Define 6 generic resources (Resource 1–6) with `id`, `name`, and `color`, shared by both calendar instances.
-- **Debounced search**: on each input change, clear any pending timeout and set a new 200ms timer. When the timeout fires and the search text is non-empty, call `getJson` to `https://node.mobiscroll.com/trial/searchevents-timeline/?text=<searchText>` and populate the agenda list, then reveal the results panel. When the text is cleared, hide the results panel without making a request. (Angular: use `HttpClient.get()` instead of `getJson`.)
-- **Page-level data loading**: handle `onPageLoading` on the main calendar. Format `args.viewStart` and `args.viewEnd` as `'YYYY-MM-DD'` using `formatDate`, then call `getJson` (Angular: `HttpClient.get`) to `https://node.mobiscroll.com/trial/searchevents-timeline/?start=<start>&end=<end>` and set the main calendar's events. Wrap the `getJson` call in `setTimeout` with no delay to defer it past the current rendering cycle.
-- **Navigating on result click**: handle `onEventClick` on the search results agenda. Call `navigateToEvent(args.event)` on the main calendar instance to jump to that event's date, then set `selectedEvents` to `[args.event]` to highlight it; in JavaScript and jQuery, call `calendarInstance.setSelectedEvents([args.event])` directly.
-- Keep a ref/`@ViewChild` reference to the main calendar instance to call `navigateToEvent` imperatively.
+- Use a two-panel layout in a Mobiscroll page, which gives the sidebar the background of the theme: a sidebar on the left with the search input and the results, and a panel on the right with the main timeline, which fills the remaining width.
+- The page is the `Page` component.
+- CSS: the page and the `mbsc-flex` element in it have `height: 100%`. The sidebar (`mbsc-flex-col mbsc-flex-none`) has `width: 350px`. The panel (`mbsc-flex-1-1`) has `border-left: 1px solid #ccc` and `overflow: hidden`. Margins above and below the input align it with the header of the calendar: 27px and 26px in the iOS theme, 26px in Material, 35px in Windows (40px from a page width of 1135px).
+- Use two calendars. The **main timeline** has `view: { timeline: { type: 'month', eventDisplay: 'fill' } }` and `selectMultipleEvents: true`, and `clickToCreate`, `dragToCreate`, `dragToMove` and `dragToResize` set to `false`. The **search results** have `view: { agenda: { type: 'year', size: 5 } }` and `showControls: false`, which renders a flat event list for five years, starting with the current one, without a header.
+- Define 6 generic resources (Resource 1–6) with `id`, `name`, and `color`, and pass the same array as `resources` to both calendars.
+- **Page-level data loading**: handle `onPageLoading` on the main timeline. Format `args.viewStart` and `args.viewEnd` as `'YYYY-MM-DD'` with `formatDate`, then load the events of this range as JSON from `https://node.mobiscroll.com/trial/searchevents-timeline/?start=<start>&end=<end>`.
+- Call `getJson(url, callback)` in a `setTimeout` without a delay, so that the request starts after the calendar has rendered. Set the state that is passed as `data` in the callback.
+- The search input at the top of the sidebar has the `material-search` icon, the outline style, the placeholder "Search events", and `autocomplete` turned off.
+- It is an `Input` with `startIcon="material-search"`, `inputStyle="outline"` and `autoComplete="off"`.
+- **Debounced search**: on each input change, clear the pending timeout and start a new one of 200ms. When it fires and the text is not empty, load the matching events as JSON from `https://node.mobiscroll.com/trial/searchevents-timeline/?text=<searchText>`, pass them to the results, and show the results. When the text is empty, hide the results without a request.
+- Handle `onChange` of the input, and keep the timer in a ref. Load with `getJson(url, callback)`. In the callback, set the `data` of the results and a flag in state. Render the results only while the flag is `true`.
+- **Navigating on result click**: handle `onEventClick` on the results. Call `navigateToEvent(args.event)` on the instance of the main timeline to jump to the date of the event, and set the event as the selection to highlight it.
+- Get the instance with a ref: `calInst.current.navigateToEvent(args.event)`. Set the state that is passed as `selectedEvents` to `[args.event]`.
 
 ## What this demo shows
 
 - A desktop monthly timeline where days are arranged horizontally and resources are listed as rows on the left.
-- **Search sidebar** The left sidebar contains a search field with a search icon and the `Search events` placeholder text.
+- **Search sidebar** The left sidebar is 350px wide. It contains a search field with a search icon and the `Search events` placeholder text.
 - **Search results** Typing in the search field displays matching events in an agenda-style list below the input.
-- **Agenda results** Search results are grouped by date, and each event row shows a colored marker, the event title, and the event type, such as all-day or timed.
-- **Result selection** Clicking an event in the agenda list navigates the timeline to the date that contain the selected event.
-- **Empty state** When the search returns no matches, a `No events` message appears below the search box.
-- **Header navigation** The month and year label opens date navigation, while the previous and next arrows move between month and the Today button returns to the current date.
+- **Agenda results** Search results are grouped by date, and each event row shows a colored marker, the event title, and the start and end time, or `All-day`.
+- **Result selection** Clicking an event in the agenda list navigates the timeline to the date that contains the event, and selects the event there.
+- **Empty state** When the search returns no matches, a `No events` message is shown below the search box. When the search field is emptied, the results disappear.
+- **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows on the right move between months, and the Today button between them jumps back to the current date.
 - **Month view** The strip below the header shows the days of the selected month, with the current date highlighted.
-- **Resources** Multiple resources are shown as separate timeline rows.
-- **Event labels** Events are shown as colored labels with a bold title.
-- **Date positioning** Events are positioned by their assigned resource and exact date range.
+- **Resources** Six resources, Resource 1 to Resource 6, are shown as separate timeline rows.
+- **Event labels** Events are shown as colored labels with a bold title, at the top of their row. A label covers its days completely, also when the event takes only a few hours.
+- **Date positioning** Events are positioned by their assigned resource and their days. The hours make no difference.
 - **Event interaction** Events highlight on hover.
-- **Event selection** Clicking an event selects and highlights it.
+- **Event selection** Clicking an event selects and highlights it. Several events can be selected with `CTRL`/`SHIFT`/`CMD` + click, or with the mouse: dragging the mouse from an empty cell draws an area and selects every event it touches.
 - **Scrolling** The timeline supports horizontal and vertical scrolling for navigating through time and resources.
 
 ## Best for

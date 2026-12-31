@@ -6,16 +6,19 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 The scheduler can be populated by passing an array to the `data` option, that you can construct either inline or by getting it from a remote API. The important thing to remember is that events need to be [in a format that the scheduler understands](https://demo.mobiscroll.com/react/scheduler/event-data-structure#).
 
-- **Interested in load on demand?** [Dynamically load events on month change &#8594;](https://demo.mobiscroll.com/react/scheduler/load-events-on-demand#)
+- **Interested in load on demand?** [Dynamically load events on day change &#8594;](https://demo.mobiscroll.com/react/scheduler/load-events-on-demand#)
 
 ## Related demos
 
-- [Dynamically load events on month change &#8594;](https://demo.mobiscroll.com/react/scheduler/load-events-on-demand#)
+- [Dynamically load events on day change &#8594;](https://demo.mobiscroll.com/react/scheduler/load-events-on-demand#)
 
 ## Implementation instructions
 
 - Use a combined view: `view: { calendar: { type: 'week' }, scheduler: { type: 'day' } }` — a week calendar strip above and a day scheduler below.
-- Load events from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON using `getJson(url, callback)`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback.
+- Load the events once, from `https://node.mobiscroll.com/trial/events/?vers=5` as JSON. The answer is an array of events, which can be passed on as it is.
+- Call `getJson(url, callback)` in a `useEffect` with an empty dependency array, and set the events state in the callback. Pass the state to the `data` option.
+- The calendar fills the height that it gets and scrolls inside it.
+- Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.
 
 ## What this demo shows
 
@@ -24,11 +27,9 @@ The scheduler can be populated by passing an array to the `data` option, that yo
 - **Week view** The fixed week strip below the header shows the surrounding dates for quick day switching. Dates highlight on hover, and the selected day is marked with a blue circle.
 - **All-day events** All-day events are displayed in a dedicated row that stays fixed above the time grid.
 - **Time grid** The scheduler below the all-day row scrolls vertically through the hours of the selected day.
-- **Hover feedback** Hovering the time grid shows a time indicator that follows the pointer in 15-minute increments.
-- **Event rendering** Events appear as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
+- **Event rendering** Timed events appear as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed below the title. A timed event over two days shows only its start time on the first day, and only its end time on the second day. The events in the all-day row show only their title.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Event interactions** Hovering an event highlights it and shows resize and drag handles, indicating that events can be resized or repositioned.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
+- **Event interaction** Hovering an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
 - **Current time** A blue line across the scheduler indicates the current time.
 

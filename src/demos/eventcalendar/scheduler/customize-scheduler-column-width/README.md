@@ -13,34 +13,35 @@ When using resources, the defined width is applied to resource columns. If no re
 ## Implementation instructions
 
 - Use `view: { scheduler: { type: 'month', startTime: '08:00', endTime: '20:00', allDay: false } }` — a monthly scheduler with a custom visible time range and the all-day row hidden.
-- Define 6 resources, each with `id`, `name`, and `color`. Set `groupBy: 'date'` so columns are days and rows are resources.
-- Maintain two event datasets using `dyndatetime` offsets: one with `resource` references (for resource mode) and one without (for no-resource mode).
-- **Column width**: Set the column width by applying a scoped CSS rule targeting Mobiscroll's internal `.mbsc-schedule-col-width` class. Pass a `cssClass` to the Eventcalendar to scope the rule — swapping the `cssClass` value dynamically switches between width presets. When resources are active, `.mbsc-schedule-col-width` controls resource column width; without resources, it controls day column width.
-- The `cssClass` option can be swapped at runtime to switch between column-width presets; in JavaScript and jQuery, call `inst.setOptions({ cssClass: ... })` followed by `inst.navigate(new Date())` to re-render at the current date.
-- Toggling between resource and no-resource modes requires updating both the `resources` and `data` options on the Eventcalendar simultaneously.
+- Define 6 resources, each with `id`, `name`, and `color`: Bart (`#328E39`), Jake (`#00AABB`), Carl (`#EA72C0`), Dana (`#FF5733`), Evan (`#3366FF`), and Faye (`#FFD700`), with the ids 1 to 6. Set `groupBy: 'date'` so the days are the primary group, and each day has the six resources as its columns.
+- Maintain two event datasets with dates relative to today: one with `resource` references (for resource mode) and one without (for no-resource mode). In the first one, each resource has one event a day, from 3 days before today to 3 days after it. The second one has events from 14 days before today to 14 days after it, but none today.
+- **Column width**: The `.mbsc-schedule-col-width` CSS class sets the width of the columns. Scope a rule for each width with a class of your own: `.mds-col-width-small .mbsc-schedule-col-width { width: 50px; }`, `.mds-col-width-medium .mbsc-schedule-col-width { width: 100px; }`, and `.mds-col-width-large .mbsc-schedule-col-width { width: 150px; }`. When resources are active, it controls the resource column width; without resources, it controls the day column width.
+- Keep the selected width (`small`, `medium` or `large`, at the start `small`) in state, and pass the class to the calendar as `cssClass={'mds-col-width-' + width}`. The columns follow the state.
+- Build the two controls from a `SegmentedGroup` with a `value` and its `Segmented` items, which have the values `small`, `medium`, `large` and `on`, `off`. In the change event of each group, set the state from `ev.target.value`.
+- With resources, pass the six resources to `resources` and the first dataset to `data`. Without resources, pass an empty array to `resources` and the second dataset to `data`. Switch both from the same state.
+- The demo doesn't move the calendar after a switch. When the resources are switched, the scheduler keeps its scroll position in pixels, so other days come into view. The Today button leads back to the current day.
+- Put everything into a `Page`, and in it into a flex column, an element with the class `mbsc-flex-col`. The two groups get the class `mbsc-flex-none`, and the calendar comes below them. The `Page` and the flex column get `height: 100%`, and so does every element around them, up to the page (`html` and `body`). The calendar then takes the rest of the height and scrolls inside it.
 
 ## What this demo shows
 
-- A desktop monthly scheduler layout with a fixed month strip, repeated resources for each day, and a scrollable 12-hour time grid for the selected month.
-- **Column width switcher**: A segmented control lets users switch between 50px, 100px, and 150px scheduler column widths.
-- **Default width**: The 150px column width option is selected by default.
-- **Column width behavior**: When resources are shown, the configured width applies to resource columns. When resources are hidden, the same width applies to day columns.
-- **Resource toggle**: A second segmented control switches between showing and hiding resources.
+- A desktop monthly scheduler layout with a fixed month strip, repeated resources for each day, and a scrollable 12-hour time grid for the selected month. Two segmented controls stand above it, one below the other.
+- **Column width switcher**: The first segmented control lets users switch between `50px`, `100px`, and `150px` scheduler column widths.
+- **Default width**: The `50px` column width option is selected by default.
+- **Column width behavior**: When resources are shown, the configured width applies to resource columns, and a day is as wide as its six resources together. When resources are hidden, the same width applies to day columns.
+- **Resource toggle**: The second segmented control switches between `With resources` and `Without resources`.
 - **Default resource mode**: Resources are shown by default.
-- **No-resource mode**: Switching to the no-resource option updates the scheduler so resource columns are no longer displayed.
-- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between month and jump back to the current day.
-- **Month strip**: The fixed strip below the header displays the days of the selected month, with the current date highlighted by a blue circle.
+- **No-resource mode**: Switching to the no-resource option updates the scheduler so resource columns are no longer displayed, and shows other events.
+- **Header navigation** The month and year label in the top left opens a small calendar for picking another date. The previous and next arrows on the right move between months, and the Today button between them jumps back to the current day. The arrows are blue in the iOS theme.
+- **Month strip**: The fixed strip below the header displays the days of the selected month. The current date is highlighted with a blue circle in the iOS and Material themes, and with a blue line above it in the Windows theme.
 - **Resources**: Each day shows the same resources: Bart, Jake, Carl, Dana, Evan, and Faye.
 - **Resource columns**: Each resource has its own column inside the day column when resources are enabled.
-- **Time grid**: The scheduler displays time from 8 AM to 8 PM.
-- **Scrolling behavior**: The scheduler can be scrolled vertically through the time grid and horizontally across the days of the month and their resource columns.
-- **Timed events** Timed events are displayed in the monthly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
-- **Overlapping events**: Events that overlap are placed side by side so each event remains visible.
-- **Current time**: A blue current-time line appears across the time grid.
-- **Hover time indicator**: Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
-- **Event interaction** Hovering over events highlights them and shows drag and resize handles for repositioning or changing duration.
+- **Time grid**: The scheduler displays time from 8 AM to 8 PM. It has no all-day row.
+- **Scrolling behavior**: The scheduler can be scrolled vertically through the time grid and horizontally across the days of the month and their resource columns. It opens at the current day.
+- **Timed events** Timed events are displayed in the monthly scheduler grid as colored cards with the event title, and the exact start and end time below it. The iOS and Windows themes add a colored stripe on the left side of the card, and the iOS theme shows the title in bold.
+- **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label.
+- **Event interaction** Hovering an event highlights it.
 - **Event selection**: Clicking an event highlights the selected event.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
 
 ## Best for
 

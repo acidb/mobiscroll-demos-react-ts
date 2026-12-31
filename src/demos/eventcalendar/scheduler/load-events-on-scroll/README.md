@@ -10,25 +10,30 @@ This dramatically improves performance in case of a large event count since not 
 
 ## Implementation instructions
 
-- Use `view: { scheduler: { type: 'month', timeCellStep: 15, timeLabelStep: 15 } }` with `groupBy="date"` — a month view with 15-minute grid cells and date-grouped columns (rows = resources, columns = days).
-- Define 20 resources with varied colors.
-- **Scroll-triggered loading** is driven by `onVirtualLoading` (Vue: `@virtual-loading`), which fires whenever the user scrolls. Inside the handler, format the visible time window using `formatDate('YYYY-MM-DDTHH:mm:ss', args.viewStart)` and `formatDate('YYYY-MM-DDTHH:mm:ss', args.viewEnd)`, and pass the visible resource range via `args.resourceStart` and `args.resourceEnd`. Build the URL: `https://node.mobiscroll.com/trial/load-data-scroll/?start=...&end=...&rstart=...&rend=...`. Use `getJson(url, callback)` to fetch. The endpoint returns an object — read `data.events`, not the raw response. In JavaScript and jQuery, call `inst.setEvents(data.events)`. Show a `Toast` with `message: "Loading events..."` and `duration: 1000`.
+- Use `view: { scheduler: { type: 'month', timeCellStep: 15, timeLabelStep: 15 } }` with `groupBy: 'date'` — a month view with 15-minute grid cells and labels. The columns are grouped by day: each day has one column for each resource.
+- Define 20 resources (`Resource 1` to `Resource 20`, `id` 1 to 20) with varied colors: `#FF5733`, `#33FF57`, `#3357FF`, `#FF33A6`, `#FFC300` and so on. The events have the color of their resource. Pass them to the `resources` option.
+- **Scroll-triggered loading** is driven by `onVirtualLoading`, which fires on the initial load, when the user goes to another month, and whenever scrolling brings a new part of the grid into view. Inside the handler, format the dates where the virtual view starts and ends, using `formatDate('YYYY-MM-DDTHH:mm:ss', args.viewStart)` and `formatDate('YYYY-MM-DDTHH:mm:ss', args.viewEnd)`.
+- Pass the resource range via `args.resourceStart` and `args.resourceEnd`, the ids of the resources where the virtual view starts and ends. The virtual view is the part that is rendered: what is visible, and a little around it. Build the URL: `https://node.mobiscroll.com/trial/load-data-scroll/?start=...&end=...&rstart=...&rend=...`.
+- Fetch it as JSON with `getJson(url, callback)`. The endpoint returns an object, not a plain array: set the events state to `data.events` in the callback, which replaces the events of the previous view, and show the toast. Pass the state to the `data` option.
+- The toast has `message: 'Loading events...'` and `duration: 1000`.
+- The toast is the `Toast` component with `message`, `duration` and `isOpen`. Set the state behind `isOpen` to `true` to show it, and back to `false` in `onClose`, or the next load shows no toast.
+- The calendar needs a height. Without it the calendar grows to its full height and never scrolls down inside, so scrolling down loads nothing new.
+- Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.
 
 ## What this demo shows
 
 - A desktop monthly scheduler layout with a fixed month strip at the top, repeated resources for each day, a fixed all-day row below it, and a scrollable scheduler time grid for the selected month.
-- **Loading events on demand** On the initial load or navigating both vertically and horizontally through scrolling, a `Loading events...` toast appears at the bottom center of the calendar. This indicates that the events were loaded real time.
-- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between weeks and jump back to the current day.
-- **Week view** The fixed strip below the header displays the days of the selected month, with the current date highlighted by a blue circle.
+- **Loading events on demand** On the initial load, on month change, and when vertical or horizontal scrolling brings a new part of the grid into view, a `Loading events...` toast appears at the bottom center of the page. This indicates that the events were loaded in real time.
+- **Header navigation** The month and year label in the top left opens date navigation, while the blue previous and next arrows and the Today button on the right make it easy to move between months and jump back to the current day.
+- **Month view** The fixed strip below the header displays the days of the selected month, with the current date highlighted by a blue circle, when the current month is shown.
 - **Resources**: Each day repeats the same 20 resources.
-- **All-day events** All-day events appear in a dedicated row that stays fixed above the time grid.
-- **Time grid** The scheduler grid scrolls vertically through the hours of the selected month.
-- **Timed events** Timed events are displayed in the monthly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed above the title.
+- **All-day events** A dedicated row for all-day events stays fixed above the time grid.
+- **Time grid** The scheduler grid scrolls vertically through the hours of the day, in steps of 15 minutes, and horizontally through the days of the month and their resources.
+- **Timed events** Timed events are displayed in the monthly scheduler grid as colored cards with a colored stripe on the left, the event title in bold, and the exact start and end time displayed below the title. An event that goes over midnight shows only its start time on the first day, and only its end time on the second day.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A blue current-time line appears across the time grid.
-- **Event interaction** Hovering over events highlights them and shows drag and resize handles for repositioning or changing duration.
+- **Current time** A blue current-time line appears across the time grid, when the current month is shown.
+- **Event interaction** Hovering over an event highlights it.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
 
 ## Best for
 

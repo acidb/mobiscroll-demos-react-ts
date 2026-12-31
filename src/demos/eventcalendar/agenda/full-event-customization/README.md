@@ -19,9 +19,19 @@ Pass a rendering function to the renderAgendaEvent option. All original event fi
 
 ## Implementation instructions
 
-- Use `view: { agenda: { type: 'month' } }`. Load events from `https://node.mobiscroll.com/trial/agenda-events/` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback. Events have custom fields: `img` (image filename) and `location` (string).
-- Use `renderAgendaEvent` (Angular: `agendaEventTemplate`, Vue: `agendaEvent` slot) for full event customization. The agenda handles positioning of the event container; all rendering of `start`/`end`, `allDay`, `color`, and `title` is the template's responsibility. The template receives a `data` object with: `title`, `start` (pre-formatted time string), `original` (the full event object including custom fields), `isMultiDay`, and `lastDay`.
-- Inside the template, render a thumbnail image (sourced from `data.original.img`), the event title, and two side-by-side columns: location (`data.original.location`) and start time (`data.start`). Use Mobiscroll flex utilities (`mbsc-flex`, `mbsc-flex-1-1`) for the layout.
+- Use `view: { agenda: { type: 'month' } }`.
+- The demo loads its events as JSON from `https://node.mobiscroll.com/trial/agenda-events/`.
+- Load the events once, in `useEffect`, with `getJson(url, callback)`. Keep them in state, and pass them as `data`.
+- The events have two custom fields: `img` (the file name of the image) and `location` (string).
+- Use `renderAgendaEvent` for full event customization. The function returns the content of the whole event.
+- The agenda handles the positioning of the event container. Rendering the times, the all-day text, the color and the title is up to your code.
+- It receives a `data` object with: `title`, `start` and `end` (formatted time strings), `allDay` (`true` for an all-day event, `false` for the others), `original` (the full event object including the custom fields), `isMultiDay`, and `lastDay` (the word "End" on the day a timed event of several days ends, and empty on all other days and for all-day events).
+- `start` and `end` are empty for an all-day event: write your own text, such as "All-day", when `data.allDay` is `true`. A timed event of several days has its `start` only on the day it starts, and its `end` only on the day it ends.
+- Render a thumbnail image, the event title, and two columns side by side: the location (`data.original.location`) and the start time (`data.start`), each under its label. The address of the image is `https://img.mobiscroll.com/demos/` followed by `data.original.img`.
+- Use the flex classes of Mobiscroll for the layout: `mbsc-flex mbsc-flex-1-1` on the element around everything, `mbsc-flex-1-1` on the part beside the image, `mbsc-flex` on the row of the two columns, and `mbsc-flex-1-1` on the location, so that the time stands at the right edge.
+- CSS: the image has `width: 100px; margin-right: 10px; border-radius: 6px;`, without the width it is shown in its own size. The title has `font-size: 17px; font-weight: 600; padding-bottom: 10px;`, the labels `font-size: 12px; font-weight: 600; color: #aaa;`, both columns `line-height: 1.4`, and the location also `margin-right: 40px`.
+- The calendar fills the height that it gets and scrolls inside it.
+- Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page. Without a height, the whole page scrolls, and the day headers don't stay in view.
 
 ## What this demo shows
 
@@ -29,8 +39,8 @@ Pass a rendering function to the renderAgendaEvent option. All original event fi
 - **Header navigation** The month and year label in the top left opens date navigation. The previous and next arrows and the Today button on the right move between months and jump back to the current date.
 - **Agenda list** The area below the header lists events for the selected month. Events in the agenda are grouped by date.
 - **Sticky day headers** As the agenda scrolls vertically, each day stays visible with a sticky date header while its events appear underneath.
-- **Custom event cards** Each event appears as a rich list item with a thumbnail image, title, location, and start time.
-- **Custom layout** A full event template controls the agenda item layout, including its media and event details.
+- **Custom event cards** Each event appears as a rich list item with a thumbnail image on the left, a bold title, and the location and the start time below it, under the small gray labels "Location" and "Time".
+- **Custom layout** A full event template controls the agenda item layout, including its media and event details. The colored strip and the end time of the default look are not there.
 - **Event interaction** Hovering an event highlights it.
 
 ## Best for

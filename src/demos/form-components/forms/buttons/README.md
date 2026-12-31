@@ -24,21 +24,25 @@ Icon support is built in along with three different styles:
 
 ## Implementation instructions
 
-- Style is set via `variant`: unset/default renders a filled button, `variant="flat"` renders a flat (borderless) button, `variant="outline"` renders an outlined button (`data-variant` in JS/jQuery).
-- `icon` renders an icon-only button with no text; `startIcon` renders an icon before the button's text label (`data-icon`/`data-start-icon` in JS/jQuery). Both work with any `variant`.
-- `disabled` (boolean prop/attribute; `[disabled]` in Angular) disables a button in any style or icon combination.
-- Layout is controlled by the wrapping container class rather than a per-button option: `mbsc-button-group` gives fluid-width buttons that size to their content, `mbsc-button-group-block` stacks full-width buttons, and `mbsc-button-group-justified` distributes buttons evenly across the available width.
-- Framework differences: React `<Button variant="flat" icon="..." startIcon="..." disabled>`; Angular `<mbsc-button variant="flat" icon="..." startIcon="..." [disabled]="true">`; Vue `<MbscButton variant="flat" icon="..." startIcon="..." disabled>`; JS/jQuery `<button mbsc-button data-variant="flat" data-icon="..." data-start-icon="..." disabled>`.
-- The "Click for action" button's click handler fires a toast notification confirming the click — JS/jQuery via `mobiscroll.toast({ message: '...' })`, Angular via the injected `Notifications` service's `this.notify.toast({...})`; this demonstrates wiring a button's click event to an imperative action rather than a new button option.
+- Style is set via the `variant` option: unset (the default, `'standard'`) renders a filled button, `variant: 'flat'` renders a flat button without background and border, `variant: 'outline'` renders an outlined button.
+- `icon` renders an icon-only button with no text; `startIcon` renders an icon before the button's text label. Both work with any `variant`. The icons of the demo are `tag`, `heart`, `flag`, `arrow-left5`, and `key2`.
+- `disabled` disables a button in any style or icon combination.
+- Layout is controlled by the class of the element around the buttons rather than a per-button option: `mbsc-button-group` holds fluid-width buttons that size to their content, `mbsc-button-group-block` stacks full-width buttons, and `mbsc-button-group-justified` stretches the buttons of a row until they fill the available width; a button with a longer text stays a little wider than the others.
+- The six groups are elements with the `mbsc-form-group` class, each with a title in an element with the `mbsc-form-group-title` class.
+- Markup: `<Button variant="flat" startIcon="arrow-left5">Flat & Icon</Button>`, an icon alone `<Button variant="flat" icon="arrow-left5"></Button>`, disabled `<Button variant="flat" icon="key2" disabled></Button>`. Put the groups inside a `Page` component: it gives the titles the look of the theme.
+- The `onClick` handler of the "Click for action" button shows a toast notification confirming the click: it sets a state to `true`, and `<Toast message="Button was clicked." isOpen={isToastOpen} onClose={handleCloseToast} />` shows the message. `handleCloseToast` sets the state back to `false`, so that the next click shows it again.
+- The groups in detail: "Buttons" has "Button" and "Disabled" in one button group and "Click for action" in another one below it. "Full width buttons" has "Full width button" and "Disabled full width". "Icons" has the tag, the heart, and the disabled flag twice, as icons alone and below them with the texts "Tag", "Favorite", and "Flag".
+- "Flat buttons" and "Outline buttons" have five buttons each: "Flat" or "Outline", the same with the arrow ("Flat & Icon", "Outline & Icon"), the arrow alone, the disabled key alone, and "Flat disabled" or "Outline disabled".
 
 ## What this demo shows
 
-- Demonstrates button styles, content options, layouts, and states for mobile and desktop forms or pages.
-- **Width and layout** Fluid-width buttons grow with their content, while justified and full-width layouts distribute buttons across the available space.
+- Demonstrates button styles, content options, layouts, and states for mobile and desktop forms or pages, in six groups: "Buttons", "Full width buttons", "Justified buttons", "Icons", "Flat buttons", and "Outline buttons".
+- **Width and layout** Fluid-width buttons grow with their content. Full-width buttons take a row each, and justified buttons ("Tag", "Favorite", "Flag") share the width of one row.
 - **Button content** Buttons can display text, an icon, or a combination of an icon and text.
 - **Styles** Filled, flat, and outlined variants provide different visual treatments.
-- **Icons** Data icons can be added to buttons.
+- **Icons** Icons of the Mobiscroll icon font can be added to buttons: a tag, a heart, a flag, an arrow to the left, and a key.
 - **States** Enabled and disabled states are shown across the different button styles.
+- **Action** A click on "Click for action" shows a toast with the text "Button was clicked". The other buttons do nothing.
 
 ## Best for
 

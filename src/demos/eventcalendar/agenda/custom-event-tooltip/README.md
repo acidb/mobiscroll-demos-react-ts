@@ -23,10 +23,20 @@ so that the library knows where and when to show the tooltip.
 
 ## Implementation instructions
 
-- Use `view: { agenda: { type: 'week' } }`. Define a static inline event array with medical-appointment fields: `title`, `age`, `start`, `end`, `confirmed`, `reason`, `location`, `color`. Use relative dates so appointments always appear around the current day.
-- Set `showEventTooltip: false` to suppress the native browser tooltip. Handle `onEventHoverIn` to open a Mobiscroll `Popup` anchored to `args.domEvent.target.closest('.mbsc-event')`. Popup options: `display: 'anchored'`, `touchUi: false`, `showOverlay: false`, `scrollLock: false`, `width: 350`, `contentPadding: false`. Handle `onEventHoverOut` with a 200 ms delay before closing — cancel the timer on mouseenter into the Popup, reset it on mouseleave.
-- Wire `onEventClick` to the same open logic for touch/mobile support.
-- Tooltip content: colored header with patient name+age and formatted time range; status line with a confirm/cancel toggle button; reason for visit; location; "View patient file" and "Delete appointment" action buttons.
+- Use `view: { agenda: { type: 'week' } }`. Define a static inline event array with medical-appointment fields: `title` (the name of the patient), `age`, `start`, `end`, `confirmed` (true or false), `reason`, `location`, and `color`. Use relative dates, so that appointments always appear around the current day.
+- Set `showEventTooltip: false`, so that the native tooltip of the browser doesn't appear.
+- The tooltip is a popup with `display: 'anchored'`, `touchUi: false`, `showOverlay: false`, `scrollLock: false`, and `contentPadding: false`. Its anchor is the element of the event: `args.domEvent.target.closest('.mbsc-event')`, set in the same step that opens the popup.
+- The texts of the tooltip come from the event: `event.title + ', Age: ' + event.age`, the time as `hh:mm A` for the start and the end, `Confirmed` or `Canceled` by `event.confirmed`, `event.reason`, and `event.location`. The background color of the header is the `color` of the event.
+- Render a `Popup` next to the `Eventcalendar`, with the options above and `width={350}`. Keep `isOpen`, the `anchor`, the event, and the texts in state, and set the `isOpen` state to `false` in `onClose`. Format the times with `formatDate('hh:mm A', new Date(event.start))`.
+- Use the same function for `onEventHoverIn` and `onEventClick`, so that the tooltip also opens on a tap. It clears a waiting close timer and sets it to `null`, fills the state from `args`, and opens the popup.
+- Keep the close timer in a `useRef`. `onEventHoverOut` starts it with 200 ms when none is waiting, and it closes the popup. Put the content of the popup into a `div`: its `onMouseOver` clears the timer and sets it to `null`, and its `onMouseLeave` starts it again. This way the pointer can move from the event into the tooltip.
+- Content of the tooltip: a header with the name and age on the left and the time on the right (`mbsc-pull-right`), then a `div` with the class `mbsc-padding`. In it, one row each for the status, the reason, and the location, with the value in a `span` with the class `mbsc-light`. The status button is in the row of the status. The buttons `View patient file` and `Delete appointment` stand below the rows.
+- The colors of the buttons: `color: 'warning'` for `Cancel appointment` and `color: 'success'` for `Confirm appointment`, both with `variant: 'outline'`; `color: 'secondary'` for `View patient file`; `color: 'danger'` and `variant: 'outline'` for `Delete appointment`. The status and the delete button stand on the right (`mbsc-pull-right`).
+- Each button closes the tooltip and shows a toast: `Appointment confirmed` or `Appointment canceled`, `View file`, `Appointment deleted`.
+- Use `Button`s, and one `Toast` with `isOpen`, `message`, and `onClose`. The status button sets the events state to a new array, in which the appointment has the other `confirmed` value; the delete button leaves the appointment out. Find it by its `id`: the calendar gives one to every event that has none.
+- The CSS of the tooltip: `.mds-tooltip { font-size: 15px; font-weight: 600; }` on the element around the content, `.mds-tooltip-header { padding: 12px 16px; color: #eee; }` on the header, and `.mds-tooltip-label { line-height: 32px; }` on each row, which also has the class `mbsc-margin`.
+- The CSS of the three buttons, which have the class `mds-tooltip-button`: `.mds-tooltip-button.mbsc-button { font-size: 16px; margin: 0; line-height: 32px; padding-top: 0; padding-bottom: 0; }` and `.mds-tooltip-button .mbsc-button-txt { font-size: 14px; padding-left: 0; padding-right: 0; }`. Without it, the buttons are larger in the iOS and Material themes.
+- The calendar fills the height that it gets and scrolls inside it. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page. Without a height, the calendar is as tall as its content, and the page scrolls.
 
 ## What this demo shows
 
@@ -34,18 +44,18 @@ so that the library knows where and when to show the tooltip.
 - **Header navigation** The date range label in the top left opens date navigation. The previous and next arrows and the Today button on the right move between weeks and jump back to the current date.
 - **Agenda list** The area below the header lists events for the selected week. Events in the agenda are grouped by date.
 - **Sticky day headers** As the agenda scrolls vertically, each day stays visible with a sticky date header while its events appear underneath.
-- **Events** Events appear as agenda cards with a colored strip on the left and the event title next to it. Start and end times are stacked on the right side of timed events. All-day events show the all-day label on the right.
-- **Custom event tooltip** Hovering over an event opens a custom tooltip below the hovered event.
-- **Tooltip header** The tooltip header uses the event color and shows the patient name, age, and event start and end time.
-- **Tooltip details** The tooltip body shows `Status`, `Reason for visiting`, and `Location` rows.
-- **Appointment status** The `Status` row shows whether the appointment is confirmed.
-- **Status action** The tooltip shows either a `Confirm appointment` or `Cancel appointment` button based on the current appointment status.
-- **Status feedback** Clicking the status action changes the appointment status, closes the tooltip, and shows a toast message on the agenda.
-- **Reason for visiting** The tooltip includes a short description of why the patient is visiting.
-- **Location** The tooltip shows the appointment location.
-- **Footer actions** The footer includes a gray `View patient file` button and a red `Delete appointment` button.
-- **View patient action** Clicking `View patient file` shows a toast message with the `View file` text.
-- **Delete action** Clicking `Delete appointment` removes the event.
+- **Events** Each event is an agenda card with its color at the left edge: a strip in the iOS and Windows themes, a dot in the Material theme. In the iOS and Material themes, the title stands next to it, and the start and end times are on the right side: stacked in the iOS theme, in one line in the Material theme. In the Windows theme, the times stand before the title.
+- **Custom event tooltip** Hovering over an event, or clicking it, opens a custom tooltip below the event, or above it when there is no room below. It stays open while the pointer is over the event or over the tooltip, and closes 200 milliseconds after the pointer has left both.
+- **Tooltip header** The tooltip header uses the event color and shows the patient name and age, such as `Jude Chester, Age: 69`, and the start and end time of the event, each with two digits for the hours, such as `08:00 AM`.
+- **Tooltip details** The tooltip body shows `Status`, `Reason for visit`, and `Location` rows.
+- **Appointment status** The `Status` row shows `Confirmed` or `Canceled`. Every appointment that is not confirmed is `Canceled`.
+- **Status action** The tooltip shows either an outlined green `Confirm appointment` or an outlined orange `Cancel appointment` button, based on the current appointment status.
+- **Status feedback** Clicking the status action changes the appointment status, closes the tooltip, and shows the toast message `Appointment confirmed` or `Appointment canceled`.
+- **Reason for visit** The tooltip includes a short description of why the patient is visiting, such as `Headaches morning & afternoon`.
+- **Location** The tooltip shows the appointment location, such as `Topmed, Building A, Room 203`.
+- **Footer actions** The footer includes a gray `View patient file` button on the left and an outlined red `Delete appointment` button on the right.
+- **View patient action** Clicking `View patient file` closes the tooltip and shows a toast message with the `View file` text. It opens no file.
+- **Delete action** Clicking `Delete appointment` removes the event, closes the tooltip, and shows the toast message `Appointment deleted`.
 - **Event selection** Clicking an event selects and highlights it.
 
 ## Best for
@@ -54,4 +64,4 @@ so that the library knows where and when to show the tooltip.
 - **Healthcare scheduling** Building agenda views where users need quick access to appointment details without opening a separate page.
 - **Desktop workflows** Presenting a weekly agenda layout with hover states, selection states, and header navigation.
 - **Event detail previews** Displaying structured event information in a custom tooltip anchored to the hovered event.
-- **Inline appointment actions** Letting users confirm, cancel, view, or delete appointments directly from the agenda.
+- **Inline appointment actions** Letting users confirm, cancel, or delete appointments directly from the agenda.
