@@ -177,7 +177,7 @@ const App: FC = () => {
   }, []);
 
   return (
-    <div>
+    <>
       <Eventcalendar
         view={calView}
         data={myEvents}
@@ -190,7 +190,7 @@ const App: FC = () => {
         cssClass="md-switching-timeline-view-cont"
       />
       <Toast message="Can't schedule outside of working hours" isOpen={isToastOpen} onClose={handleCloseToast} />
-    </div>
+    </>
   );
 };
 export default App;

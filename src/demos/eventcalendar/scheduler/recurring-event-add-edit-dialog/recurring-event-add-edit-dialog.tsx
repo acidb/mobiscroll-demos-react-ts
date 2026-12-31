@@ -1004,7 +1004,7 @@ const App: FC = () => {
   }, []);
 
   return (
-    <div>
+    <>
       <Eventcalendar
         ref={calRef}
         view={viewSettings}
@@ -1223,7 +1223,7 @@ const App: FC = () => {
           </RadioGroup>
         </div>
       </Popup>
-    </div>
+    </>
   );
 };
 

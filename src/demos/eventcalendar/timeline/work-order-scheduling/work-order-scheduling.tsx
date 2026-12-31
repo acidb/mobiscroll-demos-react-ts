@@ -277,6 +277,7 @@ const responsivePopup: MbscResponsiveOptions<MbscPopupOptions> = {
 const App: FC = () => {
   const [myEvents, setMyEvents] = useState<MbscCalendarEvent[]>(defaultEvents);
   const [tempEvent, setTempEvent] = useState<MbscCalendarEvent>();
+  const [deletedEvent, setDeletedEvent] = useState<MbscCalendarEvent>();
   const [isPopupOpen, setPopupOpen] = useState<boolean>(false);
   const [isEdit, setEdit] = useState<boolean>(false);
   const [anchor, setAnchor] = useState<HTMLElement>();
@@ -295,11 +296,11 @@ const App: FC = () => {
   const snackbarButton = useMemo(
     () => ({
       action: () => {
-        setMyEvents([...myEvents, tempEvent!]);
+        setMyEvents((prevEvents) => [...prevEvents, deletedEvent!]);
       },
       text: 'Undo',
     }),
-    [myEvents, tempEvent],
+    [deletedEvent],
   );
 
   const checkboxChange = useCallback(
@@ -350,7 +351,7 @@ const App: FC = () => {
   const deleteEvent = useCallback(
     (event: MbscCalendarEvent) => {
       setMyEvents(myEvents.filter((item) => item.id !== event.id));
-      setTempEvent(event);
+      setDeletedEvent(event);
       setSnackbarOpen(true);
     },
     [myEvents],
@@ -504,7 +505,7 @@ const App: FC = () => {
   );
 
   return (
-    <div>
+    <>
       <Eventcalendar
         className="md-work-order-scheduling"
         view={viewSettings}
@@ -596,7 +597,7 @@ const App: FC = () => {
         </div>
       </Popup>
       <Snackbar message="Event deleted" isOpen={isSnackbarOpen} onClose={handleSnackbarClose} button={snackbarButton} />
-    </div>
+    </>
   );
 };
 export default App;

@@ -86,6 +86,7 @@ const responsivePopup: MbscResponsiveOptions<MbscPopupOptions> = {
 const App: FC = () => {
   const [myMeals, setMyMeals] = useState<MbscCalendarEvent[]>([]);
   const [tempMeal, setTempMeal] = useState<MbscCalendarEvent>();
+  const [deletedMeal, setDeletedMeal] = useState<MbscCalendarEvent>();
   const [isPopupOpen, setOpen] = useState<boolean>(false);
   const [isEdit, setEdit] = useState<boolean>(false);
   const [name, setName] = useState<string>('');
@@ -126,7 +127,7 @@ const App: FC = () => {
   const deleteEvent = useCallback(
     (event: MbscCalendarEvent) => {
       setMyMeals(myMeals.filter((item) => item.id !== event.id));
-      setTempMeal(event);
+      setDeletedMeal(event);
       setSnackbarOpen(true);
     },
     [myMeals],
@@ -292,7 +293,7 @@ const App: FC = () => {
   }, []);
 
   return (
-    <div>
+    <>
       <Eventcalendar
         view={viewSettings}
         data={myMeals}
@@ -347,12 +348,12 @@ const App: FC = () => {
         onClose={handleSnackbarClose}
         button={{
           action: () => {
-            setMyMeals((prevEvents) => [...prevEvents, tempMeal!]);
+            setMyMeals((prevEvents) => [...prevEvents, deletedMeal!]);
           },
           text: 'Undo',
         }}
       />
-    </div>
+    </>
   );
 };
 export default App;

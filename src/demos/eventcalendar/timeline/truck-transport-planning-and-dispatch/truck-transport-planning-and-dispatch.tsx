@@ -27,7 +27,7 @@ import {
   SegmentedGroup,
   Select,
   setOptions,
-  Toast,
+  Toast /* localeImport */,
 } from '@mobiscroll/react';
 import { ChangeEvent, MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { dyndatetime } from '../../../../dyndatetime';
@@ -1293,7 +1293,7 @@ function App() {
     (days: number, startDate?: Date) => {
       const target = startDate || todayRef.current;
       currentViewStartRef.current = target;
-      currentViewEndRef.current = new Date(target.getTime() + days * 24 * 60 * 60 * 1000);
+      currentViewEndRef.current = getRangeEnd(target, days + 1);
       setRefDate(target);
       setCalView(buildViewConfig(days));
       const fResources = computeFilteredResources();
@@ -1336,7 +1336,6 @@ function App() {
       const now = new Date();
       nowRef.current = now;
       const minTime = new Date(now.getTime() + 2 * 60 * 60 * 1000);
-      const sevenDaysFromNow = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
       const invalidIds: (number | string)[] = [];
       const validIds: number[] = [];
       const windowStart = new Date(event.pickup![0] as string);
@@ -1367,19 +1366,19 @@ function App() {
         }
       }
       myInvalidsRef.current = [
-        { start: todayRef.current, end: windowStart < minTime ? minTime : windowStart, cssClass: 'mds-dispatch-disabled-row' },
+        { start: currentViewStartRef.current, end: windowStart < minTime ? minTime : windowStart, cssClass: 'mds-dispatch-disabled-row' },
         {
           start: windowStart < minTime ? minTime : windowStart,
           end: windowEnd,
           resource: invalidIds,
           cssClass: 'mds-dispatch-disabled-row',
         },
-        { start: windowEnd, end: sevenDaysFromNow, cssClass: 'mds-dispatch-disabled-row' },
+        { start: windowEnd, end: currentViewEndRef.current, cssClass: 'mds-dispatch-disabled-row' },
       ];
       setCalendarInvalid([...myInvalidsRef.current, ...maintenanceInvalids]);
       return validIds.length > 0 ? validIds[0] : null;
     },
-    [maintenanceInvalids, nowRef, todayRef, calendarRef, myInvalidsRef],
+    [maintenanceInvalids, nowRef, currentViewStartRef, currentViewEndRef, calendarRef, myInvalidsRef],
   );
 
   const resetEventCreationFlags = useCallback(() => {

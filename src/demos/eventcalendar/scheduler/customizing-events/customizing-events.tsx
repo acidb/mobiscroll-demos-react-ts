@@ -198,7 +198,7 @@ const App: FC = () => {
   }, []);
 
   return (
-    <div>
+    <>
       <Eventcalendar
         // drag
         renderSchedulerEvent={customScheduleEvent}
@@ -207,7 +207,7 @@ const App: FC = () => {
         data={myEvents}
       />
       <Toast message="Edit clicked" isOpen={isToastOpen} onClose={handleCloseToast} />
-    </div>
+    </>
   );
 };
 export default App;

@@ -64,7 +64,7 @@ const App: FC = () => {
   }, []);
 
   return (
-    <div>
+    <>
       <Eventcalendar
         data={myEvents}
         view={myView}
@@ -77,7 +77,7 @@ const App: FC = () => {
         onEventUpdateFailed={handleEventUpdateFailed}
       />
       <Toast message={toastText} isOpen={isToastOpen} onClose={handleToastClose} />
-    </div>
+    </>
   );
 };
 export default App;

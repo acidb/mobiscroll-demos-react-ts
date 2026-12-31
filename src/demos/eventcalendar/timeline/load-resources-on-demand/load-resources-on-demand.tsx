@@ -95,17 +95,17 @@ const App: FC = () => {
         {
           id: 51,
           color: '#af0000',
-          name: 'Resource 12',
+          name: 'Resource 14',
         },
         {
           id: 52,
           color: '#446f1c',
-          name: 'Resource 13',
+          name: 'Resource 15',
         },
         {
           id: 53,
           color: '#1dab2f',
-          name: 'Resource 14',
+          name: 'Resource 16',
         },
       ],
     },
@@ -158,25 +158,25 @@ const App: FC = () => {
     },
   ]);
 
-  const loadChildResources = useCallback(
-    (args: MbscResourceExpandEvent) => {
-      const resource = args.resourceObj!;
+  const loadChildResources = useCallback((args: MbscResourceExpandEvent) => {
+    const resource = args.resourceObj!;
 
-      if (!resource!.loaded) {
-        getJson('https://node.mobiscroll.com/trial/load-resources/?res=' + args.resource, (data) => {
-          const newEvents = [...myEvents, ...data.events];
+    if (!resource!.loaded) {
+      getJson('https://node.mobiscroll.com/trial/load-resources/?res=' + args.resource, (data) => {
+        // The group was opened again while it was loading
+        if (resource!.loaded) {
+          return;
+        }
 
-          resource!.children = data.resources;
-          resource!.loaded = true;
+        resource!.children = data.resources;
+        resource!.loaded = true;
 
-          setEvents(newEvents);
-          setResources([...myResources]);
-          setToastOpen(true);
-        });
-      }
-    },
-    [myEvents, myResources],
-  );
+        setEvents((events) => [...events, ...data.events]);
+        setResources((resources) => [...resources]);
+        setToastOpen(true);
+      });
+    }
+  }, []);
 
   const handleCloseToast = useCallback(() => {
     setToastOpen(false);

@@ -50,7 +50,7 @@ const App: FC = () => {
         const length = getRandomInt(2, 5);
         const resource = getRandomInt(1, resourceNr + 1);
         const month = getRandomInt(0, 12);
-        const color = getRandomInt(0, 6);
+        const color = getRandomInt(0, myEventColors.length);
         newEvents.push({
           color: myEventColors[color],
           end: new Date(year, month, day + length),

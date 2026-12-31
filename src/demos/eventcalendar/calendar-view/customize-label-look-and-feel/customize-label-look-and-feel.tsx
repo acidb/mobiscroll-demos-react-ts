@@ -62,7 +62,7 @@ const App: FC = () => {
   }, []);
 
   return (
-    <div>
+    <>
       <Eventcalendar
         // drag
         renderCalendarEvent={customLabel}
@@ -71,7 +71,7 @@ const App: FC = () => {
         onEventClick={onEventClick}
       />
       <Toast message={toastText} isOpen={isToastOpen} onClose={handleToastClose} />
-    </div>
+    </>
   );
 };
 export default App;

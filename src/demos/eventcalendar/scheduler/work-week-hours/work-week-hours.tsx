@@ -74,7 +74,7 @@ const App: FC = () => {
   }, []);
 
   return (
-    <div>
+    <>
       <Eventcalendar
         dragToCreate={true}
         dragToMove={true}
@@ -85,7 +85,7 @@ const App: FC = () => {
         onEventUpdateFailed={handleEventUpdateFailed}
       />
       <Toast message={toastText} isOpen={isToastOpen} onClose={handleCloseToast} />
-    </div>
+    </>
   );
 };
 export default App;

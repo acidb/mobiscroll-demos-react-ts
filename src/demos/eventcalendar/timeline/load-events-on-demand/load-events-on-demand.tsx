@@ -7,7 +7,7 @@ import {
   setOptions,
   Toast /* localeImport */,
 } from '@mobiscroll/react';
-import { FC, useCallback, useMemo, useState } from 'react';
+import { FC, useCallback, useMemo, useRef, useState } from 'react';
 
 setOptions({
   // localeJs,
@@ -17,6 +17,7 @@ setOptions({
 const App: FC = () => {
   const [myEvents, setEvents] = useState<MbscCalendarEvent[]>([]);
   const [isToastOpen, setToastOpen] = useState<boolean>(false);
+  const lastRequest = useRef(0);
   const myResources = [
     {
       id: 1,
@@ -46,6 +47,7 @@ const App: FC = () => {
   ];
 
   const handlePageLoading = useCallback((args: MbscPageLoadingEvent) => {
+    const request = ++lastRequest.current;
     const year = args.firstDay.getFullYear();
     const month = args.firstDay.getMonth();
     const day = args.firstDay.getDate();
@@ -53,13 +55,20 @@ const App: FC = () => {
     getJson(
       'https://node.mobiscroll.com/trial/weeklyevents/?year=' + year + '&month=' + month + '&day=' + day,
       (data: MbscCalendarEvent[]) => {
+        // Skip outdated answers: only the last request counts
+        if (request !== lastRequest.current) {
+          return;
+        }
+
         const newEvents = [];
 
         for (const d of data) {
           newEvents.push({
             start: d.start,
             end: d.end,
+            allDay: d.allDay,
             title: d.title,
+            color: d.color,
             resource: d.resource,
           });
         }

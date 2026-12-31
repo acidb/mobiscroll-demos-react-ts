@@ -7,7 +7,7 @@ import {
   setOptions,
   Toast /* localeImport */,
 } from '@mobiscroll/react';
-import { FC, useCallback, useMemo, useState } from 'react';
+import { FC, useCallback, useMemo, useRef, useState } from 'react';
 
 setOptions({
   // themeJs,
@@ -17,6 +17,7 @@ setOptions({
 const App: FC = () => {
   const [events, setEvents] = useState<MbscCalendarEvent[]>([]);
   const [isToastOpen, setToastOpen] = useState<boolean>(false);
+  const lastRequest = useRef(0);
 
   const myView = useMemo<MbscEventcalendarView>(
     () => ({
@@ -30,6 +31,7 @@ const App: FC = () => {
   }, []);
 
   const handlePageLoading = useCallback((args: MbscPageLoadingEvent) => {
+    const request = ++lastRequest.current;
     const year = args.firstDay.getFullYear();
     const month = args.firstDay.getMonth();
     const day = args.firstDay.getDate();
@@ -37,6 +39,11 @@ const App: FC = () => {
     getJson(
       'https://node.mobiscroll.com/trial/weeklyevents/?year=' + year + '&month=' + month + '&day=' + day,
       (data: MbscCalendarEvent[]) => {
+        // Skip outdated answers: only the last request counts
+        if (request !== lastRequest.current) {
+          return;
+        }
+
         const newEvents = [];
 
         for (const value of data) {
@@ -56,7 +63,7 @@ const App: FC = () => {
   }, []);
 
   return (
-    <div>
+    <>
       <Eventcalendar
         // drag
         data={events}
@@ -64,7 +71,7 @@ const App: FC = () => {
         onPageLoading={handlePageLoading}
       />
       <Toast message="New events loaded" isOpen={isToastOpen} onClose={handleCloseToast} />
-    </div>
+    </>
   );
 };
 export default App;

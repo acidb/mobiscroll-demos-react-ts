@@ -210,7 +210,7 @@ const App: FC = () => {
   );
 
   return (
-    <div>
+    <>
       <Eventcalendar
         data={myEvents}
         resources={myResources}
@@ -247,7 +247,7 @@ const App: FC = () => {
           </SegmentedGroup>
         </div>
       </Popup>
-    </div>
+    </>
   );
 };
 export default App;

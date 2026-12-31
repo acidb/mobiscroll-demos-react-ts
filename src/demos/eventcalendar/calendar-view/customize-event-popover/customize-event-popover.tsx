@@ -98,7 +98,7 @@ const App: FC = () => {
   }, []);
 
   return (
-    <div>
+    <>
       <Eventcalendar
         // drag
         renderPopoverEventContent={customEventContent}
@@ -106,7 +106,7 @@ const App: FC = () => {
         view={myView}
       />
       <Toast message={toastText} isOpen={isToastOpen} onClose={handleToastClose} />
-    </div>
+    </>
   );
 };
 export default App;
