@@ -9,7 +9,7 @@ import {
   setOptions,
   Toast /* localeImport */,
 } from '@mobiscroll/react';
-import { FC, useCallback, useMemo, useRef, useState } from 'react';
+import { FC, useCallback, useMemo, useState } from 'react';
 
 setOptions({
   // localeJs,
@@ -19,7 +19,6 @@ setOptions({
 const App: FC = () => {
   const [myEvents, setEvents] = useState<MbscCalendarEvent[]>([]);
   const [isToastOpen, setToastOpen] = useState(false);
-  const lastRequest = useRef(0);
   const handleToastClose = useCallback(() => {
     setToastOpen(false);
   }, []);
@@ -66,16 +65,10 @@ const App: FC = () => {
   );
 
   const handleVirtualLoading = useCallback((args: MbscVirtualLoadEvent) => {
-    const request = ++lastRequest.current;
     const start = formatDate('YYYY-MM-DD', args.viewStart);
     const end = formatDate('YYYY-MM-DD', args.viewEnd);
 
     getJson('https://node.mobiscroll.com/trial/load-data-scroll/?start=' + start + '&end=' + end, (data) => {
-      // Skip outdated answers: only the last request counts
-      if (request !== lastRequest.current) {
-        return;
-      }
-
       setEvents(data.events);
       setToastOpen(true);
     });

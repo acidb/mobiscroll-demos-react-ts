@@ -30,8 +30,6 @@ const App: FC = () => {
   const [selectedEvent, setSelectedEvent] = useState<MbscCalendarEvent[]>([]);
 
   const calInst = useRef<Eventcalendar | null>(null);
-  const lastRequest = useRef(0);
-  const lastSearch = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const calView = useMemo<MbscEventcalendarView>(() => ({ calendar: { labels: true } }), []);
@@ -39,17 +37,11 @@ const App: FC = () => {
 
   const handleInputChange = useCallback((ev: ChangeEvent<HTMLInputElement>) => {
     const searchText = ev.target.value;
-    const search = ++lastSearch.current;
 
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       if (searchText.length > 0) {
         getJson('https://node.mobiscroll.com/trial/searchevents/?text=' + searchText, (data: MbscCalendarEvent[]) => {
-          // Skip outdated results: only the last search counts
-          if (search !== lastSearch.current) {
-            return;
-          }
-
           setListEvents(data);
           setPopupOpen(true);
         });
@@ -66,17 +58,11 @@ const App: FC = () => {
   }, []);
 
   const handlePageLoading = useCallback((args: MbscPageLoadingEvent) => {
-    const request = ++lastRequest.current;
     const start = formatDate('YYYY-MM-DD', args.viewStart!);
     const end = formatDate('YYYY-MM-DD', args.viewEnd!);
 
     setTimeout(() => {
       getJson('https://node.mobiscroll.com/trial/searchevents/?start=' + start + '&end=' + end, (data: MbscCalendarEvent[]) => {
-        // Skip outdated answers: only the last request counts
-        if (request !== lastRequest.current) {
-          return;
-        }
-
         setCalEvents(data);
       });
     });
