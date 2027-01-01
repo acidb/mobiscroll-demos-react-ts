@@ -140,7 +140,7 @@ const App: FC = () => {
               My Calendars
             </Button>
           ) : (
-            <Button onClick={signIn}>Sync my outlook calendars</Button>
+            <Button onClick={signIn}>Sync my Outlook calendars</Button>
           )}
           <Button onClick={navigate}>Today</Button>
         </div>
