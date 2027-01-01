@@ -6,9 +6,9 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 For creating complex dashboards like for managing jet bookings sometimes two separate timeline instances are necessary.
 
-Sticking two instances together with synchronized horizontal scrolling allows for a setup where the top timeline is a list of bookings with one flight per rows and the bottom timeline holds available aircrafts.
+Sticking two instances together with synchronized horizontal scrolling allows for a setup where the top timeline is a list of bookings with one passenger per row and the bottom timeline holds the available aircraft.
 
-Only moving events from the top timeline is allowed and events are fixed in time, meaning the start and end cannot be changed. Things like `eventOverlap` is set to `false` to avoid overlapping events.
+Events can be dragged from the top timeline to the bottom one (`externalDrag`, `externalDrop`) and then between aircraft (`dragToMove`), but they are fixed in time (`dragInTime: false`), meaning the start and end cannot be changed. Things like `eventOverlap` is set to `false` to avoid overlapping events.
 
 ## Implementation instructions
 

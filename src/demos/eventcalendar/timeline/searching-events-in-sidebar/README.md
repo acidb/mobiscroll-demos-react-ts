@@ -22,12 +22,10 @@ Alternatively, search can be implemented in the header using a similar search bo
 - Define 6 generic resources (Resource 1–6) with `id`, `name`, and `color`, and pass the same array as `resources` to both calendars.
 - **Page-level data loading**: handle `onPageLoading` on the main timeline. Format `args.viewStart` and `args.viewEnd` as `'YYYY-MM-DD'` with `formatDate`, then load the events of this range as JSON from `https://node.mobiscroll.com/trial/searchevents-timeline/?start=<start>&end=<end>`.
 - Call `getJson(url, callback)` in a `setTimeout` without a delay, so that the request starts after the calendar has rendered. Set the state that is passed as `data` in the callback.
-- Use only the answer to the last request: count the requests, and skip an answer when a newer request was sent since then, so that no older events replace the newer ones.
 - The search input at the top of the sidebar has the `material-search` icon, the outline style, the placeholder "Search events", and `autocomplete` turned off.
 - It is an `Input` with `startIcon="material-search"`, `inputStyle="outline"` and `autoComplete="off"`.
 - **Debounced search**: on each input change, clear the pending timeout and start a new one of 200ms. When it fires and the text is not empty, load the matching events as JSON from `https://node.mobiscroll.com/trial/searchevents-timeline/?text=<searchText>`, pass them to the results, and show the results. When the text is empty, hide the results without a request.
 - Handle `onChange` of the input, and keep the timer in a ref. Load with `getJson(url, callback)`. In the callback, set the `data` of the results and a flag in state. Render the results only while the flag is `true`.
-- Skip the answer to a search when the text was changed since that search was started: count the changes of the text. Otherwise older results can replace the newer ones, or show again after the text was emptied.
 - **Navigating on result click**: handle `onEventClick` on the results. Call `navigateToEvent(args.event)` on the instance of the main timeline to jump to the date of the event, and set the event as the selection to highlight it.
 - Get the instance with a ref: `calInst.current.navigateToEvent(args.event)`. Set the state that is passed as `selectedEvents` to `[args.event]`.
 

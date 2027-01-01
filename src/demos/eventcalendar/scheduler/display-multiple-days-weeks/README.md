@@ -13,7 +13,7 @@ A couple of examples:
 - **Rolling two weeks** - use `type: 'day'` and `size: 14`
 - **Rolling ten days** - use `type: 'day'` and `size: 10`
 - **Two weeks (starting with Sun/Mon)** - use `type: 'week'` and `size: 2`
-- **Quarter view, starting from January** - use `type: 'month'` and `size: 3` with `refDate: '2021-01-01'`
+- **Quarter view, in calendar quarters** - use `type: 'month'` and `size: 3` with `refDate: '2021-01-01'`
 - **Rolling three months** - use `type: 'month'` and `size: 3`
 - **Year view** - use `type: 'month'` and `size: 12` with `refDate: '2021-01-01'`
 

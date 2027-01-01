@@ -15,7 +15,7 @@ Use the responsive option to configure the picker and change the options based o
 - `xlarge` - min-width: 1200px
 - use `custom` for setting a custom `breakpoint`
 
-It is a good idea to change the `display` or `controls` option to tailor the UX. This way you can have a **single month calendar on mobile** and a **two month view on bigger screens** with the `pages` option.
+It is a good idea to change the `display` or `controls` option to tailor the UX. This way you can have a **bottom positioned calendar on mobile** and a **popover anchored to the input on bigger screens**. With the `pages` option you can also show two months there.
 
 ## Implementation instructions
 

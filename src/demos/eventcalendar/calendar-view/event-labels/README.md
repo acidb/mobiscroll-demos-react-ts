@@ -6,7 +6,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 Events can be displayed in a couple of different ways. Most of the time showing the event data inside and across the calendar cells is the way to go. When configuring the `calendar` object, you can set `labels: true`. All of this happens under the `view` option.
 
-The number of visible labels are determined by the available space and the ones that don't fit will be shown in a popover. To save vertical space you can [show all events in a popover](https://demo.mobiscroll.com/react/eventcalendar/event-popover#).
+The number of visible labels is determined by the available space. When they don't all fit, a label such as `2 more` opens a popover with all the events of the day. To save vertical space you can [show all events in a popover](https://demo.mobiscroll.com/react/eventcalendar/event-popover#).
 
 - **Rather show events in a pop-over?** [Take a look at the next example &#8594;](https://demo.mobiscroll.com/react/eventcalendar/event-popover#)
 

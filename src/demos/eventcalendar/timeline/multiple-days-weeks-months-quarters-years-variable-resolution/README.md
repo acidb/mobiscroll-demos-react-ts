@@ -11,17 +11,17 @@ Use the `resolutionHorizontal` property of the configuration object to set the h
 In case of hourly resolution, the columns can be split to minutes (1, 5, 15, 20, 30) or merged into multiple hours (2, 3, 4, 6, 8, 12) using the
 `timeCellStep` and `timeLabelStep` properties.
 
-Use the `resolutionVertical` property of the configuration object to set the vertical unit of a timeline rows, it can be
-`'day'` or `'none'`.
+Use the `resolutionVertical` property of the configuration object to set the vertical unit of the timeline rows. It can be
+`'day'`, by default it is not set.
 If set to `'day'`, the days will be rendered on the vertical axis, while the hours of the day will be displayed on the horizontal axis.
 
 Use the `hideEmptyRows` property to control the visibility of empty rows. If `hideEmptyRows` is set to `true`,
-rows without any events will not be displayed. This has no effect on parent resources — they will remain visible unless
-`resolutionVertical` is set to `'day'`, in which case an entire day will be hidden if all resources are empty.
+rows without any events will not be displayed. A parent resource is hidden only when it and all of its children are empty. When
+`resolutionVertical` is set to `'day'`, an entire day will be hidden if all resources are empty.
 
 Use the `hideInvalidRows` property to control the visibility of invalid rows. If `hideInvalidRows` is set to `true`,
 rows that are fully invalid - consists of periods defined as `allDay: true`, date (`MbscDateType`), or time ranges that span a full day or multiple days - will be hidden.
-This has no effect on parent resources — they will remain visible unless `resolutionVertical` is set to `'day'`, in which case an entire day will be hidden if all resources are fully invalid.
+A parent resource is hidden only when it and all of its children are hidden. When `resolutionVertical` is set to `'day'`, an entire day will be hidden if all resources are fully invalid.
 
 The reference date, controlled through the `refDate` option,
 is today by default, but it can be set to any date, like the first day of the month, or the first day of the year.

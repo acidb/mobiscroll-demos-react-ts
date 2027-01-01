@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-Use the [timeline summary mode/event listing](https://demo.mobiscroll.com/react/timeline/event-listing#) to create a weekly meal planner. Meal types are represented as resources with a [custom template](https://demo.mobiscroll.com/react/scheduler/custom-resource-header-template#). Events are the actual meals with custom properties, like calories or notes.
+Use the timeline with `eventDisplay: 'fill'` in its `view` option to create a weekly meal planner. Meal types are represented as resources with a [custom template](https://demo.mobiscroll.com/react/scheduler/custom-resource-header-template#). Events are the actual meals with custom properties, like calories or notes.
 
 The add/edit form shows up in a custom popover that opens on double click for meal creation and on click for editing.
 

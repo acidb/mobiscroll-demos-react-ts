@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-This example demonstrates how can the Timeline navigated externally. Here we have a two-pane layout with a Datepicker on the left and a Timeline on the right. Changing date on the Datepicker will trigger the date change on the Timeline.
+This example demonstrates how the Timeline can be navigated externally. Here we have a two-pane layout with a Datepicker on the left and a Timeline on the right. Changing the date on the Datepicker will trigger the date change on the Timeline.
 
 The Datepicker updates the `selectedDate` option of the Timeline in its `onChange` event, while the Timeline updates the datepicker value from its `onSelectedDateChange` event.
 

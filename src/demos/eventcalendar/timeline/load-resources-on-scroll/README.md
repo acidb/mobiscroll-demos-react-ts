@@ -27,7 +27,6 @@ This dramatically improves performance in case of a large event and resource cou
 - `rstart` / `rend` — `args.resourceStart` and `args.resourceEnd`, the ids of the resources where the virtual view starts and ends. The virtual view is the part that is rendered: what is visible, and a little around it.
 - `load` — tells the server after which resource to continue: `args.resourceEnd` when new resources are needed, `0` otherwise. The server then returns the next 20 resources.
 - Fetch it as JSON with `getJson(url, callback)`. If `data.resources` is present, set the resources state to `[...resources, ...data.resources]`. In both cases set the events state to `data.events`. Pass the two states to the `data` and `resources` options. The handler reads the current resources: with `useCallback`, put them into the dependencies.
-- Use only the answer to the last request: count the requests, and skip an answer when a newer request was sent since then, so that no rows are added twice and no older events replace the newer ones.
 - The toast is the `Toast` component with `message`, `duration` and `isOpen`. Set the state behind `isOpen` to `true` to show it, and back to `false` in `onClose`, or the next load shows no toast.
 - The calendar needs a height. Without it the calendar grows to its full height and never scrolls down inside, so scrolling down loads nothing new.
 - Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.

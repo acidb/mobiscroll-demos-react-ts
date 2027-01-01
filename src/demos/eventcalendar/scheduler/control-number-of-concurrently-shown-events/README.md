@@ -12,7 +12,7 @@ property of the `view.scheduler` option.
 
 Alternatively `maxEventStack: 'auto'` can also be set, in this case the value will be determined automatically,
 based on the available horizontal space.
-It's poosible to also set a minimum event width, using the `minEvenWidth` property of the `view.scheduler` option.
+It's possible to also set a minimum event width, using the `minEventWidth` property of the `view.scheduler` option.
 If not specified, it defaults to 50px;
 
 ## Implementation instructions

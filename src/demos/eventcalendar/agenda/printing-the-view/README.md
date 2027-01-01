@@ -6,7 +6,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 The agenda includes print optimized styling through the print add-on. This needs to be added to the download package or installed separately from a dedicated NPM package.
 
-Print styling is applied when print is called on a page that contains the agenda. In addition to that, you can call the `print` method on the instance which grabs only the markup of the agenda places it onto a temporary page and calls the browsers printing function. This is especially useful when you want to add a button to only print the agenda rather than the whole page.
+Print styling is applied when someone prints the page that contains the agenda. In addition to that, you can call the `print` method on the instance which grabs only the markup of the agenda, places it onto a temporary page, and calls the browser's printing function. This is especially useful when you want to add a button to only print the agenda rather than the whole page.
 
 Besides printing, PDF export is possible through the print dialog of the browser.
 

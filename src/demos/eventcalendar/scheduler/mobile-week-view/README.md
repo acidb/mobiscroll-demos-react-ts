@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-A full week can be rendered on small screens if needed. The header with the days of the week fixed at the top while the schedule is scrollable.
+A full week can be rendered on small screens if needed. The header with the days of the week is fixed at the top while the schedule is scrollable.
 
 With the [swipe](https://mobiscroll.com/docs/react/eventcalendar/scheduler#view-scheduler-swipe) property of the scheduler view set to `true`, the schedule can be swiped left or right on touch devices to go to the previous or next week. The adjacent weeks are displayed with their events during the swipe.
 

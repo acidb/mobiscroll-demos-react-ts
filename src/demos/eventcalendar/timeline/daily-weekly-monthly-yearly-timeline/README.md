@@ -10,7 +10,7 @@ For certain views you can customize the visible days along with the scale of the
 
 - **Specify the first and last visible weekdays** - Use the `startDay` and `endDay` properties
 - **Set the visible time range** - Use the `startTime` and `endTime` properties
-- **Shift the visible time window** - Use the `startTime` and `endTime` properties to include ranges that extend into the previous or next day
+- **Shift the visible time window** - In the day view, use the `startTime` and `endTime` properties with a day offset (eg. `'20:00-1'` and `'06:00+1'`) to include ranges that extend into the previous or next day
 - **Control the granularity of the timeline** - Use the `timeCellStep` and `timeLabelStep` properties
 - **Week numbers** - Controlled through the `weekNumbers` property
 - **Real time positioning or event listing** - Set `eventDisplay: 'fill'` if you want to list the events on a daily basis rather than have them positioned with minute precision

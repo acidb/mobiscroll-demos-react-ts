@@ -6,8 +6,8 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 The events listed in the popover can be customized in two ways:
 
-- **Full event customization** *(like in this example)* - The calendar handles the rendering of events in the correct order. Styling the content, colors and everything else is your responsibility.
-- **Content customization** - The calendar prints the `start` and `end` times, `allDay` and sets the appropriate `color`. Content like title and other fields can be shown.
+- **Full event customization** - The calendar handles the rendering of events in the correct order. Styling the content, colors and everything else is your responsibility.
+- **Content customization** *(like in this example)* - The calendar prints the `start` and `end` times, `allDay` and sets the appropriate `color`. Content like title and other fields can be shown.
 
 You can provide styling to the `title` field and any other custom fields like `description`, `location`, `participants` ...
 

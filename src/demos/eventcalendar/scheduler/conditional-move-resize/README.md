@@ -10,7 +10,7 @@ The drag & drop interactions can be fine-tuned depending on the requirements and
 - **Events can be fixed in time (cannot be moved)** - by setting `dragInTime` option to `false` the events cannot be moved in time. Take in consideration that `dragToMove` must be set to `true`
 - **Events can be fixed to resource (cannot be moved to another resource)** - by setting `dragBetweenResources` option to `false` the events cannot be moved between resources. Take in consideration that `dragToMove` must be set to `true`
 
-To control this on a `resource` an event basis, use [the appropriate properties](https://demo.mobiscroll.com/react/scheduler/event-data-structure#) which have precedence over global calendar options.
+To control this on a `resource` or an event basis, allow the interaction on the calendar and set [the appropriate property](https://demo.mobiscroll.com/react/scheduler/event-data-structure#) of the resource or the event to `false`.
 
 ## Implementation instructions
 

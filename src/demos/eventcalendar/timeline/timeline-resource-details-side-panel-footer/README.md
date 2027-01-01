@@ -12,7 +12,7 @@ renderSidebarHeader,
 `renderSidebarFooter`
 functions.
 
-The occupancy percentages that can be seen for each day are set through the `renderDayFooter` in a similar way to the [day header templates](https://demo.mobiscroll.com/react/scheduler/custom-resource-header-template#).
+The occupancy percentages that can be seen for each day are set through the `renderDayFooter` in a similar way to the [day header templates](https://demo.mobiscroll.com/react/scheduler/date-header-template#).
 
 The headers are equipped with sorting functionality, allowing data to be sorted on click.
 Event listeners are attached to the resource, day, and sidebar headers, making them clickable.

@@ -10,7 +10,7 @@ or from within the calendar header itself and you can get as sophisticated as yo
 
 In this example trucks are listed as resources along with the scheduled tours as events. The sort popup that can be invoked from the header through templating allows you to perform calculations based on truck parameters and tour events. Once the calculation options are selected, the resulting metrics are displayed in the resources column, dynamically updating to reflect the results using the `renderResource` templating option.
 
-Since the tours affect the resource order, on new event creation or reassignment a
+Since the tours affect the resource order, when an event is created, deleted, resized or reassigned, a
 [snackbar](https://demo.mobiscroll.com/react/forms/notifications#)
 is shown with a 3 second timer and a "Sort now" button for an instant order update.
 

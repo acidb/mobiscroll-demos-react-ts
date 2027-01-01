@@ -8,7 +8,7 @@ With the combination of the [timeline summary mode/event listing](https://demo.m
 
 The example features templating, dynamic occupancy count (how many employees are working on a specific shift), dynamically turning shifts on/off, switching between week and day view and much more. The [header features custom components](https://demo.mobiscroll.com/react/scheduler/customizing-header#) for filtering the view.
 
-Try signing somone up for work by double clicking on an empty shift position.
+Try signing someone up for work by double clicking on an empty shift position.
 
 ## Implementation instructions
 

@@ -48,7 +48,7 @@ You can change the `timeFormat` or rely on the formats coming from the [locale s
 
 ## Best for
 
-- **Appointment and booking forms** Let users choose a single appointment, reservation, or service time from a wheel-style list or time grid.
+- **Appointment and booking forms** Let users choose a single appointment, reservation, or service time from a wheel-style list.
 - **Localized time entry** Support interfaces that need either 12-hour time with AM/PM or 24-hour time.
 - **Precise time selection** Include seconds when users need to record or configure a time more precisely than hours and minutes.
-- **Configurable scheduling workflows** Offer different time selection layouts and formats while keeping the interaction focused on a single time value.
+- **Configurable scheduling workflows** Offer different formats while keeping the interaction focused on a single time value.

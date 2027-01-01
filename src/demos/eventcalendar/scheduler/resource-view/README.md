@@ -11,8 +11,8 @@ The scheduler can handle multiple resources inside a single instance. Pass the r
 - `color` - The color controls the default event color of the resource. Event colors can be specified on top of this. If the color is omitted the underlying events will inherit the default calendar color
 - `eventCreation` - This controls if events can be created or dropped onto this resource
 
-The `resources`
-in which the resources appear follows the order of the array passed to the component.
+The order
+in which the resources appear follows the order of the array passed to the `resources` option.
 
 Events can be [shared](https://demo.mobiscroll.com/react/scheduler/shared-events-across-resources#) between resources and it is possible to move events between resources. The move is handled automatically however you can block it if moving an event from one resource to the other is prohibited. Learn about [lifecycle event hooks](https://demo.mobiscroll.com/react/scheduler/event-hooks#).
 

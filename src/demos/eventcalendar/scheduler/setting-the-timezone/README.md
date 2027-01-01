@@ -8,7 +8,7 @@ The event calendar works with local times by default, but ships with support for
 
 There are two angles regarding timezones:
 
-- `dataTimezone` - the timezone in which the calendar reads and returns the date-times. If it is not set, it is the same as the `displayTimezone`.
+- `dataTimezone` - the timezone in which the calendar reads the date-times, and in which it gives back the events that users create or change. If it is not set, it is the same as the `displayTimezone`.
 
 It can be set globally on the calendar using the `dataTimezone` option, or
 specifically for the event using the `timezone` property of the [event data](https://demo.mobiscroll.com/react/scheduler/event-data-structure#).

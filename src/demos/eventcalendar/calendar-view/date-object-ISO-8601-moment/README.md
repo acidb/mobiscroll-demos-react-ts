@@ -6,7 +6,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 Understanding how to work with dates inside the event calendar is essential.
 You can pass dates to `data`, `marked`, `colors` and `labels` in three different formats.
-The event calendar can work with **Javascript date objects, ISO strings** and **Moment.js objects**.
+The event calendar can work with **JavaScript date objects, ISO strings** and **Moment.js objects**.
 
 ## Implementation instructions
 

@@ -13,7 +13,7 @@ While the height of the rows are the same for all resources, these can be
 [customized with CSS](https://demo.mobiscroll.com/react/timeline/setting-row-height#), the same way as seen in this example.
 
 The hierarchy can be of multiple levels. Event creation, drag & drop is enabled for parent and child resources alike, that can be turned off through the
-`eventCreation` property of the `resource` object.
+`eventCreation` property of the `resource` object. In this demo it is turned off for the groups.
 
 The width of the resource column adjusts dynamically as resources are expanded or collapsed to fit their content.
 The default increment step can be modified with a CSS rule, without affecting the algorithm's behavior:

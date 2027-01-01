@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-Use the `bufferBefore` and `bufferAfter` to add buffer times that will be rendered before and after the event.
+Use the `bufferBefore` and `bufferAfter` properties of the events to add buffer times that will be rendered before and after them.
 
 These areas can help you visualize delays or added minutes for tasks. Here are some examples:
 - Travel time for meetings, appointments, work orders

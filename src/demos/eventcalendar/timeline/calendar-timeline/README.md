@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-Get an overview across all resources over a full month. Easily zoom in by controlling the `timeCellSteps` and `timeLabelSteps` as seen in [this example](https://demo.mobiscroll.com/react/timeline/daily-weekly-monthly-yearly-timeline#). By default the `timeline: { type: 'month' }` as configured under the view option renders with daily horizontal resolution.
+Get an overview across all resources over a full month. Easily zoom in by controlling the `timeCellStep` and `timeLabelStep` as seen in [this example](https://demo.mobiscroll.com/react/timeline/daily-weekly-monthly-yearly-timeline#). By default the `timeline: { type: 'month' }` as configured under the view option renders with daily horizontal resolution.
 
 ## Implementation instructions
 

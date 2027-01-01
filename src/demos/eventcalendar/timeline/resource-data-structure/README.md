@@ -4,10 +4,10 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-The resource data structure for the scheduler is straightforward with a couple of base properties that the component understands and uses to render the UI. Besides the base properties you can add any custom property, like title, job ...
+The resource data structure for the timeline is straightforward with a couple of base properties that the component understands and uses to render the UI. Besides the base properties you can add any custom property, like title, job ...
 
 - `id` - This is an id that can be referenced in the event `data`
-- `name` - The name of the resource that will be printed at the top of the respective column
+- `name` - The name of the resource, printed at the start of its row
 - `color` - The color controls the default event color of the resource. Event colors can be specified on top of this. If the color is omitted the underlying events will inherit the default calendar color
 - `eventCreation` - This controls if events can be created or dropped onto this resource
 - `children` - Array of resource objects which will render as a child of the specified resource

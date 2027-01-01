@@ -10,7 +10,7 @@ The following example demonstrates how to implement role-based permissions in a 
 - **Employees (Limited access)** - can only edit their own tasks
 - **Clients (Read-only)** - can view the schedule without making changes
 
-The demo uses an outside control to simulate logging in as a specific user. Based on the chosen role, the calendar applies the corresponding permissions conditionally.
+The demo simulates the login with a user object that has an `id`, a `name` and a `role`. Based on the chosen role, the calendar applies the corresponding permissions conditionally.
 
 This approach shows how you could pass the logged in user's role from your authentication system and dynamically configure what actions are allowed in the timeline.
 

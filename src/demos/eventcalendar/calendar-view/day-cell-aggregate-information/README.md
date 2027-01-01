@@ -14,7 +14,7 @@ Each day cell displays aggregate information calculated from the actual events, 
 
 Users can navigate smoothly from the monthly or weekly overview to a detailed daily schedule by clicking on a day cell, 
 which highlights the selected day and loads all events. A convenient back button allows a quick return to the previous view.
-Each cell also includes an add button for creating new appointments, and events can be added by dragging or clicking in the week or day view.
+Each cell of the month view also includes an add button for creating new appointments, and events can be added by dragging or double-clicking in the week or day view.
 
 ## Implementation instructions
 

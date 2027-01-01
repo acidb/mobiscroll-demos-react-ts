@@ -23,7 +23,7 @@ they can be seamlessly integrated with the event calendar. This integration enab
 Events can be created and scheduled by dragging items from third-party lists into the event calendar. To enable this behavior you will need to:
 
 - Allow the event calendar to receive external drops by setting `externalDrop` to `true`.
-- Use the `sortableJsDraggable` or `dragulaDraggable` plugins to connect the third-party list with the scheduler. The event data will be read from the dragged element's `data-drag-data` attribute, or the plugin's options expose an `eventData` function where the event definition (title, start, end, resource, etc.) can be specified.
+- Use the `sortableJsDraggable` or `dragulaDraggable` plugins to connect the third-party list with the scheduler. The event data will be read from the dragged element's `data-drag-data` attribute, or the plugin's options expose a `dragData` function where the event definition (title, start, end, resource, etc.) can be specified.
 
 You can then handle the calendars lifecycle events such as `onEventCreate`, `onEventCreated` or `onEventCreateFailed` to run custom logic (e.g. showing a toast) when a drop succeeds or fails.
 

@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-Drag & drop is a core feature of the event calendar and it is composed of four sub-features:
+Drag & drop is a core feature of the event calendar and it is composed of five sub-features:
 
 - **Click to create events** - double click to create events. This can be turned off or set to single click
 - **Drag to create events** - tap/click to start creating an event and drag to the desired length
@@ -17,12 +17,12 @@ You have granular control over features through the
 `dragToCreate`,
 `dragToMove`,
 `dragToResize` and
-`eventDelete` options, which are `false` by default.
+`eventDelete` options. The first four are off by default; `eventDelete` is on when events can be created.
 
 Multi-event drag & drop is also available. When the
 `selectMultipleEvents` option is set to `true`, multiple selected events can be moved or resized together, with no additional configuration.
 
-Events can be marked as fixed by setting their `editable` property to false. This turns delete, drag & drop move and resize off for the event. The `mbsc-event-readonly` CSS class will be added to the events. This means if you would like to add opacity, override the mouse cursor or apply any other CSS override, you can add it to this class.
+Events can be marked as fixed by setting their `editable` property to false. This turns delete, drag & drop move and resize off for the event. The `mbsc-readonly-event` CSS class will be added to the events. This means if you would like to add opacity, override the mouse cursor or apply any other CSS override, you can add it to this class.
 
 ## Implementation instructions
 

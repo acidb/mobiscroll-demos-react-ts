@@ -6,7 +6,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 Dynamically switch views within one instance. Use a UI control to let users do the switching or do it programmatically.
 
-The example features a month view with events as labels, a weekly schedule view, a daily schedule and a weekly agenda. Use property binding and when the value of the property changes the settings propagate.
+The example features a year view, a month view with events as labels, a weekly schedule view, a daily schedule and a weekly agenda. Keep the view in state and pass it to the `view` option: when the state changes, the calendar changes.
 
 ## Implementation instructions
 

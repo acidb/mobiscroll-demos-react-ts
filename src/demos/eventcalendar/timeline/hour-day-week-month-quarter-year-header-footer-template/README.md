@@ -9,7 +9,7 @@ Whenever you need to show extra information, or if you would like to change the 
 you can use the various header templates, depending on the view configuration.
 You can also show a footer element, for displaying more information.
 
-Add summaries, statistics or simply color the background depending on the number events that occur on that specific day, like in this example.
+Add summaries, statistics or simply color the background depending on the number of events in that period, like in this example.
 
 - **Check out how you can customize the date header for the scheduler** [Let's go &#8594;](https://demo.mobiscroll.com/react/scheduler/date-header-template#)
 

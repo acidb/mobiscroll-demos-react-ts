@@ -5,8 +5,8 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 ## Demo description
 
 Understanding how to work with dates inside the timeline is essential.
-You can pass dates to `data`, `marked`, `colors` and `labels` in three different formats.
-The timeline can work with **Javascript date objects, ISO strings** and **Moment.js objects**.
+You can pass dates to `data`, `colors` and `invalid` in three different formats.
+The timeline can work with **JavaScript date objects, ISO strings** and **Moment.js objects**.
 
 ## Implementation instructions
 

@@ -9,7 +9,7 @@ The drag & drop interactions can be fine-tuned depending on the requirements and
 - **Events can be fixed in length (cannot be resized)** - by setting  `dragToResize` option to `false` the events cannot be resized.
 - **Events can be fixed in time (cannot be moved)** - by setting `dragInTime` option to `false` the events cannot be moved in time. Take in consideration that `dragToMove` must be set to `true`
 
-To control this on an event basis, use [the appropriate properties](https://demo.mobiscroll.com/react/eventcalendar/event-data-structure#) which have precedence over global calendar options.
+To control this on an event basis, allow the interaction on the calendar and set [the appropriate property](https://demo.mobiscroll.com/react/eventcalendar/event-data-structure#) of the event to `false`.
 
 ## Implementation instructions
 

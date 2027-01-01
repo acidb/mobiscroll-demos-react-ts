@@ -5,14 +5,14 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 ## Demo description
 
 Understanding how to work with dates inside the agenda is essential.
-You can pass dates to `data`, `marked`, `colors` and `labels` in three different formats.
-The agenda can work with **Javascript date objects, ISO strings** and **Moment.js objects**.
+You can pass dates to `data` in three different formats.
+The agenda can work with **JavaScript date objects, ISO strings** and **Moment.js objects**.
 
 ## Implementation instructions
 
 - Put a `Page` around a grid: a `div` with the class `mbsc-grid`, in it one with `mbsc-row`, and in that three with `mbsc-col-sm-12 mbsc-col-md-4`. Each column holds a `div` with the class `mbsc-form-group` with the title (`mbsc-form-group-title`), a `Button` in a `div` with `mbsc-button-group-block`, and an `Eventcalendar` of its own.
 - Use `view: { agenda: { type: 'month' } }` for all three calendars.
-- The three formats that Mobiscroll accepts for `start`, `end` and any other date (also in `marked`, `colors` and `labels`) are a JavaScript `Date` object, an ISO 8601 string and a Moment.js object. In the `Date` object and in the array of Moment.js, the months count from 0: `4` is May.
+- The three formats that Mobiscroll accepts for `start`, `end` and any other date are a JavaScript `Date` object, an ISO 8601 string and a Moment.js object. In the `Date` object and in the array of Moment.js, the months count from 0: `4` is May.
 - **JavaScript `Date` object**: pre-load `General orientation` from `new Date(2020, 4, 19, 7)` to `new Date(2020, 4, 19, 8)` with the color `#35bb5a`. The button adds an event from `new Date(2020, 4, 19, 10, 45)` to `new Date(2020, 4, 19, 11, 45)`. The date to open is `new Date(2020, 4, 19)`.
 - **ISO 8601 string**: pre-load `Clever Conference` from `'2020-05-20T07:00:00'` to `'2020-05-20T08:00:00'` with the color `#a71111`. The button adds an event from `'2020-05-20T12:30:00'` to `'2020-05-20T13:00:00'`. The date to open is `'2020-05-20'`.
 - **Moment.js object**: import `moment`, and pre-load `Product team mtg.` from `moment([2020, 4, 21, 7])` to `moment([2020, 4, 21, 8])` with the color `#913aa7`. The button adds an event from `moment([2020, 4, 21, 11])` to `moment([2020, 4, 21, 14])`. The date to open is `moment([2020, 4, 21])`. The calendar needs no other option for Moment.js objects.

@@ -4,8 +4,8 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-Besides displaying events as labels, you can have them show up in a pop-over. Set it up through the `calendar: {popover: true}` object inside the `view` option.
-Using the popover setting saves vertical space and provides a subtle cue to the user that there are events. A small dot will appear in day cells with events or if `calendar: {count: true}` is set, an event count is displayed.
+Besides displaying events as labels, you can have them show up in a pop-over. Set it up through the `calendar: {popover: true, labels: false}` object inside the `view` option.
+Using the popover setting saves vertical space and provides a subtle cue to the user that there are events. A small dot appears in day cells with events. If `calendar: {count: true}` is set, an event count is displayed instead.
 
 The same popover is rendered when events are displayed as labels and not all fit vertically in the calendar day cells.
 

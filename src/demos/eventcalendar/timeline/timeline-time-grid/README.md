@@ -4,7 +4,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 ## Demo description
 
-The scheduler can be laid out in two different ways - as a timegrid or a timeline.
+Resources and their events can be laid out in two different ways - as a time grid (the `scheduler` view) or as a timeline (the `timeline` view).
 
 **Time grid**
 

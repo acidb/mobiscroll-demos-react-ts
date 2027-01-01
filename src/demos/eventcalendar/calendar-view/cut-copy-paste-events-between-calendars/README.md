@@ -6,7 +6,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 While copy & pasting one or more events is useful, sometimes being able to move events between two separate calendars can improve productivity. How the calendars are laid out depends on the application, but the basic idea is that you will need to be able to tell where the events from the clipboard will be pasted.
 
-In this example this is implemented by tracking the active instance, which is determined by the active tab of the segmented control. With this out of the way, `CTRL`/`CMD`+`C`/`X`/`Z`/`V` handle the copy, cut, undo and paste actions.
+In this example this is implemented by tracking the active instance, which is determined by the active tab of the segmented control. With this out of the way, `CTRL`/`CMD`+`C`/`X`/`V` handle the copy, cut and paste actions. `CTRL`/`CMD`+`Z` takes back the last change, and pressed again the one before it: new, moved, resized, pasted and deleted events.
 
 - **Looking for multiple event selection & bulk operations?** [Take a look at the previous example &#8594;](https://demo.mobiscroll.com/react/eventcalendar/event-bulk-actions-edit-delete-update#)
 

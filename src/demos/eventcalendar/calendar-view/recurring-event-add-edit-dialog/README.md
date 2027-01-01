@@ -8,7 +8,7 @@ As seen in the [previous example](https://demo.mobiscroll.com/react/eventcalenda
 
 Above some common presets, like **Daily**, **Weekly on X day**, **Monthly on Xth**, **Annually on the same day**, **Every Weekday** a fully custom recurrence editor is implemented.
 
-Copy & paste or delve into the code and understand how to generate recurrence objects or RRULES as seen in this [live rule builder](https://demo.mobiscroll.com/react/eventcalendar/recurring-events#).
+Copy & paste or delve into the code and understand how to generate recurrence objects. More rules can be seen in the [recurring events example](https://demo.mobiscroll.com/react/eventcalendar/recurring-events#).
 
 ## Implementation instructions
 

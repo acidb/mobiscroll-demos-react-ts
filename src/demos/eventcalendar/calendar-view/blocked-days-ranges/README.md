@@ -9,7 +9,7 @@ Entire days and ranges can be blocked out to manage event creation and editing m
 To disable specific or recurring days you can pass an array to the `invalid` option. A couple of examples:
 
 - To disable weekends, use the [recurring object](https://demo.mobiscroll.com/react/eventcalendar/recurring-events#) - `recurring: { repeat: 'weekly', weekDays: 'SA,SU' }`
-- Disable a specific range - `{ start: new Date(2020, 11, 19), end: new Date(2020, 11, 20) }`
+- Disable a specific range - `{ allDay: true, start: new Date(2020, 11, 19), end: new Date(2020, 11, 20) }`
 
 When dragging events onto disabled days, they will automatically be denied and `onEventCreateFailed` / `onEventUpdateFailed` events will be triggered, from which custom logic can be executed to show a toast or maybe a modal for data correction. The built-in logic of how the calendar handles validation on user interaction can be controlled through the `invalidateEvent` option:
 

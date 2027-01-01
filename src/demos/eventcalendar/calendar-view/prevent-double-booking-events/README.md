@@ -7,10 +7,10 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 Sometimes it is necessary to guarantee that events don't overlap - eg. when scheduling workorders, interacting with a work calendar.
 You can reject the updates or additions and let the user know about it.
 
-The event overlap can be turned on/off on an event basis or globally on the instance.
+The event overlap can be turned off on an event basis or globally on the instance.
 
 - On an [event](https://demo.mobiscroll.com/react/eventcalendar/event-data-structure#) basis - by setting the `overlap` property to `false` the specified event cannot overlap.
-- Globally on the instance - by setting `eventOverlap` option to `false` overlap is disbled globally.
+- Globally on the instance - by setting `eventOverlap` option to `false` overlap is disabled globally.
 
 If set to `false`, the [event](https://demo.mobiscroll.com/react/eventcalendar/event-data-structure#) settings have precedence over the global calendar  `eventOverlap` option.
 

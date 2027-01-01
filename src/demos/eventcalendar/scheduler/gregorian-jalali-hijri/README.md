@@ -8,7 +8,7 @@ The scheduler supports multiple calendar systems. You can control it with the `c
 
 - **Gregorian** - it is included by default
 - **Jalali** - it is the default system of the Persian calendar and is included within the Farsi language pack
-- **Hijri** - it is included in the Arabic language pack
+- **Hijri** - it is set with `calendarSystem: hijriCalendar`, usually together with the Arabic locale, which uses the Gregorian calendar by default
 
 - **Interested in localization?** [Explore this example &#8594;](https://demo.mobiscroll.com/react/scheduler/localization#)
 
