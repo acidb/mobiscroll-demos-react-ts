@@ -22,6 +22,7 @@ Use the `onPageLoading` lifecycle event to load the data at runtime. You can [le
 - Handle the `onPageLoading` event, which fires on the initial load and on each page change. The event argument includes a `month` property (a JS `Date`, the first day of the shown month) — extract `year` and `month` from it with `getFullYear()` and `getMonth()`.
 - Build the address from them: `https://node.mobiscroll.com/trial/monthlyevents/?year=YYYY&month=M&vers=5`. The month is zero-based, as `getMonth()` returns it: `11` is December.
 - Fetch it as JSON with `getJson(url, callback)`. In the callback, set the events state to the returned array and show a toast with `New events loaded`. Pass the state to the `data` option.
+- Use only the answer to the last request: count the requests, and skip an answer when a newer request was sent since then, so that no older events replace the newer ones.
 - Replace the entire events array on each page change — do not accumulate.
 - The toast is the `Toast` component with `message` and `isOpen`. Set the state behind `isOpen` to `true` when the events are there, and back to `false` in `onClose`, or the next load shows no toast.
 - The calendar fills the height that it gets. The height decides how many labels fit into a day cell before the `X more` link appears.

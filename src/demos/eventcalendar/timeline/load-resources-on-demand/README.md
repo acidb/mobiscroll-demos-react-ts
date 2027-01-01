@@ -19,7 +19,7 @@ Use the `onResourceExpand` lifecycle event to load the data at runtime. You can 
 - **Group 2** (id 2) — `collapsed: true`, `eventCreation: false`, one placeholder child: `{ id: 21, name: 'Loading...' }`
 - **Group 3** (id 3) — same placeholder pattern: `{ id: 31, name: 'Loading...' }`
 - **Group 4** (id 4) — same placeholder pattern: `{ id: 41, name: 'Loading...' }`
-- **Group 5** (id 5) — `collapsed: true`, `eventCreation: false`, 3 real children pre-loaded: Resource 12 (id 51, `#af0000`), Resource 13 (id 52, `#446f1c`), Resource 14 (id 53, `#1dab2f`)
+- **Group 5** (id 5) — `collapsed: true`, `eventCreation: false`, 3 real children pre-loaded: Resource 14 (id 51, `#af0000`), Resource 15 (id 52, `#446f1c`), Resource 16 (id 53, `#1dab2f`)
 - Four standalone leaf resources: Resource 17 (id 6, `#167593`), Resource 18 (id 7, `#93166c`), Resource 19 (id 8, `#e5e923`), Resource 20 (id 9, `#935028`)
 - Placeholder children (`Loading...`) are needed so the group shows an expand arrow before real children arrive.
 - Include 4 initial timed events today spread across the 4 standalone leaf resources: `Event 14` from 10:00 to 13:00 (resource 6), `Event 15` from 15:00 to 17:30 (resource 7), `Event 16` from 09:00 to 11:00 (resource 8), `Event 17` from 17:00 to 20:00 (resource 9).
@@ -27,8 +27,8 @@ Use the `onResourceExpand` lifecycle event to load the data at runtime. You can 
 - Get `args.resourceObj` — the expanded group's resource object, named `resource` below.
 - Guard with `if (!resource.loaded)` to prevent re-fetching an already-expanded group. `loaded` is a property of the demo, not of Mobiscroll. No group has it at the start, also not Group 1 and Group 5: their children are there, but their events come with the first expanding. The answer also holds the children again, with the same ids.
 - Fetch `https://node.mobiscroll.com/trial/load-resources/?res=ID` as JSON with `getJson(url, callback)`, where `ID` is `args.resource`, the group's id.
-- On response: mutate `resource.children = data.resources` and `resource.loaded = true`, then merge `data.events` into the existing events in a new array. The children can be groups themselves, such as Group 6 in Group 2.
-- Set the events state to the merged array and the resources state to a copy of the resources array (spread to signal the change), and show a toast with `Resources loaded`. Pass the two states to the `data` and `resources` options.
+- On response: return if `resource.loaded` is already `true` (the group was opened again while it was loading). Otherwise mutate `resource.children = data.resources` and `resource.loaded = true`, then merge `data.events` in a new array into the events as they are at that moment, not as they were when the request was sent: another group may have been loaded in between. The children can be groups themselves, such as Group 6 in Group 2.
+- Set the events state to the merged array and the resources state to a copy of the resources array (spread to signal the change). Pass a function to both setters, which gets the current value: `(events) => [...events, ...data.events]` and `(resources) => [...resources]`. Show a toast with `Resources loaded`. Pass the two states to the `data` and `resources` options.
 - The toast is the `Toast` component with `message` and `isOpen`. Set the state behind `isOpen` back to `false` in `onClose`, or the next group shows no toast.
 - The calendar fills the height that it gets and scrolls inside it.
 - Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.

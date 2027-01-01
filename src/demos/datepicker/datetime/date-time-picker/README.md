@@ -26,6 +26,7 @@ Use `controls: ['datetime']` for rendering a date & time picker within the same 
 - **Compact picker** `controls: ['datetime']` renders a single combined wheel set (day/date label + hour + minute + AM/PM) in one control tied to one input.
 - **Expanded picker** `controls: ['date', 'time']` renders the full month/date/year wheels alongside the hour/minute/AM-PM wheels in the same picker instance/input — two control types combined but still one input, distinct from the single fused `datetime` wheel of the compact variant.
 - **Separate inputs** Two independent datepickers are used instead of one: `controls: ['date']` on one input and `controls: ['time']` on the other, so date and time are captured, validated, and formatted independently.
+- The two inputs of the third example, Date and Time, stand side by side: an element with `mbsc-grid mbsc-no-padding`, in it one with `mbsc-row`, and in that two columns with the class `mbsc-col-6`, one for each input.
 - Each picker renders its own input. Set its text with `label` and `placeholder`, and its look with `inputStyle: 'outline'` and `labelStyle: 'stacked'`.
 - `touchUi` isn't set in this demo, so its default, `'auto'`, applies: on touch devices each picker is a scroller in a popup with `Cancel` and `Set` buttons, and with a mouse it is a dropdown next to the input, without buttons. Set `touchUi: true` or `touchUi: false` to get one of the two on every device.
 

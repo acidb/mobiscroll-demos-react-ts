@@ -42,8 +42,8 @@ to connect to and load events from Google Calendar and it is not available in th
 - Call `googleCalendarSync.init()` once the page or component is ready, with:
   - `apiKey` — your Google API key (no `clientId` or `redirectUri` needed for public calendars)
   - `onInit` — callback fired when the integration is ready; call `loadEvents()` from here
-- **`loadEvents`**: call `googleCalendarSync.getEvents(calendarIds, firstDay, lastDay)`. On success, set the row of each returned event: `event.resource = event.googleCalendarId`, then replace all events. On failure show the message of the error in a toast: when the error is a string, show it. Otherwise it is in `error.error`, or in `error.result.error.message` when there is no `error.error`. Without a message show "An error occurred".
-- Keep the events in state, passed to `data`, and `firstDay` and `lastDay` in refs (`useRef`). Show the error with the `Toast` component.
+- **`loadEvents`**: call `googleCalendarSync.getEvents(calendarIds, firstDay, lastDay)`. On success, set the row of each returned event: `event.resource = event.googleCalendarId`, then replace all events. Only the last request counts: give each request a number, and skip an answer, good or refused, when a newer request was sent after it. Otherwise the late events of an earlier page would replace those of the page in view. On failure show the message of the error in a toast: when the error is a string, show it. Otherwise it is in `error.error`, or in `error.result.error.message` when there is no `error.error`. Without a message show "An error occurred".
+- Keep the events in state, passed to `data`, and `firstDay`, `lastDay` and the number of the last request in refs (`useRef`). Show the error with the `Toast` component.
 - **`onPageLoading`**: uses `args.firstDay` / `args.lastDay` (the range of the displayed month) as `start` and `end`, sets the date variables below, then calls `loadEvents()`.
 - Pre-load one extra month in each direction to avoid visible loading gaps on navigation:
   ```js

@@ -39,6 +39,7 @@ Delete can be implemented inside the edit dialog with a button. It's just a matt
 - Switch the date picker by changing its `controls` and `responsive` options with the all-day value.
 - **Starts/Ends:** the date picker is in range mode (`select: 'range'`), with `startInput`/`endInput` pointing to the two separate inputs. Controls are `['datetime']` normally, `['date']` when all-day. On medium+ screens (`responsive`) it uses an anchored calendar+time picker (`['calendar', 'time']`, or `['calendar']` when all-day) with `touchUi: false`.
 - The date picker also has `showRangeLabels: false`, and outside of `responsive`, for the smaller screens, `touchUi: true`.
+- It has `display: 'anchored'` too, outside of `responsive`, so that on the smaller screens the wheels open at the field, not at the bottom.
 - **Travel time:** bound to `bufferBefore` in minutes: None/5/15/30 min/1 h/1.5 h/2 h — hidden when all-day is on.
 - **Color:** a clickable row with a filled circle showing the current event color; clicking opens the color picker popup anchored to it.
 - **Show as busy / Show as free:** `value="busy"`/`value="free"`, maps to the `free` boolean, which is `true` for `'free'`.

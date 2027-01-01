@@ -38,5 +38,5 @@ The dates can be quickly navigated by clicking on the month & year indicator.
 ## Best for
 
 - **Daily team scheduling** Managing meetings, check-ins, and work blocks in a day-based scheduler with quick access to nearby dates.
-- **Workforce and shift planning** Viewing all-day and timed items together when teams need to coordinate daily schedules across a structured timeline.
+- **Daily schedules on large screens** Viewing the all-day and the timed events of one day together, with the all-day events always in view while the hours scroll.
 - **Event-dense planning interfaces** Helping users spot categories, overlaps, and gaps quickly through color-coded event blocks.
