@@ -324,7 +324,7 @@ function App() {
       const initialMouseX = e.pageX;
       const initialProgress = parseFloat(progressBar.style.width.replace('%', ''));
 
-      let newProgress: number;
+      let newProgress: number | undefined;
 
       const handleMouseMove = (e: MouseEvent) => {
         const mouseXOffset = e.pageX - initialMouseX;
@@ -343,7 +343,7 @@ function App() {
         const eventId = (progressArrow as HTMLElement).dataset.eventId;
 
         const eventToUpdate = myEvents.find((event) => event.id === eventId);
-        if (eventToUpdate) {
+        if (eventToUpdate && newProgress !== undefined) {
           eventToUpdate.progress = newProgress;
           updateEvent(eventToUpdate);
         }
