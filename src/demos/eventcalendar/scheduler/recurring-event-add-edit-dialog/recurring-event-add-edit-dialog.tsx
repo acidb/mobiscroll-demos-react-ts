@@ -1113,7 +1113,7 @@ const App: FC = () => {
                     <p className="md-recurrence-desc">The event will be repeated every x weeks on specific weekdays</p>
                   )}
                   {repeatType === 'monthly' && (
-                    <p className="md-recurrence-desc">The event will be repeated every x month on specific day of the month</p>
+                    <p className="md-recurrence-desc">The event will be repeated every x months on specific day of the month</p>
                   )}
                   {repeatType === 'yearly' && (
                     <p className="md-recurrence-desc">The event will be repeated every x years on specific day of a specific month</p>

@@ -290,7 +290,8 @@ const App: FC = () => {
           <div>
             <div className="mbsc-form-group-inset mbsc-align-center">
               <p className="mbsc-italic mbsc-txt-muted">
-                Editing events sync back to your calendar when enabled. You'll be asked for confirmation on every action.
+                Editing events sync back to your calendar when enabled. You'll be asked for confirmation before an event is updated or
+                deleted.
               </p>
             </div>
             <div className="mbsc-form-group-inset">
@@ -313,7 +314,7 @@ const App: FC = () => {
             <div className="mbsc-form-group-inset mbsc-align-center">
               <p className="mbsc-italic mbsc-txt-muted">Log into your Outlook account to view and edit your Outlook Calendar events</p>
               <Button className="md-sync-events-outlook-button mbsc-button-block" onClick={signIn}>
-                Sync my outlook calendars
+                Sync my Outlook calendars
               </Button>
             </div>
           </div>
