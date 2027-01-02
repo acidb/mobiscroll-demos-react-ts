@@ -36,7 +36,7 @@ const App: FC = () => {
   }, []);
 
   const handleMomentChange = useCallback((ev: MbscDatepickerChangeEvent) => {
-    setMomentObj(moment(ev.value as string));
+    setMomentObj(ev.value as object);
   }, []);
 
   return (
@@ -73,6 +73,7 @@ const App: FC = () => {
         </div>
         <Datepicker
           returnFormat="moment"
+          moment={moment}
           value={momentObj}
           onChange={handleMomentChange}
           inputStyle="outline"

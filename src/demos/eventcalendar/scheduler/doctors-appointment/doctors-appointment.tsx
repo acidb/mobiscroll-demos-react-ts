@@ -253,6 +253,8 @@ const App: FC = () => {
     setToastMessage(args.event.title + ' unscheduled');
     setToastOpen(true);
     setEvents((prevEvents) => prevEvents.filter((item) => item.id !== args.event.id));
+    args.event.unscheduled = true;
+    setAppointments((prevAppointments) => [...prevAppointments, args.event]);
   }, []);
 
   const handleEventDragEnter = useCallback(() => {
@@ -272,11 +274,7 @@ const App: FC = () => {
     setColors([]);
   }, []);
 
-  const handleItemDrop = useCallback((args: MbscItemDragEvent) => {
-    if (args.data) {
-      args.data.unscheduled = true;
-      setAppointments((prevAppointments) => [...prevAppointments, args.data]);
-    }
+  const handleItemDrop = useCallback(() => {
     setContBg('');
   }, []);
 

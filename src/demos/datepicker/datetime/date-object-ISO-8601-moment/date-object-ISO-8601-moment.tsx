@@ -82,6 +82,7 @@ const App: FC = () => {
         <Datepicker
           controls={['date']}
           returnFormat="moment"
+          moment={moment}
           value={momentObj}
           onChange={handleMomentChange}
           inputStyle="outline"

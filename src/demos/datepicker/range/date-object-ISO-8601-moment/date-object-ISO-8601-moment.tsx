@@ -13,7 +13,10 @@ const App: FC = () => {
   const [momentObj, setMomentObj] = useState<object[]>();
 
   const objString = useMemo(() => (dateObj ? dateObj.toString() : null), [dateObj]);
-  const momentString = useMemo(() => (momentObj ? momentObj[0].toString() + ' - ' + momentObj[1].toString() : null), [momentObj]);
+  const momentString = useMemo(
+    () => (momentObj ? (momentObj[0] ? momentObj[0].toString() : '') + (momentObj[1] ? ' - ' + momentObj[1].toString() : '') : null),
+    [momentObj],
+  );
 
   const setCustomObj = useCallback(() => {
     setDateObj([new Date(2020, 10, 15), new Date(2020, 10, 21)]);
@@ -85,6 +88,7 @@ const App: FC = () => {
           controls={['calendar']}
           select="range"
           returnFormat="moment"
+          moment={moment}
           value={momentObj}
           onChange={handleMomentChange}
           inputStyle="outline"
