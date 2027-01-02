@@ -561,9 +561,9 @@ function App() {
         <div className="mbsc-form-group">
           <div className="mbsc-form-group-title">Metric to calculate and sort by</div>
           <RadioGroup value={tempSortColumn} onChange={handleSortColumnChange}>
-            <Radio value="standby" label="Standby Time" description="Time the truck is driven without cargo." />
-            <Radio value="payload" label="Payload Efficiency" description="Truck capacity divided by the average cargo on tours." />
-            <Radio value="deadhead" label="Deadhead Time" description="Time when the truck is not on a tour." />
+            <Radio value="standby" label="Standby Time" description="Time when the truck is not on a tour." />
+            <Radio value="payload" label="Payload Efficiency" description="Average cargo on tours divided by the truck capacity." />
+            <Radio value="deadhead" label="Deadhead Time" description="Time the truck is driven without cargo." />
           </RadioGroup>
         </div>
         <div className="mbsc-form-group">
