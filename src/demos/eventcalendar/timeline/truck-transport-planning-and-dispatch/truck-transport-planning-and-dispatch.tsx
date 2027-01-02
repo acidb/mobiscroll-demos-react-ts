@@ -1233,7 +1233,7 @@ function App() {
     return null;
   }, []);
 
-  const findFirstSlot = useCallback(
+  const fitIntoTimeWindow = useCallback(
     (draggedEvent: DispatchEvent): { start: Date; end: Date } | null => {
       const now = new Date();
       const minStart = new Date(now.getTime() + 2 * 60 * 60 * 1000);
@@ -1412,38 +1412,38 @@ function App() {
   const onEventCreateFailed = useCallback(
     (args: MbscEventCreateFailedEvent) => {
       const draggedEvent = args.event as DispatchEvent;
-      const slot = findFirstSlot(draggedEvent);
+      const slot = fitIntoTimeWindow(draggedEvent);
       if (slot) {
         draggedEvent.start = slot.start;
         draggedEvent.end = slot.end;
         scheduleJob(draggedEvent);
         setTimeout(() => calendarRef.current?.navigateToEvent({ start: draggedEvent.start, resource: draggedEvent.resource }));
-        showToast(draggedEvent.from + ' → ' + draggedEvent.to + ' added to first available slot');
+        showToast(draggedEvent.from + ' → ' + draggedEvent.to + ' added within its time window');
       } else {
-        showToast('No available slot found for ' + draggedEvent.from + ' → ' + draggedEvent.to);
+        showToast('No room in the time window for ' + draggedEvent.from + ' → ' + draggedEvent.to);
       }
     },
-    [findFirstSlot, scheduleJob, showToast],
+    [fitIntoTimeWindow, scheduleJob, showToast],
   );
 
   const onEventUpdateFailed = useCallback(
     (args: MbscEventUpdateFailedEvent) => {
       const draggedEvent = args.event as DispatchEvent;
-      const slot = findFirstSlot(draggedEvent);
+      const slot = fitIntoTimeWindow(draggedEvent);
       if (slot) {
         draggedEvent.start = slot.start;
         draggedEvent.end = slot.end;
         myEventsRef.current = myEventsRef.current!.map((ev) => (ev.id === draggedEvent.id ? draggedEvent : ev));
         setMyEvents([...myEventsRef.current]);
         setTimeout(() => calendarRef.current?.navigateToEvent({ start: draggedEvent.start, resource: draggedEvent.resource }));
-        showToast(draggedEvent.from + ' → ' + draggedEvent.to + ' moved to first available slot');
+        showToast(draggedEvent.from + ' → ' + draggedEvent.to + ' moved within its time window');
       } else {
         const originalEvent = args.oldEvent as DispatchEvent;
         setTimeout(() => calendarRef.current?.navigateToEvent({ start: originalEvent.start, resource: originalEvent.resource }));
-        showToast('No available slot found for ' + draggedEvent.from + ' → ' + draggedEvent.to);
+        showToast('No room in the time window for ' + draggedEvent.from + ' → ' + draggedEvent.to);
       }
     },
-    [findFirstSlot, showToast],
+    [fitIntoTimeWindow, showToast],
   );
 
   const onEventDragStart = useCallback(
@@ -1451,7 +1451,7 @@ function App() {
       const event = args.event as DispatchEvent;
       const resourceToNavigate = invalidateResources(event);
       if (!event.resource) {
-        const slot = findFirstSlot(event);
+        const slot = fitIntoTimeWindow(event);
         if (resourceToNavigate && slot) {
           setTimeout(() => calendarRef.current?.navigateToEvent({ start: slot.start, resource: resourceToNavigate }));
         } else {
@@ -1459,7 +1459,7 @@ function App() {
         }
       }
     },
-    [invalidateResources, findFirstSlot, showToast],
+    [invalidateResources, fitIntoTimeWindow, showToast],
   );
 
   const onEventDragEnd = useCallback(() => {
