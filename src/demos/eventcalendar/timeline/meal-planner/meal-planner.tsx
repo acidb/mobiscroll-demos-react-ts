@@ -105,7 +105,8 @@ const App: FC = () => {
       notes: notes,
       start: tempMeal!.start,
       end: tempMeal!.end,
-      resource: tempMeal!.resource,
+      resource: type,
+      allDay: true,
     };
 
     if (isEdit) {
@@ -122,7 +123,7 @@ const App: FC = () => {
 
     // Close the popup
     setOpen(false);
-  }, [isEdit, myMeals, calories, notes, name, tempMeal]);
+  }, [isEdit, myMeals, calories, notes, name, tempMeal, type]);
 
   const deleteEvent = useCallback(
     (event: MbscCalendarEvent) => {
@@ -201,14 +202,9 @@ const App: FC = () => {
     [loadPopupForm],
   );
 
-  const typeChange = useCallback(
-    (ev: ChangeEvent<HTMLInputElement>) => {
-      const value = ev.target.value;
-      setType(+value);
-      setTempMeal({ ...tempMeal, resource: +value });
-    },
-    [tempMeal],
-  );
+  const typeChange = useCallback((ev: ChangeEvent<HTMLInputElement>) => {
+    setType(+ev.target.value);
+  }, []);
 
   const handleEventDeleted = useCallback(
     (args: MbscEventDeletedEvent) => {

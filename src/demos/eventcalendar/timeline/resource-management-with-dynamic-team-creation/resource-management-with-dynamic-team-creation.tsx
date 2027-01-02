@@ -424,7 +424,7 @@ function App() {
       {
         id: 28,
         start: dyndatetime('y,m,d,15'),
-        end: dyndatetime('y,m,17,30'),
+        end: dyndatetime('y,m,d,17,30'),
         title: 'Operating crane for material transport',
         resource: 14,
       },
@@ -532,7 +532,7 @@ function App() {
     const parent = args.parent;
     const oldParent = args.oldParent;
 
-    if (parent && oldParent) {
+    if (parent && oldParent && parent !== oldParent) {
       setToastMessage(args.resource.name + ' moved to ' + args.parent?.name);
       setToastOpen(true);
     }
