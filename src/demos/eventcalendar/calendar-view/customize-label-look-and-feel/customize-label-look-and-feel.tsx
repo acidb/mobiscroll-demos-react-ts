@@ -32,16 +32,16 @@ const App: FC = () => {
     const original = data.original!;
     if (data.isMultiDay) {
       return (
-        <div style={{ background: original.color, color: '#000' }} className="multi-day-event">
-          {original!.title}
+        <div className="mds-custom-label mds-custom-label-long" style={{ background: original.color }}>
+          <div className="mds-custom-label-title">{original.title}</div>
         </div>
       );
     } else {
       return (
-        <>
-          <div className="single-day-event-dot" style={{ background: original.color }}></div>
-          <div className="single-day-event">{original.title}</div>
-        </>
+        <div className="mds-custom-label" style={{ background: original.color }}>
+          <div className="mds-custom-label-time">{data.start}</div>
+          <div className="mds-custom-label-title">{original.title}</div>
+        </div>
       );
     }
   }, []);
