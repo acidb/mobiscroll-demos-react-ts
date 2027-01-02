@@ -112,10 +112,10 @@ const App: FC = () => {
       }
 
       const updatedResources = [...myResources].sort((a: MyResource, b: MyResource) => {
-        if (sortDirection.current === 'asc') {
+        if (sortDirection.current === 'asc' && a[sortColumn.current] !== b[sortColumn.current]) {
           return a[sortColumn.current] > b[sortColumn.current] ? 1 : -1;
         }
-        if (sortDirection.current === 'desc') {
+        if (sortDirection.current === 'desc' && a[sortColumn.current] !== b[sortColumn.current]) {
           return a[sortColumn.current] < b[sortColumn.current] ? 1 : -1;
         }
         return +a.id - +b.id;
@@ -135,10 +135,6 @@ const App: FC = () => {
 
     setTotalRevenue(myResources.reduce((total, resource) => total + resource.revenue!, 0));
   }, [getRevenue, myResources]);
-
-  const handlePageLoading = useCallback(() => {
-    refreshData();
-  }, [refreshData]);
 
   const handleEventChange = useCallback(() => {
     refreshData();
@@ -267,7 +263,7 @@ const App: FC = () => {
       renderTimelineDay={myCustomDay}
       renderDayFooter={myCustomDayFooter}
       renderSidebarFooter={myCustomSidebarFooter}
-      onPageLoading={handlePageLoading}
+      onPageLoaded={handleEventChange}
       onEventCreated={handleEventChange}
       onEventDeleted={handleEventChange}
       onEventUpdated={handleEventChange}
