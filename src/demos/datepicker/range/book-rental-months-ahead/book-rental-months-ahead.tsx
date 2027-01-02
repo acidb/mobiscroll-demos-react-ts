@@ -4,7 +4,6 @@ import {
   CalendarPrev,
   CalendarToday,
   Datepicker,
-  formatDate,
   getJson,
   MbscCalendarColor,
   MbscCalendarLabel,
@@ -220,8 +219,12 @@ const App: FC = () => {
 
       for (let i = 0; i < prices.length; ++i) {
         const price = prices[i];
-        const priceDate = parseDate('YYYY-M-D', price.date, {});
-        const booked = bookings.find((b: { checkIn: string }) => formatDate('YYYY-M-D', new Date(b.checkIn)) === price.date);
+        // The end of the day, so that the hours of a booking don't matter
+        const priceDate = parseDate('YYYY-M-D HH:mm', price.date + ' 23:59', {});
+        const booked = bookings.find(
+          (b: { checkIn: string; checkOut: string }) =>
+            priceDate >= endDate && new Date(b.checkIn) <= priceDate && priceDate < new Date(b.checkOut),
+        );
         if (booked) {
           const checkIn = new Date(booked.checkIn);
           const checkOut = new Date(booked.checkOut);
@@ -234,6 +237,7 @@ const App: FC = () => {
             textColor: '#1e1e1ecc',
           });
           invalids.push({
+            allDay: true,
             start: checkIn,
             end: newCheckOut,
           });
