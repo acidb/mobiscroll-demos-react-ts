@@ -7,6 +7,7 @@
   MbscEventcalendarView,
   MbscEventCreatedEvent,
   MbscEventDeletedEvent,
+  MbscEventDeleteEvent,
   MbscExternalDropEvent,
   MbscItemDragEvent,
   MbscResource,
@@ -264,6 +265,15 @@ const App: FC = () => {
     }
   }, []);
 
+  const handleEventDelete = useCallback((args: MbscEventDeleteEvent) => {
+    const lists = { draggable: setDraggableTasks, sortable: setSortableTasks, dragula: setDragulaTasks };
+    const setTasks = lists[args.event.list as keyof typeof lists];
+    // Only for the Delete key: a task dragged to a list is added when it's dropped
+    if (setTasks && args.domEvent.type === 'keydown') {
+      setTasks((tasks) => [...tasks, args.event]);
+    }
+  }, []);
+
   const handleEventDeleted = useCallback((args: MbscEventDeletedEvent) => {
     setToastMessage(args.event.title + ' unscheduled');
     setToastOpen(true);
@@ -375,7 +385,7 @@ const App: FC = () => {
                 <div className="mbsc-txt-muted mds-third-party-list-title">Event list</div>
                 <Dropcontainer onItemDrop={handleItemDrop} element={dropCont}>
                   {myDraggableTasks.map((task) => (
-                    <Task key={task.id} data={task} isDraggable />
+                    <Task key={task.id} data={{ ...task, list: 'draggable' }} isDraggable />
                   ))}
                 </Dropcontainer>
               </div>
@@ -396,7 +406,7 @@ const App: FC = () => {
                 <div className="mds-third-party-list-title mbsc-txt-muted">Event list</div>
                 <div className="mbsc-flex-col mbsc-flex-1-0" ref={setSortableTaskCont}>
                   {mySortableTasks.map((task) => (
-                    <Task key={task.id} data={task} />
+                    <Task key={task.id} data={{ ...task, list: 'sortable' }} />
                   ))}
                 </div>
               </div>
@@ -419,7 +429,7 @@ const App: FC = () => {
                 <div className="mds-third-party-list-title mbsc-txt-muted">Event list</div>
                 <div className="mbsc-flex-col mbsc-flex-1-0" ref={setDragulaTaskCont}>
                   {myDragulaTasks.map((task) => (
-                    <Task key={task.id} data={task} />
+                    <Task key={task.id} data={{ ...task, list: 'dragula' }} />
                   ))}
                 </div>
               </div>
@@ -447,6 +457,7 @@ const App: FC = () => {
             externalDrag={true}
             onEventCreated={handleEventCreated}
             onResourceCreated={handleResourceCreated}
+            onEventDelete={handleEventDelete}
             onEventDeleted={handleEventDeleted}
             resources={myResources}
           />

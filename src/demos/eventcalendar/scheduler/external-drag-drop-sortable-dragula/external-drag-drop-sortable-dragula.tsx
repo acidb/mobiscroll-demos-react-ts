@@ -8,6 +8,7 @@
   MbscEventcalendarView,
   MbscEventCreatedEvent,
   MbscEventDeletedEvent,
+  MbscEventDeleteEvent,
   MbscExternalDropEvent,
   MbscItemDragEvent,
   setOptions,
@@ -165,6 +166,15 @@ const App: FC = () => {
     }
   }, []);
 
+  const handleEventDelete = useCallback((args: MbscEventDeleteEvent) => {
+    const lists = { draggable: setDraggableTasks, sortable: setSortableTasks, dragula: setDragulaTasks };
+    const setTasks = lists[args.event.list as keyof typeof lists];
+    // Only for the Delete key: a task dragged to a list is added when it's dropped
+    if (setTasks && args.domEvent.type === 'keydown') {
+      setTasks((tasks) => [...tasks, args.event]);
+    }
+  }, []);
+
   const handleEventDeleted = useCallback((args: MbscEventDeletedEvent) => {
     setToastMessage(args.event.title + ' unscheduled');
     setToastOpen(true);
@@ -247,6 +257,7 @@ const App: FC = () => {
             dragToCreate={true}
             externalDrag={true}
             onEventCreated={handleEventCreated}
+            onEventDelete={handleEventDelete}
             onEventDeleted={handleEventDeleted}
           />
         </div>
@@ -255,20 +266,20 @@ const App: FC = () => {
           <div className="mds-drag-drop-sort-container" ref={setDropCont}>
             <Dropcontainer onItemDrop={handleItemDrop} element={dropCont}>
               {myDraggableTasks.map((task) => (
-                <Task key={task.id} data={task} isDraggable={true} />
+                <Task key={task.id} data={{ ...task, list: 'draggable' }} isDraggable={true} />
               ))}
             </Dropcontainer>
           </div>
           <div className="mbsc-txt-muted mds-third-party-title">SortableJS list (externally sortable)</div>
           <div className="mds-drag-drop-sort-container" ref={setSortableCont}>
             {mySortableTasks.map((task) => (
-              <Task key={task.id} data={task} />
+              <Task key={task.id} data={{ ...task, list: 'sortable' }} />
             ))}
           </div>
           <div className="mbsc-txt-muted mds-third-party-title">Dragula list (externally sortable)</div>
           <div className="mds-drag-drop-sort-container" ref={setDragulaCont}>
             {myDragulaTasks.map((task) => (
-              <Task key={task.id} data={task} />
+              <Task key={task.id} data={{ ...task, list: 'dragula' }} />
             ))}
           </div>
         </div>
